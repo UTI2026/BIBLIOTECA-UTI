@@ -1,1 +1,1324 @@
+<!DOCTYPE html>
+<html lang="es">
 
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="robots" content="noindex,nofollow">
+
+<title>Panel Administrativo | Biblioteca Digital UTI</title>
+
+<link rel="stylesheet" href="estilos.css">
+
+<style>
+
+/* BANNER ADMINISTRATIVO */
+
+.banner-admin {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 35px;
+}
+
+.banner-admin svg {
+    width: 75px;
+    flex-shrink: 0;
+}
+
+.banner-admin h2 {
+    font-size: 32px;
+}
+
+/* ESTADO DEL SISTEMA */
+
+.estado-sistema {
+    background: white;
+    border: 1px solid var(--borde);
+    border-left: 5px solid #D97706;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 25px;
+    box-shadow: var(--sombra);
+}
+
+.estado-sistema strong {
+    color: #92400E;
+    font-size: 15px;
+}
+
+.estado-sistema p {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* INDICADORES */
+
+.indicador {
+    border-top: 4px solid #008F9C;
+}
+
+.indicador svg {
+    width: 35px;
+    height: 35px;
+    color: #008F9C;
+    margin-bottom: 12px;
+}
+
+.indicador small {
+    display: block;
+    margin-top: 10px;
+    color: #64748B;
+    font-size: 12px;
+}
+
+/* HERRAMIENTAS ADMINISTRATIVAS */
+
+.modulos-admin {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.modulo-admin {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 25px 18px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.modulo-admin svg {
+    width: 48px;
+    height: 48px;
+    color: #003B50;
+}
+
+.modulo-admin h3 {
+    font-size: 18px;
+    color: #003B50;
+}
+
+.modulo-admin p {
+    font-size: 13px;
+    color: #64748B;
+    line-height: 1.6;
+    flex: 1;
+}
+
+.modulo-admin button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+button:disabled {
+    background: #E2E8F0;
+    color: #64748B;
+    cursor: not-allowed;
+}
+
+/* PANELES */
+
+.panel-admin {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+    box-shadow: var(--sombra);
+}
+
+.panel-admin h3 {
+    margin-top: 0;
+    color: #003B50;
+}
+
+.panel-admin p {
+    color: #64748B;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* FILTROS ADMINISTRATIVOS */
+
+.filtros-admin {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.acciones-admin {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.boton-limpiar {
+    background: #E2E8F0;
+    color: #003B50;
+}
+
+/* COBERTURA BIBLIOGRÁFICA */
+
+.leyenda-cobertura {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.nivel {
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nivel-verde {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.nivel-amarillo {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.nivel-naranja {
+    background: #FFEDD5;
+    color: #9A3412;
+}
+
+.nivel-rojo {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.sin-registros {
+    padding: 30px;
+    text-align: center;
+    background: #F8FAFC;
+    color: #64748B;
+    border-radius: 8px;
+    border: 1px dashed #CBD5E1;
+    margin-top: 20px;
+}
+
+/* CONEXIONES DEL SISTEMA */
+
+.conexion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 16px 0;
+}
+
+.conexion:last-child {
+    border-bottom: none;
+}
+
+.estado-activo {
+    background: #DCFCE7;
+    color: #166534;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.estado-pendiente {
+    background: #FEF3C7;
+    color: #92400E;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* SEGURIDAD */
+
+.aviso-seguridad {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: #E5F5F6;
+    border-radius: 12px;
+    margin-top: 30px;
+    color: #003B50;
+}
+
+.aviso-seguridad svg {
+    width: 60px;
+    flex-shrink: 0;
+}
+
+.aviso-seguridad p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media(max-width: 1000px) {
+
+    .modulos-admin {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    .modulos-admin,
+    .filtros-admin {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-admin {
+        padding: 20px;
+    }
+
+    .banner-admin svg {
+        width: 45px;
+    }
+
+    .banner-admin h2 {
+        font-size: 24px;
+    }
+
+    .aviso-seguridad {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .acciones-admin {
+        flex-direction: column;
+    }
+
+    .conexion {
+        font-size: 13px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ENCABEZADO INSTITUCIONAL -->
+
+<header class="encabezado">
+
+    <img
+        src="Imagen2.jpg"
+        alt="Logotipo UTI"
+        class="logo-uti"
+    >
+
+    <div class="divisor"></div>
+
+    <div class="identidad">
+
+        <h1>
+            Biblioteca Digital <span>UTI</span>
+        </h1>
+
+        <p>
+            Sistema Institucional de Recursos
+            Bibliográficos y Académicos
+        </p>
+
+    </div>
+
+</header>
+
+<!-- MENÚ PRINCIPAL -->
+
+<nav class="menu" aria-label="Navegación principal">
+
+    <a href="index.html">
+        Inicio
+    </a>
+
+    <a href="libros.html">
+        Libros Digitales
+    </a>
+
+    <a href="articles.html">
+        Artículos Científicos
+    </a>
+
+    <a href="admin.html"
+       class="activo"
+       aria-current="page">
+
+        Panel Administrativo
+
+    </a>
+
+</nav>
+
+<main class="contenedor">
+
+<!-- BANNER -->
+
+<section class="banner banner-admin">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.5"
+         aria-hidden="true">
+
+        <rect x="3" y="3"
+              width="7" height="7" rx="1"/>
+
+        <rect x="14" y="3"
+              width="7" height="7" rx="1"/>
+
+        <rect x="3" y="14"
+              width="7" height="7" rx="1"/>
+
+        <rect x="14" y="14"
+              width="7" height="7" rx="1"/>
+
+    </svg>
+
+    <div>
+
+        <h2>Panel Administrativo</h2>
+
+        <p>
+            Gestión, administración y seguimiento
+            de los recursos bibliográficos institucionales.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ESTADO DEL SISTEMA -->
+
+<div class="estado-sistema" id="estadoSistema">
+
+    <strong>
+        SISTEMA EN ETAPA DE CONFIGURACIÓN
+    </strong>
+
+    <p>
+        Las funciones administrativas permanecerán
+        deshabilitadas hasta configurar la base de datos
+        y la autenticación institucional.
+    </p>
+
+</div>
+
+<!-- INDICADORES -->
+
+<h2 class="titulo-seccion">
+    Resumen bibliográfico
+</h2>
+
+<section class="indicadores">
+
+    <div class="indicador">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             aria-hidden="true">
+
+            <path d="M12 6C8 3 4 3 2 4v15c4-1 7 0 10 2"/>
+            <path d="M12 6c4-3 8-3 10-2v15c-4-1-7 0-10 2"/>
+            <path d="M12 6v15"/>
+
+        </svg>
+
+        <strong id="totalLibros">—</strong>
+
+        <span>Libros digitales</span>
+
+        <small>Registros institucionales</small>
+
+    </div>
+
+    <div class="indicador">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             aria-hidden="true">
+
+            <rect x="4" y="2"
+                  width="16" height="20" rx="2"/>
+
+            <path d="M8 7h8M8 11h8M8 15h6"/>
+
+        </svg>
+
+        <strong id="totalArticulos">—</strong>
+
+        <span>Artículos científicos</span>
+
+        <small>Publicaciones registradas</small>
+
+    </div>
+
+    <div class="indicador">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             aria-hidden="true">
+
+            <path d="M2 8l10-5 10 5-10 5-10-5z"/>
+            <path d="M5 10v7l7 4 7-4v-7"/>
+
+        </svg>
+
+        <strong id="totalCarreras">—</strong>
+
+        <span>Programas educativos</span>
+
+        <small>Programas registrados</small>
+
+    </div>
+
+    <div class="indicador">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5"
+             aria-hidden="true">
+
+            <path d="M3 20h18M5 20V12h3v8M10 20V8h3v12M15 20V4h4v16"/>
+
+        </svg>
+
+        <strong id="totalCobertura">—</strong>
+
+        <span>Cobertura bibliográfica</span>
+
+        <small>Asignaturas que cumplen el mínimo</small>
+
+    </div>
+
+</section>
+
+<!-- HERRAMIENTAS ADMINISTRATIVAS -->
+
+<h2 class="titulo-seccion">
+    Herramientas administrativas
+</h2>
+
+<section class="modulos-admin">
+
+    <!-- GESTIÓN DE LIBROS -->
+
+    <article class="modulo-admin">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+
+            <path d="M12 6C8 3 4 3 2 4v15c4-1 7 0 10 2"/>
+            <path d="M12 6c4-3 8-3 10-2v15c-4-1-7 0-10 2"/>
+            <path d="M12 6v15"/>
+
+        </svg>
+
+        <h3>Gestionar libros</h3>
+
+        <p>
+            Registrar, editar, clasificar y actualizar
+            los libros del catálogo institucional.
+        </p>
+
+        <button id="btnLibros" disabled>
+            ADMINISTRAR
+        </button>
+
+    </article>
+
+    <!-- GESTIÓN DE ARTÍCULOS -->
+
+    <article class="modulo-admin">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+
+            <rect x="4" y="2"
+                  width="16" height="20" rx="2"/>
+
+            <path d="M8 7h8M8 11h8M8 15h6"/>
+
+        </svg>
+
+        <h3>Gestionar artículos</h3>
+
+        <p>
+            Registrar y actualizar publicaciones
+            científicas y referencias académicas.
+        </p>
+
+        <button id="btnArticulos" disabled>
+            ADMINISTRAR
+        </button>
+
+    </article>
+
+    <!-- CARRERAS -->
+
+    <article class="modulo-admin">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+
+            <path d="M2 8l10-5 10 5-10 5-10-5z"/>
+            <path d="M5 10v7l7 4 7-4v-7"/>
+
+        </svg>
+
+        <h3>Carreras</h3>
+
+        <p>
+            Administrar los programas educativos
+            y sus respectivas modalidades.
+        </p>
+
+        <button id="btnCarreras" disabled>
+            ADMINISTRAR
+        </button>
+
+    </article>
+
+    <!-- ASIGNATURAS -->
+
+    <article class="modulo-admin">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+
+            <rect x="3" y="4"
+                  width="18" height="16" rx="2"/>
+
+            <path d="M7 8h10M7 12h10M7 16h6"/>
+
+        </svg>
+
+        <h3>Asignaturas</h3>
+
+        <p>
+            Organizar materias, cuatrimestres
+            y planes de estudio institucionales.
+        </p>
+
+        <button id="btnAsignaturas" disabled>
+            ADMINISTRAR
+        </button>
+
+    </article>
+
+    <!-- IMPORTACIÓN EXCEL -->
+
+    <article class="modulo-admin">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+
+            <path d="M12 16V3M7 8l5-5 5 5"/>
+            <path d="M4 14v7h16v-7"/>
+
+        </svg>
+
+        <h3>Importar registros</h3>
+
+        <p>
+            Incorporar masivamente libros, artículos
+            y asignaturas mediante archivos Excel.
+        </p>
+
+        <button id="btnImportar" disabled>
+            IMPORTAR EXCEL
+        </button>
+
+    </article>
+
+    <!-- EXPORTACIÓN EXCEL -->
+
+    <article class="modulo-admin">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+
+            <path d="M12 3v13M7 11l5 5 5-5"/>
+            <path d="M4 17v4h16v-4"/>
+
+        </svg>
+
+        <h3>Exportar catálogo</h3>
+
+        <p>
+            Descargar los registros institucionales
+            y generar respaldos del catálogo.
+        </p>
+
+        <button id="btnExportar" disabled>
+            EXPORTAR EXCEL
+        </button>
+
+    </article>
+
+    <!-- REVISIÓN DE ENLACES -->
+
+    <article class="modulo-admin">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+
+            <path d="M10 7l3-3a5 5 0 0 1 7 7l-3 3"/>
+
+            <path d="M14 17l-3 3a5 5 0 0 1-7-7l3-3"/>
+
+            <path d="M8 16l8-8"/>
+
+        </svg>
+
+        <h3>Verificar enlaces</h3>
+
+        <p>
+            Revisar la disponibilidad de los enlaces
+            de lectura y descarga ya registrados.
+        </p>
+
+        <button id="btnEnlaces" disabled>
+            VERIFICAR
+        </button>
+
+    </article>
+
+    <!-- COBERTURA -->
+
+    <article class="modulo-admin">
+
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.5">
+
+            <path d="M3 20h18"/>
+            <path d="M6 20V12h3v8"/>
+            <path d="M11 20V8h3v12"/>
+            <path d="M16 20V4h3v16"/>
+
+        </svg>
+
+        <h3>Cobertura bibliográfica</h3>
+
+        <p>
+            Identificar asignaturas que cumplen
+            o requieren completar su bibliografía.
+        </p>
+
+        <button id="btnCobertura">
+            CONSULTAR COBERTURA
+        </button>
+
+    </article>
+
+</section>
+
+<!-- BUSCADOR INTERNO -->
+
+<section class="panel-admin">
+
+    <h3>CONSULTA DEL CATÁLOGO INSTITUCIONAL</h3>
+
+    <p>
+        Localiza y administra exclusivamente los recursos
+        registrados en la Biblioteca Digital UTI.
+    </p>
+
+    <form id="formularioCatalogo">
+
+        <div class="filtros-admin">
+
+            <div class="campo">
+
+                <label for="tipoRecurso">
+                    TIPO DE RECURSO
+                </label>
+
+                <select id="tipoRecurso">
+
+                    <option value="">Todos</option>
+                    <option value="LIBRO">Libro digital</option>
+                    <option value="ARTICULO">Artículo científico</option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="carrera">
+                    CARRERA
+                </label>
+
+                <select id="carrera">
+
+                    <option value="">Todas las carreras</option>
+                    <option value="ADM">Administración</option>
+                    <option value="DER">Derecho</option>
+                    <option value="CC">Criminología y Criminalística</option>
+                    <option value="PSI">Psicología</option>
+                    <option value="PED">Pedagogía</option>
+                    <option value="IND">Ingeniería Industrial</option>
+                    <option value="SIS">Sistemas Computacionales</option>
+                    <option value="MER">Mercadotecnia</option>
+                    <option value="FYCP">Finanzas y Contaduría Pública</option>
+                    <option value="BACH">Bachillerato</option>
+                    <option value="MED">Maestría en Educación</option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="cuatrimestre">
+                    CUATRIMESTRE
+                </label>
+
+                <select id="cuatrimestre">
+
+                    <option value="">Todos</option>
+                    <option value="1">1°</option>
+                    <option value="2">2°</option>
+                    <option value="3">3°</option>
+                    <option value="4">4°</option>
+                    <option value="5">5°</option>
+                    <option value="6">6°</option>
+                    <option value="7">7°</option>
+                    <option value="8">8°</option>
+                    <option value="9">9°</option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="asignatura">
+                    ASIGNATURA
+                </label>
+
+                <select id="asignatura">
+
+                    <option value="">
+                        Todas las asignaturas
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="busqueda">
+                    TÍTULO, AUTOR, ISBN O DOI
+                </label>
+
+                <input
+                    type="search"
+                    id="busqueda"
+                    placeholder="Buscar en el catálogo interno"
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label for="estatus">
+                    ESTATUS
+                </label>
+
+                <select id="estatus">
+
+                    <option value="">Todos</option>
+                    <option value="PUBLICADO">Publicado</option>
+                    <option value="PENDIENTE">Pendiente de revisión</option>
+                    <option value="INACTIVO">Inactivo</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="acciones-admin">
+
+            <button type="reset"
+                    class="boton-limpiar">
+
+                LIMPIAR FILTROS
+
+            </button>
+
+            <button type="submit"
+                    id="btnBuscar"
+                    disabled>
+
+                BUSCAR REGISTROS
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="tabla-contenedor">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Folio</th>
+                    <th>Tipo</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Carrera</th>
+                    <th>Asignatura</th>
+                    <th>Estatus</th>
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaCatalogo">
+
+                <tr>
+
+                    <td colspan="8"
+                        style="text-align:center;padding:30px;">
+
+                        Catálogo pendiente de conexión.
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- COBERTURA BIBLIOGRÁFICA -->
+
+<section class="panel-admin"
+         id="panelCobertura">
+
+    <h3>COBERTURA BIBLIOGRÁFICA POR ASIGNATURA</h3>
+
+    <p>
+
+        Cada asignatura deberá contar con un mínimo
+        de tres libros digitales gratuitos, pertinentes
+        y legalmente disponibles en texto completo.
+
+        No existe un límite máximo de recursos bibliográficos.
+
+    </p>
+
+    <div class="leyenda-cobertura">
+
+        <span class="nivel nivel-verde">
+
+            3 o más libros · Completa
+
+        </span>
+
+        <span class="nivel nivel-amarillo">
+
+            2 libros · Parcial
+
+        </span>
+
+        <span class="nivel nivel-naranja">
+
+            1 libro · Insuficiente
+
+        </span>
+
+        <span class="nivel nivel-rojo">
+
+            0 libros · Sin cobertura
+
+        </span>
+
+    </div>
+
+    <div class="filtros-admin">
+
+        <div class="campo">
+
+            <label for="carreraCobertura">
+                CARRERA
+            </label>
+
+            <select id="carreraCobertura">
+
+                <option value="">Todas las carreras</option>
+
+            </select>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="periodoCobertura">
+                CUATRIMESTRE
+            </label>
+
+            <select id="periodoCobertura">
+
+                <option value="">Todos</option>
+                <option value="1">1°</option>
+                <option value="2">2°</option>
+                <option value="3">3°</option>
+                <option value="4">4°</option>
+                <option value="5">5°</option>
+                <option value="6">6°</option>
+                <option value="7">7°</option>
+                <option value="8">8°</option>
+                <option value="9">9°</option>
+
+            </select>
+
+        </div>
+
+        <div class="campo">
+
+            <label for="nivelCobertura">
+                NIVEL DE COBERTURA
+            </label>
+
+            <select id="nivelCobertura">
+
+                <option value="">Todos</option>
+                <option value="COMPLETA">Completa</option>
+                <option value="PARCIAL">Parcial</option>
+                <option value="INSUFICIENTE">Insuficiente</option>
+                <option value="SIN_COBERTURA">Sin cobertura</option>
+
+            </select>
+
+        </div>
+
+    </div>
+
+    <div class="acciones-admin">
+
+        <button id="btnConsultarCobertura"
+                disabled>
+
+            CONSULTAR
+
+        </button>
+
+        <button id="btnExportarCobertura"
+                disabled>
+
+            DESCARGAR REPORTE
+
+        </button>
+
+    </div>
+
+    <div class="tabla-contenedor">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Carrera</th>
+                    <th>Cuatrimestre</th>
+                    <th>Asignatura</th>
+                    <th>Libros disponibles</th>
+                    <th>Artículos disponibles</th>
+                    <th>Cobertura</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaCobertura">
+
+                <tr>
+
+                    <td colspan="6"
+                        style="text-align:center;padding:30px;">
+
+                        Pendiente de cargar los planes de estudio
+                        y el catálogo bibliográfico.
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+<!-- CONEXIONES DEL SISTEMA -->
+
+<section class="panel-admin">
+
+    <h3>INFRAESTRUCTURA DEL SISTEMA</h3>
+
+    <div class="conexion">
+
+        <strong>Interfaz administrativa</strong>
+
+        <span class="estado-activo">
+            DISPONIBLE
+        </span>
+
+    </div>
+
+    <div class="conexion">
+
+        <strong>Microsoft Lists</strong>
+
+        <span class="estado-pendiente"
+              id="estadoLists">
+
+            PENDIENTE
+
+        </span>
+
+    </div>
+
+    <div class="conexion">
+
+        <strong>Power Automate</strong>
+
+        <span class="estado-pendiente"
+              id="estadoAutomate">
+
+            PENDIENTE
+
+        </span>
+
+    </div>
+
+    <div class="conexion">
+
+        <strong>Cloudflare Workers</strong>
+
+        <span class="estado-pendiente"
+              id="estadoCloudflare">
+
+            PENDIENTE
+
+        </span>
+
+    </div>
+
+    <div class="conexion">
+
+        <strong>Autenticación Microsoft 365</strong>
+
+        <span class="estado-pendiente"
+              id="estadoAutenticacion">
+
+            PENDIENTE
+
+        </span>
+
+    </div>
+
+</section>
+
+<!-- SEGURIDAD INSTITUCIONAL -->
+
+<div class="aviso-seguridad">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.5"
+         aria-hidden="true">
+
+        <path d="M12 2l9 4v6c0 5-5 9-9 11-4-2-9-6-9-11V6l9-4z"/>
+
+        <rect x="8" y="10"
+              width="8" height="7" rx="1"/>
+
+        <path d="M10 10V8a2 2 0 0 1 4 0v2"/>
+
+    </svg>
+
+    <div>
+
+        <strong>
+            SEGURIDAD Y CONTROL INSTITUCIONAL
+        </strong>
+
+        <p>
+
+            El acceso administrativo estará reservado
+            al personal autorizado de la Universidad
+            Tecnológica Internacional.
+
+            La autenticación, autorización y modificación
+            de registros deberán validarse desde
+            el servicio institucional.
+
+            Actualmente no se permite modificar información.
+
+        </p>
+
+    </div>
+
+</div>
+
+</main>
+
+<!-- PIE DE PÁGINA -->
+
+<footer class="footer">
+
+    <p>
+
+        <strong>
+            UNIVERSIDAD TECNOLÓGICA INTERNACIONAL
+        </strong>
+
+    </p>
+
+    <p>
+        Biblioteca Digital UTI | Servicios Académicos
+    </p>
+
+    <p>
+        Campus Apaxco · Tlaxcoapan · Atotonilco
+    </p>
+
+    <p>
+        Hacia un saber sin fronteras
+    </p>
+
+    <p>
+
+        © <span id="anio"></span>
+        Universidad Tecnológica Internacional
+
+    </p>
+
+</footer>
+
+<script>
+
+/* AÑO ACTUAL */
+
+document.getElementById("anio").textContent =
+    new Date().getFullYear();
+
+/* NAVEGACIÓN INTERNA HACIA COBERTURA */
+
+document.getElementById("btnCobertura")
+.addEventListener("click", function() {
+
+    document.getElementById("panelCobertura")
+    .scrollIntoView({
+
+        behavior: "smooth"
+
+    });
+
+});
+
+/* PREPARAR SELECTOR DE CARRERAS */
+
+const selectorCarreras =
+    document.getElementById("carrera");
+
+const selectorCobertura =
+    document.getElementById("carreraCobertura");
+
+Array.from(selectorCarreras.options)
+.filter(function(opcion) {
+
+    return opcion.value !== "";
+
+})
+.forEach(function(opcion) {
+
+    selectorCobertura.appendChild(
+        opcion.cloneNode(true)
+    );
+
+});
+
+/* EVITAR ENVÍOS ANTES DE CONECTAR EL CATÁLOGO */
+
+document.getElementById("formularioCatalogo")
+.addEventListener("submit", function(evento) {
+
+    evento.preventDefault();
+
+});
+
+</script>
+
+</body>
+
+</html>
