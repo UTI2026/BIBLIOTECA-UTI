@@ -1,0 +1,46 @@
+[
+    {
+        "id": "ADM",
+        "nombre": "Administración"
+    },
+    {
+        "id": "DER",
+        "nombre": "Derecho"
+    },
+    {
+        "id": "CC",
+        "nombre": "Criminología y Criminalística"
+    },
+    {
+        "id": "PSI",
+        "nombre": "Psicología"
+    },
+    {
+        "id": "PED",
+        "nombre": "Pedagogía"
+    },
+    {
+        "id": "IND",
+        "nombre": "Ingeniería Industrial"
+    },
+    {
+        "id": "SIS",
+        "nombre": "Sistemas Computacionales"
+    },
+    {
+        "id": "MER",
+        "nombre": "Mercadotecnia"
+    },
+    {
+        "id": "FYCP",
+        "nombre": "Finanzas y Contaduría Pública"
+    },
+    {
+        "id": "BACH",
+        "nombre": "Bachillerato"
+    },
+    {
+        "id": "MED",
+        "nombre": "Maestría en Educación"
+    }
+]
