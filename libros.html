@@ -1,1 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
 
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Libros Digitales | Biblioteca UTI</title>
+
+<link rel="stylesheet" href="estilos.css">
+
+<style>
+
+.banner-libros {
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.banner-libros svg {
+    width: 85px;
+    flex-shrink: 0;
+}
+
+.banner-libros h2 {
+    font-size: 32px;
+}
+
+.panel-busqueda {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+    box-shadow: var(--sombra);
+}
+
+.panel-busqueda h3 {
+    margin-top: 0;
+    color: var(--azul);
+}
+
+.filtros-libros {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.acciones-busqueda {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    justify-content: flex-end;
+}
+
+.boton-limpiar {
+    background: #E2E8F0;
+    color: #003B50;
+}
+
+.resultados-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.contador {
+    background: #E5F5F6;
+    color: #003B50;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.estado-catalogo {
+    background: white;
+    padding: 40px 20px;
+    border: 1px dashed #CBD5E1;
+    border-radius: 12px;
+    text-align: center;
+    color: #64748B;
+    grid-column: 1 / -1;
+}
+
+.estado-catalogo svg {
+    width: 70px;
+    height: 70px;
+    color: #008F9C;
+    margin-bottom: 15px;
+}
+
+.fuentes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.fuente {
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: var(--sombra);
+    transition: .2s;
+}
+
+.fuente:hover {
+    border-color: #008F9C;
+    transform: translateY(-3px);
+}
+
+.fuente strong {
+    display: block;
+    font-size: 18px;
+    color: #003B50;
+    margin-bottom: 10px;
+}
+
+.fuente p {
+    color: #64748B;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.fuente span {
+    color: #008F9C;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.aviso-biblioteca {
+    background: #E5F5F6;
+    border-left: 4px solid #008F9C;
+    padding: 18px;
+    margin-top: 25px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.portada-generica {
+    height: 220px;
+    background: #003B50;
+    color: white;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+@media(max-width: 900px) {
+
+    .fuentes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    .filtros-libros,
+    .fuentes {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-libros {
+        padding: 20px;
+    }
+
+    .banner-libros svg {
+        width: 45px;
+    }
+
+    .banner-libros h2 {
+        font-size: 24px;
+    }
+
+    .acciones-busqueda {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ENCABEZADO INSTITUCIONAL -->
+
+<header class="encabezado">
+
+    <img
+        src="Imagen2.jpg"
+        alt="Logotipo UTI"
+        class="logo-uti"
+    >
+
+    <div class="divisor"></div>
+
+    <div class="identidad">
+
+        <h1>
+            Biblioteca Digital <span>UTI</span>
+        </h1>
+
+        <p>
+            Sistema Institucional de Recursos Bibliográficos y Académicos
+        </p>
+
+    </div>
+
+</header>
+
+<!-- MENÚ PRINCIPAL -->
+
+<nav class="menu" aria-label="Navegación principal">
+
+    <a href="index.html">
+        Inicio
+    </a>
+
+    <a href="libros.html"
+       class="activo"
+       aria-current="page">
+        Libros Digitales
+    </a>
+
+    <a href="articles.html">
+        Artículos Científicos
+    </a>
+
+    <a href="admin.html">
+        Panel Administrativo
+    </a>
+
+</nav>
+
+<main class="contenedor">
+
+<!-- BANNER -->
+
+<section class="banner banner-libros">
+
+    <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+    >
+
+        <path d="M3 5l9-3 9 3-9 4-9-4z"/>
+        <path d="M3 5v5l9 4 9-4V5"/>
+        <path d="M3 12v4l9 4 9-4v-4"/>
+        <path d="M3 18v2l9 3 9-3v-2"/>
+
+    </svg>
+
+    <div>
+
+        <h2>Libros Digitales</h2>
+
+        <p>
+            Consulta recursos bibliográficos especializados
+            para fortalecer tu formación profesional.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- FILTROS ACADÉMICOS -->
+
+<section class="panel-busqueda">
+
+    <h3>BÚSQUEDA BIBLIOGRÁFICA</h3>
+
+    <form id="formularioLibros">
+
+        <div class="filtros-libros">
+
+            <div class="campo">
+
+                <label for="carrera">CARRERA</label>
+
+                <select id="carrera">
+
+                    <option value="">Todas las carreras</option>
+
+                    <option value="ADM">Administración</option>
+
+                    <option value="DER">Derecho</option>
+
+                    <option value="CC">
+                        Criminología y Criminalística
+                    </option>
+
+                    <option value="PSI">Psicología</option>
+
+                    <option value="PED">Pedagogía</option>
+
+                    <option value="IND">
+                        Ingeniería Industrial
+                    </option>
+
+                    <option value="SIS">
+                        Sistemas Computacionales
+                    </option>
+
+                    <option value="MER">
+                        Mercadotecnia
+                    </option>
+
+                    <option value="FYCP">
+                        Finanzas y Contaduría Pública
+                    </option>
+
+                    <option value="BACH">
+                        Bachillerato
+                    </option>
+
+                    <option value="MED">
+                        Maestría en Educación
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="cuatrimestre">
+                    CUATRIMESTRE
+                </label>
+
+                <select id="cuatrimestre">
+
+                    <option value="">Todos</option>
+                    <option value="1">1°</option>
+                    <option value="2">2°</option>
+                    <option value="3">3°</option>
+                    <option value="4">4°</option>
+                    <option value="5">5°</option>
+                    <option value="6">6°</option>
+                    <option value="7">7°</option>
+                    <option value="8">8°</option>
+                    <option value="9">9°</option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="asignatura">ASIGNATURA</label>
+
+                <select id="asignatura">
+
+                    <option value="">
+                        Todas las asignaturas
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="busqueda">
+                    TÍTULO, AUTOR, ISBN O TEMA
+                </label>
+
+                <input
+                    type="search"
+                    id="busqueda"
+                    placeholder="Ejemplo: Planeación estratégica"
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label for="idioma">IDIOMA</label>
+
+                <select id="idioma">
+
+                    <option value="">Todos</option>
+                    <option value="es">Español</option>
+                    <option value="en">Inglés</option>
+                    <option value="pt">Portugués</option>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="orden">ORDENAR POR</label>
+
+                <select id="orden">
+
+                    <option value="titulo">Título</option>
+                    <option value="recientes">Más recientes</option>
+                    <option value="autor">Autor</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="acciones-busqueda">
+
+            <button type="reset"
+                    class="boton-limpiar">
+
+                LIMPIAR FILTROS
+
+            </button>
+
+            <button type="submit">
+
+                BUSCAR LIBROS
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+<!-- RESULTADOS -->
+
+<section>
+
+    <div class="resultados-encabezado">
+
+        <h2>Catálogo bibliográfico</h2>
+
+        <span class="contador"
+              id="contador"
+              role="status">
+
+            0 libros disponibles
+
+        </span>
+
+    </div>
+
+    <div id="catalogo" class="catalogo">
+
+        <div class="estado-catalogo">
+
+            <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                aria-hidden="true"
+            >
+
+                <path d="M12 6C8 3 4 3 2 4v15c4-1 7 0 10 2"/>
+                <path d="M12 6c4-3 8-3 10-2v15c-4-1-7 0-10 2"/>
+                <path d="M12 6v15"/>
+
+            </svg>
+
+            <h3>Catálogo institucional en preparación</h3>
+
+            <p>
+                Próximamente podrás consultar los recursos
+                bibliográficos organizados por asignatura.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- REPOSITORIOS EXTERNOS -->
+
+<section>
+
+    <h2 class="titulo-seccion">
+
+        Amplía tu búsqueda bibliográfica
+
+    </h2>
+
+    <p>
+
+        Consulta fuentes académicas y bibliotecas de acceso abierto.
+
+    </p>
+
+    <div class="fuentes">
+
+        <a class="fuente"
+           href="https://www.doabooks.org/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <strong>DOAB</strong>
+
+            <p>
+                Directorio de libros académicos
+                de acceso abierto.
+            </p>
+
+            <span>CONSULTAR →</span>
+
+        </a>
+
+        <a class="fuente"
+           href="https://openstax.org/subjects"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <strong>OpenStax</strong>
+
+            <p>
+                Libros universitarios gratuitos
+                de diversas disciplinas.
+            </p>
+
+            <span>CONSULTAR →</span>
+
+        </a>
+
+        <a class="fuente"
+           href="https://openlibrary.org/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <strong>Open Library</strong>
+
+            <p>
+                Catálogo internacional con recursos,
+                vistas y préstamos según disponibilidad.
+            </p>
+
+            <span>CONSULTAR →</span>
+
+        </a>
+
+        <a class="fuente"
+           href="https://biblio.juridicas.unam.mx/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <strong>Biblioteca Jurídica UNAM</strong>
+
+            <p>
+                Libros especializados en derecho
+                y ciencias jurídicas.
+            </p>
+
+            <span>CONSULTAR →</span>
+
+        </a>
+
+        <a class="fuente"
+           href="https://books.google.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <strong>Google Books</strong>
+
+            <p>
+                Búsqueda de libros y vistas
+                bibliográficas disponibles.
+            </p>
+
+            <span>CONSULTAR →</span>
+
+        </a>
+
+        <a class="fuente"
+           href="https://www.oapen.org/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <strong>OAPEN</strong>
+
+            <p>
+                Libros académicos y publicaciones
+                de acceso abierto.
+            </p>
+
+            <span>CONSULTAR →</span>
+
+        </a>
+
+        <a class="fuente"
+           href="https://repositorio.unam.mx/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <strong>Repositorio UNAM</strong>
+
+            <p>
+                Recursos universitarios de distintas
+                áreas del conocimiento.
+            </p>
+
+            <span>CONSULTAR →</span>
+
+        </a>
+
+        <a class="fuente"
+           href="https://scholar.google.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            <strong>Google Académico</strong>
+
+            <p>
+                Buscador de publicaciones,
+                libros e investigaciones académicas.
+            </p>
+
+            <span>CONSULTAR →</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+<div class="aviso-biblioteca">
+
+    <strong>ACCESO RESPONSABLE AL CONOCIMIENTO</strong>
+
+    <br>
+
+    La Biblioteca Digital UTI promueve el acceso legal a los
+    recursos bibliográficos. La lectura, descarga y reproducción
+    de materiales estará sujeta a las condiciones y licencias
+    establecidas por sus autores y editoriales.
+
+</div>
+
+</main>
+
+<!-- PIE INSTITUCIONAL -->
+
+<footer class="footer">
+
+    <p>
+        <strong>
+            UNIVERSIDAD TECNOLÓGICA INTERNACIONAL
+        </strong>
+    </p>
+
+    <p>
+        Biblioteca Digital UTI | Servicios Académicos
+    </p>
+
+    <p>
+        Campus Apaxco · Tlaxcoapan · Atotonilco
+    </p>
+
+    <p>
+        Hacia un saber sin fronteras
+    </p>
+
+</footer>
+
+<script>
+
+const parametros = new URLSearchParams(location.search);
+
+const consulta = parametros.get("q");
+
+if (consulta) {
+
+    document.getElementById("busqueda").value = consulta;
+
+}
+
+document.getElementById("formularioLibros")
+.addEventListener("submit", function(evento) {
+
+    evento.preventDefault();
+
+    document.getElementById("catalogo").innerHTML = `
+        <div class="estado-catalogo">
+            <h3>Catálogo institucional en preparación</h3>
+            <p>
+                La conexión con la base de datos bibliográfica
+                se incorporará en la siguiente etapa.
+                Mientras tanto, puedes consultar las fuentes
+                académicas externas.
+            </p>
+        </div>
+    `;
+
+});
+
+document.getElementById("formularioLibros")
+.addEventListener("reset", function() {
+
+    history.replaceState(null, "", location.pathname);
+
+});
+
+</script>
+
+</body>
+</html>
