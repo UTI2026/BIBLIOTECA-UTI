@@ -1,146 +1,407 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Libros Digitales | Biblioteca UTI</title>
+
     <link rel="stylesheet" href="estilos.css">
+
 </head>
 
 <body>
 
+<!-- ENCABEZADO INSTITUCIONAL -->
+
 <header class="encabezado">
-    <img src="Imagen2.jpg" class="logo-uti" alt="Logotipo UTI">
+
+    <img src="Imagen2.jpg"
+         class="logo-uti"
+         alt="Logotipo UTI">
+
     <div class="divisor"></div>
+
     <div class="identidad">
-        <h1>Biblioteca Digital <span>UTI</span></h1>
-        <p>Sistema Institucional de Recursos Bibliográficos y Académicos</p>
+
+        <h1>
+            Biblioteca Digital <span>UTI</span>
+        </h1>
+
+        <p>
+            Sistema Institucional de Recursos
+            Bibliográficos y Académicos
+        </p>
+
     </div>
+
 </header>
 
-<nav class="menu">
-    <a href="index.html">Inicio</a>
-    <a href="libros.html" class="activo">Libros Digitales</a>
-    <a href="articles.html">Artículos Científicos</a>
-    <a href="admin.html">Panel Administrativo</a>
+<!-- MENÚ PRINCIPAL -->
+
+<nav class="menu" aria-label="Navegación principal">
+
+    <a href="index.html">
+        Inicio
+    </a>
+
+    <a href="libros.html"
+       class="activo"
+       aria-current="page">
+        Libros Digitales
+    </a>
+
+    <a href="articles.html">
+        Artículos Científicos
+    </a>
+
+    <a href="admin.html">
+        Panel Administrativo
+    </a>
+
 </nav>
 
 <main class="contenedor">
 
-    <section class="banner banner-libros">
+<!-- BANNER INSTITUCIONAL -->
 
-        <svg viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="1.5">
-            <path d="M12 6C8 3 4 3 2 4v15c4-1 7 0 10 2"/>
-            <path d="M12 6c4-3 8-3 10-2v15c-4-1-7 0-10 2"/>
-            <path d="M12 6v15"/>
-        </svg>
+<section class="banner banner-libros">
 
-        <div>
-            <h2>Libros Digitales</h2>
-            <p>Consulta la bibliografía institucional para fortalecer tu formación profesional.</p>
-        </div>
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.5"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
 
-    </section>
+        <path d="M12 6C8 3 4 3 2 4v15c4-1 7 0 10 2"/>
 
-    <section class="panel-busqueda">
+        <path d="M12 6c4-3 8-3 10-2v15c-4-1-7 0-10 2"/>
 
-        <h3>BÚSQUEDA BIBLIOGRÁFICA</h3>
+        <path d="M12 6v15"/>
 
-        <form id="formularioLibros">
+    </svg>
 
-            <div class="filtros">
+    <div>
 
-                <div class="campo">
-                    <label for="carrera">CARRERA</label>
-                    <select id="carrera">
-                        <option value="">Todas las carreras</option>
-                    </select>
-                </div>
+        <h2>Libros Digitales</h2>
 
-                <div class="campo">
-                    <label for="cuatrimestre">CUATRIMESTRE / PERIODO</label>
-                    <select id="cuatrimestre">
-                        <option value="">Todos</option>
-                    </select>
-                </div>
+        <p>
+            Consulta los recursos bibliográficos
+            de tu carrera y fortalece tu formación
+            académica y profesional.
+        </p>
 
-                <div class="campo">
-                    <label for="asignatura">ASIGNATURA</label>
-                    <select id="asignatura">
-                        <option value="">Todas las asignaturas</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="busqueda">TÍTULO, AUTOR, ISBN O TEMA</label>
-                    <input type="search" id="busqueda"
-                           placeholder="Buscar en el catálogo institucional">
-                </div>
-
-                <div class="campo">
-                    <label for="idioma">IDIOMA</label>
-                    <select id="idioma">
-                        <option value="">Todos</option>
-                        <option value="es">Español</option>
-                        <option value="en">Inglés</option>
-                        <option value="pt">Portugués</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="anio">AÑO DE PUBLICACIÓN</label>
-                    <select id="anio">
-                        <option value="">Todos</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="orden">ORDENAR POR</label>
-                    <select id="orden">
-                        <option value="titulo">Título</option>
-                        <option value="recientes">Más recientes</option>
-                        <option value="autor">Autor</option>
-                    </select>
-                </div>
-
-            </div>
-
-            <div class="acciones-busqueda">
-                <button type="reset" class="boton-limpiar">LIMPIAR FILTROS</button>
-                <button type="submit">BUSCAR LIBROS</button>
-            </div>
-
-        </form>
-
-    </section>
-
-    <section>
-
-        <div class="resultados-encabezado">
-            <h2>Catálogo bibliográfico</h2>
-            <span class="contador" id="contador" role="status">Cargando catálogo...</span>
-        </div>
-
-        <div id="catalogo" class="catalogo"></div>
-
-    </section>
-
-    <div class="aviso-biblioteca">
-        <strong>ACCESO RESPONSABLE AL CONOCIMIENTO</strong>
-        <p>Los recursos bibliográficos se encuentran sujetos a las condiciones de acceso, reproducción y descarga establecidas por sus autores y editoriales.</p>
     </div>
+
+</section>
+
+<!-- BUSCADOR INTERNO -->
+
+<section class="panel-busqueda">
+
+    <h3>BÚSQUEDA BIBLIOGRÁFICA</h3>
+
+    <form id="formularioLibros">
+
+        <div class="filtros">
+
+            <!-- CARRERA -->
+
+            <div class="campo">
+
+                <label for="carrera">
+                    CARRERA
+                </label>
+
+                <select id="carrera">
+
+                    <option value="">
+                        Todas las carreras
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- PERIODO -->
+
+            <div class="campo">
+
+                <label for="cuatrimestre">
+                    PERIODO
+                </label>
+
+                <select id="cuatrimestre">
+
+                    <option value="">
+                        Todos los periodos
+                    </option>
+
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+
+                </select>
+
+            </div>
+
+            <!-- ASIGNATURA -->
+
+            <div class="campo">
+
+                <label for="asignatura">
+                    ASIGNATURA
+                </label>
+
+                <select id="asignatura">
+
+                    <option value="">
+                        Todas las asignaturas
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- BÚSQUEDA POR PALABRA -->
+
+            <div class="campo">
+
+                <label for="busqueda">
+                    TÍTULO, AUTOR, ISBN O TEMA
+                </label>
+
+                <input
+                    type="search"
+                    id="busqueda"
+                    placeholder="Buscar en el catálogo institucional"
+                >
+
+            </div>
+
+            <!-- IDIOMA -->
+
+            <div class="campo">
+
+                <label for="idioma">
+                    IDIOMA
+                </label>
+
+                <select id="idioma">
+
+                    <option value="">
+                        Todos los idiomas
+                    </option>
+
+                    <option value="es">
+                        Español
+                    </option>
+
+                    <option value="en">
+                        Inglés
+                    </option>
+
+                    <option value="pt">
+                        Portugués
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- AÑO DE PUBLICACIÓN -->
+
+            <div class="campo">
+
+                <label for="anio">
+                    AÑO DE PUBLICACIÓN
+                </label>
+
+                <select id="anio">
+
+                    <option value="">
+                        Todos los años
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- ORDEN DE RESULTADOS -->
+
+            <div class="campo">
+
+                <label for="orden">
+                    ORDENAR POR
+                </label>
+
+                <select id="orden">
+
+                    <option value="titulo">
+                        Título
+                    </option>
+
+                    <option value="recientes">
+                        Más recientes
+                    </option>
+
+                    <option value="autor">
+                        Autor
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- BOTONES -->
+
+        <div class="acciones-busqueda">
+
+            <button type="reset"
+                    class="boton-limpiar">
+
+                LIMPIAR FILTROS
+
+            </button>
+
+            <button type="submit">
+
+                BUSCAR LIBROS
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+<!-- RESULTADOS DEL CATÁLOGO -->
+
+<section>
+
+    <div class="resultados-encabezado">
+
+        <h2>
+            Catálogo bibliográfico
+        </h2>
+
+        <span class="contador"
+              id="contador"
+              role="status">
+
+            Cargando catálogo...
+
+        </span>
+
+    </div>
+
+    <div id="catalogo"
+         class="catalogo"
+         aria-live="polite">
+
+        <div class="estado-catalogo">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 aria-hidden="true">
+
+                <path d="M12 6C8 3 4 3 2 4v15c4-1 7 0 10 2"/>
+
+                <path d="M12 6c4-3 8-3 10-2v15c-4-1-7 0-10 2"/>
+
+                <path d="M12 6v15"/>
+
+            </svg>
+
+            <h3>
+                Cargando recursos bibliográficos
+            </h3>
+
+            <p>
+                Espera mientras se consulta
+                el catálogo institucional.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AVISO INSTITUCIONAL -->
+
+<div class="aviso-biblioteca">
+
+    <strong>
+        ACCESO RESPONSABLE AL CONOCIMIENTO
+    </strong>
+
+    <p>
+        La Biblioteca Digital UTI promueve el acceso
+        legal a los recursos bibliográficos,
+        el reconocimiento de la autoría intelectual
+        y el uso responsable de los materiales
+        académicos.
+    </p>
+
+    <p>
+        La lectura, descarga y reproducción de
+        los recursos estarán sujetas a las
+        condiciones establecidas por sus autores
+        y editoriales.
+    </p>
+
+</div>
 
 </main>
 
+<!-- PIE DE PÁGINA -->
+
 <footer class="footer">
-    <p><strong>UNIVERSIDAD TECNOLÓGICA INTERNACIONAL</strong></p>
-    <p>Biblioteca Digital UTI | Servicios Académicos</p>
-    <p>Campus Apaxco · Tlaxcoapan · Atotonilco</p>
-    <p>Hacia un saber sin fronteras</p>
+
+    <p>
+
+        <strong>
+            UNIVERSIDAD TECNOLÓGICA INTERNACIONAL
+        </strong>
+
+    </p>
+
+    <p>
+        Biblioteca Digital UTI | Servicios Académicos
+    </p>
+
+    <p>
+        Campus Apaxco · Tlaxcoapan · Atotonilco
+    </p>
+
+    <p>
+        Hacia un saber sin fronteras
+    </p>
+
 </footer>
+
+<!-- CONEXIÓN CON EL MOTOR DE BÚSQUEDA -->
 
 <script src="biblioteca.js" defer></script>
 
 </body>
+
 </html>
