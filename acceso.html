@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Acceso Estudiantil | Biblioteca Digital UTI</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
+    <style>
+
+        body {
+            background: linear-gradient(
+                135deg,
+                #003B50,
+                #00566B,
+                #008F9C
+            );
+            min-height: 100vh;
+        }
+
+        .acceso-contenedor {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .tarjeta-acceso {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,.18);
+        }
+
+        .encabezado-acceso {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .logo-acceso {
+            width: 125px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+
+        .encabezado-acceso h1 {
+            color: #003B50;
+            font-size: 29px;
+            margin: 10px 0;
+        }
+
+        .encabezado-acceso h1 span {
+            color: #008F9C;
+        }
+
+        .encabezado-acceso p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .linea-acceso {
+            width: 70px;
+            height: 4px;
+            background: #008F9C;
+            border-radius: 10px;
+            margin: 20px auto;
+        }
+
+        .titulo-acceso {
+            text-align: center;
+            color: #003B50;
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .descripcion-acceso {
+            color: #64748B;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .formulario-acceso {
+            display: grid;
+            gap: 20px;
+        }
+
+        .campo-acceso {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .campo-acceso label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #003B50;
+            letter-spacing: .4px;
+        }
+
+        .campo-acceso input,
+        .campo-acceso select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #DCE5EC;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #003B50;
+            background: #F8FAFC;
+        }
+
+        .campo-acceso input:focus,
+        .campo-acceso select:focus {
+            outline: 2px solid #008F9C;
+            border-color: #008F9C;
+            background: white;
+        }
+
+        .boton-ingresar {
+            width: 100%;
+            padding: 16px;
+            font-size: 14px;
+            background: #003B50;
+            border-radius: 9px;
+            margin-top: 10px;
+            letter-spacing: .4px;
+        }
+
+        .boton-ingresar:hover {
+            background: #008F9C;
+        }
+
+        .aviso-acceso {
+            background: #E5F5F6;
+            color: #003B50;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .error-acceso {
+            background: #FEE2E2;
+            color: #991B1B;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .pie-acceso {
+            text-align: center;
+            margin-top: 25px;
+            color: #64748B;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .pie-acceso strong {
+            color: #003B50;
+        }
+
+        @media(max-width:600px) {
+
+            .tarjeta-acceso {
+                padding: 25px;
+            }
+
+            .encabezado-acceso h1 {
+                font-size: 24px;
+            }
+
+            .logo-acceso {
+                width: 100px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<main class="acceso-contenedor">
+
+    <section class="tarjeta-acceso">
+
+        <div class="encabezado-acceso">
+
+            <img src="Imagen2.jpg"
+                 alt="Universidad Tecnológica Internacional"
+                 class="logo-acceso">
+
+            <h1>
+                Biblioteca Digital <span>UTI</span>
+            </h1>
+
+            <p>
+                Sistema Institucional de Recursos
+                Bibliográficos y Académicos
+            </p>
+
+            <div class="linea-acceso"></div>
+
+        </div>
+
+        <h2 class="titulo-acceso">
+            Acceso estudiantil
+        </h2>
+
+        <p class="descripcion-acceso">
+
+            Ingresa tus datos académicos para
+            personalizar tu experiencia dentro
+            de la Biblioteca Digital UTI.
+
+        </p>
+
+        <form id="formularioAcceso"
+              class="formulario-acceso">
+
+            <div class="campo-acceso">
+
+                <label for="nombreAlumno">
+                    NOMBRE COMPLETO DEL ESTUDIANTE
+                </label>
+
+                <input
+                    type="text"
+                    id="nombreAlumno"
+                    placeholder="Escribe tu nombre completo"
+                    autocomplete="name"
+                    minlength="3"
+                    maxlength="120"
+                    required
+                >
+
+            </div>
+
+            <div class="campo-acceso">
+
+                <label for="matriculaAlumno">
+                    NÚMERO DE MATRÍCULA
+                </label>
+
+                <input
+                    type="text"
+                    id="matriculaAlumno"
+                    placeholder="Escribe tu matrícula"
+                    autocomplete="off"
+                    minlength="3"
+                    maxlength="30"
+                    required
+                >
+
+            </div>
+
+            <div class="campo-acceso">
+
+                <label for="carreraAlumno">
+                    CARRERA
+                </label>
+
+                <select id="carreraAlumno" required>
+
+                    <option value="">
+                        Selecciona tu carrera
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="campo-acceso">
+
+                <label for="periodoAlumno">
+                    PERIODO
+                </label>
+
+                <select id="periodoAlumno" required>
+
+                    <option value="">
+                        Selecciona tu periodo
+                    </option>
+
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+
+                </select>
+
+            </div>
+
+            <div id="mensajeAcceso"
+                 class="error-acceso"
+                 role="alert"
+                 hidden>
+            </div>
+
+            <button type="submit"
+                    id="btnIngresar"
+                    class="boton-ingresar"
+                    disabled>
+
+                INGRESAR A LA BIBLIOTECA →
+
+            </button>
+
+        </form>
+
+        <div class="aviso-acceso">
+
+            <strong>IDENTIFICACIÓN ESTUDIANTIL</strong>
+
+            <br>
+
+            Tus datos se utilizarán temporalmente
+            para personalizar tu consulta de
+            recursos académicos en este navegador.
+
+            La matrícula todavía no se valida
+            contra el padrón institucional.
+
+        </div>
+
+        <div class="pie-acceso">
+
+            <strong>
+                UNIVERSIDAD TECNOLÓGICA INTERNACIONAL
+            </strong>
+
+            <br>
+
+            Biblioteca Digital UTI
+
+            <br>
+
+            Hacia un saber sin fronteras
+
+            <br>
+
+            © <span id="anioActual"></span>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="sesion.js" defer></script>
+
+</body>
+
+</html>
