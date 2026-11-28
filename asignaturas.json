@@ -1,1 +1,2557 @@
-[]
+[
+  {
+    "id": "ADM-0101",
+    "carrera": "ADM",
+    "cuatrimestre": 1,
+    "nombre": "Introducción a la Administración",
+    "clave": "0101"
+  },
+  {
+    "id": "ADM-0102",
+    "carrera": "ADM",
+    "cuatrimestre": 1,
+    "nombre": "Metodología de la Investigación",
+    "clave": "0102"
+  },
+  {
+    "id": "ADM-0103",
+    "carrera": "ADM",
+    "cuatrimestre": 1,
+    "nombre": "Introducción a la Contabilidad",
+    "clave": "0103"
+  },
+  {
+    "id": "ADM-0104",
+    "carrera": "ADM",
+    "cuatrimestre": 1,
+    "nombre": "Contexto Económico y Social de México",
+    "clave": "0104"
+  },
+  {
+    "id": "ADM-0105",
+    "carrera": "ADM",
+    "cuatrimestre": 1,
+    "nombre": "La Actuación del Administrador en la Organización",
+    "clave": "0105"
+  },
+  {
+    "id": "ADM-0106",
+    "carrera": "ADM",
+    "cuatrimestre": 1,
+    "nombre": "Cultura Organizacional y Responsabilidad Social",
+    "clave": "0106"
+  },
+  {
+    "id": "ADM-0207",
+    "carrera": "ADM",
+    "cuatrimestre": 2,
+    "nombre": "Proceso Administrativo",
+    "clave": "0207"
+  },
+  {
+    "id": "ADM-0208",
+    "carrera": "ADM",
+    "cuatrimestre": 2,
+    "nombre": "Macroeconomía",
+    "clave": "0208"
+  },
+  {
+    "id": "ADM-0209",
+    "carrera": "ADM",
+    "cuatrimestre": 2,
+    "nombre": "Sistemas y Procesos Contables",
+    "clave": "0209"
+  },
+  {
+    "id": "ADM-0210",
+    "carrera": "ADM",
+    "cuatrimestre": 2,
+    "nombre": "Introducción al Derecho",
+    "clave": "0210"
+  },
+  {
+    "id": "ADM-0211",
+    "carrera": "ADM",
+    "cuatrimestre": 2,
+    "nombre": "Expresión Oral y Escrita",
+    "clave": "0211"
+  },
+  {
+    "id": "ADM-0212",
+    "carrera": "ADM",
+    "cuatrimestre": 2,
+    "nombre": "Diseño Organizacional",
+    "clave": "0212"
+  },
+  {
+    "id": "ADM-0313",
+    "carrera": "ADM",
+    "cuatrimestre": 3,
+    "nombre": "Administración de Procesos Productivos",
+    "clave": "0313"
+  },
+  {
+    "id": "ADM-0314",
+    "carrera": "ADM",
+    "cuatrimestre": 3,
+    "nombre": "Microeconomía",
+    "clave": "0314"
+  },
+  {
+    "id": "ADM-0315",
+    "carrera": "ADM",
+    "cuatrimestre": 3,
+    "nombre": "Contabilidad de Costos",
+    "clave": "0315"
+  },
+  {
+    "id": "ADM-0316",
+    "carrera": "ADM",
+    "cuatrimestre": 3,
+    "nombre": "Derecho Mercantil",
+    "clave": "0316"
+  },
+  {
+    "id": "ADM-0317",
+    "carrera": "ADM",
+    "cuatrimestre": 3,
+    "nombre": "Logística y Distribución",
+    "clave": "0317"
+  },
+  {
+    "id": "ADM-0318",
+    "carrera": "ADM",
+    "cuatrimestre": 3,
+    "nombre": "Comunicación Organizacional",
+    "clave": "0318"
+  },
+  {
+    "id": "ADM-0419",
+    "carrera": "ADM",
+    "cuatrimestre": 4,
+    "nombre": "Administración del Capital Humano",
+    "clave": "0419"
+  },
+  {
+    "id": "ADM-0420",
+    "carrera": "ADM",
+    "cuatrimestre": 4,
+    "nombre": "Comportamiento Organizacional",
+    "clave": "0420"
+  },
+  {
+    "id": "ADM-0421",
+    "carrera": "ADM",
+    "cuatrimestre": 4,
+    "nombre": "Presupuestos",
+    "clave": "0421"
+  },
+  {
+    "id": "ADM-0422",
+    "carrera": "ADM",
+    "cuatrimestre": 4,
+    "nombre": "Derecho Laboral",
+    "clave": "0422"
+  },
+  {
+    "id": "ADM-0423",
+    "carrera": "ADM",
+    "cuatrimestre": 4,
+    "nombre": "Gestión de Suministros",
+    "clave": "0423"
+  },
+  {
+    "id": "ADM-0424",
+    "carrera": "ADM",
+    "cuatrimestre": 4,
+    "nombre": "Informática",
+    "clave": "0424"
+  },
+  {
+    "id": "ADM-0525",
+    "carrera": "ADM",
+    "cuatrimestre": 5,
+    "nombre": "Mercadotecnia",
+    "clave": "0525"
+  },
+  {
+    "id": "ADM-0526",
+    "carrera": "ADM",
+    "cuatrimestre": 5,
+    "nombre": "Seguridad y Salud en el Trabajo",
+    "clave": "0526"
+  },
+  {
+    "id": "ADM-0527",
+    "carrera": "ADM",
+    "cuatrimestre": 5,
+    "nombre": "Matemáticas",
+    "clave": "0527"
+  },
+  {
+    "id": "ADM-0528",
+    "carrera": "ADM",
+    "cuatrimestre": 5,
+    "nombre": "Derecho Fiscal",
+    "clave": "0528"
+  },
+  {
+    "id": "ADM-0529",
+    "carrera": "ADM",
+    "cuatrimestre": 5,
+    "nombre": "Administración de Ventas",
+    "clave": "0529"
+  },
+  {
+    "id": "ADM-0530",
+    "carrera": "ADM",
+    "cuatrimestre": 5,
+    "nombre": "Sistemas de Información",
+    "clave": "0530"
+  },
+  {
+    "id": "ADM-0631",
+    "carrera": "ADM",
+    "cuatrimestre": 6,
+    "nombre": "Administración Financiera",
+    "clave": "0631"
+  },
+  {
+    "id": "ADM-0632",
+    "carrera": "ADM",
+    "cuatrimestre": 6,
+    "nombre": "Investigación de Mercados",
+    "clave": "0632"
+  },
+  {
+    "id": "ADM-0633",
+    "carrera": "ADM",
+    "cuatrimestre": 6,
+    "nombre": "Matemáticas Financieras",
+    "clave": "0633"
+  },
+  {
+    "id": "ADM-0634",
+    "carrera": "ADM",
+    "cuatrimestre": 6,
+    "nombre": "Desarrollo de Competencias y Evaluación del Personal",
+    "clave": "0634"
+  },
+  {
+    "id": "ADM-0635",
+    "carrera": "ADM",
+    "cuatrimestre": 6,
+    "nombre": "Emprendedores",
+    "clave": "0635"
+  },
+  {
+    "id": "ADM-0636",
+    "carrera": "ADM",
+    "cuatrimestre": 6,
+    "nombre": "Administración por Procesos",
+    "clave": "0636"
+  },
+  {
+    "id": "ADM-0737",
+    "carrera": "ADM",
+    "cuatrimestre": 7,
+    "nombre": "Administración de Servicios",
+    "clave": "0737"
+  },
+  {
+    "id": "ADM-0738",
+    "carrera": "ADM",
+    "cuatrimestre": 7,
+    "nombre": "Análisis Financiero",
+    "clave": "0738"
+  },
+  {
+    "id": "ADM-0739",
+    "carrera": "ADM",
+    "cuatrimestre": 7,
+    "nombre": "Estadística para la Administración",
+    "clave": "0739"
+  },
+  {
+    "id": "ADM-0740",
+    "carrera": "ADM",
+    "cuatrimestre": 7,
+    "nombre": "Desarrollo de Habilidades Directivas",
+    "clave": "0740"
+  },
+  {
+    "id": "ADM-0741",
+    "carrera": "ADM",
+    "cuatrimestre": 7,
+    "nombre": "Diseño y Desarrollo de Nuevos Productos",
+    "clave": "0741"
+  },
+  {
+    "id": "ADM-0742",
+    "carrera": "ADM",
+    "cuatrimestre": 7,
+    "nombre": "Gestión de Equipos de Trabajo",
+    "clave": "0742"
+  },
+  {
+    "id": "ADM-0843",
+    "carrera": "ADM",
+    "cuatrimestre": 8,
+    "nombre": "Desarrollo Organizacional",
+    "clave": "0843"
+  },
+  {
+    "id": "ADM-0844",
+    "carrera": "ADM",
+    "cuatrimestre": 8,
+    "nombre": "Medición de la Gestión Organizacional",
+    "clave": "0844"
+  },
+  {
+    "id": "ADM-0845",
+    "carrera": "ADM",
+    "cuatrimestre": 8,
+    "nombre": "Investigación de Operaciones",
+    "clave": "0845"
+  },
+  {
+    "id": "ADM-0846",
+    "carrera": "ADM",
+    "cuatrimestre": 8,
+    "nombre": "Auditoría Administrativa y Control Interno",
+    "clave": "0846"
+  },
+  {
+    "id": "ADM-0847",
+    "carrera": "ADM",
+    "cuatrimestre": 8,
+    "nombre": "Pequeñas y Medianas Empresas",
+    "clave": "0847"
+  },
+  {
+    "id": "ADM-0848",
+    "carrera": "ADM",
+    "cuatrimestre": 8,
+    "nombre": "Planeación Estratégica",
+    "clave": "0848"
+  },
+  {
+    "id": "ADM-0949",
+    "carrera": "ADM",
+    "cuatrimestre": 9,
+    "nombre": "Administración de la Calidad",
+    "clave": "0949"
+  },
+  {
+    "id": "ADM-0950",
+    "carrera": "ADM",
+    "cuatrimestre": 9,
+    "nombre": "Proyectos de Inversión",
+    "clave": "0950"
+  },
+  {
+    "id": "ADM-0951",
+    "carrera": "ADM",
+    "cuatrimestre": 9,
+    "nombre": "Análisis y Solución de Problemas",
+    "clave": "0951"
+  },
+  {
+    "id": "ADM-0952",
+    "carrera": "ADM",
+    "cuatrimestre": 9,
+    "nombre": "Administración Global",
+    "clave": "0952"
+  },
+  {
+    "id": "ADM-0953",
+    "carrera": "ADM",
+    "cuatrimestre": 9,
+    "nombre": "Dirección de Empresas",
+    "clave": "0953"
+  },
+  {
+    "id": "ADM-0954",
+    "carrera": "ADM",
+    "cuatrimestre": 9,
+    "nombre": "Seminario de Investigación",
+    "clave": "0954"
+  },
+  {
+    "id": "CC-LCC101",
+    "carrera": "CC",
+    "cuatrimestre": 1,
+    "nombre": "Introducción al estudio del derecho",
+    "clave": "LCC101"
+  },
+  {
+    "id": "CC-LCC102",
+    "carrera": "CC",
+    "cuatrimestre": 1,
+    "nombre": "Sociología criminal",
+    "clave": "LCC102"
+  },
+  {
+    "id": "CC-LCC103",
+    "carrera": "CC",
+    "cuatrimestre": 1,
+    "nombre": "Criminología I",
+    "clave": "LCC103"
+  },
+  {
+    "id": "CC-LCC104",
+    "carrera": "CC",
+    "cuatrimestre": 1,
+    "nombre": "Bases biológicas de la conducta",
+    "clave": "LCC104"
+  },
+  {
+    "id": "CC-LCC105",
+    "carrera": "CC",
+    "cuatrimestre": 1,
+    "nombre": "Criminalística de campo",
+    "clave": "LCC105"
+  },
+  {
+    "id": "CC-LCC206",
+    "carrera": "CC",
+    "cuatrimestre": 2,
+    "nombre": "Derecho penal parte general",
+    "clave": "LCC206"
+  },
+  {
+    "id": "CC-LCC207",
+    "carrera": "CC",
+    "cuatrimestre": 2,
+    "nombre": "Política criminal",
+    "clave": "LCC207"
+  },
+  {
+    "id": "CC-LCC208",
+    "carrera": "CC",
+    "cuatrimestre": 2,
+    "nombre": "Criminología II",
+    "clave": "LCC208"
+  },
+  {
+    "id": "CC-LCC209",
+    "carrera": "CC",
+    "cuatrimestre": 2,
+    "nombre": "Psicología criminal",
+    "clave": "LCC209"
+  },
+  {
+    "id": "CC-LCC210",
+    "carrera": "CC",
+    "cuatrimestre": 2,
+    "nombre": "Criminalística de laboratorio",
+    "clave": "LCC210"
+  },
+  {
+    "id": "CC-LCC311",
+    "carrera": "CC",
+    "cuatrimestre": 3,
+    "nombre": "Derecho penal parte especial",
+    "clave": "LCC311"
+  },
+  {
+    "id": "CC-LCC312",
+    "carrera": "CC",
+    "cuatrimestre": 3,
+    "nombre": "Informática aplicada a la criminalística",
+    "clave": "LCC312"
+  },
+  {
+    "id": "CC-LCC313",
+    "carrera": "CC",
+    "cuatrimestre": 3,
+    "nombre": "Criminología clínica",
+    "clave": "LCC313"
+  },
+  {
+    "id": "CC-LCC314",
+    "carrera": "CC",
+    "cuatrimestre": 3,
+    "nombre": "Introducción a la medicina",
+    "clave": "LCC314"
+  },
+  {
+    "id": "CC-LCC315",
+    "carrera": "CC",
+    "cuatrimestre": 3,
+    "nombre": "Fotografía forense",
+    "clave": "LCC315"
+  },
+  {
+    "id": "CC-LCC416",
+    "carrera": "CC",
+    "cuatrimestre": 4,
+    "nombre": "Clínica procesal penal",
+    "clave": "LCC416"
+  },
+  {
+    "id": "CC-LCC417",
+    "carrera": "CC",
+    "cuatrimestre": 4,
+    "nombre": "Dactiloscopía",
+    "clave": "LCC417"
+  },
+  {
+    "id": "CC-LCC418",
+    "carrera": "CC",
+    "cuatrimestre": 4,
+    "nombre": "Psiquiatría forense",
+    "clave": "LCC418"
+  },
+  {
+    "id": "CC-LCC419",
+    "carrera": "CC",
+    "cuatrimestre": 4,
+    "nombre": "Medicina forense I",
+    "clave": "LCC419"
+  },
+  {
+    "id": "CC-LCC420",
+    "carrera": "CC",
+    "cuatrimestre": 4,
+    "nombre": "Grafoscopía y documentoscopia",
+    "clave": "LCC420"
+  },
+  {
+    "id": "CC-LCC521",
+    "carrera": "CC",
+    "cuatrimestre": 5,
+    "nombre": "Derechos humanos y sus garantías",
+    "clave": "LCC521"
+  },
+  {
+    "id": "CC-LCC522",
+    "carrera": "CC",
+    "cuatrimestre": 5,
+    "nombre": "Delincuencia organizada",
+    "clave": "LCC522"
+  },
+  {
+    "id": "CC-LCC523",
+    "carrera": "CC",
+    "cuatrimestre": 5,
+    "nombre": "Prevención del delito",
+    "clave": "LCC523"
+  },
+  {
+    "id": "CC-LCC524",
+    "carrera": "CC",
+    "cuatrimestre": 5,
+    "nombre": "Medicina forense II",
+    "clave": "LCC524"
+  },
+  {
+    "id": "CC-LCC525",
+    "carrera": "CC",
+    "cuatrimestre": 5,
+    "nombre": "Antropología física forense",
+    "clave": "LCC525"
+  },
+  {
+    "id": "CC-LCC626",
+    "carrera": "CC",
+    "cuatrimestre": 6,
+    "nombre": "Penología y derecho penitenciario",
+    "clave": "LCC626"
+  },
+  {
+    "id": "CC-LCC627",
+    "carrera": "CC",
+    "cuatrimestre": 6,
+    "nombre": "Hechos de tránsito terrestre",
+    "clave": "LCC627"
+  },
+  {
+    "id": "CC-LCC628",
+    "carrera": "CC",
+    "cuatrimestre": 6,
+    "nombre": "Técnicas de intervención criminológica",
+    "clave": "LCC628"
+  },
+  {
+    "id": "CC-LCC629",
+    "carrera": "CC",
+    "cuatrimestre": 6,
+    "nombre": "Toxicología forense",
+    "clave": "LCC629"
+  },
+  {
+    "id": "CC-LCC630",
+    "carrera": "CC",
+    "cuatrimestre": 6,
+    "nombre": "Entomología forense",
+    "clave": "LCC630"
+  },
+  {
+    "id": "CC-LCC731",
+    "carrera": "CC",
+    "cuatrimestre": 7,
+    "nombre": "Justicia penal para adolescentes",
+    "clave": "LCC731"
+  },
+  {
+    "id": "CC-LCC732",
+    "carrera": "CC",
+    "cuatrimestre": 7,
+    "nombre": "Victimología",
+    "clave": "LCC732"
+  },
+  {
+    "id": "CC-LCC733",
+    "carrera": "CC",
+    "cuatrimestre": 7,
+    "nombre": "Tratamiento penitenciario y postpenitenciario",
+    "clave": "LCC733"
+  },
+  {
+    "id": "CC-LCC734",
+    "carrera": "CC",
+    "cuatrimestre": 7,
+    "nombre": "Técnicas de investigación criminal",
+    "clave": "LCC734"
+  },
+  {
+    "id": "CC-LCC735",
+    "carrera": "CC",
+    "cuatrimestre": 7,
+    "nombre": "Sistemas de identificación forense I",
+    "clave": "LCC735"
+  },
+  {
+    "id": "CC-LCC836",
+    "carrera": "CC",
+    "cuatrimestre": 8,
+    "nombre": "Taller de redacción de dictámenes e informes periciales",
+    "clave": "LCC836"
+  },
+  {
+    "id": "CC-LCC837",
+    "carrera": "CC",
+    "cuatrimestre": 8,
+    "nombre": "Taller de pelos, fibras y fluidos corporales",
+    "clave": "LCC837"
+  },
+  {
+    "id": "CC-LCC838",
+    "carrera": "CC",
+    "cuatrimestre": 8,
+    "nombre": "Balística forense",
+    "clave": "LCC838"
+  },
+  {
+    "id": "CC-LCC839",
+    "carrera": "CC",
+    "cuatrimestre": 8,
+    "nombre": "Métodos y técnicas de investigación",
+    "clave": "LCC839"
+  },
+  {
+    "id": "CC-LCC840",
+    "carrera": "CC",
+    "cuatrimestre": 8,
+    "nombre": "Sistemas de identificación forense II",
+    "clave": "LCC840"
+  },
+  {
+    "id": "CC-LCC941",
+    "carrera": "CC",
+    "cuatrimestre": 9,
+    "nombre": "Técnicas de entrevista e interrogatorio",
+    "clave": "LCC941"
+  },
+  {
+    "id": "CC-LCC942",
+    "carrera": "CC",
+    "cuatrimestre": 9,
+    "nombre": "Estadística aplicada",
+    "clave": "LCC942"
+  },
+  {
+    "id": "CC-LCC943",
+    "carrera": "CC",
+    "cuatrimestre": 9,
+    "nombre": "Incendios y explosiones",
+    "clave": "LCC943"
+  },
+  {
+    "id": "CC-LCC944",
+    "carrera": "CC",
+    "cuatrimestre": 9,
+    "nombre": "Ética profesional",
+    "clave": "LCC944"
+  },
+  {
+    "id": "CC-LCC945",
+    "carrera": "CC",
+    "cuatrimestre": 9,
+    "nombre": "Seminario de tesis",
+    "clave": "LCC945"
+  },
+  {
+    "id": "DER-0101",
+    "carrera": "DER",
+    "cuatrimestre": 1,
+    "nombre": "Introducción al Derecho",
+    "clave": "0101"
+  },
+  {
+    "id": "DER-0102",
+    "carrera": "DER",
+    "cuatrimestre": 1,
+    "nombre": "Teoría de la Justicia",
+    "clave": "0102"
+  },
+  {
+    "id": "DER-0103",
+    "carrera": "DER",
+    "cuatrimestre": 1,
+    "nombre": "Derecho Romano",
+    "clave": "0103"
+  },
+  {
+    "id": "DER-0104",
+    "carrera": "DER",
+    "cuatrimestre": 1,
+    "nombre": "Teoría Económica",
+    "clave": "0104"
+  },
+  {
+    "id": "DER-0105",
+    "carrera": "DER",
+    "cuatrimestre": 1,
+    "nombre": "Filosofía Social",
+    "clave": "0105"
+  },
+  {
+    "id": "DER-0106",
+    "carrera": "DER",
+    "cuatrimestre": 1,
+    "nombre": "Investigación Jurídica",
+    "clave": "0106"
+  },
+  {
+    "id": "DER-0207",
+    "carrera": "DER",
+    "cuatrimestre": 2,
+    "nombre": "Historia del Pensamiento Económico",
+    "clave": "0207"
+  },
+  {
+    "id": "DER-0208",
+    "carrera": "DER",
+    "cuatrimestre": 2,
+    "nombre": "Personas y Familia",
+    "clave": "0208"
+  },
+  {
+    "id": "DER-0209",
+    "carrera": "DER",
+    "cuatrimestre": 2,
+    "nombre": "Instituciones de Derecho Romano",
+    "clave": "0209"
+  },
+  {
+    "id": "DER-0210",
+    "carrera": "DER",
+    "cuatrimestre": 2,
+    "nombre": "Derecho Penal",
+    "clave": "0210"
+  },
+  {
+    "id": "DER-0211",
+    "carrera": "DER",
+    "cuatrimestre": 2,
+    "nombre": "Historia del Derecho Mexicano",
+    "clave": "0211"
+  },
+  {
+    "id": "DER-0212",
+    "carrera": "DER",
+    "cuatrimestre": 2,
+    "nombre": "Informática Jurídica",
+    "clave": "0212"
+  },
+  {
+    "id": "DER-0313",
+    "carrera": "DER",
+    "cuatrimestre": 3,
+    "nombre": "Derecho Constitucional",
+    "clave": "0313"
+  },
+  {
+    "id": "DER-0314",
+    "carrera": "DER",
+    "cuatrimestre": 3,
+    "nombre": "Derecho de los Bienes y la Propiedad",
+    "clave": "0314"
+  },
+  {
+    "id": "DER-0315",
+    "carrera": "DER",
+    "cuatrimestre": 3,
+    "nombre": "Delitos en Particular",
+    "clave": "0315"
+  },
+  {
+    "id": "DER-0316",
+    "carrera": "DER",
+    "cuatrimestre": 3,
+    "nombre": "Teoría General del Proceso",
+    "clave": "0316"
+  },
+  {
+    "id": "DER-0317",
+    "carrera": "DER",
+    "cuatrimestre": 3,
+    "nombre": "Derecho Constitucional Estatal",
+    "clave": "0317"
+  },
+  {
+    "id": "DER-0318",
+    "carrera": "DER",
+    "cuatrimestre": 3,
+    "nombre": "Argumentación Jurídica",
+    "clave": "0318"
+  },
+  {
+    "id": "DER-0419",
+    "carrera": "DER",
+    "cuatrimestre": 4,
+    "nombre": "Derecho Administrativo I",
+    "clave": "0419"
+  },
+  {
+    "id": "DER-0420",
+    "carrera": "DER",
+    "cuatrimestre": 4,
+    "nombre": "Derecho de las Obligaciones",
+    "clave": "0420"
+  },
+  {
+    "id": "DER-0421",
+    "carrera": "DER",
+    "cuatrimestre": 4,
+    "nombre": "Derecho Procesal Civil",
+    "clave": "0421"
+  },
+  {
+    "id": "DER-0422",
+    "carrera": "DER",
+    "cuatrimestre": 4,
+    "nombre": "Sociedades Mercantiles",
+    "clave": "0422"
+  },
+  {
+    "id": "DER-0423",
+    "carrera": "DER",
+    "cuatrimestre": 4,
+    "nombre": "Garantías Individuales y Derechos Humanos",
+    "clave": "0423"
+  },
+  {
+    "id": "DER-0424",
+    "carrera": "DER",
+    "cuatrimestre": 4,
+    "nombre": "Derecho Individual del Trabajo",
+    "clave": "0424"
+  },
+  {
+    "id": "DER-0525",
+    "carrera": "DER",
+    "cuatrimestre": 5,
+    "nombre": "Derecho Administrativo II",
+    "clave": "0525"
+  },
+  {
+    "id": "DER-0526",
+    "carrera": "DER",
+    "cuatrimestre": 5,
+    "nombre": "Derecho de las Sucesiones",
+    "clave": "0526"
+  },
+  {
+    "id": "DER-0527",
+    "carrera": "DER",
+    "cuatrimestre": 5,
+    "nombre": "Derecho Procesal Constitucional I",
+    "clave": "0527"
+  },
+  {
+    "id": "DER-0528",
+    "carrera": "DER",
+    "cuatrimestre": 5,
+    "nombre": "Títulos y Operaciones de Crédito",
+    "clave": "0528"
+  },
+  {
+    "id": "DER-0529",
+    "carrera": "DER",
+    "cuatrimestre": 5,
+    "nombre": "Derecho Procesal Penal",
+    "clave": "0529"
+  },
+  {
+    "id": "DER-0530",
+    "carrera": "DER",
+    "cuatrimestre": 5,
+    "nombre": "Derecho Colectivo del Trabajo",
+    "clave": "0530"
+  },
+  {
+    "id": "DER-0631",
+    "carrera": "DER",
+    "cuatrimestre": 6,
+    "nombre": "Filosofía del Derecho",
+    "clave": "0631"
+  },
+  {
+    "id": "DER-0632",
+    "carrera": "DER",
+    "cuatrimestre": 6,
+    "nombre": "Contratos Civiles",
+    "clave": "0632"
+  },
+  {
+    "id": "DER-0633",
+    "carrera": "DER",
+    "cuatrimestre": 6,
+    "nombre": "Derecho Procesal Constitucional II",
+    "clave": "0633"
+  },
+  {
+    "id": "DER-0634",
+    "carrera": "DER",
+    "cuatrimestre": 6,
+    "nombre": "Contratos Mercantiles",
+    "clave": "0634"
+  },
+  {
+    "id": "DER-0635",
+    "carrera": "DER",
+    "cuatrimestre": 6,
+    "nombre": "Derecho Notarial y Registral",
+    "clave": "0635"
+  },
+  {
+    "id": "DER-0636",
+    "carrera": "DER",
+    "cuatrimestre": 6,
+    "nombre": "Derecho Procesal del Trabajo",
+    "clave": "0636"
+  },
+  {
+    "id": "DER-0737",
+    "carrera": "DER",
+    "cuatrimestre": 7,
+    "nombre": "Derecho Procesal Mercantil",
+    "clave": "0737"
+  },
+  {
+    "id": "DER-0738",
+    "carrera": "DER",
+    "cuatrimestre": 7,
+    "nombre": "Derecho Fiscal",
+    "clave": "0738"
+  },
+  {
+    "id": "DER-0739",
+    "carrera": "DER",
+    "cuatrimestre": 7,
+    "nombre": "Derecho Internacional Público",
+    "clave": "0739"
+  },
+  {
+    "id": "DER-0740",
+    "carrera": "DER",
+    "cuatrimestre": 7,
+    "nombre": "Propiedad Intelectual",
+    "clave": "0740"
+  },
+  {
+    "id": "DER-0741",
+    "carrera": "DER",
+    "cuatrimestre": 7,
+    "nombre": "Práctica Forense de Derecho Civil",
+    "clave": "0741"
+  },
+  {
+    "id": "DER-0742",
+    "carrera": "DER",
+    "cuatrimestre": 7,
+    "nombre": "Derecho de la Seguridad Social",
+    "clave": "0742"
+  },
+  {
+    "id": "DER-0843",
+    "carrera": "DER",
+    "cuatrimestre": 8,
+    "nombre": "Comercio Electrónico",
+    "clave": "0843"
+  },
+  {
+    "id": "DER-0844",
+    "carrera": "DER",
+    "cuatrimestre": 8,
+    "nombre": "Derecho Ambiental",
+    "clave": "0844"
+  },
+  {
+    "id": "DER-0845",
+    "carrera": "DER",
+    "cuatrimestre": 8,
+    "nombre": "Derecho Internacional Privado",
+    "clave": "0845"
+  },
+  {
+    "id": "DER-0846",
+    "carrera": "DER",
+    "cuatrimestre": 8,
+    "nombre": "Derecho Concursal",
+    "clave": "0846"
+  },
+  {
+    "id": "DER-0847",
+    "carrera": "DER",
+    "cuatrimestre": 8,
+    "nombre": "Práctica Forense de Derecho Penal",
+    "clave": "0847"
+  },
+  {
+    "id": "DER-0848",
+    "carrera": "DER",
+    "cuatrimestre": 8,
+    "nombre": "Medios Alternos de Solución de Controversias",
+    "clave": "0848"
+  },
+  {
+    "id": "DER-0949",
+    "carrera": "DER",
+    "cuatrimestre": 9,
+    "nombre": "Derecho Financiero",
+    "clave": "0949"
+  },
+  {
+    "id": "DER-0950",
+    "carrera": "DER",
+    "cuatrimestre": 9,
+    "nombre": "Derecho Municipal",
+    "clave": "0950"
+  },
+  {
+    "id": "DER-0951",
+    "carrera": "DER",
+    "cuatrimestre": 9,
+    "nombre": "Derecho Comercial Internacional",
+    "clave": "0951"
+  },
+  {
+    "id": "DER-0952",
+    "carrera": "DER",
+    "cuatrimestre": 9,
+    "nombre": "Derecho de los Medios de Comunicación",
+    "clave": "0952"
+  },
+  {
+    "id": "DER-0953",
+    "carrera": "DER",
+    "cuatrimestre": 9,
+    "nombre": "Deontología Jurídica",
+    "clave": "0953"
+  },
+  {
+    "id": "DER-0954",
+    "carrera": "DER",
+    "cuatrimestre": 9,
+    "nombre": "Seminario de Investigación",
+    "clave": "0954"
+  },
+  {
+    "id": "IND-IND101",
+    "carrera": "IND",
+    "cuatrimestre": 1,
+    "nombre": "Matemáticas",
+    "clave": "IND101"
+  },
+  {
+    "id": "IND-IND102",
+    "carrera": "IND",
+    "cuatrimestre": 1,
+    "nombre": "Metrología y normalización",
+    "clave": "IND102"
+  },
+  {
+    "id": "IND-IND103",
+    "carrera": "IND",
+    "cuatrimestre": 1,
+    "nombre": "Metodología de la investigación",
+    "clave": "IND103"
+  },
+  {
+    "id": "IND-IND104",
+    "carrera": "IND",
+    "cuatrimestre": 1,
+    "nombre": "Química",
+    "clave": "IND104"
+  },
+  {
+    "id": "IND-IND105",
+    "carrera": "IND",
+    "cuatrimestre": 1,
+    "nombre": "Introducción a la ingeniería industrial",
+    "clave": "IND105"
+  },
+  {
+    "id": "IND-IND201",
+    "carrera": "IND",
+    "cuatrimestre": 2,
+    "nombre": "Álgebra lineal",
+    "clave": "IND201"
+  },
+  {
+    "id": "IND-IND202",
+    "carrera": "IND",
+    "cuatrimestre": 2,
+    "nombre": "Administración y planeación estratégica",
+    "clave": "IND202"
+  },
+  {
+    "id": "IND-IND203",
+    "carrera": "IND",
+    "cuatrimestre": 2,
+    "nombre": "Calidad",
+    "clave": "IND203"
+  },
+  {
+    "id": "IND-IND204",
+    "carrera": "IND",
+    "cuatrimestre": 2,
+    "nombre": "Física",
+    "clave": "IND204"
+  },
+  {
+    "id": "IND-IND205",
+    "carrera": "IND",
+    "cuatrimestre": 2,
+    "nombre": "Liderazgo y negociación",
+    "clave": "IND205"
+  },
+  {
+    "id": "IND-IND301",
+    "carrera": "IND",
+    "cuatrimestre": 3,
+    "nombre": "Cálculo diferencial",
+    "clave": "IND301"
+  },
+  {
+    "id": "IND-IND302",
+    "carrera": "IND",
+    "cuatrimestre": 3,
+    "nombre": "Diseño y manufactura asistido por computadora",
+    "clave": "IND302"
+  },
+  {
+    "id": "IND-IND303",
+    "carrera": "IND",
+    "cuatrimestre": 3,
+    "nombre": "Desarrollo sustentable",
+    "clave": "IND303"
+  },
+  {
+    "id": "IND-IND304",
+    "carrera": "IND",
+    "cuatrimestre": 3,
+    "nombre": "Higiene, ergonomía y seguridad industrial",
+    "clave": "IND304"
+  },
+  {
+    "id": "IND-IND305",
+    "carrera": "IND",
+    "cuatrimestre": 3,
+    "nombre": "Mecánica",
+    "clave": "IND305"
+  },
+  {
+    "id": "IND-IND401",
+    "carrera": "IND",
+    "cuatrimestre": 4,
+    "nombre": "Cálculo integral",
+    "clave": "IND401"
+  },
+  {
+    "id": "IND-IND402",
+    "carrera": "IND",
+    "cuatrimestre": 4,
+    "nombre": "Electricidad y electrónica",
+    "clave": "IND402"
+  },
+  {
+    "id": "IND-IND403",
+    "carrera": "IND",
+    "cuatrimestre": 4,
+    "nombre": "Métodos y procedimientos de trabajo",
+    "clave": "IND403"
+  },
+  {
+    "id": "IND-IND404",
+    "carrera": "IND",
+    "cuatrimestre": 4,
+    "nombre": "Administración de la satisfacción del cliente",
+    "clave": "IND404"
+  },
+  {
+    "id": "IND-IND405",
+    "carrera": "IND",
+    "cuatrimestre": 4,
+    "nombre": "Gestión de suministros",
+    "clave": "IND405"
+  },
+  {
+    "id": "IND-IND501",
+    "carrera": "IND",
+    "cuatrimestre": 5,
+    "nombre": "Métodos numéricos aplicados a la ingeniería",
+    "clave": "IND501"
+  },
+  {
+    "id": "IND-IND502",
+    "carrera": "IND",
+    "cuatrimestre": 5,
+    "nombre": "Electromagnetismo",
+    "clave": "IND502"
+  },
+  {
+    "id": "IND-IND503",
+    "carrera": "IND",
+    "cuatrimestre": 5,
+    "nombre": "Medición de procedimientos de trabajo",
+    "clave": "IND503"
+  },
+  {
+    "id": "IND-IND504",
+    "carrera": "IND",
+    "cuatrimestre": 5,
+    "nombre": "Gestión del talento humano",
+    "clave": "IND504"
+  },
+  {
+    "id": "IND-IND505",
+    "carrera": "IND",
+    "cuatrimestre": 5,
+    "nombre": "Logística y transporte",
+    "clave": "IND505"
+  },
+  {
+    "id": "IND-IND506",
+    "carrera": "IND",
+    "cuatrimestre": 5,
+    "nombre": "Sistemas de información para la producción",
+    "clave": "IND506"
+  },
+  {
+    "id": "IND-IND601",
+    "carrera": "IND",
+    "cuatrimestre": 6,
+    "nombre": "Investigación de operaciones I",
+    "clave": "IND601"
+  },
+  {
+    "id": "IND-IND602",
+    "carrera": "IND",
+    "cuatrimestre": 6,
+    "nombre": "Robótica",
+    "clave": "IND602"
+  },
+  {
+    "id": "IND-IND603",
+    "carrera": "IND",
+    "cuatrimestre": 6,
+    "nombre": "Planeación de materiales y capacidades",
+    "clave": "IND603"
+  },
+  {
+    "id": "IND-IND604",
+    "carrera": "IND",
+    "cuatrimestre": 6,
+    "nombre": "Diseño y acreditación de sistemas de gestión de la calidad",
+    "clave": "IND604"
+  },
+  {
+    "id": "IND-IND605",
+    "carrera": "IND",
+    "cuatrimestre": 6,
+    "nombre": "Estadística para ingeniería",
+    "clave": "IND605"
+  },
+  {
+    "id": "IND-IND606",
+    "carrera": "IND",
+    "cuatrimestre": 6,
+    "nombre": "Procesos industriales y de manufactura I",
+    "clave": "IND606"
+  },
+  {
+    "id": "IND-IND701",
+    "carrera": "IND",
+    "cuatrimestre": 7,
+    "nombre": "Investigación de operaciones II",
+    "clave": "IND701"
+  },
+  {
+    "id": "IND-IND702",
+    "carrera": "IND",
+    "cuatrimestre": 7,
+    "nombre": "Optimización de las instalaciones industriales",
+    "clave": "IND702"
+  },
+  {
+    "id": "IND-IND703",
+    "carrera": "IND",
+    "cuatrimestre": 7,
+    "nombre": "Planeación de recursos de manufactura",
+    "clave": "IND703"
+  },
+  {
+    "id": "IND-IND704",
+    "carrera": "IND",
+    "cuatrimestre": 7,
+    "nombre": "Ingeniería financiera",
+    "clave": "IND704"
+  },
+  {
+    "id": "IND-IND705",
+    "carrera": "IND",
+    "cuatrimestre": 7,
+    "nombre": "Probabilidad",
+    "clave": "IND705"
+  },
+  {
+    "id": "IND-IND706",
+    "carrera": "IND",
+    "cuatrimestre": 7,
+    "nombre": "Procesos industriales y de manufactura II",
+    "clave": "IND706"
+  },
+  {
+    "id": "IND-IND801",
+    "carrera": "IND",
+    "cuatrimestre": 8,
+    "nombre": "Desarrollo e innovación de productos",
+    "clave": "IND801"
+  },
+  {
+    "id": "IND-IND802",
+    "carrera": "IND",
+    "cuatrimestre": 8,
+    "nombre": "Mantenimiento industrial",
+    "clave": "IND802"
+  },
+  {
+    "id": "IND-IND803",
+    "carrera": "IND",
+    "cuatrimestre": 8,
+    "nombre": "Mercadotecnia y ventas",
+    "clave": "IND803"
+  },
+  {
+    "id": "IND-IND804",
+    "carrera": "IND",
+    "cuatrimestre": 8,
+    "nombre": "Costos aplicados a la ingeniería",
+    "clave": "IND804"
+  },
+  {
+    "id": "IND-IND805",
+    "carrera": "IND",
+    "cuatrimestre": 8,
+    "nombre": "Administración de almacenes",
+    "clave": "IND805"
+  },
+  {
+    "id": "IND-IND806",
+    "carrera": "IND",
+    "cuatrimestre": 8,
+    "nombre": "Seminario de tesis I",
+    "clave": "IND806"
+  },
+  {
+    "id": "IND-IND901",
+    "carrera": "IND",
+    "cuatrimestre": 9,
+    "nombre": "Desarrollo y evaluación de proyectos",
+    "clave": "IND901"
+  },
+  {
+    "id": "IND-IND902",
+    "carrera": "IND",
+    "cuatrimestre": 9,
+    "nombre": "Medición de la productividad industrial",
+    "clave": "IND902"
+  },
+  {
+    "id": "IND-IND903",
+    "carrera": "IND",
+    "cuatrimestre": 9,
+    "nombre": "Creatividad gerencial en la administración",
+    "clave": "IND903"
+  },
+  {
+    "id": "IND-IND904",
+    "carrera": "IND",
+    "cuatrimestre": 9,
+    "nombre": "Ingeniería económica",
+    "clave": "IND904"
+  },
+  {
+    "id": "IND-IND905",
+    "carrera": "IND",
+    "cuatrimestre": 9,
+    "nombre": "Técnicas y herramientas para la mejora continua",
+    "clave": "IND905"
+  },
+  {
+    "id": "IND-IND906",
+    "carrera": "IND",
+    "cuatrimestre": 9,
+    "nombre": "Seminario de tesis II",
+    "clave": "IND906"
+  },
+  {
+    "id": "MER-0101",
+    "carrera": "MER",
+    "cuatrimestre": 1,
+    "nombre": "Introducción a la Administración",
+    "clave": "0101"
+  },
+  {
+    "id": "MER-0102",
+    "carrera": "MER",
+    "cuatrimestre": 1,
+    "nombre": "Microeconomía",
+    "clave": "0102"
+  },
+  {
+    "id": "MER-0103",
+    "carrera": "MER",
+    "cuatrimestre": 1,
+    "nombre": "Introducción a la Contabilidad",
+    "clave": "0103"
+  },
+  {
+    "id": "MER-0104",
+    "carrera": "MER",
+    "cuatrimestre": 1,
+    "nombre": "Metodología de la Investigación",
+    "clave": "0104"
+  },
+  {
+    "id": "MER-0105",
+    "carrera": "MER",
+    "cuatrimestre": 1,
+    "nombre": "Matemáticas",
+    "clave": "0105"
+  },
+  {
+    "id": "MER-0106",
+    "carrera": "MER",
+    "cuatrimestre": 1,
+    "nombre": "Informática",
+    "clave": "0106"
+  },
+  {
+    "id": "MER-0207",
+    "carrera": "MER",
+    "cuatrimestre": 2,
+    "nombre": "Proceso Administrativo",
+    "clave": "0207"
+  },
+  {
+    "id": "MER-0208",
+    "carrera": "MER",
+    "cuatrimestre": 2,
+    "nombre": "Macroeconomía",
+    "clave": "0208"
+  },
+  {
+    "id": "MER-0209",
+    "carrera": "MER",
+    "cuatrimestre": 2,
+    "nombre": "Sistemas y Procesos Contables",
+    "clave": "0209"
+  },
+  {
+    "id": "MER-0210",
+    "carrera": "MER",
+    "cuatrimestre": 2,
+    "nombre": "Introducción al Derecho",
+    "clave": "0210"
+  },
+  {
+    "id": "MER-0211",
+    "carrera": "MER",
+    "cuatrimestre": 2,
+    "nombre": "Matemáticas Financieras",
+    "clave": "0211"
+  },
+  {
+    "id": "MER-0212",
+    "carrera": "MER",
+    "cuatrimestre": 2,
+    "nombre": "Introducción a la Mercadotecnia",
+    "clave": "0212"
+  },
+  {
+    "id": "MER-0313",
+    "carrera": "MER",
+    "cuatrimestre": 3,
+    "nombre": "Administración del Factor Humano",
+    "clave": "0313"
+  },
+  {
+    "id": "MER-0314",
+    "carrera": "MER",
+    "cuatrimestre": 3,
+    "nombre": "Sistemas de Información",
+    "clave": "0314"
+  },
+  {
+    "id": "MER-0315",
+    "carrera": "MER",
+    "cuatrimestre": 3,
+    "nombre": "Contabilidad de Costos",
+    "clave": "0315"
+  },
+  {
+    "id": "MER-0316",
+    "carrera": "MER",
+    "cuatrimestre": 3,
+    "nombre": "Derecho Laboral",
+    "clave": "0316"
+  },
+  {
+    "id": "MER-0317",
+    "carrera": "MER",
+    "cuatrimestre": 3,
+    "nombre": "Estadística I",
+    "clave": "0317"
+  },
+  {
+    "id": "MER-0318",
+    "carrera": "MER",
+    "cuatrimestre": 3,
+    "nombre": "Diseño Gráfico",
+    "clave": "0318"
+  },
+  {
+    "id": "MER-0419",
+    "carrera": "MER",
+    "cuatrimestre": 4,
+    "nombre": "Administración Financiera",
+    "clave": "0419"
+  },
+  {
+    "id": "MER-0420",
+    "carrera": "MER",
+    "cuatrimestre": 4,
+    "nombre": "Comportamiento Organizacional",
+    "clave": "0420"
+  },
+  {
+    "id": "MER-0421",
+    "carrera": "MER",
+    "cuatrimestre": 4,
+    "nombre": "Introducción a la Investigación de Mercados",
+    "clave": "0421"
+  },
+  {
+    "id": "MER-0422",
+    "carrera": "MER",
+    "cuatrimestre": 4,
+    "nombre": "Derecho Fiscal",
+    "clave": "0422"
+  },
+  {
+    "id": "MER-0423",
+    "carrera": "MER",
+    "cuatrimestre": 4,
+    "nombre": "Estadística II",
+    "clave": "0423"
+  },
+  {
+    "id": "MER-0424",
+    "carrera": "MER",
+    "cuatrimestre": 4,
+    "nombre": "Administración de Adquisiciones y Abastecimientos",
+    "clave": "0424"
+  },
+  {
+    "id": "MER-0525",
+    "carrera": "MER",
+    "cuatrimestre": 5,
+    "nombre": "Problemas Económicos y Sociales de México",
+    "clave": "0525"
+  },
+  {
+    "id": "MER-0526",
+    "carrera": "MER",
+    "cuatrimestre": 5,
+    "nombre": "Estrategias de Mercadotecnia",
+    "clave": "0526"
+  },
+  {
+    "id": "MER-0527",
+    "carrera": "MER",
+    "cuatrimestre": 5,
+    "nombre": "Comportamiento del Consumidor",
+    "clave": "0527"
+  },
+  {
+    "id": "MER-0528",
+    "carrera": "MER",
+    "cuatrimestre": 5,
+    "nombre": "Marco Legal de la Mercadotecnia",
+    "clave": "0528"
+  },
+  {
+    "id": "MER-0529",
+    "carrera": "MER",
+    "cuatrimestre": 5,
+    "nombre": "Dirección de Ventas",
+    "clave": "0529"
+  },
+  {
+    "id": "MER-0530",
+    "carrera": "MER",
+    "cuatrimestre": 5,
+    "nombre": "Presupuestos",
+    "clave": "0530"
+  },
+  {
+    "id": "MER-0631",
+    "carrera": "MER",
+    "cuatrimestre": 6,
+    "nombre": "Administración de la Calidad",
+    "clave": "0631"
+  },
+  {
+    "id": "MER-0632",
+    "carrera": "MER",
+    "cuatrimestre": 6,
+    "nombre": "Administración de la Producción",
+    "clave": "0632"
+  },
+  {
+    "id": "MER-0633",
+    "carrera": "MER",
+    "cuatrimestre": 6,
+    "nombre": "Investigación de Mercados Aplicada",
+    "clave": "0633"
+  },
+  {
+    "id": "MER-0634",
+    "carrera": "MER",
+    "cuatrimestre": 6,
+    "nombre": "Logística y Distribución",
+    "clave": "0634"
+  },
+  {
+    "id": "MER-0635",
+    "carrera": "MER",
+    "cuatrimestre": 6,
+    "nombre": "Proyectos de Inversión",
+    "clave": "0635"
+  },
+  {
+    "id": "MER-0636",
+    "carrera": "MER",
+    "cuatrimestre": 6,
+    "nombre": "Investigación de Operaciones",
+    "clave": "0636"
+  },
+  {
+    "id": "MER-0737",
+    "carrera": "MER",
+    "cuatrimestre": 7,
+    "nombre": "Mercadotecnia de Servicios",
+    "clave": "0737"
+  },
+  {
+    "id": "MER-0738",
+    "carrera": "MER",
+    "cuatrimestre": 7,
+    "nombre": "Mercadotecnia de Consumo",
+    "clave": "0738"
+  },
+  {
+    "id": "MER-0739",
+    "carrera": "MER",
+    "cuatrimestre": 7,
+    "nombre": "Planeación Estratégica",
+    "clave": "0739"
+  },
+  {
+    "id": "MER-0740",
+    "carrera": "MER",
+    "cuatrimestre": 7,
+    "nombre": "Publicidad y Propaganda",
+    "clave": "0740"
+  },
+  {
+    "id": "MER-0741",
+    "carrera": "MER",
+    "cuatrimestre": 7,
+    "nombre": "Promoción de Ventas",
+    "clave": "0741"
+  },
+  {
+    "id": "MER-0742",
+    "carrera": "MER",
+    "cuatrimestre": 7,
+    "nombre": "Sistemas de Información en Mercadotecnia",
+    "clave": "0742"
+  },
+  {
+    "id": "MER-0843",
+    "carrera": "MER",
+    "cuatrimestre": 8,
+    "nombre": "Mercadotecnia Social y Política",
+    "clave": "0843"
+  },
+  {
+    "id": "MER-0844",
+    "carrera": "MER",
+    "cuatrimestre": 8,
+    "nombre": "Relaciones Públicas e Imagen Corporativa",
+    "clave": "0844"
+  },
+  {
+    "id": "MER-0845",
+    "carrera": "MER",
+    "cuatrimestre": 8,
+    "nombre": "Mercadotecnia Industrial",
+    "clave": "0845"
+  },
+  {
+    "id": "MER-0846",
+    "carrera": "MER",
+    "cuatrimestre": 8,
+    "nombre": "Diseño y Desarrollo de Nuevos Productos",
+    "clave": "0846"
+  },
+  {
+    "id": "MER-0847",
+    "carrera": "MER",
+    "cuatrimestre": 8,
+    "nombre": "Gerencia de Marca",
+    "clave": "0847"
+  },
+  {
+    "id": "MER-0848",
+    "carrera": "MER",
+    "cuatrimestre": 8,
+    "nombre": "Emprendedores",
+    "clave": "0848"
+  },
+  {
+    "id": "MER-0949",
+    "carrera": "MER",
+    "cuatrimestre": 9,
+    "nombre": "Dirección de Empresas",
+    "clave": "0949"
+  },
+  {
+    "id": "MER-0950",
+    "carrera": "MER",
+    "cuatrimestre": 9,
+    "nombre": "Mercadotecnia Internacional",
+    "clave": "0950"
+  },
+  {
+    "id": "MER-0951",
+    "carrera": "MER",
+    "cuatrimestre": 9,
+    "nombre": "Auditoría de Mercadotecnia",
+    "clave": "0951"
+  },
+  {
+    "id": "MER-0952",
+    "carrera": "MER",
+    "cuatrimestre": 9,
+    "nombre": "Seminario de Mercadotecnia",
+    "clave": "0952"
+  },
+  {
+    "id": "MER-0953",
+    "carrera": "MER",
+    "cuatrimestre": 9,
+    "nombre": "Ética en los Negocios",
+    "clave": "0953"
+  },
+  {
+    "id": "MER-0954",
+    "carrera": "MER",
+    "cuatrimestre": 9,
+    "nombre": "Seminario de Investigación",
+    "clave": "0954"
+  },
+  {
+    "id": "PED-0101",
+    "carrera": "PED",
+    "cuatrimestre": 1,
+    "nombre": "Historia de la Educación",
+    "clave": "0101"
+  },
+  {
+    "id": "PED-0102",
+    "carrera": "PED",
+    "cuatrimestre": 1,
+    "nombre": "Sociología de la Educación",
+    "clave": "0102"
+  },
+  {
+    "id": "PED-0103",
+    "carrera": "PED",
+    "cuatrimestre": 1,
+    "nombre": "Teoría Pedagógica",
+    "clave": "0103"
+  },
+  {
+    "id": "PED-0104",
+    "carrera": "PED",
+    "cuatrimestre": 1,
+    "nombre": "Teorías Psicológicas Contemporáneas",
+    "clave": "0104"
+  },
+  {
+    "id": "PED-0105",
+    "carrera": "PED",
+    "cuatrimestre": 1,
+    "nombre": "Antropología Filosófica",
+    "clave": "0105"
+  },
+  {
+    "id": "PED-0106",
+    "carrera": "PED",
+    "cuatrimestre": 1,
+    "nombre": "Metodología de la Investigación",
+    "clave": "0106"
+  },
+  {
+    "id": "PED-0207",
+    "carrera": "PED",
+    "cuatrimestre": 2,
+    "nombre": "Historia de la Educación en México",
+    "clave": "0207"
+  },
+  {
+    "id": "PED-0208",
+    "carrera": "PED",
+    "cuatrimestre": 2,
+    "nombre": "Didáctica General",
+    "clave": "0208"
+  },
+  {
+    "id": "PED-0209",
+    "carrera": "PED",
+    "cuatrimestre": 2,
+    "nombre": "Teoría Pedagógica Contemporánea",
+    "clave": "0209"
+  },
+  {
+    "id": "PED-0210",
+    "carrera": "PED",
+    "cuatrimestre": 2,
+    "nombre": "Psicología Educativa",
+    "clave": "0210"
+  },
+  {
+    "id": "PED-0211",
+    "carrera": "PED",
+    "cuatrimestre": 2,
+    "nombre": "Estadística Descriptiva",
+    "clave": "0211"
+  },
+  {
+    "id": "PED-0212",
+    "carrera": "PED",
+    "cuatrimestre": 2,
+    "nombre": "Investigación Pedagógica I",
+    "clave": "0212"
+  },
+  {
+    "id": "PED-0313",
+    "carrera": "PED",
+    "cuatrimestre": 3,
+    "nombre": "Sistema Educativo Nacional",
+    "clave": "0313"
+  },
+  {
+    "id": "PED-0314",
+    "carrera": "PED",
+    "cuatrimestre": 3,
+    "nombre": "Didáctica de la Enseñanza",
+    "clave": "0314"
+  },
+  {
+    "id": "PED-0315",
+    "carrera": "PED",
+    "cuatrimestre": 3,
+    "nombre": "Filosofía de la Educación",
+    "clave": "0315"
+  },
+  {
+    "id": "PED-0316",
+    "carrera": "PED",
+    "cuatrimestre": 3,
+    "nombre": "Psicología de la Infancia",
+    "clave": "0316"
+  },
+  {
+    "id": "PED-0317",
+    "carrera": "PED",
+    "cuatrimestre": 3,
+    "nombre": "Estadística Inferencial",
+    "clave": "0317"
+  },
+  {
+    "id": "PED-0318",
+    "carrera": "PED",
+    "cuatrimestre": 3,
+    "nombre": "Investigación Pedagógica II",
+    "clave": "0318"
+  },
+  {
+    "id": "PED-0419",
+    "carrera": "PED",
+    "cuatrimestre": 4,
+    "nombre": "Marco Legal de la Educación en México",
+    "clave": "0419"
+  },
+  {
+    "id": "PED-0420",
+    "carrera": "PED",
+    "cuatrimestre": 4,
+    "nombre": "Psicología Social",
+    "clave": "0420"
+  },
+  {
+    "id": "PED-0421",
+    "carrera": "PED",
+    "cuatrimestre": 4,
+    "nombre": "Problemas Educativos en América Latina",
+    "clave": "0421"
+  },
+  {
+    "id": "PED-0422",
+    "carrera": "PED",
+    "cuatrimestre": 4,
+    "nombre": "Psicología de la Adolescencia",
+    "clave": "0422"
+  },
+  {
+    "id": "PED-0423",
+    "carrera": "PED",
+    "cuatrimestre": 4,
+    "nombre": "Epistemología",
+    "clave": "0423"
+  },
+  {
+    "id": "PED-0424",
+    "carrera": "PED",
+    "cuatrimestre": 4,
+    "nombre": "Globalización y Perspectivas de la Educación",
+    "clave": "0424"
+  },
+  {
+    "id": "PED-0525",
+    "carrera": "PED",
+    "cuatrimestre": 5,
+    "nombre": "Organismos Educativos Internacionales",
+    "clave": "0525"
+  },
+  {
+    "id": "PED-0526",
+    "carrera": "PED",
+    "cuatrimestre": 5,
+    "nombre": "Desarrollo de Técnicas de Enseñanza",
+    "clave": "0526"
+  },
+  {
+    "id": "PED-0527",
+    "carrera": "PED",
+    "cuatrimestre": 5,
+    "nombre": "Pedagogía Comparada",
+    "clave": "0527"
+  },
+  {
+    "id": "PED-0528",
+    "carrera": "PED",
+    "cuatrimestre": 5,
+    "nombre": "Psicología del Adulto",
+    "clave": "0528"
+  },
+  {
+    "id": "PED-0529",
+    "carrera": "PED",
+    "cuatrimestre": 5,
+    "nombre": "Taller de Psicotécnica Pedagógica",
+    "clave": "0529"
+  },
+  {
+    "id": "PED-0530",
+    "carrera": "PED",
+    "cuatrimestre": 5,
+    "nombre": "Educación Compensatoria",
+    "clave": "0530"
+  },
+  {
+    "id": "PED-0631",
+    "carrera": "PED",
+    "cuatrimestre": 6,
+    "nombre": "Planeación Educativa",
+    "clave": "0631"
+  },
+  {
+    "id": "PED-0632",
+    "carrera": "PED",
+    "cuatrimestre": 6,
+    "nombre": "Política Educativa",
+    "clave": "0632"
+  },
+  {
+    "id": "PED-0633",
+    "carrera": "PED",
+    "cuatrimestre": 6,
+    "nombre": "Educación de Adultos",
+    "clave": "0633"
+  },
+  {
+    "id": "PED-0634",
+    "carrera": "PED",
+    "cuatrimestre": 6,
+    "nombre": "Orientación Educativa",
+    "clave": "0634"
+  },
+  {
+    "id": "PED-0635",
+    "carrera": "PED",
+    "cuatrimestre": 6,
+    "nombre": "Axiología Educativa",
+    "clave": "0635"
+  },
+  {
+    "id": "PED-0636",
+    "carrera": "PED",
+    "cuatrimestre": 6,
+    "nombre": "Economía de la Educación",
+    "clave": "0636"
+  },
+  {
+    "id": "PED-0737",
+    "carrera": "PED",
+    "cuatrimestre": 7,
+    "nombre": "Diseño y Evaluación Curricular",
+    "clave": "0737"
+  },
+  {
+    "id": "PED-0738",
+    "carrera": "PED",
+    "cuatrimestre": 7,
+    "nombre": "Organización Educativa",
+    "clave": "0738"
+  },
+  {
+    "id": "PED-0739",
+    "carrera": "PED",
+    "cuatrimestre": 7,
+    "nombre": "Modelos de Docencia",
+    "clave": "0739"
+  },
+  {
+    "id": "PED-0740",
+    "carrera": "PED",
+    "cuatrimestre": 7,
+    "nombre": "Atención de Necesidades Educativas Especiales",
+    "clave": "0740"
+  },
+  {
+    "id": "PED-0741",
+    "carrera": "PED",
+    "cuatrimestre": 7,
+    "nombre": "Tecnología en Educación",
+    "clave": "0741"
+  },
+  {
+    "id": "PED-0742",
+    "carrera": "PED",
+    "cuatrimestre": 7,
+    "nombre": "Práctica Profesional I",
+    "clave": "0742"
+  },
+  {
+    "id": "PED-0843",
+    "carrera": "PED",
+    "cuatrimestre": 8,
+    "nombre": "Elaboración de Planes y Programas de Estudio",
+    "clave": "0843"
+  },
+  {
+    "id": "PED-0844",
+    "carrera": "PED",
+    "cuatrimestre": 8,
+    "nombre": "Administración Escolar",
+    "clave": "0844"
+  },
+  {
+    "id": "PED-0845",
+    "carrera": "PED",
+    "cuatrimestre": 8,
+    "nombre": "Procesos de Capacitación",
+    "clave": "0845"
+  },
+  {
+    "id": "PED-0846",
+    "carrera": "PED",
+    "cuatrimestre": 8,
+    "nombre": "Modelos Educativos Alternativos",
+    "clave": "0846"
+  },
+  {
+    "id": "PED-0847",
+    "carrera": "PED",
+    "cuatrimestre": 8,
+    "nombre": "Problemas de Aprendizaje",
+    "clave": "0847"
+  },
+  {
+    "id": "PED-0848",
+    "carrera": "PED",
+    "cuatrimestre": 8,
+    "nombre": "Práctica Profesional II",
+    "clave": "0848"
+  },
+  {
+    "id": "PED-0949",
+    "carrera": "PED",
+    "cuatrimestre": 9,
+    "nombre": "Alta Dirección en Centros Educativos",
+    "clave": "0949"
+  },
+  {
+    "id": "PED-0950",
+    "carrera": "PED",
+    "cuatrimestre": 9,
+    "nombre": "Desarrollo de Proyectos Educativos",
+    "clave": "0950"
+  },
+  {
+    "id": "PED-0951",
+    "carrera": "PED",
+    "cuatrimestre": 9,
+    "nombre": "Seminario de Planeación Prospectiva",
+    "clave": "0951"
+  },
+  {
+    "id": "PED-0952",
+    "carrera": "PED",
+    "cuatrimestre": 9,
+    "nombre": "Seminario de Evaluación Educativa",
+    "clave": "0952"
+  },
+  {
+    "id": "PED-0953",
+    "carrera": "PED",
+    "cuatrimestre": 9,
+    "nombre": "Seminario de Problemas Actuales de la Educación en México",
+    "clave": "0953"
+  },
+  {
+    "id": "PED-0954",
+    "carrera": "PED",
+    "cuatrimestre": 9,
+    "nombre": "Seminario de Investigación",
+    "clave": "0954"
+  },
+  {
+    "id": "SIS-ISC101",
+    "carrera": "SIS",
+    "cuatrimestre": 1,
+    "nombre": "Matemáticas",
+    "clave": "ISC101"
+  },
+  {
+    "id": "SIS-ISC102",
+    "carrera": "SIS",
+    "cuatrimestre": 1,
+    "nombre": "Cálculo I",
+    "clave": "ISC102"
+  },
+  {
+    "id": "SIS-ISC103",
+    "carrera": "SIS",
+    "cuatrimestre": 1,
+    "nombre": "Física",
+    "clave": "ISC103"
+  },
+  {
+    "id": "SIS-ISC104",
+    "carrera": "SIS",
+    "cuatrimestre": 1,
+    "nombre": "Fundamentos de Algoritmia",
+    "clave": "ISC104"
+  },
+  {
+    "id": "SIS-ISC105",
+    "carrera": "SIS",
+    "cuatrimestre": 1,
+    "nombre": "Introducción a la Computación",
+    "clave": "ISC105"
+  },
+  {
+    "id": "SIS-ISC106",
+    "carrera": "SIS",
+    "cuatrimestre": 1,
+    "nombre": "Informática I",
+    "clave": "ISC106"
+  },
+  {
+    "id": "SIS-ISC207",
+    "carrera": "SIS",
+    "cuatrimestre": 2,
+    "nombre": "Álgebra Lineal",
+    "clave": "ISC207"
+  },
+  {
+    "id": "SIS-ISC208",
+    "carrera": "SIS",
+    "cuatrimestre": 2,
+    "nombre": "Cálculo II",
+    "clave": "ISC208"
+  },
+  {
+    "id": "SIS-ISC209",
+    "carrera": "SIS",
+    "cuatrimestre": 2,
+    "nombre": "Lenguajes de Programación",
+    "clave": "ISC209"
+  },
+  {
+    "id": "SIS-ISC210",
+    "carrera": "SIS",
+    "cuatrimestre": 2,
+    "nombre": "Principios de Administración",
+    "clave": "ISC210"
+  },
+  {
+    "id": "SIS-ISC211",
+    "carrera": "SIS",
+    "cuatrimestre": 2,
+    "nombre": "Electrónica",
+    "clave": "ISC211"
+  },
+  {
+    "id": "SIS-ISC212",
+    "carrera": "SIS",
+    "cuatrimestre": 2,
+    "nombre": "Informática II",
+    "clave": "ISC212"
+  },
+  {
+    "id": "SIS-ISC313",
+    "carrera": "SIS",
+    "cuatrimestre": 3,
+    "nombre": "Ecuaciones Diferenciales",
+    "clave": "ISC313"
+  },
+  {
+    "id": "SIS-ISC314",
+    "carrera": "SIS",
+    "cuatrimestre": 3,
+    "nombre": "Estructura de Datos",
+    "clave": "ISC314"
+  },
+  {
+    "id": "SIS-ISC315",
+    "carrera": "SIS",
+    "cuatrimestre": 3,
+    "nombre": "Principios de Programación",
+    "clave": "ISC315"
+  },
+  {
+    "id": "SIS-ISC316",
+    "carrera": "SIS",
+    "cuatrimestre": 3,
+    "nombre": "Circuitos Eléctricos",
+    "clave": "ISC316"
+  },
+  {
+    "id": "SIS-ISC317",
+    "carrera": "SIS",
+    "cuatrimestre": 3,
+    "nombre": "Proceso Administrativo",
+    "clave": "ISC317"
+  },
+  {
+    "id": "SIS-ISC318",
+    "carrera": "SIS",
+    "cuatrimestre": 3,
+    "nombre": "Metodología de la Investigación",
+    "clave": "ISC318"
+  },
+  {
+    "id": "SIS-ISC419",
+    "carrera": "SIS",
+    "cuatrimestre": 4,
+    "nombre": "Métodos Numéricos",
+    "clave": "ISC419"
+  },
+  {
+    "id": "SIS-ISC420",
+    "carrera": "SIS",
+    "cuatrimestre": 4,
+    "nombre": "Base de Datos I",
+    "clave": "ISC420"
+  },
+  {
+    "id": "SIS-ISC421",
+    "carrera": "SIS",
+    "cuatrimestre": 4,
+    "nombre": "Programación I",
+    "clave": "ISC421"
+  },
+  {
+    "id": "SIS-ISC422",
+    "carrera": "SIS",
+    "cuatrimestre": 4,
+    "nombre": "Electrónica Análoga",
+    "clave": "ISC422"
+  },
+  {
+    "id": "SIS-ISC423",
+    "carrera": "SIS",
+    "cuatrimestre": 4,
+    "nombre": "Fundamentos de Contabilidad",
+    "clave": "ISC423"
+  },
+  {
+    "id": "SIS-ISC424",
+    "carrera": "SIS",
+    "cuatrimestre": 4,
+    "nombre": "Fundamentos de Economía",
+    "clave": "ISC424"
+  },
+  {
+    "id": "SIS-ISC525",
+    "carrera": "SIS",
+    "cuatrimestre": 5,
+    "nombre": "Probabilidad y Estadística",
+    "clave": "ISC525"
+  },
+  {
+    "id": "SIS-ISC526",
+    "carrera": "SIS",
+    "cuatrimestre": 5,
+    "nombre": "Investigación de Operaciones",
+    "clave": "ISC526"
+  },
+  {
+    "id": "SIS-ISC527",
+    "carrera": "SIS",
+    "cuatrimestre": 5,
+    "nombre": "Arquitectura de Computadoras",
+    "clave": "ISC527"
+  },
+  {
+    "id": "SIS-ISC528",
+    "carrera": "SIS",
+    "cuatrimestre": 5,
+    "nombre": "Base de Datos II",
+    "clave": "ISC528"
+  },
+  {
+    "id": "SIS-ISC529",
+    "carrera": "SIS",
+    "cuatrimestre": 5,
+    "nombre": "Programación II",
+    "clave": "ISC529"
+  },
+  {
+    "id": "SIS-ISC530",
+    "carrera": "SIS",
+    "cuatrimestre": 5,
+    "nombre": "Compiladores",
+    "clave": "ISC530"
+  },
+  {
+    "id": "SIS-ISC631",
+    "carrera": "SIS",
+    "cuatrimestre": 6,
+    "nombre": "Lenguaje Ensamblador",
+    "clave": "ISC631"
+  },
+  {
+    "id": "SIS-ISC632",
+    "carrera": "SIS",
+    "cuatrimestre": 6,
+    "nombre": "Diseño de Sistemas de Información I",
+    "clave": "ISC632"
+  },
+  {
+    "id": "SIS-ISC633",
+    "carrera": "SIS",
+    "cuatrimestre": 6,
+    "nombre": "Programación III",
+    "clave": "ISC633"
+  },
+  {
+    "id": "SIS-ISC634",
+    "carrera": "SIS",
+    "cuatrimestre": 6,
+    "nombre": "Los Sistemas Periféricos y las Interfaces",
+    "clave": "ISC634"
+  },
+  {
+    "id": "SIS-ISC635",
+    "carrera": "SIS",
+    "cuatrimestre": 6,
+    "nombre": "Sistemas Operativos I",
+    "clave": "ISC635"
+  },
+  {
+    "id": "SIS-ISC636",
+    "carrera": "SIS",
+    "cuatrimestre": 6,
+    "nombre": "Sistemas Digitales I",
+    "clave": "ISC636"
+  },
+  {
+    "id": "SIS-ISC737",
+    "carrera": "SIS",
+    "cuatrimestre": 7,
+    "nombre": "Introducción de Redes",
+    "clave": "ISC737"
+  },
+  {
+    "id": "SIS-ISC738",
+    "carrera": "SIS",
+    "cuatrimestre": 7,
+    "nombre": "Diseño de Sistemas de Información II",
+    "clave": "ISC738"
+  },
+  {
+    "id": "SIS-ISC739",
+    "carrera": "SIS",
+    "cuatrimestre": 7,
+    "nombre": "Programación IV",
+    "clave": "ISC739"
+  },
+  {
+    "id": "SIS-ISC740",
+    "carrera": "SIS",
+    "cuatrimestre": 7,
+    "nombre": "Sistemas Operativos II",
+    "clave": "ISC740"
+  },
+  {
+    "id": "SIS-ISC741",
+    "carrera": "SIS",
+    "cuatrimestre": 7,
+    "nombre": "Microprocesadores y Microcontroladores",
+    "clave": "ISC741"
+  },
+  {
+    "id": "SIS-ISC742",
+    "carrera": "SIS",
+    "cuatrimestre": 7,
+    "nombre": "Sistemas Digitales II",
+    "clave": "ISC742"
+  },
+  {
+    "id": "SIS-ISC843",
+    "carrera": "SIS",
+    "cuatrimestre": 8,
+    "nombre": "Redes de Área Local y de Área Amplia",
+    "clave": "ISC843"
+  },
+  {
+    "id": "SIS-ISC844",
+    "carrera": "SIS",
+    "cuatrimestre": 8,
+    "nombre": "Administración de Recursos Informáticos",
+    "clave": "ISC844"
+  },
+  {
+    "id": "SIS-ISC845",
+    "carrera": "SIS",
+    "cuatrimestre": 8,
+    "nombre": "Derecho Informático",
+    "clave": "ISC845"
+  },
+  {
+    "id": "SIS-ISC846",
+    "carrera": "SIS",
+    "cuatrimestre": 8,
+    "nombre": "Auditoría en Informática",
+    "clave": "ISC846"
+  },
+  {
+    "id": "SIS-ISC847",
+    "carrera": "SIS",
+    "cuatrimestre": 8,
+    "nombre": "Seguridad Informática",
+    "clave": "ISC847"
+  },
+  {
+    "id": "SIS-ISC848",
+    "carrera": "SIS",
+    "cuatrimestre": 8,
+    "nombre": "Páginas Web",
+    "clave": "ISC848"
+  },
+  {
+    "id": "SIS-ISC949",
+    "carrera": "SIS",
+    "cuatrimestre": 9,
+    "nombre": "Inteligencia Artificial",
+    "clave": "ISC949"
+  },
+  {
+    "id": "SIS-ISC950",
+    "carrera": "SIS",
+    "cuatrimestre": 9,
+    "nombre": "Sistemas Expertos",
+    "clave": "ISC950"
+  },
+  {
+    "id": "SIS-ISC951",
+    "carrera": "SIS",
+    "cuatrimestre": 9,
+    "nombre": "Simulación de Sistemas",
+    "clave": "ISC951"
+  },
+  {
+    "id": "SIS-ISC952",
+    "carrera": "SIS",
+    "cuatrimestre": 9,
+    "nombre": "Ingeniería de Software",
+    "clave": "ISC952"
+  },
+  {
+    "id": "SIS-ISC953",
+    "carrera": "SIS",
+    "cuatrimestre": 9,
+    "nombre": "Robótica",
+    "clave": "ISC953"
+  },
+  {
+    "id": "SIS-ISC954",
+    "carrera": "SIS",
+    "cuatrimestre": 9,
+    "nombre": "Seminario de Investigación",
+    "clave": "ISC954"
+  }
+]
