@@ -1,935 +1,153 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Artículos Científicos | Biblioteca Digital UTI</title>
-
-<link rel="stylesheet" href="estilos.css">
-
-<style>
-
-.banner-articulos {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    padding: 35px;
-}
-
-.banner-articulos svg {
-    width: 85px;
-    flex-shrink: 0;
-}
-
-.banner-articulos h2 {
-    font-size: 32px;
-}
-
-.panel-busqueda {
-    background: white;
-    border: 1px solid var(--borde);
-    border-radius: 12px;
-    padding: 25px;
-    margin-top: 25px;
-    box-shadow: var(--sombra);
-}
-
-.panel-busqueda h3 {
-    margin-top: 0;
-    color: var(--azul);
-    font-size: 19px;
-}
-
-.filtros-articulos {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.acciones-busqueda {
-    display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 22px;
-}
-
-.boton-limpiar {
-    background: #E2E8F0;
-    color: #003B50;
-}
-
-.resultados-encabezado {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 30px;
-}
-
-.contador {
-    background: #E5F5F6;
-    color: #003B50;
-    padding: 9px 16px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.estado-catalogo {
-    background: white;
-    border: 1px dashed #CBD5E1;
-    border-radius: 12px;
-    padding: 40px 20px;
-    text-align: center;
-    color: #64748B;
-}
-
-.estado-catalogo svg {
-    width: 70px;
-    height: 70px;
-    color: #008F9C;
-}
-
-.estado-catalogo h3 {
-    color: #003B50;
-}
-
-.fuentes {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-top: 20px;
-}
-
-.fuente {
-    background: white;
-    border: 1px solid var(--borde);
-    border-radius: 12px;
-    padding: 25px 20px;
-    text-align: center;
-    box-shadow: var(--sombra);
-    transition: .2s;
-}
-
-.fuente:hover {
-    transform: translateY(-4px);
-    border-color: #008F9C;
-}
-
-.fuente strong {
-    display: block;
-    font-size: 21px;
-    color: #003B50;
-    margin-bottom: 10px;
-}
-
-.fuente p {
-    color: #64748B;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.fuente span {
-    color: #008F9C;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.busqueda-externa {
-    background: white;
-    border: 1px solid var(--borde);
-    padding: 25px;
-    border-radius: 12px;
-    margin-top: 30px;
-    box-shadow: var(--sombra);
-}
-
-.busqueda-externa h3 {
-    color: #003B50;
-    margin-top: 0;
-}
-
-.busqueda-externa p {
-    color: #64748B;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.buscadores-externos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.aviso-academico {
-    background: #E5F5F6;
-    border-left: 4px solid #008F9C;
-    border-radius: 8px;
-    padding: 20px;
-    margin-top: 30px;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-@media (max-width: 900px) {
-
-    .fuentes {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-@media (max-width: 600px) {
-
-    .filtros-articulos,
-    .fuentes {
-        grid-template-columns: 1fr;
-    }
-
-    .banner-articulos {
-        padding: 20px;
-    }
-
-    .banner-articulos svg {
-        width: 45px;
-    }
-
-    .banner-articulos h2 {
-        font-size: 24px;
-    }
-
-    .acciones-busqueda,
-    .buscadores-externos {
-        flex-direction: column;
-    }
-
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artículos Científicos | Biblioteca UTI</title>
+    <link rel="stylesheet" href="estilos.css">
 </head>
 
 <body>
 
-<!-- ENCABEZADO INSTITUCIONAL -->
-
 <header class="encabezado">
-
-    <img
-        src="Imagen2.jpg"
-        alt="Logotipo UTI"
-        class="logo-uti"
-    >
-
+    <img src="Imagen2.jpg" class="logo-uti" alt="Logotipo UTI">
     <div class="divisor"></div>
-
     <div class="identidad">
-
-        <h1>
-            Biblioteca Digital <span>UTI</span>
-        </h1>
-
-        <p>
-            Sistema Institucional de Recursos
-            Bibliográficos y Académicos
-        </p>
-
+        <h1>Biblioteca Digital <span>UTI</span></h1>
+        <p>Sistema Institucional de Recursos Bibliográficos y Académicos</p>
     </div>
-
 </header>
 
-<!-- MENÚ DE NAVEGACIÓN -->
-
-<nav class="menu" aria-label="Navegación principal">
-
-    <a href="index.html">
-        Inicio
-    </a>
-
-    <a href="libros.html">
-        Libros Digitales
-    </a>
-
-    <a href="articles.html"
-       class="activo"
-       aria-current="page">
-
-        Artículos Científicos
-
-    </a>
-
-    <a href="admin.html">
-        Panel Administrativo
-    </a>
-
+<nav class="menu">
+    <a href="index.html">Inicio</a>
+    <a href="libros.html">Libros Digitales</a>
+    <a href="articles.html" class="activo">Artículos Científicos</a>
+    <a href="admin.html">Panel Administrativo</a>
 </nav>
 
 <main class="contenedor">
 
-<!-- BANNER PRINCIPAL -->
+    <section class="banner banner-articulos">
 
-<section class="banner banner-articulos">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5">
+            <rect x="3" y="2" width="15" height="20" rx="2"/>
+            <path d="M7 6h7M7 10h7M7 14h4"/>
+            <circle cx="17" cy="16" r="4"/>
+            <path d="M20 19l3 3"/>
+        </svg>
 
-    <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.4"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-    >
-
-        <rect x="3" y="2"
-              width="15" height="20" rx="2"/>
-
-        <path d="M7 6h7"/>
-        <path d="M7 10h7"/>
-        <path d="M7 14h4"/>
-
-        <circle cx="17" cy="16" r="4"/>
-        <path d="M20 19l3 3"/>
-
-    </svg>
-
-    <div>
-
-        <h2>Artículos Científicos</h2>
-
-        <p>
-            Explora publicaciones académicas,
-            revistas especializadas y conocimientos
-            derivados de la investigación científica.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- FILTROS DE BÚSQUEDA -->
-
-<section class="panel-busqueda">
-
-    <h3>BÚSQUEDA DE PUBLICACIONES ACADÉMICAS</h3>
-
-    <form id="formularioArticulos">
-
-        <div class="filtros-articulos">
-
-            <div class="campo">
-
-                <label for="carrera">CARRERA</label>
-
-                <select id="carrera">
-
-                    <option value="">
-                        Todas las carreras
-                    </option>
-
-                    <option value="ADM">
-                        Administración
-                    </option>
-
-                    <option value="DER">
-                        Derecho
-                    </option>
-
-                    <option value="CC">
-                        Criminología y Criminalística
-                    </option>
-
-                    <option value="PSI">
-                        Psicología
-                    </option>
-
-                    <option value="PED">
-                        Pedagogía
-                    </option>
-
-                    <option value="IND">
-                        Ingeniería Industrial
-                    </option>
-
-                    <option value="SIS">
-                        Sistemas Computacionales
-                    </option>
-
-                    <option value="MER">
-                        Mercadotecnia
-                    </option>
-
-                    <option value="FYCP">
-                        Finanzas y Contaduría Pública
-                    </option>
-
-                    <option value="BACH">
-                        Bachillerato
-                    </option>
-
-                    <option value="MED">
-                        Maestría en Educación
-                    </option>
-
-                </select>
-
-            </div>
-
-            <div class="campo">
-
-                <label for="asignatura">
-                    ASIGNATURA
-                </label>
-
-                <select id="asignatura">
-
-                    <option value="">
-                        Todas las asignaturas
-                    </option>
-
-                </select>
-
-            </div>
-
-            <div class="campo">
-
-                <label for="tema">
-                    TEMA O PALABRA CLAVE
-                </label>
-
-                <input
-                    type="search"
-                    id="tema"
-                    placeholder="Ejemplo: Inteligencia artificial"
-                >
-
-            </div>
-
-            <div class="campo">
-
-                <label for="autor">
-                    AUTOR O INVESTIGADOR
-                </label>
-
-                <input
-                    type="text"
-                    id="autor"
-                    placeholder="Nombre del autor"
-                >
-
-            </div>
-
-            <div class="campo">
-
-                <label for="anio">
-                    AÑO DE PUBLICACIÓN
-                </label>
-
-                <select id="anio">
-
-                    <option value="">
-                        Todos los años
-                    </option>
-
-                </select>
-
-            </div>
-
-            <div class="campo">
-
-                <label for="idioma">IDIOMA</label>
-
-                <select id="idioma">
-
-                    <option value="">Todos</option>
-                    <option value="es">Español</option>
-                    <option value="en">Inglés</option>
-                    <option value="pt">Portugués</option>
-
-                </select>
-
-            </div>
-
+        <div>
+            <h2>Artículos Científicos</h2>
+            <p>Consulta publicaciones académicas especializadas y recursos de investigación científica.</p>
         </div>
 
-        <div class="acciones-busqueda">
+    </section>
 
-            <button
-                type="reset"
-                class="boton-limpiar"
-            >
+    <section class="panel-busqueda">
 
-                LIMPIAR FILTROS
+        <h3>BÚSQUEDA DE PUBLICACIONES ACADÉMICAS</h3>
 
-            </button>
+        <form id="formularioArticulos">
 
-            <button type="submit">
+            <div class="filtros">
 
-                BUSCAR ARTÍCULOS
+                <div class="campo">
+                    <label for="carrera">CARRERA</label>
+                    <select id="carrera">
+                        <option value="">Todas las carreras</option>
+                    </select>
+                </div>
 
-            </button>
+                <div class="campo">
+                    <label for="cuatrimestre">CUATRIMESTRE / PERIODO</label>
+                    <select id="cuatrimestre">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
 
+                <div class="campo">
+                    <label for="asignatura">ASIGNATURA</label>
+                    <select id="asignatura">
+                        <option value="">Todas las asignaturas</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="tema">TÍTULO, TEMA O DOI</label>
+                    <input type="search" id="tema"
+                           placeholder="Buscar publicaciones científicas">
+                </div>
+
+                <div class="campo">
+                    <label for="autor">AUTOR O INVESTIGADOR</label>
+                    <input type="text" id="autor"
+                           placeholder="Nombre del autor">
+                </div>
+
+                <div class="campo">
+                    <label for="anio">AÑO DE PUBLICACIÓN</label>
+                    <select id="anio">
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="idioma">IDIOMA</label>
+                    <select id="idioma">
+                        <option value="">Todos</option>
+                        <option value="es">Español</option>
+                        <option value="en">Inglés</option>
+                        <option value="pt">Portugués</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="orden">ORDENAR POR</label>
+                    <select id="orden">
+                        <option value="recientes">Más recientes</option>
+                        <option value="titulo">Título</option>
+                        <option value="autor">Autor</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="acciones-busqueda">
+                <button type="reset" class="boton-limpiar">LIMPIAR FILTROS</button>
+                <button type="submit">BUSCAR ARTÍCULOS</button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <section>
+
+        <div class="resultados-encabezado">
+            <h2>Publicaciones científicas</h2>
+            <span class="contador" id="contador" role="status">Cargando catálogo...</span>
         </div>
 
-    </form>
+        <div id="resultados"></div>
 
-</section>
+    </section>
 
-<!-- CATÁLOGO INSTITUCIONAL -->
-
-<section>
-
-    <div class="resultados-encabezado">
-
-        <h2>Publicaciones científicas</h2>
-
-        <span class="contador"
-              id="contador"
-              role="status">
-
-            Catálogo en preparación
-
-        </span>
-
+    <div class="aviso-academico">
+        <strong>INTEGRIDAD ACADÉMICA</strong>
+        <p>La Biblioteca Digital UTI promueve el reconocimiento de la autoría intelectual, el uso responsable de las publicaciones científicas y su correcta citación bibliográfica.</p>
     </div>
-
-    <div id="resultados">
-
-        <div class="estado-catalogo">
-
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.4"
-                aria-hidden="true"
-            >
-
-                <rect x="3" y="2"
-                      width="15" height="20" rx="2"/>
-
-                <path d="M7 6h7"/>
-                <path d="M7 10h7"/>
-                <path d="M7 14h4"/>
-
-                <circle cx="17" cy="16" r="4"/>
-
-            </svg>
-
-            <h3>
-                Catálogo institucional en preparación
-            </h3>
-
-            <p>
-
-                Próximamente podrás consultar artículos
-                científicos organizados por carrera
-                y asignatura.
-
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- BÚSQUEDA EXTERNA -->
-
-<section class="busqueda-externa">
-
-    <h3>BUSCADOR ACADÉMICO EXTERNO</h3>
-
-    <p>
-
-        Escribe un tema de investigación y consulta
-        directamente los resultados disponibles en
-        diferentes plataformas académicas.
-
-    </p>
-
-    <form class="buscador" id="buscadorExterno">
-
-        <input
-            type="search"
-            id="consultaExterna"
-            placeholder="Ejemplo: liderazgo organizacional"
-            aria-label="Tema de investigación"
-            required
-        >
-
-        <button type="submit">
-
-            BUSCAR
-
-        </button>
-
-    </form>
-
-    <div class="buscadores-externos">
-
-        <button
-            type="button"
-            data-fuente="google"
-        >
-            Google Académico
-        </button>
-
-        <button
-            type="button"
-            data-fuente="scielo"
-        >
-            SciELO
-        </button>
-
-        <button
-            type="button"
-            data-fuente="doaj"
-        >
-            DOAJ
-        </button>
-
-        <button
-            type="button"
-            data-fuente="pubmed"
-        >
-            PubMed
-        </button>
-
-    </div>
-
-</section>
-
-<!-- REPOSITORIOS CIENTÍFICOS -->
-
-<section>
-
-    <h2 class="titulo-seccion">
-
-        Repositorios y fuentes científicas
-
-    </h2>
-
-    <div class="fuentes">
-
-        <a class="fuente"
-           href="https://scholar.google.com/"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <strong>Google Académico</strong>
-
-            <p>
-                Buscador multidisciplinario de
-                publicaciones e investigaciones.
-            </p>
-
-            <span>CONSULTAR →</span>
-
-        </a>
-
-        <a class="fuente"
-           href="https://scielo.org/"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <strong>SciELO</strong>
-
-            <p>
-                Biblioteca electrónica de revistas
-                científicas de acceso abierto.
-            </p>
-
-            <span>CONSULTAR →</span>
-
-        </a>
-
-        <a class="fuente"
-           href="https://www.redalyc.org/"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <strong>Redalyc</strong>
-
-            <p>
-                Publicaciones científicas de
-                Iberoamérica y otras regiones.
-            </p>
-
-            <span>CONSULTAR →</span>
-
-        </a>
-
-        <a class="fuente"
-           href="https://dialnet.unirioja.es/"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <strong>Dialnet</strong>
-
-            <p>
-                Literatura científica, revistas
-                y referencias bibliográficas.
-            </p>
-
-            <span>CONSULTAR →</span>
-
-        </a>
-
-        <a class="fuente"
-           href="https://doaj.org/"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <strong>DOAJ</strong>
-
-            <p>
-                Directorio internacional de revistas
-                científicas de acceso abierto.
-            </p>
-
-            <span>CONSULTAR →</span>
-
-        </a>
-
-        <a class="fuente"
-           href="https://pubmed.ncbi.nlm.nih.gov/"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <strong>PubMed</strong>
-
-            <p>
-                Literatura científica especializada
-                en salud y ciencias biomédicas.
-            </p>
-
-            <span>CONSULTAR →</span>
-
-        </a>
-
-        <a class="fuente"
-           href="https://core.ac.uk/"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <strong>CORE</strong>
-
-            <p>
-                Investigaciones y publicaciones
-                procedentes de repositorios académicos.
-            </p>
-
-            <span>CONSULTAR →</span>
-
-        </a>
-
-        <a class="fuente"
-           href="https://openalex.org/"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <strong>OpenAlex</strong>
-
-            <p>
-                Catálogo de publicaciones, autores
-                e instituciones de investigación.
-            </p>
-
-            <span>CONSULTAR →</span>
-
-        </a>
-
-    </div>
-
-</section>
-
-<!-- AVISO ACADÉMICO -->
-
-<div class="aviso-academico">
-
-    <strong>INTEGRIDAD ACADÉMICA</strong>
-
-    <br>
-
-    La Biblioteca Digital UTI promueve el uso
-    responsable de las fuentes científicas,
-    el reconocimiento de la autoría intelectual
-    y la correcta citación de los recursos
-    académicos conforme a las normas APA.
-
-    La disponibilidad del texto completo dependerá
-    de las condiciones de acceso de cada publicación.
-
-</div>
 
 </main>
 
-<!-- PIE INSTITUCIONAL -->
-
 <footer class="footer">
-
-    <p>
-
-        <strong>
-            UNIVERSIDAD TECNOLÓGICA INTERNACIONAL
-        </strong>
-
-    </p>
-
-    <p>
-        Biblioteca Digital UTI | Servicios Académicos
-    </p>
-
-    <p>
-        Campus Apaxco · Tlaxcoapan · Atotonilco
-    </p>
-
-    <p>
-        Hacia un saber sin fronteras
-    </p>
-
+    <p><strong>UNIVERSIDAD TECNOLÓGICA INTERNACIONAL</strong></p>
+    <p>Biblioteca Digital UTI | Servicios Académicos</p>
+    <p>Campus Apaxco · Tlaxcoapan · Atotonilco</p>
+    <p>Hacia un saber sin fronteras</p>
 </footer>
 
-<script>
-
-/* AÑOS DE PUBLICACIÓN */
-
-const selectorAnio =
-    document.getElementById("anio");
-
-const anioActual =
-    new Date().getFullYear();
-
-for (let anio = anioActual; anio >= 1900; anio--) {
-
-    const opcion = document.createElement("option");
-
-    opcion.value = anio;
-    opcion.textContent = anio;
-
-    selectorAnio.appendChild(opcion);
-
-}
-
-/* CATÁLOGO INSTITUCIONAL */
-
-document.getElementById("formularioArticulos")
-.addEventListener("submit", function(evento) {
-
-    evento.preventDefault();
-
-    document.getElementById("resultados").innerHTML = `
-
-        <div class="estado-catalogo">
-
-            <h3>
-                Catálogo institucional en preparación
-            </h3>
-
-            <p>
-                La base de datos institucional todavía
-                no está conectada. Puedes utilizar
-                el buscador académico externo.
-            </p>
-
-        </div>
-
-    `;
-
-    const tema =
-        document.getElementById("tema").value.trim();
-
-    if (tema) {
-
-        document.getElementById("consultaExterna").value =
-            tema;
-
-    }
-
-});
-
-/* BÚSQUEDAS ACADÉMICAS EXTERNAS */
-
-function buscarEnFuente(fuente) {
-
-    const campo =
-        document.getElementById("consultaExterna");
-
-    const consulta = campo.value.trim();
-
-    if (!consulta) {
-
-        campo.focus();
-        campo.reportValidity();
-        return;
-
-    }
-
-    const termino = encodeURIComponent(consulta);
-
-    const fuentes = {
-
-        google:
-            "https://scholar.google.com/scholar?q=" +
-            termino,
-
-        scielo:
-            "https://search.scielo.org/?q=" +
-            termino,
-
-        doaj:
-            "https://doaj.org/search/articles?ref=homepage-box&q=" +
-            termino,
-
-        pubmed:
-            "https://pubmed.ncbi.nlm.nih.gov/?term=" +
-            termino
-
-    };
-
-    if (fuentes[fuente]) {
-
-        window.open(
-            fuentes[fuente],
-            "_blank",
-            "noopener,noreferrer"
-        );
-
-    }
-
-}
-
-/* BUSCADOR PRINCIPAL EXTERNO */
-
-document.getElementById("buscadorExterno")
-.addEventListener("submit", function(evento) {
-
-    evento.preventDefault();
-
-    buscarEnFuente("google");
-
-});
-
-/* BOTONES DE REPOSITORIOS */
-
-document.querySelectorAll("[data-fuente]")
-.forEach(function(boton) {
-
-    boton.addEventListener("click", function() {
-
-        buscarEnFuente(boton.dataset.fuente);
-
-    });
-
-});
-
-</script>
+<script src="biblioteca.js" defer></script>
 
 </body>
-
 </html>
