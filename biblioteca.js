@@ -1,1319 +1,1146 @@
-/* ==================================================
-   BIBLIOTECA DIGITAL UTI
-   UNIVERSIDAD TECNOLÓGICA INTERNACIONAL
-   MOTOR DE BÚSQUEDA Y GESTIÓN BIBLIOGRÁFICA
-   ================================================== */
-
 "use strict";
 
-/* CONFIGURACIÓN GENERAL */
+/* BIBLIOTECA DIGITAL UTI */
 
-const CONFIG_UTI = {
-
-    nombre: "Biblioteca Digital UTI",
-
-    version: "1.0.0",
-
+const CONFIG = {
     minimoLibros: 3,
-
-    api: "",
-
-    archivoCatalogo: "catalogo.json",
-
-    archivoAsignaturas: "asignaturas.json",
-
-    archivoCarreras: "carreras.json"
-
+    catalogo: "catalogo.json",
+    asignaturas: "asignaturas.json",
+    carreras: "carreras.json"
 };
 
-/* PROGRAMAS EDUCATIVOS */
-
-const CARRERAS_UTI = [
-
-    { id: "ADM", nombre: "Administración" },
-
-    { id: "DER", nombre: "Derecho" },
-
-    { id: "CC", nombre: "Criminología y Criminalística" },
-
-    { id: "PSI", nombre: "Psicología" },
-
-    { id: "PED", nombre: "Pedagogía" },
-
-    { id: "IND", nombre: "Ingeniería Industrial" },
-
-    { id: "SIS", nombre: "Sistemas Computacionales" },
-
-    { id: "MER", nombre: "Mercadotecnia" },
-
-    { id: "FYCP", nombre: "Finanzas y Contaduría Pública" },
-
-    { id: "BACH", nombre: "Bachillerato" },
-
-    { id: "MED", nombre: "Maestría en Educación" }
-
-];
-
-/* BASE DE DATOS TEMPORAL */
-
-const BASE_UTI = {
-
+const BASE = {
     recursos: [],
-
     asignaturas: [],
-
-    carreras: CARRERAS_UTI,
-
+    carreras: [],
     conectado: false
-
 };
 
-/* FUNCIONES GENERALES */
+/* UTILIDADES */
 
-function elemento(id) {
+const el = id => document.getElementById(id);
 
-    return document.getElementById(id);
-
-}
-
-function valor(id) {
-
-    return elemento(id)?.value || "";
-
-}
+const valor = id => el(id)?.value || "";
 
 function normalizar(texto) {
-
     return String(texto ?? "")
-
         .normalize("NFD")
-
         .replace(/[\u0300-\u036f]/g, "")
-
         .toLowerCase()
-
         .trim();
-
 }
 
-function escapar(texto) {
-
-    const div = document.createElement("div");
-
-    div.textContent = String(texto ?? "");
-
-    return div.innerHTML;
-
+function crear(etiqueta, texto, clase) {
+    const nodo = document.createElement(etiqueta);
+    nodo.textContent = texto ?? "";
+    if (clase) nodo.className = clase;
+    return nodo;
 }
 
 function urlSegura(direccion) {
-
     try {
-
         const url = new URL(direccion);
-
-        if (url.protocol === "https:") {
-
-            return url.href;
-
-        }
-
-    } catch (error) {
-
+        return url.protocol === "https:" ? url.href : "";
+    } catch {
         return "";
-
     }
-
-    return "";
-
 }
 
-/* CARGA DE ARCHIVOS JSON */
+function publicados() {
+    return BASE.recursos.filter(
+        r => normalizar(r.estatus) === "publicado"
+    );
+}
+
+function nombreCarrera(id) {
+    return BASE.carreras.find(
+        c => c.id === id
+    )?.nombre || id;
+}
+
+function materiasRecurso(recurso) {
+    const ids = Array.isArray(recurso.asignaturas)
+        ? recurso.asignaturas
+        : [];
+
+    return BASE.asignaturas.filter(
+        a => ids.includes(a.id)
+    );
+}
+
+/* CARGA DE DATOS */
 
 async function cargarJSON(archivo) {
 
     const respuesta = await fetch(archivo, {
-
         cache: "no-store"
-
     });
 
     if (!respuesta.ok) {
-
-        throw new Error(
-            "No fue posible cargar " + archivo
-        );
-
+        throw new Error("Error al cargar " + archivo);
     }
 
     const datos = await respuesta.json();
 
     if (!Array.isArray(datos)) {
-
-        throw new Error("Formato de catálogo incorrecto");
-
+        throw new Error("Formato incorrecto: " + archivo);
     }
 
     return datos;
-
 }
 
-/* CARGAR CATÁLOGO INSTITUCIONAL */
-
-async function cargarBaseUTI() {
+async function cargarBase() {
 
     try {
 
-        const [recursos, asignaturas] = await Promise.all([
+        const [recursos, asignaturas, carreras] =
+            await Promise.all([
+                cargarJSON(CONFIG.catalogo),
+                cargarJSON(CONFIG.asignaturas),
+                cargarJSON(CONFIG.carreras)
+            ]);
 
-            cargarJSON(CONFIG_UTI.archivoCatalogo),
-
-            cargarJSON(CONFIG_UTI.archivoAsignaturas)
-
-        ]);
-
-        BASE_UTI.recursos = recursos;
-
-        BASE_UTI.asignaturas = asignaturas;
-
-        BASE_UTI.conectado = true;
-
-        console.info("Catálogo UTI conectado");
+        BASE.recursos = recursos;
+        BASE.asignaturas = asignaturas;
+        BASE.carreras = carreras;
+        BASE.conectado = true;
 
     } catch (error) {
 
-        BASE_UTI.conectado = false;
-
-        console.warn(
-
-            "Catálogo institucional pendiente:",
-
-            error.message
-
-        );
+        BASE.conectado = false;
+        console.error(error);
 
     }
-
 }
 
-/* OBTENER NOMBRE DE CARRERA */
+/* SELECTORES ACADÉMICOS */
 
-function nombreCarrera(id) {
+function llenarSelector(id, datos, inicial) {
 
-    const carrera = BASE_UTI.carreras.find(
-
-        item => item.id === id
-
-    );
-
-    return carrera ? carrera.nombre : id;
-
-}
-
-/* OBTENER NOMBRE DE ASIGNATURA */
-
-function nombreAsignatura(id) {
-
-    const asignatura = BASE_UTI.asignaturas.find(
-
-        item => item.id === id
-
-    );
-
-    return asignatura ? asignatura.nombre : id;
-
-}
-
-/* LLENAR SELECTORES */
-
-function llenarSelector(id, datos, textoInicial) {
-
-    const selector = elemento(id);
-
+    const selector = el(id);
     if (!selector) return;
 
     const anterior = selector.value;
 
     selector.replaceChildren(
-
-        new Option(textoInicial, "")
-
+        new Option(inicial, "")
     );
 
-    datos.forEach(item => {
-
+    datos.forEach(dato => {
         selector.add(
-
-            new Option(item.nombre, item.id)
-
+            new Option(dato.nombre, dato.id)
         );
-
     });
 
     selector.value = anterior;
 
     if (selector.selectedIndex < 0) {
-
         selector.selectedIndex = 0;
-
     }
-
 }
 
-/* FILTROS DEPENDIENTES */
+function actualizarPeriodos() {
+
+    const carrera = valor("carrera");
+
+    const periodos = [...new Set(
+        BASE.asignaturas
+            .filter(a => !carrera || a.carrera === carrera)
+            .map(a => String(a.cuatrimestre))
+            .filter(Boolean)
+    )].sort((a, b) =>
+        a.localeCompare(b, "es", { numeric: true })
+    );
+
+    llenarSelector(
+        "cuatrimestre",
+        periodos.map(p => ({
+            id: p,
+            nombre: p
+        })),
+        "Todos"
+    );
+}
 
 function actualizarAsignaturas() {
 
     const carrera = valor("carrera");
-
     const periodo = valor("cuatrimestre");
 
-    const asignaturas = BASE_UTI.asignaturas.filter(item => {
-
-        return (
-
-            (!carrera || item.carrera === carrera)
-
-            &&
-
-            (!periodo ||
-                String(item.cuatrimestre) === periodo)
-
-        );
-
-    });
+    const materias = BASE.asignaturas.filter(a =>
+        (!carrera || a.carrera === carrera) &&
+        (!periodo || String(a.cuatrimestre) === periodo)
+    );
 
     llenarSelector(
-
         "asignatura",
-
-        asignaturas,
-
+        materias,
         "Todas las asignaturas"
-
     );
-
 }
 
-/* OBTENER RECURSOS PUBLICADOS */
+function actualizarPeriodosCobertura() {
 
-function recursosPublicados() {
+    const carrera = valor("carreraCobertura");
 
-    return BASE_UTI.recursos.filter(
-
-        item => normalizar(item.estatus) === "publicado"
-
+    const periodos = [...new Set(
+        BASE.asignaturas
+            .filter(a => !carrera || a.carrera === carrera)
+            .map(a => String(a.cuatrimestre))
+    )].sort((a, b) =>
+        a.localeCompare(b, "es", { numeric: true })
     );
 
+    llenarSelector(
+        "periodoCobertura",
+        periodos.map(p => ({
+            id: p,
+            nombre: p
+        })),
+        "Todos"
+    );
+}
+
+function configurarSelectores() {
+
+    llenarSelector(
+        "carrera",
+        BASE.carreras,
+        "Todas las carreras"
+    );
+
+    llenarSelector(
+        "carreraCobertura",
+        BASE.carreras,
+        "Todas las carreras"
+    );
+
+    actualizarPeriodos();
+    actualizarAsignaturas();
+    actualizarPeriodosCobertura();
+
+    const anio = el("anio");
+
+    if (anio) {
+
+        const anios = [...new Set(
+            publicados()
+                .map(r => Number(r.anio))
+                .filter(n => Number.isInteger(n) && n > 0)
+        )].sort((a, b) => b - a);
+
+        anios.forEach(n => {
+            anio.add(new Option(n, n));
+        });
+    }
+
+    el("carrera")?.addEventListener("change", () => {
+        actualizarPeriodos();
+        actualizarAsignaturas();
+    });
+
+    el("cuatrimestre")?.addEventListener(
+        "change",
+        actualizarAsignaturas
+    );
+
+    el("carreraCobertura")?.addEventListener(
+        "change",
+        actualizarPeriodosCobertura
+    );
 }
 
 /* MOTOR DE BÚSQUEDA INTERNA */
 
-function buscarRecursos(filtros = {}) {
+function buscar(filtros = {}) {
 
-    const consulta = normalizar(filtros.busqueda);
+    const palabras = normalizar(filtros.busqueda)
+        .split(/\s+/)
+        .filter(Boolean);
 
-    const palabras = consulta.split(/\s+/).filter(Boolean);
-
-    return recursosPublicados().filter(item => {
+    const resultados = publicados().filter(r => {
 
         if (
-
             filtros.tipo &&
-
-            normalizar(item.tipo) !== normalizar(filtros.tipo)
-
+            normalizar(r.tipo) !== normalizar(filtros.tipo)
         ) return false;
-
-        if (filtros.idioma &&
-
-            item.idioma !== filtros.idioma
-
-        ) return false;
-
-        if (filtros.anio &&
-
-            String(item.anio) !== String(filtros.anio)
-
-        ) return false;
-
-        if (filtros.autor &&
-
-            !normalizar(item.autor).includes(
-
-                normalizar(filtros.autor)
-
-            )
-
-        ) return false;
-
-        const asignaciones = Array.isArray(item.asignaturas)
-
-            ? item.asignaturas
-
-            : [];
-
-        const materias = BASE_UTI.asignaturas.filter(
-
-            materia => asignaciones.includes(materia.id)
-
-        );
 
         if (
+            filtros.idioma &&
+            r.idioma !== filtros.idioma
+        ) return false;
 
+        if (
+            filtros.anio &&
+            String(r.anio) !== String(filtros.anio)
+        ) return false;
+
+        if (
+            filtros.autor &&
+            !normalizar(r.autor).includes(
+                normalizar(filtros.autor)
+            )
+        ) return false;
+
+        const materias = materiasRecurso(r);
+
+        if (
             filtros.carrera ||
-
             filtros.cuatrimestre ||
-
             filtros.asignatura
-
         ) {
 
-            const coincideMateria = materias.some(materia =>
+            const coincide = materias.some(a =>
 
                 (!filtros.carrera ||
-
-                    materia.carrera === filtros.carrera)
-
-                &&
+                    a.carrera === filtros.carrera) &&
 
                 (!filtros.cuatrimestre ||
-
-                    String(materia.cuatrimestre) ===
-                    String(filtros.cuatrimestre))
-
-                &&
+                    String(a.cuatrimestre) ===
+                    String(filtros.cuatrimestre)) &&
 
                 (!filtros.asignatura ||
-
-                    materia.id === filtros.asignatura)
+                    a.id === filtros.asignatura)
 
             );
 
-            if (!coincideMateria) return false;
+            if (!coincide) return false;
 
         }
 
         const contenido = normalizar([
-
-            item.titulo,
-
-            item.autor,
-
-            item.editorial,
-
-            item.revista,
-
-            item.isbn,
-
-            item.doi,
-
-            item.tema,
-
-            item.descripcion,
-
-            item.palabrasClave,
-
-            ...materias.map(materia => materia.nombre)
-
+            r.titulo,
+            r.autor,
+            r.isbn,
+            r.doi,
+            r.editorial,
+            r.revista,
+            r.descripcion,
+            r.tema,
+            r.palabrasClave,
+            ...materias.map(a => a.nombre)
         ].join(" "));
 
         return palabras.every(
-
-            palabra => contenido.includes(palabra)
-
+            p => contenido.includes(p)
         );
 
     });
 
-}
-
-/* ORDENAR RESULTADOS */
-
-function ordenarRecursos(recursos, orden) {
-
-    const resultados = [...recursos];
-
-    if (orden === "recientes") {
+    if (filtros.orden === "recientes") {
 
         resultados.sort(
-
             (a, b) => Number(b.anio || 0) -
-
                       Number(a.anio || 0)
-
         );
 
-    } else if (orden === "autor") {
+    } else if (filtros.orden === "autor") {
 
         resultados.sort(
-
             (a, b) => String(a.autor || "")
-
                 .localeCompare(String(b.autor || ""), "es")
-
         );
 
     } else {
 
         resultados.sort(
-
             (a, b) => String(a.titulo || "")
-
                 .localeCompare(String(b.titulo || ""), "es")
-
         );
 
     }
 
     return resultados;
-
 }
 
-/* REFERENCIA BIBLIOGRÁFICA */
+function filtrosActuales() {
 
-function referenciaAPA(item) {
-
-    if (item.referenciaAPA) {
-
-        return item.referenciaAPA;
-
-    }
-
-    const autor = item.autor || "";
-
-    const anio = item.anio || "s. f.";
-
-    const titulo = item.titulo || "";
-
-    const fuente = item.editorial || item.revista || "";
-
-    return `${autor} (${anio}). ${titulo}. ${fuente}.`;
-
+    return {
+        carrera: valor("carrera"),
+        cuatrimestre: valor("cuatrimestre"),
+        asignatura: valor("asignatura"),
+        busqueda: valor("busqueda") || valor("tema"),
+        autor: valor("autor"),
+        idioma: valor("idioma"),
+        anio: valor("anio"),
+        orden: valor("orden")
+    };
 }
 
-/* COPIAR REFERENCIA */
+/* REFERENCIAS BIBLIOGRÁFICAS */
+
+function referencia(r) {
+
+    if (r.referenciaAPA) return r.referenciaAPA;
+
+    const autor = r.autor || "";
+    const anio = r.anio || "s. f.";
+    const titulo = r.titulo || "";
+    const fuente = r.editorial || r.revista || "";
+
+    return `${autor} (${anio}). ${titulo}. ${fuente}`;
+}
 
 async function copiarReferencia(texto) {
 
     try {
 
         await navigator.clipboard.writeText(texto);
+        alert("Referencia copiada correctamente.");
 
-        alert("Referencia bibliográfica copiada.");
+    } catch {
 
-    } catch (error) {
-
-        window.prompt(
-
-            "Copia la referencia bibliográfica:",
-
-            texto
-
-        );
+        window.prompt("Copia la referencia:", texto);
 
     }
-
 }
 
-/* CREAR BOTÓN DE ACCESO */
+/* ENLACES INDIVIDUALES DE RECURSOS */
 
-function crearAcceso(texto, direccion) {
+function enlace(texto, direccion) {
 
     const url = urlSegura(direccion);
 
     if (!url) return null;
 
-    const enlace = document.createElement("a");
+    const a = crear("a", texto, "boton");
 
-    enlace.className = "boton";
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
 
-    enlace.textContent = texto;
-
-    enlace.href = url;
-
-    enlace.target = "_blank";
-
-    enlace.rel = "noopener noreferrer";
-
-    return enlace;
-
+    return a;
 }
 
-/* CREAR TARJETA DE LIBRO */
+/* FICHAS BIBLIOGRÁFICAS */
 
-function crearTarjetaLibro(item) {
+function tarjetaRecurso(r) {
 
-    const tarjeta = document.createElement("article");
+    const libro = normalizar(r.tipo) === "libro";
 
-    tarjeta.className = "libro";
-
-    const portada = urlSegura(item.portada);
-
-    if (portada) {
-
-        const imagen = document.createElement("img");
-
-        imagen.src = portada;
-
-        imagen.alt = item.titulo || "Portada del libro";
-
-        imagen.className = "portada";
-
-        imagen.loading = "lazy";
-
-        imagen.addEventListener("error", () => {
-
-            imagen.remove();
-
-        });
-
-        tarjeta.appendChild(imagen);
-
-    } else {
-
-        const cubierta = document.createElement("div");
-
-        cubierta.className = "portada-generica";
-
-        cubierta.textContent = item.titulo || "Libro digital";
-
-        tarjeta.appendChild(cubierta);
-
-    }
-
-    const titulo = document.createElement("h3");
-
-    titulo.textContent = item.titulo || "Sin título";
-
-    tarjeta.appendChild(titulo);
-
-    const autor = document.createElement("p");
-
-    autor.textContent = "Autor: " + (item.autor || "No registrado");
-
-    tarjeta.appendChild(autor);
-
-    const anio = document.createElement("p");
-
-    anio.textContent = "Año: " + (item.anio || "Sin fecha");
-
-    tarjeta.appendChild(anio);
-
-    const editorial = document.createElement("p");
-
-    editorial.textContent = item.editorial || "";
-
-    tarjeta.appendChild(editorial);
-
-    if (item.isbn) {
-
-        const isbn = document.createElement("p");
-
-        isbn.textContent = "ISBN: " + item.isbn;
-
-        tarjeta.appendChild(isbn);
-
-    }
-
-    if (item.accesoAbierto === true) {
-
-        const etiqueta = document.createElement("span");
-
-        etiqueta.className = "etiqueta acceso-abierto";
-
-        etiqueta.textContent = "Acceso abierto";
-
-        tarjeta.appendChild(etiqueta);
-
-    }
-
-    const acciones = document.createElement("div");
-
-    acciones.className = "acciones";
-
-    const lectura = crearAcceso(
-
-        "LEER LIBRO",
-
-        item.urlLectura
-
+    const tarjeta = crear(
+        "article",
+        "",
+        libro ? "libro" : "articulo"
     );
 
-    if (lectura) acciones.appendChild(lectura);
+    if (libro) {
 
-    if (item.descargaAutorizada === true) {
-
-        const descarga = crearAcceso(
-
-            "DESCARGAR",
-
-            item.urlDescarga
-
+        const cubierta = crear(
+            "div",
+            r.titulo || "Libro digital",
+            "portada-generica"
         );
 
-        if (descarga) acciones.appendChild(descarga);
+        const portada = urlSegura(r.portada);
 
-    }
+        if (portada) {
 
-    const apa = document.createElement("button");
+            const imagen = document.createElement("img");
 
-    apa.type = "button";
+            imagen.src = portada;
+            imagen.alt = r.titulo || "Portada";
+            imagen.className = "portada";
+            imagen.loading = "lazy";
 
-    apa.className = "boton-secundario";
+            imagen.addEventListener(
+                "error",
+                () => imagen.replaceWith(cubierta)
+            );
 
-    apa.textContent = "COPIAR REFERENCIA";
-
-    apa.addEventListener("click", () => {
-
-        copiarReferencia(referenciaAPA(item));
-
-    });
-
-    acciones.appendChild(apa);
-
-    tarjeta.appendChild(acciones);
-
-    return tarjeta;
-
-}
-
-/* MOSTRAR MENSAJES */
-
-function mostrarMensaje(contenedor, titulo, mensaje) {
-
-    if (!contenedor) return;
-
-    const cuadro = document.createElement("div");
-
-    cuadro.className = "estado-catalogo";
-
-    const encabezado = document.createElement("h3");
-
-    encabezado.textContent = titulo;
-
-    const descripcion = document.createElement("p");
-
-    descripcion.textContent = mensaje;
-
-    cuadro.append(encabezado, descripcion);
-
-    contenedor.replaceChildren(cuadro);
-
-}
-
-/* MOSTRAR LIBROS */
-
-function mostrarLibros(libros) {
-
-    const contenedor = elemento("catalogo");
-
-    if (!contenedor) return;
-
-    contenedor.replaceChildren();
-
-    if (elemento("contador")) {
-
-        elemento("contador").textContent =
-
-            `${libros.length} libros encontrados`;
-
-    }
-
-    if (!BASE_UTI.conectado) {
-
-        mostrarMensaje(
-
-            contenedor,
-
-            "Catálogo en preparación",
-
-            "La base bibliográfica todavía no está disponible."
-
-        );
-
-        elemento("contador").textContent =
-
-            "Catálogo pendiente";
-
-        return;
-
-    }
-
-    if (!libros.length) {
-
-        mostrarMensaje(
-
-            contenedor,
-
-            "Sin resultados",
-
-            "No se encontraron libros con los filtros seleccionados."
-
-        );
-
-        return;
-
-    }
-
-    const fragmento = document.createDocumentFragment();
-
-    libros.forEach(item => {
-
-        fragmento.appendChild(
-
-            crearTarjetaLibro(item)
-
-        );
-
-    });
-
-    contenedor.appendChild(fragmento);
-
-}
-
-/* CONSULTAR LIBROS */
-
-function consultarLibros() {
-
-    const resultados = buscarRecursos({
-
-        tipo: "LIBRO",
-
-        carrera: valor("carrera"),
-
-        cuatrimestre: valor("cuatrimestre"),
-
-        asignatura: valor("asignatura"),
-
-        busqueda: valor("busqueda"),
-
-        idioma: valor("idioma"),
-
-        anio: valor("anio")
-
-    });
-
-    mostrarLibros(
-
-        ordenarRecursos(resultados, valor("orden"))
-
-    );
-
-}
-
-/* CREAR TARJETA DE ARTÍCULO */
-
-function crearTarjetaArticulo(item) {
-
-    const tarjeta = document.createElement("article");
-
-    tarjeta.className = "articulo";
-
-    const titulo = document.createElement("h3");
-
-    titulo.textContent = item.titulo || "Sin título";
-
-    const autor = document.createElement("p");
-
-    autor.textContent = [
-
-        item.autor,
-
-        item.anio,
-
-        item.revista
-
-    ].filter(Boolean).join(" · ");
-
-    const descripcion = document.createElement("p");
-
-    descripcion.textContent = item.descripcion || "";
-
-    tarjeta.append(titulo, autor, descripcion);
-
-    if (item.doi) {
-
-        const doi = document.createElement("p");
-
-        doi.textContent = "DOI: " + item.doi;
-
-        tarjeta.appendChild(doi);
-
-    }
-
-    const acciones = document.createElement("div");
-
-    acciones.className = "acciones";
-
-    const lectura = crearAcceso(
-
-        "LEER ARTÍCULO",
-
-        item.urlLectura
-
-    );
-
-    if (lectura) acciones.appendChild(lectura);
-
-    if (item.descargaAutorizada === true) {
-
-        const descarga = crearAcceso(
-
-            "DESCARGAR PDF",
-
-            item.urlDescarga
-
-        );
-
-        if (descarga) acciones.appendChild(descarga);
-
-    }
-
-    const apa = document.createElement("button");
-
-    apa.type = "button";
-
-    apa.className = "boton-secundario";
-
-    apa.textContent = "COPIAR REFERENCIA";
-
-    apa.addEventListener("click", () => {
-
-        copiarReferencia(referenciaAPA(item));
-
-    });
-
-    acciones.appendChild(apa);
-
-    tarjeta.appendChild(acciones);
-
-    return tarjeta;
-
-}
-
-/* MOSTRAR ARTÍCULOS */
-
-function consultarArticulos() {
-
-    const contenedor = elemento("resultados");
-
-    if (!contenedor) return;
-
-    const resultados = buscarRecursos({
-
-        tipo: "ARTICULO",
-
-        carrera: valor("carrera"),
-
-        cuatrimestre: valor("cuatrimestre"),
-
-        asignatura: valor("asignatura"),
-
-        busqueda: valor("tema"),
-
-        autor: valor("autor"),
-
-        idioma: valor("idioma"),
-
-        anio: valor("anio")
-
-    });
-
-    contenedor.replaceChildren();
-
-    if (!BASE_UTI.conectado) {
-
-        mostrarMensaje(
-
-            contenedor,
-
-            "Catálogo en preparación",
-
-            "La base institucional todavía no está disponible."
-
-        );
-
-        elemento("contador").textContent =
-
-            "Catálogo pendiente";
-
-        return;
-
-    }
-
-    elemento("contador").textContent =
-
-        `${resultados.length} artículos encontrados`;
-
-    if (!resultados.length) {
-
-        mostrarMensaje(
-
-            contenedor,
-
-            "Sin resultados",
-
-            "No se encontraron publicaciones con los filtros seleccionados."
-
-        );
-
-        return;
-
-    }
-
-    resultados.forEach(item => {
-
-        contenedor.appendChild(
-
-            crearTarjetaArticulo(item)
-
-        );
-
-    });
-
-}
-
-/* CALCULAR COBERTURA BIBLIOGRÁFICA */
-
-function calcularCobertura() {
-
-    const recursos = recursosPublicados();
-
-    return BASE_UTI.asignaturas.map(materia => {
-
-        const relacionados = recursos.filter(item =>
-
-            Array.isArray(item.asignaturas) &&
-
-            item.asignaturas.includes(materia.id)
-
-        );
-
-        const librosValidos = relacionados.filter(item =>
-
-            normalizar(item.tipo) === "libro" &&
-
-            item.accesoAbierto === true &&
-
-            item.textoCompleto === true &&
-
-            item.accesoVerificado === true &&
-
-            Boolean(urlSegura(item.urlLectura))
-
-        );
-
-        const librosUnicos = new Set(
-
-            librosValidos.map(item =>
-
-                item.isbn || item.id || item.urlLectura
-
-            )
-
-        );
-
-        const libros = librosUnicos.size;
-
-        const articulos = relacionados.filter(item =>
-
-            normalizar(item.tipo) === "articulo"
-
-        ).length;
-
-        let nivel;
-
-        if (libros >= CONFIG_UTI.minimoLibros) {
-
-            nivel = "COMPLETA";
-
-        } else if (libros === 2) {
-
-            nivel = "PARCIAL";
-
-        } else if (libros === 1) {
-
-            nivel = "INSUFICIENTE";
+            tarjeta.append(imagen);
 
         } else {
 
-            nivel = "SIN_COBERTURA";
+            tarjeta.append(cubierta);
+
+        }
+    }
+
+    tarjeta.append(
+        crear("h3", r.titulo || "Sin título")
+    );
+
+    tarjeta.append(
+        crear("p", "Autor: " + (r.autor || "No registrado"))
+    );
+
+    tarjeta.append(
+        crear("p", "Año: " + (r.anio || "Sin fecha"))
+    );
+
+    if (r.editorial || r.revista) {
+
+        tarjeta.append(
+            crear("p", r.editorial || r.revista)
+        );
+
+    }
+
+    if (r.isbn) {
+        tarjeta.append(crear("p", "ISBN: " + r.isbn));
+    }
+
+    if (r.doi) {
+        tarjeta.append(crear("p", "DOI: " + r.doi));
+    }
+
+    if (r.descripcion) {
+        tarjeta.append(crear("p", r.descripcion));
+    }
+
+    if (r.accesoAbierto === true) {
+
+        tarjeta.append(
+            crear(
+                "span",
+                "Acceso abierto",
+                "etiqueta acceso-abierto"
+            )
+        );
+
+    }
+
+    const acciones = crear("div", "", "acciones");
+
+    const lectura = enlace(
+        libro ? "LEER LIBRO" : "LEER ARTÍCULO",
+        r.urlLectura
+    );
+
+    if (lectura) acciones.append(lectura);
+
+    if (r.descargaAutorizada === true) {
+
+        const descarga = enlace(
+            "DESCARGAR",
+            r.urlDescarga
+        );
+
+        if (descarga) acciones.append(descarga);
+
+    }
+
+    const boton = crear(
+        "button",
+        r.referenciaAPA
+            ? "COPIAR APA"
+            : "COPIAR REFERENCIA PRELIMINAR",
+        "boton-secundario"
+    );
+
+    boton.type = "button";
+
+    boton.addEventListener(
+        "click",
+        () => copiarReferencia(referencia(r))
+    );
+
+    acciones.append(boton);
+
+    tarjeta.append(acciones);
+
+    return tarjeta;
+}
+
+/* ESTADOS DEL CATÁLOGO */
+
+function mensaje(contenedor, titulo, texto) {
+
+    if (!contenedor) return;
+
+    const cuadro = crear("div", "", "estado-catalogo");
+
+    cuadro.append(
+        crear("h3", titulo),
+        crear("p", texto)
+    );
+
+    contenedor.replaceChildren(cuadro);
+}
+
+function mostrarResultados(id, registros, contador) {
+
+    const contenedor = el(id);
+
+    if (!contenedor) return;
+
+    if (!BASE.conectado) {
+
+        mensaje(
+            contenedor,
+            "Catálogo no disponible",
+            "La conexión con los datos institucionales todavía no está disponible."
+        );
+
+        if (el(contador)) {
+            el(contador).textContent = "Sin conexión";
+        }
+
+        return;
+    }
+
+    if (el(contador)) {
+
+        el(contador).textContent =
+            `${registros.length} recursos encontrados`;
+
+    }
+
+    if (!registros.length) {
+
+        mensaje(
+            contenedor,
+            "Sin resultados",
+            BASE.recursos.length
+                ? "No se encontraron recursos con los filtros seleccionados."
+                : "El catálogo institucional está pendiente de incorporar recursos."
+        );
+
+        return;
+    }
+
+    contenedor.replaceChildren();
+
+    const libros = registros.filter(
+        r => normalizar(r.tipo) === "libro"
+    );
+
+    const articulos = registros.filter(
+        r => normalizar(r.tipo) === "articulo"
+    );
+
+    if (id === "resultadosGenerales") {
+
+        if (libros.length) {
+
+            contenedor.append(
+                crear("h3", "Libros digitales", "titulo-seccion")
+            );
+
+            const cuadricula = crear("div", "", "catalogo");
+
+            libros.forEach(r => {
+                cuadricula.append(tarjetaRecurso(r));
+            });
+
+            contenedor.append(cuadricula);
 
         }
 
-        return {
+        if (articulos.length) {
 
-            carrera: materia.carrera,
+            contenedor.append(
+                crear("h3", "Artículos científicos", "titulo-seccion")
+            );
 
-            cuatrimestre: materia.cuatrimestre,
+            articulos.forEach(r => {
+                contenedor.append(tarjetaRecurso(r));
+            });
 
-            asignatura: materia.nombre,
+        }
 
-            libros,
+    } else {
 
-            articulos,
+        registros.forEach(r => {
+            contenedor.append(tarjetaRecurso(r));
+        });
 
-            nivel
-
-        };
-
-    });
-
+    }
 }
 
-/* MOSTRAR INDICADORES ADMINISTRATIVOS */
+/* CONSULTAS DE CADA PÁGINA */
+
+function consultarLibros() {
+
+    mostrarResultados(
+        "catalogo",
+        buscar({
+            ...filtrosActuales(),
+            tipo: "LIBRO"
+        }),
+        "contador"
+    );
+}
+
+function consultarArticulos() {
+
+    mostrarResultados(
+        "resultados",
+        buscar({
+            ...filtrosActuales(),
+            tipo: "ARTICULO"
+        }),
+        "contador"
+    );
+}
+
+function consultarGeneral() {
+
+    el("panelResultadosGenerales").hidden = false;
+
+    mostrarResultados(
+        "resultadosGenerales",
+        buscar({
+            busqueda: valor("busquedaGeneral"),
+            tipo: valor("tipoGeneral")
+        }),
+        "contadorGeneral"
+    );
+}
+
+/* COBERTURA BIBLIOGRÁFICA */
+
+function calcularCobertura() {
+
+    const recursos = publicados();
+
+    return BASE.asignaturas.map(a => {
+
+        const relacionados = recursos.filter(r =>
+            Array.isArray(r.asignaturas) &&
+            r.asignaturas.includes(a.id)
+        );
+
+        const librosValidos = relacionados.filter(r =>
+
+            normalizar(r.tipo) === "libro" &&
+
+            r.accesoAbierto === true &&
+
+            r.textoCompleto === true &&
+
+            r.accesoVerificado === true &&
+
+            Boolean(urlSegura(r.urlLectura))
+
+        );
+
+        const libros = new Set(
+            librosValidos.map(r =>
+                normalizar(r.isbn).replace(/[-\s]/g, "") ||
+                normalizar(r.titulo + " " + r.autor)
+            )
+        ).size;
+
+        const articulos = relacionados.filter(r =>
+            normalizar(r.tipo) === "articulo"
+        ).length;
+
+        const nivel =
+            libros >= CONFIG.minimoLibros ? "COMPLETA" :
+            libros === 2 ? "PARCIAL" :
+            libros === 1 ? "INSUFICIENTE" :
+            "SIN_COBERTURA";
+
+        return {
+            carrera: a.carrera,
+            cuatrimestre: a.cuatrimestre,
+            asignatura: a.nombre,
+            libros,
+            articulos,
+            nivel
+        };
+    });
+}
+
+function coberturaFiltrada() {
+
+    return calcularCobertura().filter(r =>
+
+        (!valor("carreraCobertura") ||
+            r.carrera === valor("carreraCobertura")) &&
+
+        (!valor("periodoCobertura") ||
+            String(r.cuatrimestre) ===
+            valor("periodoCobertura")) &&
+
+        (!valor("nivelCobertura") ||
+            r.nivel === valor("nivelCobertura"))
+
+    );
+}
+
+/* TABLAS ADMINISTRATIVAS */
+
+function filaTabla(tabla, valores) {
+
+    const fila = document.createElement("tr");
+
+    valores.forEach(v => {
+        fila.append(crear("td", v));
+    });
+
+    tabla.append(fila);
+
+    return fila;
+}
+
+function tablaVacia(tabla, columnas, texto) {
+
+    tabla.replaceChildren();
+
+    const fila = document.createElement("tr");
+    const celda = crear("td", texto);
+
+    celda.colSpan = columnas;
+    celda.style.textAlign = "center";
+    celda.style.padding = "30px";
+
+    fila.append(celda);
+    tabla.append(fila);
+}
+
+function consultarCatalogoAdmin() {
+
+    const tabla = el("tablaCatalogo");
+
+    if (!tabla) return;
+
+    if (!BASE.conectado) {
+
+        tablaVacia(tabla, 7, "Catálogo no disponible.");
+        return;
+
+    }
+
+    const resultados = buscar({
+        ...filtrosActuales(),
+        tipo: valor("tipoRecurso")
+    });
+
+    tabla.replaceChildren();
+
+    if (!resultados.length) {
+
+        tablaVacia(tabla, 7, "No hay registros publicados.");
+        return;
+
+    }
+
+    resultados.forEach(r => {
+
+        filaTabla(tabla, [
+            r.id || "",
+            r.tipo || "",
+            r.titulo || "",
+            r.autor || "",
+            r.anio || "",
+            materiasRecurso(r)
+                .map(a => a.nombre)
+                .join(", "),
+            r.estatus || ""
+        ]);
+
+    });
+}
+
+function mostrarCobertura() {
+
+    const tabla = el("tablaCobertura");
+
+    if (!tabla) return;
+
+    if (!BASE.conectado) {
+
+        tablaVacia(tabla, 6, "Datos no disponibles.");
+        return;
+
+    }
+
+    const cobertura = coberturaFiltrada();
+
+    tabla.replaceChildren();
+
+    if (!cobertura.length) {
+
+        tablaVacia(
+            tabla,
+            6,
+            "No existen asignaturas para los filtros seleccionados."
+        );
+
+        return;
+
+    }
+
+    const colores = {
+        COMPLETA: "cobertura-verde",
+        PARCIAL: "cobertura-amarilla",
+        INSUFICIENTE: "cobertura-naranja",
+        SIN_COBERTURA: "cobertura-roja"
+    };
+
+    cobertura.forEach(r => {
+
+        const fila = filaTabla(tabla, [
+            nombreCarrera(r.carrera),
+            r.cuatrimestre,
+            r.asignatura,
+            r.libros,
+            r.articulos,
+            r.nivel.replaceAll("_", " ")
+        ]);
+
+        fila.lastElementChild.className =
+            colores[r.nivel];
+
+    });
+}
+
+/* INDICADORES ADMINISTRATIVOS */
 
 function actualizarIndicadores() {
 
-    if (!BASE_UTI.conectado) return;
+    if (!BASE.conectado) return;
 
-    const recursos = recursosPublicados();
-
-    const libros = recursos.filter(
-
-        item => normalizar(item.tipo) === "libro"
-
-    ).length;
-
-    const articulos = recursos.filter(
-
-        item => normalizar(item.tipo) === "articulo"
-
-    ).length;
-
+    const recursos = publicados();
     const cobertura = calcularCobertura();
 
-    const completas = cobertura.filter(
+    const datos = {
+        totalLibros: recursos.filter(
+            r => normalizar(r.tipo) === "libro"
+        ).length,
 
-        item => item.nivel === "COMPLETA"
+        totalArticulos: recursos.filter(
+            r => normalizar(r.tipo) === "articulo"
+        ).length,
 
-    ).length;
+        totalCarreras: BASE.carreras.length,
 
-    const porcentaje = cobertura.length
+        totalCobertura: cobertura.length
+            ? Math.round(
+                cobertura.filter(
+                    r => r.nivel === "COMPLETA"
+                ).length * 100 / cobertura.length
+            ) + "%"
+            : "—"
+    };
 
-        ? Math.round(completas * 100 / cobertura.length)
+    Object.entries(datos).forEach(([id, dato]) => {
 
-        : null;
-
-    if (elemento("totalLibros")) {
-
-        elemento("totalLibros").textContent = libros;
-
-    }
-
-    if (elemento("totalArticulos")) {
-
-        elemento("totalArticulos").textContent = articulos;
-
-    }
-
-    if (elemento("totalCarreras")) {
-
-        elemento("totalCarreras").textContent =
-
-            BASE_UTI.carreras.length;
-
-    }
-
-    if (elemento("totalCobertura")) {
-
-        elemento("totalCobertura").textContent =
-
-            porcentaje === null ? "—" : porcentaje + "%";
-
-    }
-
-}
-
-/* ELIMINAR BUSCADORES EXTERNOS */
-
-function configurarBusquedaInterna() {
-
-    document.querySelectorAll(
-
-        ".busqueda-externa, .fuentes"
-
-    ).forEach(seccion => {
-
-        seccion.remove();
+        if (el(id)) el(id).textContent = dato;
 
     });
 
-    document.querySelectorAll(
+    if (el("estadoCatalogo")) {
 
-        "main section"
+        el("estadoCatalogo").textContent = "CARGADO";
+        el("estadoCatalogo").className = "estado-activo";
 
-    ).forEach(seccion => {
+    }
 
-        const titulo = seccion.querySelector("h2");
+    if (el("btnExportar")) {
+        el("btnExportar").disabled = false;
+    }
 
-        if (!titulo) return;
+    if (el("btnExportarCobertura")) {
+        el("btnExportarCobertura").disabled = false;
+    }
+}
 
-        const texto = normalizar(titulo.textContent);
+/* EXPORTACIÓN COMPATIBLE CON EXCEL */
 
-        if (
+function campoCSV(valor) {
 
-            texto.includes("amplia tu busqueda bibliografica") ||
+    let texto = String(valor ?? "");
 
-            texto.includes("repositorios y fuentes cientificas")
+    if (/^[\s]*[=+\-@\t\r\n]/.test(texto)) {
+        texto = "'" + texto;
+    }
 
-        ) {
+    return '"' + texto.replaceAll('"', '""') + '"';
+}
 
-            seccion.remove();
+function descargarCSV(nombre, filas) {
 
-        }
+    const contenido = "\uFEFF" +
+        filas.map(fila =>
+            fila.map(campoCSV).join(",")
+        ).join("\r\n");
+
+    const archivo = new Blob(
+        [contenido],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(archivo);
+
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = nombre;
+
+    document.body.append(a);
+    a.click();
+    a.remove();
+
+    setTimeout(
+        () => URL.revokeObjectURL(url),
+        1000
+    );
+}
+
+function exportarCatalogo() {
+
+    if (!BASE.conectado) return;
+
+    const filas = [[
+        "FOLIO",
+        "TIPO",
+        "TITULO",
+        "AUTOR",
+        "AÑO",
+        "ISBN",
+        "DOI",
+        "ESTATUS",
+        "ENLACE"
+    ]];
+
+    publicados().forEach(r => {
+
+        filas.push([
+            r.id,
+            r.tipo,
+            r.titulo,
+            r.autor,
+            r.anio,
+            r.isbn,
+            r.doi,
+            r.estatus,
+            r.urlLectura
+        ]);
 
     });
 
+    descargarCSV("CATALOGO_BIBLIOTECA_UTI.csv", filas);
 }
 
-/* CONFIGURACIÓN DE EVENTOS */
+function exportarCobertura() {
 
-function configurarEventos() {
+    if (!BASE.conectado) return;
 
-    elemento("carrera")?.addEventListener(
+    const filas = [[
+        "CARRERA",
+        "PERIODO",
+        "ASIGNATURA",
+        "LIBROS VERIFICADOS",
+        "ARTICULOS",
+        "COBERTURA"
+    ]];
 
-        "change",
+    coberturaFiltrada().forEach(r => {
 
-        actualizarAsignaturas
+        filas.push([
+            nombreCarrera(r.carrera),
+            r.cuatrimestre,
+            r.asignatura,
+            r.libros,
+            r.articulos,
+            r.nivel
+        ]);
 
+    });
+
+    descargarCSV("COBERTURA_BIBLIOGRAFICA_UTI.csv", filas);
+}
+
+/* EVENTOS */
+
+function conectarFormulario(id, consulta) {
+
+    const formulario = el(id);
+
+    if (!formulario) return;
+
+    formulario.addEventListener("submit", evento => {
+
+        evento.preventDefault();
+        consulta();
+
+    });
+
+    formulario.addEventListener("reset", () => {
+
+        setTimeout(() => {
+
+            actualizarPeriodos();
+            actualizarAsignaturas();
+            consulta();
+
+        }, 0);
+
+    });
+}
+
+/* INICIAR BIBLIOTECA */
+
+async function iniciar() {
+
+    if (el("anioActual")) {
+
+        el("anioActual").textContent =
+            new Date().getFullYear();
+
+    }
+
+    await cargarBase();
+
+    configurarSelectores();
+
+    conectarFormulario(
+        "formularioGeneral",
+        consultarGeneral
     );
 
-    elemento("cuatrimestre")?.addEventListener(
-
-        "change",
-
-        actualizarAsignaturas
-
-    );
-
-    elemento("formularioLibros")?.addEventListener(
-
-        "submit",
-
-        evento => {
-
-            evento.preventDefault();
-
-            consultarLibros();
-
-        }
-
-    );
-
-    elemento("formularioArticulos")?.addEventListener(
-
-        "submit",
-
-        evento => {
-
-            evento.preventDefault();
-
-            consultarArticulos();
-
-        }
-
-    );
-
-    const formularios = [
-
+    conectarFormulario(
         "formularioLibros",
+        consultarLibros
+    );
 
-        "formularioArticulos"
+    conectarFormulario(
+        "formularioArticulos",
+        consultarArticulos
+    );
 
-    ];
+    conectarFormulario(
+        "formularioCatalogo",
+        consultarCatalogoAdmin
+    );
 
-    formularios.forEach(id => {
+    el("btnConsultarCobertura")?.addEventListener(
+        "click",
+        mostrarCobertura
+    );
 
-        elemento(id)?.addEventListener("reset", () => {
+    el("btnExportar")?.addEventListener(
+        "click",
+        exportarCatalogo
+    );
 
-            setTimeout(() => {
+    el("btnExportarCobertura")?.addEventListener(
+        "click",
+        exportarCobertura
+    );
 
-                actualizarAsignaturas();
+    const consulta =
+        new URLSearchParams(location.search).get("q");
 
-                if (id === "formularioLibros") {
+    if (consulta && el("busqueda")) {
+        el("busqueda").value = consulta;
+    }
 
-                    consultarLibros();
+    if (el("catalogo")) consultarLibros();
 
-                } else {
+    if (el("resultados")) consultarArticulos();
 
-                    consultarArticulos();
+    if (el("tablaCatalogo")) consultarCatalogoAdmin();
 
-                }
-
-            }, 0);
-
-        });
-
-    });
-
-}
-
-/* INICIALIZACIÓN GENERAL */
-
-async function iniciarBibliotecaUTI() {
-
-    configurarBusquedaInterna();
-
-    configurarEventos();
-
-    await cargarBaseUTI();
-
-    actualizarAsignaturas();
+    if (el("tablaCobertura")) mostrarCobertura();
 
     actualizarIndicadores();
 
-    const parametros = new URLSearchParams(
-
-        window.location.search
-
-    );
-
-    const consulta = parametros.get("q");
-
-    if (consulta && elemento("busqueda")) {
-
-        elemento("busqueda").value = consulta;
-
-    }
-
-    if (elemento("catalogo")) {
-
-        consultarLibros();
-
-    }
-
-    if (elemento("formularioArticulos")) {
-
-        consultarArticulos();
-
-    }
-
-    console.info(
-
-        "Biblioteca Digital UTI",
-
-        CONFIG_UTI.version
-
-    );
-
+    console.info("Biblioteca Digital UTI inicializada");
 }
 
-/* INICIAR SISTEMA */
-
-if (document.readyState === "loading") {
-
-    document.addEventListener(
-
-        "DOMContentLoaded",
-
-        iniciarBibliotecaUTI
-
-    );
-
-} else {
-
-    iniciarBibliotecaUTI();
-
-}
+document.addEventListener("DOMContentLoaded", iniciar);
