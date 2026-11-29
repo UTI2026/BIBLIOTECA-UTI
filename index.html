@@ -1,165 +1,596 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Biblioteca Digital de la Universidad Tecnológica Internacional">
+
     <title>Biblioteca Digital UTI</title>
+
     <link rel="stylesheet" href="estilos.css">
+
+    <!-- CONTROL DE IDENTIFICACIÓN ESTUDIANTIL -->
+
+    <script src="sesion.js" defer></script>
+
+    <!-- MOTOR DE BÚSQUEDA BIBLIOGRÁFICA -->
+
+    <script src="biblioteca.js" defer></script>
+
 </head>
 
 <body>
 
+<!-- ==========================================
+     ENCABEZADO INSTITUCIONAL
+========================================== -->
+
 <header class="encabezado">
-    <img src="Imagen2.jpg" class="logo-uti" alt="Logotipo UTI">
+
+    <img
+        src="Imagen2.jpg"
+        class="logo-uti"
+        alt="Universidad Tecnológica Internacional"
+    >
+
     <div class="divisor"></div>
+
     <div class="identidad">
-        <h1>Biblioteca Digital <span>UTI</span></h1>
-        <p>Sistema Institucional de Recursos Bibliográficos y Académicos</p>
+
+        <h1>
+            Biblioteca Digital <span>UTI</span>
+        </h1>
+
+        <p>
+            Sistema Institucional de Recursos
+            Bibliográficos y Académicos
+        </p>
+
     </div>
+
+    <!--
+        SESION.JS INCORPORA AUTOMÁTICAMENTE
+        EL PERFIL DEL ESTUDIANTE EN ESTA ÁREA
+    -->
+
 </header>
 
-<nav class="menu">
-    <a href="index.html" class="activo">Inicio</a>
-    <a href="libros.html">Libros Digitales</a>
-    <a href="articles.html">Artículos Científicos</a>
-    <a href="admin.html">Panel Administrativo</a>
+<!-- ==========================================
+     MENÚ PRINCIPAL
+========================================== -->
+
+<nav class="menu" aria-label="Navegación principal">
+
+    <a href="index.html"
+       class="activo"
+       aria-current="page">
+
+        Inicio
+
+    </a>
+
+    <a href="libros.html">
+
+        Libros Digitales
+
+    </a>
+
+    <a href="articles.html">
+
+        Artículos Científicos
+
+    </a>
+
+    <a href="admin.html">
+
+        Panel Administrativo
+
+    </a>
+
 </nav>
 
 <main class="contenedor">
 
-    <section class="banner banner-principal">
+<!-- ==========================================
+     BANNER DE BIENVENIDA
+========================================== -->
 
-        <div class="banner-texto">
-            <span class="subtitulo-banner">RECURSOS ACADÉMICOS</span>
-            <h2>Bienvenido a la<br>Biblioteca Digital UTI</h2>
-            <p>Consulta, investiga y fortalece tu formación académica desde cualquier lugar.</p>
-        </div>
+<section class="banner banner-principal">
 
-        <div class="banner-icono">
-            <svg viewBox="0 0 120 120" fill="none"
-                 stroke="currentColor" stroke-width="3">
-                <path d="M60 35C45 22 24 22 10 29v65c18-7 35-4 50 8"/>
-                <path d="M60 35c15-13 36-13 50-6v65c-18-7-35-4-50 8"/>
-                <path d="M60 35v67"/>
-                <path d="M22 43l28 5M22 56l28 5M22 69l28 5"/>
-                <path d="M70 48l28-5M70 61l28-5M70 74l28-5"/>
-            </svg>
-        </div>
+    <div class="banner-texto">
 
-    </section>
+        <span class="subtitulo-banner">
 
-    <form id="formularioGeneral" class="buscador buscador-principal">
+            RECURSOS ACADÉMICOS
 
-        <input type="search"
-               id="busquedaGeneral"
-               placeholder="Buscar libros, artículos, autores o temas..."
-               aria-label="Buscar en la biblioteca">
+        </span>
 
-        <select id="tipoGeneral" aria-label="Tipo de recurso">
-            <option value="">Todos los recursos</option>
-            <option value="LIBRO">Libros digitales</option>
-            <option value="ARTICULO">Artículos científicos</option>
-        </select>
+        <h2>
 
-        <button type="submit">BUSCAR</button>
+            Bienvenido a la<br>
+            Biblioteca Digital UTI
 
-    </form>
+        </h2>
 
-    <section id="panelResultadosGenerales" hidden>
+        <p>
 
-        <div class="resultados-encabezado">
-            <h2>Resultados de búsqueda</h2>
-            <span class="contador" id="contadorGeneral"></span>
-        </div>
+            Consulta, investiga y fortalece
+            tu formación académica desde
+            cualquier lugar.
 
-        <div id="resultadosGenerales"></div>
+        </p>
 
-    </section>
-
-    <div class="bienvenida">
-        <h2>Explora nuestros recursos académicos</h2>
-        <p>Selecciona una sección para comenzar tu consulta.</p>
     </div>
 
-    <section class="modulos">
+    <div class="banner-icono">
 
-        <a href="index.html" class="modulo">
+        <svg
+            viewBox="0 0 120 120"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
 
-            <svg class="icono-modulo" viewBox="0 0 24 24"
-                 fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M3 10l9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/>
-            </svg>
+            <path d="M60 35C45 22 24 22 10 29v65c18-7 35-4 50 8"/>
 
-            <h3>Inicio</h3>
-            <p>Acceso principal a los servicios de la biblioteca.</p>
-            <span class="acceder">INGRESAR →</span>
+            <path d="M60 35c15-13 36-13 50-6v65c-18-7-35-4-50 8"/>
 
-        </a>
+            <path d="M60 35v67"/>
 
-        <a href="libros.html" class="modulo">
+            <path d="M22 43l28 5"/>
 
-            <svg class="icono-modulo" viewBox="0 0 24 24"
-                 fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M12 6C8 3 4 3 2 4v15c4-1 7 0 10 2"/>
-                <path d="M12 6c4-3 8-3 10-2v15c-4-1-7 0-10 2"/>
-                <path d="M12 6v15"/>
-            </svg>
+            <path d="M22 56l28 5"/>
 
-            <h3>Libros Digitales</h3>
-            <p>Bibliografía organizada por carrera, cuatrimestre y asignatura.</p>
-            <span class="acceder">CONSULTAR LIBROS →</span>
+            <path d="M22 69l28 5"/>
 
-        </a>
+            <path d="M70 48l28-5"/>
 
-        <a href="articles.html" class="modulo">
+            <path d="M70 61l28-5"/>
 
-            <svg class="icono-modulo" viewBox="0 0 24 24"
-                 fill="none" stroke="currentColor" stroke-width="1.5">
-                <rect x="3" y="2" width="15" height="20" rx="2"/>
-                <path d="M7 6h7M7 10h7M7 14h4"/>
-                <circle cx="17" cy="16" r="4"/>
-                <path d="M20 19l3 3"/>
-            </svg>
+            <path d="M70 74l28-5"/>
 
-            <h3>Artículos Científicos</h3>
-            <p>Publicaciones académicas y científicas del catálogo institucional.</p>
-            <span class="acceder">CONSULTAR ARTÍCULOS →</span>
+        </svg>
 
-        </a>
+    </div>
 
-        <a href="admin.html" class="modulo">
+</section>
 
-            <svg class="icono-modulo" viewBox="0 0 24 24"
-                 fill="none" stroke="currentColor" stroke-width="1.5">
-                <rect x="3" y="3" width="7" height="7" rx="1"/>
-                <rect x="14" y="3" width="7" height="7" rx="1"/>
-                <rect x="3" y="14" width="7" height="7" rx="1"/>
-                <rect x="14" y="14" width="7" height="7" rx="1"/>
-            </svg>
+<!-- ==========================================
+     BUSCADOR INTERNO GENERAL
+========================================== -->
 
-            <h3>Panel Administrativo</h3>
-            <p>Gestión institucional del catálogo y cobertura bibliográfica.</p>
-            <span class="acceder">ACCESO ADMINISTRATIVO →</span>
+<form
+    id="formularioGeneral"
+    class="buscador buscador-principal"
+    role="search"
+>
 
-        </a>
+    <input
+        type="search"
+        id="busquedaGeneral"
+        placeholder="Buscar libros, artículos, autores o temas..."
+        aria-label="Buscar en el catálogo institucional"
+    >
 
-    </section>
+    <select
+        id="tipoGeneral"
+        aria-label="Tipo de recurso bibliográfico"
+    >
 
-    <section class="mensaje-institucional">
-        <strong>Hacia un saber sin fronteras</strong>
-        <p>Impulsamos el aprendizaje, la investigación y el acceso responsable al conocimiento.</p>
-    </section>
+        <option value="">
+            Todos los recursos
+        </option>
+
+        <option value="LIBRO">
+            Libros digitales
+        </option>
+
+        <option value="ARTICULO">
+            Artículos científicos
+        </option>
+
+    </select>
+
+    <button type="submit">
+
+        BUSCAR
+
+    </button>
+
+</form>
+
+<!-- ==========================================
+     RESULTADOS DE BÚSQUEDA
+========================================== -->
+
+<section id="panelResultadosGenerales" hidden>
+
+    <div class="resultados-encabezado">
+
+        <h2>
+
+            Resultados de búsqueda
+
+        </h2>
+
+        <span
+            class="contador"
+            id="contadorGeneral"
+            role="status"
+        ></span>
+
+    </div>
+
+    <div
+        id="resultadosGenerales"
+        aria-live="polite"
+    ></div>
+
+</section>
+
+<!-- ==========================================
+     PRESENTACIÓN DE LOS SERVICIOS
+========================================== -->
+
+<div class="bienvenida">
+
+    <h2>
+
+        Explora nuestros recursos académicos
+
+    </h2>
+
+    <p>
+
+        Selecciona una sección para comenzar
+        tu consulta.
+
+    </p>
+
+</div>
+
+<section class="modulos">
+
+    <!-- INICIO -->
+
+    <a href="index.html" class="modulo">
+
+        <svg
+            class="icono-modulo"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+
+            <path d="M3 10l9-7 9 7"/>
+
+            <path d="M5 9v12h14V9"/>
+
+            <path d="M9 21v-8h6v8"/>
+
+        </svg>
+
+        <h3>
+
+            Inicio
+
+        </h3>
+
+        <p>
+
+            Acceso principal a los servicios
+            y recursos de la biblioteca.
+
+        </p>
+
+        <span class="acceder">
+
+            INGRESAR →
+
+        </span>
+
+    </a>
+
+    <!-- LIBROS DIGITALES -->
+
+    <a href="libros.html" class="modulo">
+
+        <svg
+            class="icono-modulo"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+
+            <path d="M12 6C8 3 4 3 2 4v15c4-1 7 0 10 2"/>
+
+            <path d="M12 6c4-3 8-3 10-2v15c-4-1-7 0-10 2"/>
+
+            <path d="M12 6v15"/>
+
+        </svg>
+
+        <h3>
+
+            Libros Digitales
+
+        </h3>
+
+        <p>
+
+            Consulta bibliografía especializada
+            por carrera, periodo y asignatura.
+
+        </p>
+
+        <span class="acceder">
+
+            CONSULTAR LIBROS →
+
+        </span>
+
+    </a>
+
+    <!-- ARTÍCULOS CIENTÍFICOS -->
+
+    <a href="articles.html" class="modulo">
+
+        <svg
+            class="icono-modulo"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+
+            <rect
+                x="3"
+                y="2"
+                width="15"
+                height="20"
+                rx="2"
+            />
+
+            <path d="M7 6h7"/>
+
+            <path d="M7 10h7"/>
+
+            <path d="M7 14h4"/>
+
+            <circle
+                cx="17"
+                cy="16"
+                r="4"
+            />
+
+            <path d="M20 19l3 3"/>
+
+        </svg>
+
+        <h3>
+
+            Artículos Científicos
+
+        </h3>
+
+        <p>
+
+            Consulta publicaciones académicas
+            y científicas del catálogo institucional.
+
+        </p>
+
+        <span class="acceder">
+
+            CONSULTAR ARTÍCULOS →
+
+        </span>
+
+    </a>
+
+    <!-- PANEL ADMINISTRATIVO -->
+
+    <a href="admin.html" class="modulo">
+
+        <svg
+            class="icono-modulo"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+
+            <rect
+                x="3"
+                y="3"
+                width="7"
+                height="7"
+                rx="1"
+            />
+
+            <rect
+                x="14"
+                y="3"
+                width="7"
+                height="7"
+                rx="1"
+            />
+
+            <rect
+                x="3"
+                y="14"
+                width="7"
+                height="7"
+                rx="1"
+            />
+
+            <rect
+                x="14"
+                y="14"
+                width="7"
+                height="7"
+                rx="1"
+            />
+
+        </svg>
+
+        <h3>
+
+            Panel Administrativo
+
+        </h3>
+
+        <p>
+
+            Gestión institucional del catálogo
+            bibliográfico y cobertura académica.
+
+        </p>
+
+        <span class="acceder">
+
+            ACCESO ADMINISTRATIVO →
+
+        </span>
+
+    </a>
+
+</section>
+
+<!-- ==========================================
+     MENSAJE INSTITUCIONAL
+========================================== -->
+
+<section class="mensaje-institucional">
+
+    <strong>
+
+        Hacia un saber sin fronteras
+
+    </strong>
+
+    <p>
+
+        Impulsamos el aprendizaje,
+        la investigación y el acceso
+        responsable al conocimiento.
+
+    </p>
+
+</section>
 
 </main>
 
+<!-- ==========================================
+     PIE DE PÁGINA
+========================================== -->
+
 <footer class="footer">
-    <p><strong>UNIVERSIDAD TECNOLÓGICA INTERNACIONAL</strong></p>
-    <p>Biblioteca Digital UTI | Servicios Académicos</p>
-    <p>Campus Apaxco · Tlaxcoapan · Atotonilco</p>
-    <p>© <span id="anioActual"></span> Universidad Tecnológica Internacional</p>
+
+    <p>
+
+        <strong>
+
+            UNIVERSIDAD TECNOLÓGICA INTERNACIONAL
+
+        </strong>
+
+    </p>
+
+    <p>
+
+        Biblioteca Digital UTI |
+        Servicios Académicos
+
+    </p>
+
+    <p>
+
+        Campus Apaxco · Tlaxcoapan · Atotonilco
+
+    </p>
+
+    <p>
+
+        © <span id="anioActual"></span>
+        Universidad Tecnológica Internacional
+
+    </p>
+
 </footer>
 
-<script src="biblioteca.js" defer></script>
+<!-- ==========================================
+     PERSONALIZACIÓN DEL PERFIL ESTUDIANTIL
+========================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    if (typeof SesionUTI === "undefined") {
+
+        return;
+
+    }
+
+    const estudiante = SesionUTI.obtener();
+
+    if (!estudiante) {
+
+        return;
+
+    }
+
+    SesionUTI.mostrarPerfil();
+
+    const perfil = document.getElementById(
+        "perfilEstudiante"
+    );
+
+    if (perfil) {
+
+        const campos = perfil.querySelectorAll("small");
+
+        campos.forEach(function(campo) {
+
+            if (campo.textContent.startsWith("Matrícula:")) {
+
+                campo.textContent =
+                    "Matrícula: " + estudiante.matricula;
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
 
 </body>
+
 </html>
