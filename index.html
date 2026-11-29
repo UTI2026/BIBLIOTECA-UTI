@@ -5,6 +5,54 @@
 
     <meta charset="UTF-8">
 
+    <!-- VERIFICACIÓN OBLIGATORIA DE SESIÓN -->
+
+    <script>
+
+        (function () {
+
+            try {
+
+                const estudiante = JSON.parse(
+
+                    sessionStorage.getItem(
+                        "BIBLIOTECA_UTI_ESTUDIANTE"
+                    )
+
+                );
+
+                if (
+
+                    !estudiante ||
+
+                    !estudiante.nombre ||
+
+                    !estudiante.matricula ||
+
+                    !estudiante.carrera ||
+
+                    !estudiante.nombreCarrera ||
+
+                    !/^[1-9]$/.test(
+                        String(estudiante.periodo)
+                    )
+
+                ) {
+
+                    window.location.replace("acceso.html");
+
+                }
+
+            } catch (error) {
+
+                window.location.replace("acceso.html");
+
+            }
+
+        })();
+
+    </script>
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -15,11 +63,7 @@
 
     <link rel="stylesheet" href="estilos.css">
 
-    <!-- CONTROL DE IDENTIFICACIÓN ESTUDIANTIL -->
-
     <script src="sesion.js" defer></script>
-
-    <!-- MOTOR DE BÚSQUEDA BIBLIOGRÁFICA -->
 
     <script src="biblioteca.js" defer></script>
 
@@ -55,8 +99,8 @@
     </div>
 
     <!--
-        SESION.JS INCORPORA AUTOMÁTICAMENTE
-        EL PERFIL DEL ESTUDIANTE EN ESTA ÁREA
+        EL PERFIL ESTUDIANTIL SE INCORPORA
+        AUTOMÁTICAMENTE EN ESTE ENCABEZADO
     -->
 
 </header>
@@ -187,15 +231,21 @@
     >
 
         <option value="">
+
             Todos los recursos
+
         </option>
 
         <option value="LIBRO">
+
             Libros digitales
+
         </option>
 
         <option value="ARTICULO">
+
             Artículos científicos
+
         </option>
 
     </select>
@@ -423,37 +473,17 @@
             aria-hidden="true"
         >
 
-            <rect
-                x="3"
-                y="3"
-                width="7"
-                height="7"
-                rx="1"
-            />
+            <rect x="3" y="3"
+                  width="7" height="7" rx="1"/>
 
-            <rect
-                x="14"
-                y="3"
-                width="7"
-                height="7"
-                rx="1"
-            />
+            <rect x="14" y="3"
+                  width="7" height="7" rx="1"/>
 
-            <rect
-                x="3"
-                y="14"
-                width="7"
-                height="7"
-                rx="1"
-            />
+            <rect x="3" y="14"
+                  width="7" height="7" rx="1"/>
 
-            <rect
-                x="14"
-                y="14"
-                width="7"
-                height="7"
-                rx="1"
-            />
+            <rect x="14" y="14"
+                  width="7" height="7" rx="1"/>
 
         </svg>
 
@@ -543,47 +573,73 @@
 </footer>
 
 <!-- ==========================================
-     PERSONALIZACIÓN DEL PERFIL ESTUDIANTIL
+     IDENTIFICACIÓN DEL ESTUDIANTE
 ========================================== -->
 
 <script>
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
 
-    if (typeof SesionUTI === "undefined") {
+        if (typeof SesionUTI === "undefined") {
 
-        return;
+            window.location.replace("acceso.html");
+
+            return;
+
+        }
+
+        const estudiante = SesionUTI.obtener();
+
+        if (!estudiante) {
+
+            window.location.replace("acceso.html");
+
+            return;
+
+        }
+
+        SesionUTI.mostrarPerfil();
+
+        const perfil = document.getElementById(
+            "perfilEstudiante"
+        );
+
+        if (perfil) {
+
+            const campos =
+                perfil.querySelectorAll("small");
+
+            campos.forEach(function(campo) {
+
+                if (
+                    campo.textContent.startsWith(
+                        "Matrícula:"
+                    )
+                ) {
+
+                    campo.textContent =
+                        "Matrícula: " +
+                        estudiante.matricula;
+
+                }
+
+            });
+
+        }
 
     }
 
-    const estudiante = SesionUTI.obtener();
+);
 
-    if (!estudiante) {
+/* VERIFICAR SESIÓN AL REGRESAR CON EL NAVEGADOR */
 
-        return;
+window.addEventListener("pageshow", function () {
 
-    }
+    if (typeof SesionUTI !== "undefined") {
 
-    SesionUTI.mostrarPerfil();
-
-    const perfil = document.getElementById(
-        "perfilEstudiante"
-    );
-
-    if (perfil) {
-
-        const campos = perfil.querySelectorAll("small");
-
-        campos.forEach(function(campo) {
-
-            if (campo.textContent.startsWith("Matrícula:")) {
-
-                campo.textContent =
-                    "Matrícula: " + estudiante.matricula;
-
-            }
-
-        });
+        SesionUTI.verificarAcceso();
 
     }
 
