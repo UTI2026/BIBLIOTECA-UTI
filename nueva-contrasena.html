@@ -11,408 +11,226 @@
 
 <title>Nueva contraseña | Biblioteca Digital UTI</title>
 
+<link rel="stylesheet" href="estilos.css?v=4.0">
+
 <style>
 
-* {
-    box-sizing: border-box;
-}
+/* ==========================================
+   BIBLIOTECA DIGITAL UTI
+   RESTABLECIMIENTO DE CONTRASEÑA
+   VERSION 4.0
+   ========================================== */
 
-:root {
-    --azul: #12365b;
-    --oscuro: #071b30;
-    --dorado: #c6a15b;
-    --gris: #64748b;
-    --fondo: #f8fafc;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-body {
-    margin: 0;
+.nueva-pagina {
     min-height: 100vh;
-    font-family: Arial, sans-serif;
     background: linear-gradient(
         135deg,
         #071b30,
         #12365b,
         #24557e
     );
+}
+
+.nueva-principal {
+    min-height: 85vh;
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 30px;
-}
-
-.contenedor {
-    width: 100%;
-    max-width: 1100px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: white;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 25px 80px rgba(0,0,0,.30);
-}
-
-/* IDENTIDAD INSTITUCIONAL */
-
-.institucional {
-    display: flex;
-    flex-direction: column;
     justify-content: center;
-    background: linear-gradient(
-        155deg,
-        #071b30,
-        #12365b,
-        #24557e
-    );
-    color: white;
-    padding: 45px;
+    padding: 40px 25px;
 }
 
-.logo-contenedor {
-    width: 170px;
-    height: 170px;
-    background: white;
-    border: 3px solid var(--dorado);
-    border-radius: 18px;
-    padding: 12px;
-    margin-bottom: 25px;
-}
-
-.logo {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.distintivo {
-    align-self: flex-start;
-    padding: 8px 14px;
-    border: 1px solid rgba(198,161,91,.5);
-    border-radius: 6px;
-    color: #e5c78e;
-    background: rgba(198,161,91,.12);
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 20px;
-}
-
-.institucional h1 {
-    font-size: 38px;
-    line-height: 1.2;
-    margin: 0;
-}
-
-.linea {
-    width: 80px;
-    height: 4px;
-    background: var(--dorado);
-    margin: 25px 0;
-}
-
-.institucional h2 {
-    font-size: 17px;
-    font-weight: normal;
-    line-height: 1.6;
-    color: #e2e8f0;
-}
-
-.descripcion {
-    color: #cbd5e1;
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-.campus {
-    color: #cbd5e1;
-    font-size: 12px;
-    margin-top: 25px;
-}
-
-/* FORMULARIO */
-
-.panel {
-    padding: 45px;
-}
-
-.icono {
-    width: 65px;
-    height: 65px;
+.nueva-icono {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: #eaf0f7;
-    color: var(--azul);
-    border-radius: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: #12365b;
+    border-radius: 15px;
     margin-bottom: 22px;
 }
 
-.icono svg {
-    width: 32px;
-    height: 32px;
-}
-
-.panel h2 {
-    color: var(--azul);
-    font-size: 30px;
-    margin: 0 0 15px;
-}
-
-.subtitulo {
+.nueva-descripcion {
     font-size: 14px;
     line-height: 1.8;
-    color: var(--gris);
+    color: #64748b;
     margin-bottom: 25px;
 }
 
-.campo {
-    margin-bottom: 22px;
-}
+/* CAMPOS DE CONTRASEÑA */
 
-label {
-    display: block;
-    color: #334155;
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 9px;
-}
-
-input {
-    width: 100%;
-    padding: 16px;
-    border: 1px solid #cbd5e1;
-    border-radius: 9px;
-    background: var(--fondo);
-    font-size: 15px;
-    font-family: inherit;
-    outline: none;
-}
-
-input:focus {
-    background: white;
-    border-color: var(--azul);
-    box-shadow: 0 0 0 3px rgba(18,54,91,.10);
-}
-
-.contrasena {
+.nueva-password {
     position: relative;
 }
 
-.contrasena input {
+.nueva-password input {
+    padding-left: 45px;
     padding-right: 85px;
+    min-height: 50px;
 }
 
-.mostrar {
+.nueva-password-icono {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+.nueva-mostrar {
     position: absolute;
     right: 12px;
-    top: 16px;
+    top: 50%;
+    transform: translateY(-50%);
     background: transparent;
     border: none;
-    color: var(--azul);
+    color: #12365b;
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 600;
     cursor: pointer;
 }
 
-/* REQUISITOS DE CONTRASEÑA */
+/* REQUISITOS DE SEGURIDAD */
 
-.requisitos {
+.nueva-requisitos {
     background: #f8fafc;
     border: 1px solid #dbe4ee;
-    border-radius: 10px;
-    padding: 18px;
-    margin-bottom: 25px;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 22px 0;
 }
 
-.requisitos h3 {
-    margin: 0 0 15px;
-    color: var(--azul);
+.nueva-requisitos h3 {
+    color: #12365b;
     font-size: 14px;
+    margin: 0 0 15px;
 }
 
-.requisito {
-    font-size: 13px;
+.nueva-requisito {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
     color: #64748b;
-    margin: 10px 0;
+    margin-bottom: 10px;
 }
 
-.requisito.cumplido {
+.nueva-requisito:last-child {
+    margin-bottom: 0;
+}
+
+.nueva-requisito.cumplido {
     color: #15803d;
-    font-weight: bold;
+    font-weight: 600;
 }
 
-/* INDICADOR DE FORTALEZA */
+/* INDICADOR DE CONTRASEÑA */
 
-.barra {
-    height: 8px;
-    background: #e2e8f0;
+.nueva-barra {
+    height: 7px;
     border-radius: 10px;
     overflow: hidden;
+    background: #e2e8f0;
     margin-top: 12px;
 }
 
-.barra-interior {
-    height: 100%;
+.nueva-barra-interior {
     width: 0;
+    height: 100%;
     background: #dc2626;
     transition: width .25s, background .25s;
 }
 
-.fortaleza {
-    color: var(--gris);
-    font-size: 12px;
+.nueva-fortaleza {
+    font-size: 11px;
+    color: #64748b;
     margin-top: 8px;
 }
 
 /* BOTONES */
 
-.boton {
-    display: block;
-    width: 100%;
-    padding: 16px;
-    background: var(--azul);
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: bold;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
+.nueva-acciones {
+    display: grid;
+    gap: 15px;
+    margin-top: 22px;
 }
 
-.boton:hover {
-    background: var(--oscuro);
-}
-
-.boton:disabled {
-    opacity: .55;
-    cursor: not-allowed;
-}
-
-.secundario {
-    background: white;
-    color: var(--azul);
-    border: 2px solid var(--azul);
-    margin-top: 15px;
-}
-
-.secundario:hover {
-    background: #eaf0f7;
-}
-
-/* MENSAJES */
-
-.mensaje {
-    padding: 16px;
-    font-size: 13px;
-    line-height: 1.7;
-    border-radius: 8px;
-    margin-bottom: 20px;
-}
-
-.mensaje.error {
-    color: #991b1b;
-    background: #fee2e2;
-    border-left: 4px solid #dc2626;
-}
-
-.mensaje.correcto {
-    color: #166534;
-    background: #dcfce7;
-    border-left: 4px solid #16a34a;
-}
-
-.mensaje.info {
-    color: #1e40af;
-    background: #dbeafe;
-    border-left: 4px solid #2563eb;
+.nueva-acciones button,
+.nueva-acciones a {
+    min-height: 48px;
 }
 
 /* CONFIRMACION */
 
-.confirmacion {
+.nueva-confirmacion {
+    padding: 28px;
     text-align: center;
-    background: #f0fdf4;
     border: 1px solid #bbf7d0;
-    padding: 25px;
-    border-radius: 12px;
+    background: #f0fdf4;
+    border-radius: 14px;
 }
 
-.confirmacion-icono {
-    width: 70px;
-    height: 70px;
-    margin: 0 auto 20px;
-    border-radius: 50%;
-    background: #dcfce7;
-    color: #15803d;
+.nueva-confirmacion-icono {
+    width: 80px;
+    height: 80px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 35px;
+    color: #15803d;
+    background: #dcfce7;
+    border-radius: 50%;
+    margin: 0 auto 20px;
 }
 
-.confirmacion h3 {
-    font-size: 22px;
+.nueva-confirmacion h3 {
     color: #166534;
+    font-size: 23px;
 }
 
-.confirmacion p {
-    color: #475569;
+.nueva-confirmacion p {
     font-size: 14px;
+    color: #475569;
     line-height: 1.8;
 }
 
-.seguridad {
+/* SEGURIDAD */
+
+.nueva-seguridad {
+    margin-top: 25px;
+    padding-top: 22px;
     border-top: 1px solid #e2e8f0;
-    margin-top: 30px;
-    padding-top: 20px;
-    color: var(--gris);
+    color: #64748b;
     font-size: 12px;
     line-height: 1.8;
 }
 
-.pie {
-    margin-top: 25px;
-    color: #94a3b8;
-    font-size: 11px;
-    text-align: center;
-    line-height: 1.8;
+.nueva-seguridad strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #12365b;
+    margin-bottom: 8px;
+}
+
+#uti-pie .uti-footer {
+    margin-top: 0;
 }
 
 /* DISEÑO RESPONSIVO */
 
-@media (max-width: 850px) {
+@media(max-width: 800px) {
 
-    body {
+    .nueva-principal {
         padding: 15px;
     }
 
-    .contenedor {
-        grid-template-columns: 1fr;
-        max-width: 650px;
-    }
-
-    .institucional,
-    .panel {
-        padding: 30px;
-    }
-
-    .logo-contenedor {
-        width: 120px;
-        height: 120px;
-    }
-
-    .institucional h1 {
-        font-size: 28px;
-    }
-
-    .panel h2 {
-        font-size: 25px;
+    .nueva-icono {
+        width: 60px;
+        height: 60px;
     }
 
 }
@@ -421,292 +239,422 @@ input:focus {
 
 </head>
 
-<body>
+<body class="nueva-pagina">
 
-<main class="contenedor">
+<main class="nueva-principal">
 
-    <section class="institucional">
+    <div class="uti-auth-contenedor">
 
-        <div class="logo-contenedor">
+        <!-- IDENTIDAD INSTITUCIONAL -->
 
-            <img
-                src="Imagen2.jpg"
-                alt="Logotipo UTI"
-                class="logo"
-            >
+        <section class="uti-auth-institucional">
 
-        </div>
+            <a href="acceso.html"
+               class="logo-institucional">
 
-        <span class="distintivo">
-            SEGURIDAD Y AUTENTICACIÓN
-        </span>
+                <img
+                    src="Imagen2.jpg"
+                    alt="Universidad Tecnológica Internacional">
 
-        <h1>
-            BIBLIOTECA<br>
-            DIGITAL UTI
-        </h1>
+            </a>
 
-        <div class="linea"></div>
+            <span class="uti-auth-distintivo">
 
-        <h2>
-            Universidad Tecnológica Internacional
-        </h2>
+                SEGURIDAD Y AUTENTICACIÓN
 
-        <p class="descripcion">
+            </span>
 
-            Protege tu cuenta estableciendo una nueva
-            contraseña para continuar utilizando nuestros
-            recursos académicos y bibliográficos.
+            <h1>
 
-        </p>
+                BIBLIOTECA<br>
+                DIGITAL UTI
 
-        <div class="campus">
-            APAXCO · TLAXCOAPAN · ATOTONILCO
-        </div>
+            </h1>
 
-    </section>
+            <div class="uti-linea-dorada"></div>
 
-    <section class="panel">
+            <h2>
 
-        <div class="icono">
+                Universidad Tecnológica Internacional
 
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true">
+            </h2>
 
-                <rect x="3" y="11"
-                      width="18" height="11" rx="2"/>
+            <p>
 
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                Plataforma institucional de recursos
+                académicos, investigación y conocimiento.
 
-                <circle cx="12" cy="16" r="1"/>
+            </p>
 
-                <path d="M12 17v2"/>
+            <p>
 
-            </svg>
+                Protege tu cuenta estableciendo una
+                nueva contraseña para continuar
+                utilizando nuestros servicios digitales.
 
-        </div>
+            </p>
 
-        <h2>Establecer nueva contraseña</h2>
+            <div class="uti-auth-campus">
 
-        <p class="subtitulo">
+                APAXCO · TLAXCOAPAN · ATOTONILCO
 
-            Crea una contraseña segura que utilizarás
-            en tus próximos ingresos a la biblioteca.
+            </div>
 
-        </p>
+        </section>
 
-        <div
-            id="mensaje"
-            class="mensaje info"
-            role="status"
-            aria-live="polite">
 
-            Verificando enlace de recuperación...
+        <!-- FORMULARIO -->
 
-        </div>
+        <section class="uti-auth-panel">
 
-        <form id="formulario" hidden>
+            <div
+                class="nueva-icono"
+                data-uti-icono="seguridad"
+                data-tamanio="36">
 
-            <div class="campo">
+            </div>
 
-                <label for="contrasena">
-                    Nueva contraseña
-                </label>
+            <h2>
 
-                <div class="contrasena">
+                Establecer nueva contraseña
 
-                    <input
-                        type="password"
-                        id="contrasena"
-                        autocomplete="new-password"
-                        minlength="10"
-                        required
-                    >
+            </h2>
+
+            <p class="nueva-descripcion">
+
+                Crea una contraseña segura para
+                proteger tu cuenta de la Biblioteca
+                Digital UTI.
+
+            </p>
+
+
+            <!-- MENSAJES DEL SISTEMA -->
+
+            <div
+                id="mensaje"
+                class="uti-mensaje uti-mensaje-info"
+                role="status"
+                aria-live="polite">
+
+                Verificando enlace de recuperación...
+
+            </div>
+
+
+            <form id="formulario" hidden>
+
+                <div class="uti-campo">
+
+                    <label for="contrasena">
+
+                        Nueva contraseña
+
+                    </label>
+
+                    <div class="nueva-password">
+
+                        <span
+                            class="nueva-password-icono"
+                            data-uti-icono="seguridad"
+                            data-tamanio="20">
+
+                        </span>
+
+                        <input
+                            type="password"
+                            id="contrasena"
+                            class="uti-input"
+                            autocomplete="new-password"
+                            minlength="10"
+                            required>
+
+                        <button
+                            type="button"
+                            id="mostrar"
+                            class="nueva-mostrar">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="nueva-barra">
+
+                        <div
+                            id="barra"
+                            class="nueva-barra-interior">
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="fortaleza"
+                        class="nueva-fortaleza">
+
+                        Requisitos de la contraseña
+
+                    </div>
+
+                </div>
+
+
+                <div class="uti-campo">
+
+                    <label for="confirmar">
+
+                        Confirmar contraseña
+
+                    </label>
+
+                    <div class="nueva-password">
+
+                        <span
+                            class="nueva-password-icono"
+                            data-uti-icono="seguridad"
+                            data-tamanio="20">
+
+                        </span>
+
+                        <input
+                            type="password"
+                            id="confirmar"
+                            class="uti-input"
+                            autocomplete="new-password"
+                            minlength="10"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REQUISITOS -->
+
+                <div class="nueva-requisitos">
+
+                    <h3>Requisitos de seguridad</h3>
+
+                    <div
+                        id="longitud"
+                        class="nueva-requisito">
+
+                        ○ Mínimo 10 caracteres
+
+                    </div>
+
+                    <div
+                        id="mayuscula"
+                        class="nueva-requisito">
+
+                        ○ Una letra mayúscula
+
+                    </div>
+
+                    <div
+                        id="minuscula"
+                        class="nueva-requisito">
+
+                        ○ Una letra minúscula
+
+                    </div>
+
+                    <div
+                        id="numero"
+                        class="nueva-requisito">
+
+                        ○ Un número
+
+                    </div>
+
+                    <div
+                        id="simbolo"
+                        class="nueva-requisito">
+
+                        ○ Un símbolo especial
+
+                    </div>
+
+                    <div
+                        id="coinciden"
+                        class="nueva-requisito">
+
+                        ○ Las contraseñas coinciden
+
+                    </div>
+
+                </div>
+
+
+                <div class="nueva-acciones">
 
                     <button
-                        type="button"
-                        class="mostrar"
-                        id="mostrar">
+                        type="submit"
+                        id="guardar"
+                        class="uti-boton uti-boton-completo"
+                        disabled>
 
-                        Mostrar
+                        <span
+                            data-uti-icono="guardar"
+                            data-tamanio="19">
+
+                        </span>
+
+                        Actualizar contraseña
 
                     </button>
 
                 </div>
 
-                <div class="barra">
+            </form>
 
-                    <div
-                        id="barra-interior"
-                        class="barra-interior">
-                    </div>
 
-                </div>
+            <!-- CONFIRMACION -->
+
+            <section
+                id="confirmacion"
+                class="nueva-confirmacion"
+                hidden>
 
                 <div
-                    id="fortaleza"
-                    class="fortaleza">
-
-                    Fortaleza de la contraseña
+                    class="nueva-confirmacion-icono"
+                    data-uti-icono="verificar"
+                    data-tamanio="45">
 
                 </div>
+
+                <h3>
+
+                    Contraseña actualizada
+
+                </h3>
+
+                <p>
+
+                    Tu contraseña se ha modificado
+                    correctamente.
+
+                </p>
+
+                <p>
+
+                    Ya puedes iniciar sesión con
+                    tus nuevas credenciales.
+
+                </p>
+
+                <a
+                    href="acceso.html"
+                    class="uti-boton uti-boton-completo">
+
+                    Iniciar sesión
+
+                </a>
+
+            </section>
+
+
+            <!-- NAVEGACION -->
+
+            <div class="nueva-acciones">
+
+                <a
+                    href="recuperar.html"
+                    id="solicitar"
+                    class="uti-boton uti-boton-secundario"
+                    hidden>
+
+                    Solicitar un nuevo enlace
+
+                </a>
+
+                <a
+                    href="acceso.html"
+                    id="volver"
+                    class="uti-boton uti-boton-secundario">
+
+                    <span
+                        data-uti-icono="regresar"
+                        data-tamanio="18">
+
+                    </span>
+
+                    Volver al inicio de sesión
+
+                </a>
 
             </div>
 
-            <div class="campo">
 
-                <label for="confirmar">
-                    Confirmar nueva contraseña
-                </label>
+            <div class="nueva-seguridad">
 
-                <input
-                    type="password"
-                    id="confirmar"
-                    autocomplete="new-password"
-                    minlength="10"
-                    required
-                >
+                <strong>
 
-            </div>
+                    <span
+                        data-uti-icono="auditoria"
+                        data-tamanio="18">
 
-            <div class="requisitos">
+                    </span>
 
-                <h3>Requisitos de seguridad</h3>
+                    Protección de tu cuenta
 
-                <div class="requisito" id="longitud">
-                    ○ Mínimo 10 caracteres
-                </div>
+                </strong>
 
-                <div class="requisito" id="mayuscula">
-                    ○ Una letra mayúscula
-                </div>
-
-                <div class="requisito" id="minuscula">
-                    ○ Una letra minúscula
-                </div>
-
-                <div class="requisito" id="numero">
-                    ○ Un número
-                </div>
-
-                <div class="requisito" id="simbolo">
-                    ○ Un símbolo especial
-                </div>
-
-                <div class="requisito" id="coinciden">
-                    ○ Las contraseñas coinciden
-                </div>
+                No compartas tu contraseña con otras
+                personas. Utiliza una contraseña única
+                para tu cuenta de la Biblioteca Digital UTI.
 
             </div>
 
-            <button
-                type="submit"
-                id="guardar"
-                class="boton"
-                disabled>
+            <div class="uti-auth-pie">
 
-                Actualizar contraseña
+                BIBLIOTECA DIGITAL UTI
 
-            </button>
+                <br>
 
-        </form>
+                Sistema institucional · Versión 4.0
 
-        <div
-            id="confirmacion"
-            class="confirmacion"
-            hidden>
-
-            <div class="confirmacion-icono">
-                ✓
             </div>
 
-            <h3>Contraseña actualizada</h3>
+        </section>
 
-            <p>
-
-                Tu contraseña ha sido modificada
-                correctamente. Ya puedes regresar
-                al inicio de sesión e ingresar con
-                tus nuevas credenciales.
-
-            </p>
-
-            <a href="acceso.html" class="boton">
-
-                Iniciar sesión
-
-            </a>
-
-        </div>
-
-        <a
-            href="recuperar.html"
-            id="solicitar"
-            class="boton secundario"
-            hidden>
-
-            Solicitar un nuevo enlace
-
-        </a>
-
-        <a
-            href="acceso.html"
-            id="volver"
-            class="boton secundario">
-
-            Volver al inicio de sesión
-
-        </a>
-
-        <div class="seguridad">
-
-            <strong>Protección de tu cuenta</strong>
-
-            <br>
-
-            No compartas tu contraseña con otras personas.
-            Evita utilizar la misma contraseña de tus
-            cuentas personales.
-
-        </div>
-
-        <div class="pie">
-
-            BIBLIOTECA DIGITAL UTI
-
-            <br>
-
-            Universidad Tecnológica Internacional
-
-            <br>
-
-            Versión 3.0
-
-        </div>
-
-    </section>
+    </div>
 
 </main>
 
+
+<!-- PIE INSTITUCIONAL -->
+
+<div id="uti-pie" data-publico="true"></div>
+
+
+<!-- IDENTIFICAR ENLACE ANTES DE INICIALIZAR SUPABASE -->
+
 <script>
 
-/* IDENTIFICAR EL ENLACE ANTES DE CARGAR SUPABASE */
-
-const parametros = new URLSearchParams(
+const datosEnlace = new URLSearchParams(
     window.location.hash.substring(1)
 );
 
-const enlaceRecuperacion =
-    parametros.get("type") === "recovery" &&
-    parametros.has("access_token");
+const parametrosEnlace = new URLSearchParams(
+    window.location.search
+);
+
+const tokenRecuperacion =
+    datosEnlace.get("type") === "recovery"
+        ? datosEnlace.get("access_token")
+        : null;
+
+const existeCodigo =
+    parametrosEnlace.has("code");
 
 </script>
+
+
+<!-- COMPONENTES DEL SISTEMA -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -714,466 +662,590 @@ const enlaceRecuperacion =
 
 <script src="supabase.js"></script>
 
+<script src="iconos.js?v=4.0"></script>
+
+<script src="pie.js?v=4.0"></script>
+
+
 <script>
 
 "use strict";
 
-const campo = id => document.getElementById(id);
+(function () {
 
-const formulario = campo("formulario");
+    const campo = id =>
+        document.getElementById(id);
 
-const contrasena = campo("contrasena");
+    const formulario = campo("formulario");
 
-const confirmar = campo("confirmar");
+    const boton = campo("guardar");
 
-const boton = campo("guardar");
+    let recuperacionValida = false;
 
-let recuperacionValida = false;
+    let usuarioRecuperacion = null;
 
-let procesando = false;
+    let procesando = false;
 
+    let completado = false;
 
-/* MENSAJES */
-
-function mostrarMensaje(texto, tipo) {
-
-    campo("mensaje").textContent = texto;
-
-    campo("mensaje").className = "mensaje " + tipo;
-
-    campo("mensaje").hidden = false;
-
-}
+    let temporizador = null;
 
 
-/* REQUISITOS */
+    /* MOSTRAR MENSAJES */
 
-function requisito(id, valido, texto) {
+    function mostrarMensaje(texto, tipo) {
 
-    campo(id).textContent =
-        (valido ? "✓ " : "○ ") + texto;
+        campo("mensaje").textContent = texto;
 
-    campo(id).classList.toggle(
-        "cumplido",
-        valido
-    );
+        campo("mensaje").className =
+            "uti-mensaje uti-mensaje-" + tipo;
 
-}
-
-
-/* VALIDAR CONTRASEÑA */
-
-function validarContrasena() {
-
-    const valor = contrasena.value;
-
-    const longitud = valor.length >= 10;
-
-    const mayuscula = /[A-Z]/.test(valor);
-
-    const minuscula = /[a-z]/.test(valor);
-
-    const numero = /[0-9]/.test(valor);
-
-    const simbolo = /[^A-Za-z0-9\s]/.test(valor);
-
-    const coinciden =
-        valor.length > 0 &&
-        valor === confirmar.value;
-
-
-    requisito(
-        "longitud",
-        longitud,
-        "Mínimo 10 caracteres"
-    );
-
-    requisito(
-        "mayuscula",
-        mayuscula,
-        "Una letra mayúscula"
-    );
-
-    requisito(
-        "minuscula",
-        minuscula,
-        "Una letra minúscula"
-    );
-
-    requisito(
-        "numero",
-        numero,
-        "Un número"
-    );
-
-    requisito(
-        "simbolo",
-        simbolo,
-        "Un símbolo especial"
-    );
-
-    requisito(
-        "coinciden",
-        coinciden,
-        "Las contraseñas coinciden"
-    );
-
-
-    const puntos = [
-
-        longitud,
-        mayuscula,
-        minuscula,
-        numero,
-        simbolo
-
-    ].filter(Boolean).length;
-
-
-    const barra = campo("barra-interior");
-
-    barra.style.width = (puntos * 20) + "%";
-
-
-    if (puntos <= 2) {
-
-        barra.style.background = "#dc2626";
-
-        campo("fortaleza").textContent =
-            "Cumple pocos requisitos";
-
-    } else if (puntos <= 4) {
-
-        barra.style.background = "#d97706";
-
-        campo("fortaleza").textContent =
-            "Faltan requisitos de seguridad";
-
-    } else {
-
-        barra.style.background = "#16a34a";
-
-        campo("fortaleza").textContent =
-            "Cumple los requisitos establecidos";
+        campo("mensaje").hidden = false;
 
     }
 
 
-    const valido =
-        longitud &&
-        mayuscula &&
-        minuscula &&
-        numero &&
-        simbolo &&
-        coinciden;
+    /* MOSTRAR REQUISITOS */
 
+    function requisito(id, valido, texto) {
 
-    boton.disabled =
-        !valido ||
-        !recuperacionValida ||
-        procesando;
+        campo(id).textContent =
+            (valido ? "✓ " : "○ ") + texto;
 
-
-    return valido;
-
-}
-
-
-contrasena.addEventListener(
-    "input",
-    validarContrasena
-);
-
-confirmar.addEventListener(
-    "input",
-    validarContrasena
-);
-
-
-/* MOSTRAR CONTRASEÑAS */
-
-campo("mostrar").addEventListener(
-    "click",
-    function () {
-
-        const visible =
-            contrasena.type === "text";
-
-        contrasena.type =
-            visible ? "password" : "text";
-
-        confirmar.type =
-            visible ? "password" : "text";
-
-        this.textContent =
-            visible ? "Mostrar" : "Ocultar";
-
-    }
-);
-
-
-/* HABILITAR RECUPERACION */
-
-function habilitarFormulario() {
-
-    recuperacionValida = true;
-
-    formulario.hidden = false;
-
-    campo("solicitar").hidden = true;
-
-    mostrarMensaje(
-
-        "Enlace de recuperación validado. " +
-        "Establece tu nueva contraseña.",
-
-        "correcto"
-
-    );
-
-    validarContrasena();
-
-}
-
-
-/* VERIFICAR ENLACE */
-
-async function verificarEnlace() {
-
-    if (recuperacionValida) {
-        return;
-    }
-
-    if (!enlaceRecuperacion) {
-
-        mostrarMensaje(
-
-            "El enlace de recuperación no es válido " +
-            "o ya no está disponible. Solicita uno nuevo.",
-
-            "error"
-
+        campo(id).classList.toggle(
+            "cumplido",
+            valido
         );
 
-        campo("solicitar").hidden = false;
+    }
 
-        return;
+
+    /* VALIDAR CONTRASEÑA */
+
+    function validarContrasena() {
+
+        const valor = campo("contrasena").value;
+
+        const longitud = valor.length >= 10;
+
+        const mayuscula = /[A-Z]/.test(valor);
+
+        const minuscula = /[a-z]/.test(valor);
+
+        const numero = /[0-9]/.test(valor);
+
+        const simbolo = /[^A-Za-z0-9\s]/.test(valor);
+
+        const coinciden =
+            valor.length > 0 &&
+            valor === campo("confirmar").value;
+
+
+        requisito(
+            "longitud",
+            longitud,
+            "Mínimo 10 caracteres"
+        );
+
+        requisito(
+            "mayuscula",
+            mayuscula,
+            "Una letra mayúscula"
+        );
+
+        requisito(
+            "minuscula",
+            minuscula,
+            "Una letra minúscula"
+        );
+
+        requisito(
+            "numero",
+            numero,
+            "Un número"
+        );
+
+        requisito(
+            "simbolo",
+            simbolo,
+            "Un símbolo especial"
+        );
+
+        requisito(
+            "coinciden",
+            coinciden,
+            "Las contraseñas coinciden"
+        );
+
+
+        const puntos = [
+
+            longitud,
+            mayuscula,
+            minuscula,
+            numero,
+            simbolo
+
+        ].filter(Boolean).length;
+
+
+        campo("barra").style.width =
+            (puntos * 20) + "%";
+
+
+        campo("barra").style.background =
+
+            puntos <= 2
+                ? "#dc2626"
+                : puntos <= 4
+                    ? "#d97706"
+                    : "#15803d";
+
+
+        campo("fortaleza").textContent =
+
+            puntos === 5
+                ? "Cumple los requisitos establecidos"
+                : "Faltan requisitos de seguridad";
+
+
+        const valido =
+
+            longitud &&
+            mayuscula &&
+            minuscula &&
+            numero &&
+            simbolo &&
+            coinciden;
+
+
+        boton.disabled =
+
+            !valido ||
+            !recuperacionValida ||
+            procesando ||
+            completado;
+
+
+        return valido;
 
     }
 
-    try {
 
-        const { data, error } =
-            await UTI_DB.auth.getUser();
+    campo("contrasena").addEventListener(
 
-        if (error || !data.user) {
+        "input",
 
-            throw new Error(
-                "Enlace inválido o vencido."
-            );
+        validarContrasena
+
+    );
+
+    campo("confirmar").addEventListener(
+
+        "input",
+
+        validarContrasena
+
+    );
+
+
+    /* MOSTRAR U OCULTAR CONTRASEÑAS */
+
+    campo("mostrar").addEventListener(
+
+        "click",
+
+        function () {
+
+            const visible =
+                campo("contrasena").type === "text";
+
+            campo("contrasena").type =
+                visible ? "password" : "text";
+
+            campo("confirmar").type =
+                visible ? "password" : "text";
+
+            this.textContent =
+                visible ? "Mostrar" : "Ocultar";
 
         }
 
-        habilitarFormulario();
+    );
 
-    } catch (error) {
+
+    /* ENLACE INVALIDO */
+
+    function enlaceInvalido() {
+
+        if (completado) {
+            return;
+        }
+
+        recuperacionValida = false;
+
+        usuarioRecuperacion = null;
+
+        formulario.hidden = true;
+
+        campo("solicitar").hidden = false;
 
         mostrarMensaje(
 
-            "No fue posible validar el enlace. " +
-            "Solicita uno nuevo desde tu correo.",
+            "El enlace de recuperación no es válido, " +
+            "ha vencido o ya fue utilizado. Solicita " +
+            "un nuevo enlace desde tu correo.",
 
             "error"
 
         );
 
-        campo("solicitar").hidden = false;
+    }
+
+
+    /* VALIDAR SESION DE RECUPERACION */
+
+    async function validarSesion(sesion) {
+
+        if (!sesion || !sesion.user || completado) {
+
+            enlaceInvalido();
+
+            return;
+
+        }
+
+        try {
+
+            const { data, error } =
+
+                await UTI_DB.auth.getUser();
+
+            if (
+
+                error ||
+                !data.user ||
+                data.user.id !== sesion.user.id
+
+            ) {
+
+                throw new Error(
+                    "Sesión no válida."
+                );
+
+            }
+
+
+            usuarioRecuperacion = data.user.id;
+
+            recuperacionValida = true;
+
+            formulario.hidden = false;
+
+            campo("solicitar").hidden = true;
+
+            clearTimeout(temporizador);
+
+
+            mostrarMensaje(
+
+                "Enlace de recuperación validado. " +
+                "Establece tu nueva contraseña.",
+
+                "correcto"
+
+            );
+
+
+            validarContrasena();
+
+        } catch (error) {
+
+            enlaceInvalido();
+
+        }
 
     }
 
-}
+
+    /* GUARDAR NUEVA CONTRASEÑA */
+
+    formulario.addEventListener(
+
+        "submit",
+
+        async function (evento) {
+
+            evento.preventDefault();
+
+            if (
+
+                !recuperacionValida ||
+                !validarContrasena() ||
+                procesando ||
+                completado
+
+            ) {
+
+                return;
+
+            }
 
 
-/* GUARDAR NUEVA CONTRASEÑA */
+            procesando = true;
 
-formulario.addEventListener(
+            boton.disabled = true;
 
-    "submit",
+            boton.textContent =
+                "Actualizando contraseña...";
 
-    async function (evento) {
 
-        evento.preventDefault();
+            try {
 
-        if (
+                const { data, error: errorUsuario } =
 
-            !recuperacionValida ||
+                    await UTI_DB.auth.getUser();
 
-            !validarContrasena() ||
 
-            procesando
+                if (
 
-        ) {
+                    errorUsuario ||
+                    !data.user ||
+                    data.user.id !== usuarioRecuperacion
+
+                ) {
+
+                    enlaceInvalido();
+
+                    return;
+
+                }
+
+
+                const { error } =
+
+                    await UTI_DB.auth.updateUser({
+
+                        password: campo("contrasena").value
+
+                    });
+
+
+                if (error) {
+
+                    throw error;
+
+                }
+
+
+                completado = true;
+
+                recuperacionValida = false;
+
+                usuarioRecuperacion = null;
+
+                campo("contrasena").value = "";
+
+                campo("confirmar").value = "";
+
+                formulario.hidden = true;
+
+                campo("mensaje").hidden = true;
+
+                campo("confirmacion").hidden = false;
+
+                campo("solicitar").hidden = true;
+
+                campo("volver").hidden = true;
+
+
+                const { error: errorSalida } =
+
+                    await UTI_DB.auth.signOut({
+
+                        scope: "global"
+
+                    });
+
+
+                if (errorSalida) {
+
+                    mostrarMensaje(
+
+                        "La contraseña fue actualizada, " +
+                        "pero no se pudieron cerrar todas " +
+                        "las sesiones anteriores.",
+
+                        "alerta"
+
+                    );
+
+                }
+
+
+            } catch (error) {
+
+                console.error(
+
+                    error.code ||
+                    error.status ||
+                    "Error de actualización"
+
+                );
+
+
+                mostrarMensaje(
+
+                    "No fue posible actualizar la " +
+                    "contraseña. Verifica los requisitos " +
+                    "o solicita un nuevo enlace.",
+
+                    "error"
+
+                );
+
+
+            } finally {
+
+                procesando = false;
+
+                boton.textContent =
+                    "Actualizar contraseña";
+
+                validarContrasena();
+
+            }
+
+        }
+
+    );
+
+
+    /* INICIALIZAR RECUPERACION */
+
+    async function inicializar() {
+
+        if (!window.UTI_DB) {
+
+            mostrarMensaje(
+
+                "No fue posible conectar con " +
+                "el sistema de autenticación.",
+
+                "error"
+
+            );
 
             return;
 
         }
 
 
-        procesando = true;
+        if (!tokenRecuperacion && !existeCodigo) {
 
-        boton.disabled = true;
+            enlaceInvalido();
 
-        boton.textContent =
-            "Actualizando contraseña...";
+            return;
 
-
-        try {
-
-            const { error } =
-
-                await UTI_DB.auth.updateUser({
-
-                    password: contrasena.value
-
-                });
+        }
 
 
-            if (error) {
+        UTI_DB.auth.onAuthStateChange(
 
-                throw error;
+            function (evento, sesion) {
 
-            }
+                if (
 
+                    evento === "PASSWORD_RECOVERY" &&
+                    sesion
 
-            contrasena.value = "";
+                ) {
 
-            confirmar.value = "";
+                    setTimeout(
 
+                        () => validarSesion(sesion),
 
-            recuperacionValida = false;
+                        0
 
+                    );
 
-            formulario.hidden = true;
-
-            campo("confirmacion").hidden = false;
-
-            campo("volver").hidden = true;
-
-            campo("mensaje").hidden = true;
+                }
 
 
-            const { error: errorSalida } =
+                if (
 
-                await UTI_DB.auth.signOut({
+                    evento === "SIGNED_OUT" &&
+                    !completado
 
-                    scope: "global"
+                ) {
 
-                });
+                    enlaceInvalido();
 
-
-            if (errorSalida) {
-
-                mostrarMensaje(
-
-                    "Tu contraseña fue actualizada, " +
-                    "pero no se pudieron cerrar todas " +
-                    "las sesiones anteriores.",
-
-                    "info"
-
-                );
+                }
 
             }
 
-
-        } catch (error) {
-
-            console.error(
-
-                error.code ||
-                error.status ||
-                "Error de actualización"
-
-            );
+        );
 
 
-            mostrarMensaje(
+        temporizador = setTimeout(
 
-                "No fue posible actualizar la contraseña. " +
-                "Verifica los requisitos o solicita " +
-                "un nuevo enlace de recuperación.",
+            function () {
 
-                "error"
+                if (!recuperacionValida && !completado) {
 
-            );
+                    enlaceInvalido();
+
+                }
+
+            },
+
+            15000
+
+        );
 
 
-        } finally {
+        /* COMPATIBILIDAD CON FLUJO IMPLICITO */
 
-            procesando = false;
+        if (tokenRecuperacion) {
 
-            boton.textContent =
-                "Actualizar contraseña";
+            try {
 
-            validarContrasena();
+                const { data, error } =
+
+                    await UTI_DB.auth.getSession();
+
+
+                if (
+
+                    !error &&
+                    data.session &&
+                    data.session.access_token ===
+                        tokenRecuperacion
+
+                ) {
+
+                    await validarSesion(data.session);
+
+                }
+
+            } catch (error) {
+
+                enlaceInvalido();
+
+            }
 
         }
 
     }
 
-);
 
+    inicializar();
 
-/* INICIAR SISTEMA */
-
-if (window.UTI_DB) {
-
-    UTI_DB.auth.onAuthStateChange(
-
-        function (evento, sesion) {
-
-            if (
-
-                evento === "PASSWORD_RECOVERY" &&
-
-                sesion
-
-            ) {
-
-                habilitarFormulario();
-
-            }
-
-            if (evento === "SIGNED_OUT") {
-
-                recuperacionValida = false;
-
-                formulario.hidden = true;
-
-            }
-
-        }
-
-    );
-
-    verificarEnlace();
-
-} else {
-
-    mostrarMensaje(
-
-        "No fue posible conectar con el servicio " +
-        "de autenticación.",
-
-        "error"
-
-    );
-
-    campo("solicitar").hidden = false;
-
-}
+})();
 
 </script>
 
 </body>
+
 </html>
