@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
+
 <head>
 
     <meta charset="UTF-8">
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
+
+    <meta name="google" content="notranslate">
 
     <meta name="robots" content="noindex, nofollow">
 
@@ -19,10 +22,9 @@
 
         :root {
             --azul: #12365b;
-            --azul-oscuro: #071b30;
+            --oscuro: #071b30;
             --dorado: #c6a15b;
             --gris: #64748b;
-            --blanco: #ffffff;
         }
 
         body {
@@ -49,7 +51,7 @@
         .contenedor {
 
             width: 100%;
-            max-width: 1050px;
+            max-width: 1000px;
 
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -59,8 +61,7 @@
             border-radius: 22px;
             overflow: hidden;
 
-            box-shadow: 0 25px 80px
-                        rgba(0,0,0,0.35);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.30);
 
         }
 
@@ -73,7 +74,8 @@
             );
 
             color: white;
-            padding: 55px 45px;
+
+            padding: 45px;
 
             display: flex;
             flex-direction: column;
@@ -83,28 +85,24 @@
 
         .logo {
 
-            width: 100px;
-            height: 100px;
+            width: 95px;
+            height: 95px;
 
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            object-fit: contain;
+
+            background: white;
 
             border: 2px solid #c6a15b;
             border-radius: 50%;
 
-            font-size: 36px;
-            font-weight: bold;
-
-            color: #c6a15b;
-
+            padding: 6px;
             margin-bottom: 25px;
 
         }
 
         .institucional h1 {
 
-            font-size: 37px;
+            font-size: 35px;
             line-height: 1.2;
             margin: 0 0 15px;
 
@@ -112,10 +110,11 @@
 
         .institucional h2 {
 
-            font-size: 17px;
-            line-height: 1.5;
+            font-size: 16px;
             font-weight: normal;
-            color: #cbd5e1;
+            line-height: 1.5;
+
+            color: #e2e8f0;
 
         }
 
@@ -123,15 +122,17 @@
 
             width: 75px;
             height: 4px;
+
             background: #c6a15b;
+
             margin: 20px 0;
 
         }
 
         .descripcion {
 
+            font-size: 14px;
             line-height: 1.8;
-            font-size: 15px;
             color: #e2e8f0;
 
         }
@@ -139,6 +140,7 @@
         .beneficios {
 
             list-style: none;
+
             padding: 0;
             margin-top: 25px;
 
@@ -161,15 +163,16 @@
 
         .acceso {
 
-            padding: 50px 45px;
+            padding: 45px;
 
         }
 
         .acceso h2 {
 
-            color: var(--azul);
             font-size: 30px;
-            margin-bottom: 10px;
+            color: var(--azul);
+
+            margin: 0 0 12px;
 
         }
 
@@ -178,17 +181,18 @@
             color: var(--gris);
             font-size: 14px;
             line-height: 1.6;
-            margin-bottom: 30px;
+
+            margin-bottom: 25px;
 
         }
 
         label {
 
             display: block;
-            font-weight: bold;
-            font-size: 13px;
 
             color: #334155;
+            font-size: 13px;
+            font-weight: bold;
 
             margin-bottom: 8px;
 
@@ -203,25 +207,27 @@
         input {
 
             width: 100%;
+
             padding: 15px;
 
             border: 1px solid #cbd5e1;
             border-radius: 9px;
 
             font-size: 14px;
-            outline: none;
 
             background: #f8fafc;
+
+            outline: none;
 
         }
 
         input:focus {
 
-            border-color: #12365b;
             background: white;
+            border-color: #12365b;
 
             box-shadow: 0 0 0 3px
-                        rgba(18,54,91,0.10);
+                rgba(18,54,91,0.10);
 
         }
 
@@ -240,6 +246,7 @@
         .mostrar {
 
             position: absolute;
+
             right: 12px;
             top: 15px;
 
@@ -248,21 +255,23 @@
 
             color: #12365b;
 
-            cursor: pointer;
             font-size: 12px;
+
+            cursor: pointer;
 
         }
 
         .boton-acceso {
 
             width: 100%;
-            padding: 16px;
 
-            background: #12365b;
-            color: white;
+            padding: 16px;
 
             border: none;
             border-radius: 9px;
+
+            background: #12365b;
+            color: white;
 
             font-size: 15px;
             font-weight: bold;
@@ -284,26 +293,12 @@
 
         }
 
-        .enlaces {
-
-            text-align: center;
-            margin-top: 22px;
-
-        }
-
-        .enlaces a {
-
-            color: #12365b;
-            font-size: 13px;
-            font-weight: bold;
-            text-decoration: none;
-
-        }
-
         .mensaje {
 
             display: none;
+
             padding: 13px;
+
             margin-bottom: 20px;
 
             border-radius: 8px;
@@ -316,6 +311,7 @@
         .mensaje.error {
 
             display: block;
+
             background: #fee2e2;
             color: #991b1b;
 
@@ -324,6 +320,7 @@
         .mensaje.correcto {
 
             display: block;
+
             background: #dcfce7;
             color: #166534;
 
@@ -332,27 +329,62 @@
         .mensaje.info {
 
             display: block;
+
             background: #dbeafe;
             color: #1e40af;
 
         }
 
+        .estado-sistema {
+
+            margin-top: 15px;
+
+            padding: 10px;
+
+            border-radius: 6px;
+
+            font-size: 12px;
+
+            background: #f1f5f9;
+            color: #475569;
+
+        }
+
+        .estado-sistema.activo {
+
+            background: #dcfce7;
+            color: #166534;
+
+        }
+
+        .estado-sistema.inactivo {
+
+            background: #fee2e2;
+            color: #991b1b;
+
+        }
+
         .seguridad {
 
-            margin-top: 30px;
+            margin-top: 25px;
+
             border-top: 1px solid #e2e8f0;
+
             padding-top: 20px;
 
             font-size: 12px;
-            color: #64748b;
             line-height: 1.7;
+
+            color: #64748b;
 
         }
 
         .pie {
 
-            text-align: center;
             margin-top: 25px;
+
+            text-align: center;
+
             color: #94a3b8;
             font-size: 11px;
 
@@ -395,16 +427,29 @@
 
     <main class="contenedor">
 
+        <!-- IDENTIDAD INSTITUCIONAL -->
+
         <section class="institucional">
 
-            <div class="logo">UTI</div>
+            <img
+                src="Imagen2.jpg"
+                alt="Logotipo UTI"
+                class="logo"
+            >
 
-            <h1>BIBLIOTECA<br>DIGITAL UTI</h1>
+            <h1>
+
+                BIBLIOTECA<br>
+                DIGITAL UTI
+
+            </h1>
 
             <div class="linea"></div>
 
             <h2>
+
                 Universidad Tecnológica Internacional
+
             </h2>
 
             <p class="descripcion">
@@ -430,23 +475,26 @@
 
         </section>
 
+        <!-- FORMULARIO DE ACCESO -->
+
         <section class="acceso">
 
             <h2>Iniciar sesión</h2>
 
             <p class="subtitulo">
 
-                Ingresa con el correo electrónico y la
-                contraseña registrados en la Biblioteca
-                Digital UTI.
+                Ingresa con el correo electrónico y
+                la contraseña registrados en nuestra
+                Biblioteca Digital UTI.
 
             </p>
 
-            <div id="mensaje"
-                 class="mensaje"
-                 role="status"
-                 aria-live="polite">
-            </div>
+            <div
+                id="mensaje"
+                class="mensaje"
+                role="status"
+                aria-live="polite"
+            ></div>
 
             <form id="formulario-acceso">
 
@@ -459,14 +507,12 @@
                     </label>
 
                     <input
-
                         type="email"
                         id="correo"
                         name="correo"
                         autocomplete="username"
                         placeholder="correo@ejemplo.com"
                         required
-
                     >
 
                 </div>
@@ -482,22 +528,18 @@
                     <div class="contrasena">
 
                         <input
-
                             type="password"
                             id="contrasena"
                             name="contrasena"
                             autocomplete="current-password"
                             placeholder="Ingresa tu contraseña"
                             required
-
                         >
 
                         <button
-
                             type="button"
                             id="mostrar-contrasena"
                             class="mostrar"
-
                         >
 
                             Mostrar
@@ -509,12 +551,10 @@
                 </div>
 
                 <button
-
                     type="submit"
                     id="boton-acceso"
                     class="boton-acceso"
                     disabled
-
                 >
 
                     Iniciar sesión
@@ -523,25 +563,15 @@
 
             </form>
 
-            <div class="enlaces" hidden>
+            <!-- ESTADO VISIBLE DEL SISTEMA -->
 
-                <a href="recuperar.html">
+            <div
+                id="estado-sistema"
+                class="estado-sistema"
+                role="status"
+            >
 
-                    ¿Olvidaste tu contraseña?
-
-                </a>
-
-            </div>
-
-            <div class="enlaces" hidden>
-
-                ¿No tienes una cuenta?
-
-                <a href="registro.html">
-
-                    Registrarme
-
-                </a>
+                Comprobando componentes del sistema...
 
             </div>
 
@@ -551,17 +581,23 @@
 
                 <br><br>
 
-                La información de los usuarios y sus
-                actividades está sujeta a los permisos
-                establecidos en el sistema.
+                Los datos de los usuarios y sus
+                actividades están sujetos a los
+                permisos establecidos en el sistema.
 
             </div>
 
             <div class="pie">
 
-                BIBLIOTECA DIGITAL UTI<br>
+                BIBLIOTECA DIGITAL UTI
+
+                <br>
 
                 Universidad Tecnológica Internacional
+
+                <br><br>
+
+                Versión 2.1
 
             </div>
 
@@ -569,17 +605,25 @@
 
     </main>
 
-    <!-- CONEXION CON SUPABASE -->
+    <!-- LIBRERIA SUPABASE -->
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+    <!-- CONFIGURACION -->
+
     <script src="config.js"></script>
 
+    <!-- CONEXION -->
+
     <script src="supabase.js"></script>
+
+    <!-- SESIONES -->
 
     <script src="sesion.js"></script>
 
     <script>
+
+        "use strict";
 
         const formulario =
             document.getElementById("formulario-acceso");
@@ -596,14 +640,25 @@
         const mensaje =
             document.getElementById("mensaje");
 
+        const estado =
+            document.getElementById("estado-sistema");
+
+        // ==========================================
+        // MOSTRAR MENSAJES
+        // ==========================================
+
         function mostrarMensaje(texto, tipo) {
 
             mensaje.textContent = texto;
-            mensaje.className = "mensaje " + tipo;
+
+            mensaje.className =
+                "mensaje " + tipo;
 
         }
 
-        // MOSTRAR Y OCULTAR CONTRASEÑA
+        // ==========================================
+        // MOSTRAR CONTRASEÑA
+        // ==========================================
 
         document.getElementById(
             "mostrar-contrasena"
@@ -620,67 +675,66 @@
 
         });
 
-        // COMPROBAR CONEXION Y SESION EXISTENTE
+        // ==========================================
+        // COMPROBAR COMPONENTES
+        // SIN BLOQUEAR POR UNA SESION ANTERIOR
+        // ==========================================
 
-        async function comprobarSesion() {
+        function inicializarSistema() {
 
-            try {
+            if (!window.UTI_CONFIG) {
 
-                if (!window.UTI_DB ||
-                    !window.UTI_SESION) {
+                estado.textContent =
+                    "Error: no se cargó config.js";
 
-                    throw new Error(
-                        "No se pudo cargar la conexión."
-                    );
+                estado.className =
+                    "estado-sistema inactivo";
 
-                }
-
-                const perfil =
-                    await UTI_SESION.obtenerPerfil();
-
-                if (perfil && perfil.activo) {
-
-                    window.location.replace(
-                        "index.html"
-                    );
-
-                    return;
-
-                }
-
-                if (perfil && !perfil.activo) {
-
-                    await UTI_DB.auth.signOut({
-                        scope: "local"
-                    });
-
-                    mostrarMensaje(
-                        "Tu cuenta está pendiente de autorización.",
-                        "info"
-                    );
-
-                }
-
-                boton.disabled = false;
-
-            } catch (error) {
-
-                console.error(error);
-
-                mostrarMensaje(
-
-                    "No fue posible comprobar la conexión. " +
-                    "Recarga la página e inténtalo nuevamente.",
-
-                    "error"
-
-                );
+                return;
 
             }
 
+            if (!window.UTI_DB) {
+
+                estado.textContent =
+                    "Error: no se inicializó Supabase.";
+
+                estado.className =
+                    "estado-sistema inactivo";
+
+                return;
+
+            }
+
+            if (
+                !window.UTI_SESION ||
+                typeof window.UTI_SESION.iniciarSesion
+                !== "function"
+            ) {
+
+                estado.textContent =
+                    "Error: no se cargó sesion.js";
+
+                estado.className =
+                    "estado-sistema inactivo";
+
+                return;
+
+            }
+
+            boton.disabled = false;
+
+            estado.textContent =
+                "● Sistema inicializado. Listo para ingresar.";
+
+            estado.className =
+                "estado-sistema activo";
+
         }
 
+        // ==========================================
         // INICIAR SESION
+        // ==========================================
 
         formulario.addEventListener(
 
@@ -690,37 +744,102 @@
 
                 evento.preventDefault();
 
+                if (
+                    !window.UTI_DB ||
+                    !window.UTI_SESION
+                ) {
+
+                    mostrarMensaje(
+
+                        "No se encuentran disponibles " +
+                        "los componentes de autenticación.",
+
+                        "error"
+
+                    );
+
+                    return;
+
+                }
+
+                if (
+                    !correo.value.trim() ||
+                    !contrasena.value
+                ) {
+
+                    mostrarMensaje(
+
+                        "Escribe tu correo y contraseña.",
+
+                        "error"
+
+                    );
+
+                    return;
+
+                }
+
                 boton.disabled = true;
 
-                boton.textContent = "Verificando acceso...";
+                boton.textContent =
+                    "Verificando acceso...";
 
                 mostrarMensaje(
 
-                    "Validando tus credenciales.",
+                    "Validando tus credenciales con Supabase.",
 
                     "info"
 
                 );
 
-                try {
-
-                    await UTI_SESION.iniciarSesion(
-
-                        correo.value,
-
-                        contrasena.value
-
-                    );
-
-                    contrasena.value = "";
+                const aviso = setTimeout(() => {
 
                     mostrarMensaje(
 
-                        "Acceso autorizado. Bienvenido a la biblioteca.",
+                        "El servidor está tardando en responder. " +
+                        "Comprueba tu conexión a Internet.",
+
+                        "info"
+
+                    );
+
+                }, 12000);
+
+                try {
+
+                    const perfil =
+                        await window.UTI_SESION.iniciarSesion(
+
+                            correo.value.trim(),
+
+                            contrasena.value
+
+                        );
+
+                    if (!perfil || !perfil.activo) {
+
+                        throw new Error(
+
+                            "La cuenta no está autorizada."
+
+                        );
+
+                    }
+
+                    mostrarMensaje(
+
+                        "Acceso autorizado. Bienvenido a UTI.",
 
                         "correcto"
 
                     );
+
+                    estado.textContent =
+                        "● Sesión iniciada correctamente.";
+
+                    contrasena.value = "";
+
+                    // TODOS LOS USUARIOS VAN AL INICIO
 
                     window.location.replace(
 
@@ -741,6 +860,10 @@
 
                     );
 
+                } finally {
+
+                    clearTimeout(aviso);
+
                     boton.disabled = false;
 
                     boton.textContent =
@@ -752,9 +875,14 @@
 
         );
 
-        comprobarSesion();
+        // ==========================================
+        // ACTIVAR FORMULARIO
+        // ==========================================
+
+        inicializarSistema();
 
     </script>
 
 </body>
+
 </html>
