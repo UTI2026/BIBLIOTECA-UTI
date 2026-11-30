@@ -1,153 +1,1386 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Artículos Científicos | Biblioteca UTI</title>
-    <link rel="stylesheet" href="estilos.css">
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="google" content="notranslate">
+
+<meta name="robots" content="noindex, nofollow">
+
+<title>Acceso | Biblioteca Digital UTI</title>
+
+<style>
+
+/* ==========================================
+   CONFIGURACION GENERAL
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+
+    --azul: #12365b;
+    --oscuro: #071b30;
+    --azul-claro: #24557e;
+    --dorado: #c6a15b;
+    --gris: #64748b;
+    --blanco: #ffffff;
+    --fondo: #f8fafc;
+
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: Arial, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #071b30,
+        #12365b,
+        #24557e
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+
+}
+
+button, input {
+    font-family: inherit;
+}
+
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+   ========================================== */
+
+.contenedor {
+
+    width: 100%;
+    max-width: 1150px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    background: white;
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    box-shadow: 0 25px 80px rgba(0,0,0,.35);
+
+}
+
+/* ==========================================
+   IDENTIDAD INSTITUCIONAL
+   ========================================== */
+
+.institucional {
+
+    background: linear-gradient(
+        155deg,
+        #071b30,
+        #12365b,
+        #24557e
+    );
+
+    color: white;
+
+    padding: 50px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+}
+
+.logo-contenedor {
+
+    width: 165px;
+    height: 165px;
+
+    background: white;
+
+    border: 3px solid var(--dorado);
+    border-radius: 18px;
+
+    padding: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 28px;
+
+}
+
+.logo {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+}
+
+.distintivo {
+
+    display: inline-block;
+    align-self: flex-start;
+
+    background: rgba(198,161,91,.16);
+
+    color: #e5c78e;
+
+    border: 1px solid rgba(198,161,91,.4);
+
+    border-radius: 6px;
+
+    padding: 8px 12px;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 20px;
+
+}
+
+.institucional h1 {
+
+    font-size: 42px;
+
+    line-height: 1.15;
+
+    margin: 0 0 18px;
+
+}
+
+.institucional h2 {
+
+    font-size: 18px;
+    font-weight: normal;
+
+    line-height: 1.6;
+
+    color: #e2e8f0;
+
+}
+
+.linea {
+
+    width: 85px;
+    height: 4px;
+
+    background: var(--dorado);
+
+    margin: 20px 0;
+
+}
+
+.descripcion {
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    color: #e2e8f0;
+
+}
+
+.beneficios {
+
+    list-style: none;
+
+    padding: 0;
+    margin: 25px 0;
+
+}
+
+.beneficios li {
+
+    padding: 12px 0;
+
+    font-size: 14px;
+
+    border-bottom: 1px solid rgba(255,255,255,.08);
+
+}
+
+.beneficios li::before {
+
+    content: "✓";
+
+    color: var(--dorado);
+
+    font-weight: bold;
+
+    margin-right: 12px;
+
+}
+
+.campus {
+
+    font-size: 12px;
+
+    letter-spacing: .5px;
+
+    color: #cbd5e1;
+
+    margin-top: 20px;
+
+}
+
+/* ==========================================
+   FORMULARIO DE ACCESO
+   ========================================== */
+
+.acceso {
+
+    padding: 45px;
+
+}
+
+.acceso h2 {
+
+    color: var(--azul);
+
+    font-size: 32px;
+
+    margin: 0 0 12px;
+
+}
+
+.subtitulo {
+
+    color: var(--gris);
+
+    font-size: 14px;
+
+    line-height: 1.7;
+
+    margin-bottom: 25px;
+
+}
+
+.campo {
+
+    margin-bottom: 22px;
+
+}
+
+label {
+
+    display: block;
+
+    color: #334155;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    margin-bottom: 9px;
+
+}
+
+input {
+
+    width: 100%;
+
+    padding: 16px;
+
+    background: var(--fondo);
+
+    border: 1px solid #cbd5e1;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    font-size: 15px;
+
+}
+
+input:focus {
+
+    border-color: var(--azul);
+
+    background: white;
+
+    box-shadow: 0 0 0 3px rgba(18,54,91,.10);
+
+}
+
+/* ==========================================
+   CONTRASEÑA
+   ========================================== */
+
+.contrasena {
+
+    position: relative;
+
+}
+
+.contrasena input {
+
+    padding-right: 90px;
+
+}
+
+.mostrar {
+
+    position: absolute;
+
+    right: 13px;
+    top: 16px;
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--azul);
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+.recuperacion {
+
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: -8px;
+    margin-bottom: 22px;
+
+}
+
+.recuperacion a {
+
+    color: var(--azul);
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+}
+
+.recuperacion a:hover {
+
+    text-decoration: underline;
+
+}
+
+/* ==========================================
+   BOTONES
+   ========================================== */
+
+.boton-acceso {
+
+    width: 100%;
+
+    padding: 16px;
+
+    background: var(--azul);
+
+    color: white;
+
+    border: none;
+
+    border-radius: 9px;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background .2s;
+
+}
+
+.boton-acceso:hover {
+
+    background: var(--oscuro);
+
+}
+
+.boton-acceso:disabled {
+
+    opacity: .60;
+
+    cursor: wait;
+
+}
+
+.separador {
+
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 25px 0;
+
+    color: #94a3b8;
+
+    font-size: 12px;
+
+}
+
+.separador::before,
+.separador::after {
+
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: #e2e8f0;
+
+}
+
+.registro {
+
+    background: #f8fafc;
+
+    border: 1px solid #dbe4ee;
+
+    border-radius: 11px;
+
+    padding: 20px;
+
+    text-align: center;
+
+}
+
+.registro h3 {
+
+    color: var(--azul);
+
+    font-size: 17px;
+
+    margin: 0 0 9px;
+
+}
+
+.registro p {
+
+    color: var(--gris);
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+.boton-registro {
+
+    display: block;
+
+    width: 100%;
+
+    border: 2px solid var(--azul);
+
+    border-radius: 8px;
+
+    padding: 13px;
+
+    color: var(--azul);
+
+    background: white;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+}
+
+.boton-registro:hover {
+
+    background: #eaf0f7;
+
+}
+
+/* ==========================================
+   MENSAJES DEL SISTEMA
+   ========================================== */
+
+.mensaje {
+
+    display: none;
+
+    padding: 15px;
+
+    margin-bottom: 20px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+.mensaje.error {
+
+    display: block;
+
+    background: #fee2e2;
+
+    color: #991b1b;
+
+    border-left: 4px solid #dc2626;
+
+}
+
+.mensaje.correcto {
+
+    display: block;
+
+    background: #dcfce7;
+
+    color: #166534;
+
+    border-left: 4px solid #16a34a;
+
+}
+
+.mensaje.info {
+
+    display: block;
+
+    background: #dbeafe;
+
+    color: #1e40af;
+
+    border-left: 4px solid #2563eb;
+
+}
+
+.estado-sistema {
+
+    margin-top: 18px;
+
+    padding: 12px;
+
+    border-radius: 7px;
+
+    background: #f1f5f9;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+}
+
+.estado-sistema.activo {
+
+    background: #dcfce7;
+
+    color: #166534;
+
+}
+
+.estado-sistema.inactivo {
+
+    background: #fee2e2;
+
+    color: #991b1b;
+
+}
+
+/* ==========================================
+   SEGURIDAD Y PRIVACIDAD
+   ========================================== */
+
+.seguridad {
+
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #e2e8f0;
+
+    color: var(--gris);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+.seguridad strong {
+
+    color: var(--azul);
+
+}
+
+.enlaces-legales {
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 20px;
+
+}
+
+.enlaces-legales a {
+
+    color: var(--azul);
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+}
+
+.enlaces-legales a:hover {
+
+    text-decoration: underline;
+
+}
+
+.pie {
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+
+    line-height: 1.8;
+
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVO
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    body {
+
+        padding: 18px;
+
+    }
+
+    .contenedor {
+
+        grid-template-columns: 1fr;
+
+        max-width: 650px;
+
+    }
+
+    .institucional {
+
+        padding: 30px;
+
+    }
+
+    .logo-contenedor {
+
+        width: 125px;
+        height: 125px;
+
+    }
+
+    .institucional h1 {
+
+        font-size: 30px;
+
+    }
+
+    .institucional h2 {
+
+        font-size: 15px;
+
+    }
+
+    .beneficios {
+
+        display: none;
+
+    }
+
+    .acceso {
+
+        padding: 30px;
+
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    body {
+
+        padding: 10px;
+
+    }
+
+    .institucional,
+    .acceso {
+
+        padding: 23px;
+
+    }
+
+    .institucional h1 {
+
+        font-size: 27px;
+
+    }
+
+    .acceso h2 {
+
+        font-size: 26px;
+
+    }
+
+}
+
+</style>
+
 </head>
 
 <body>
 
-<header class="encabezado">
-    <img src="Imagen2.jpg" class="logo-uti" alt="Logotipo UTI">
-    <div class="divisor"></div>
-    <div class="identidad">
-        <h1>Biblioteca Digital <span>UTI</span></h1>
-        <p>Sistema Institucional de Recursos Bibliográficos y Académicos</p>
-    </div>
-</header>
-
-<nav class="menu">
-    <a href="index.html">Inicio</a>
-    <a href="libros.html">Libros Digitales</a>
-    <a href="articles.html" class="activo">Artículos Científicos</a>
-    <a href="admin.html">Panel Administrativo</a>
-</nav>
-
 <main class="contenedor">
 
-    <section class="banner banner-articulos">
+    <!-- IDENTIDAD INSTITUCIONAL -->
 
-        <svg viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="1.5">
-            <rect x="3" y="2" width="15" height="20" rx="2"/>
-            <path d="M7 6h7M7 10h7M7 14h4"/>
-            <circle cx="17" cy="16" r="4"/>
-            <path d="M20 19l3 3"/>
-        </svg>
+    <section class="institucional">
 
-        <div>
-            <h2>Artículos Científicos</h2>
-            <p>Consulta publicaciones académicas especializadas y recursos de investigación científica.</p>
+        <div class="logo-contenedor">
+
+            <img
+                src="Imagen2.jpg"
+                alt="Logotipo Universidad Tecnológica Internacional"
+                class="logo"
+            >
+
+        </div>
+
+        <span class="distintivo">
+
+            PLATAFORMA ACADÉMICA
+
+        </span>
+
+        <h1>
+
+            BIBLIOTECA<br>
+            DIGITAL UTI
+
+        </h1>
+
+        <div class="linea"></div>
+
+        <h2>
+
+            Universidad Tecnológica Internacional
+
+        </h2>
+
+        <p class="descripcion">
+
+            Un espacio digital para el aprendizaje,
+            la investigación y el acceso al conocimiento
+            de nuestra comunidad universitaria.
+
+        </p>
+
+        <ul class="beneficios">
+
+            <li>Consulta de libros digitales</li>
+
+            <li>Artículos y recursos académicos</li>
+
+            <li>Historial personal de consultas</li>
+
+            <li>Biblioteca personal de favoritos</li>
+
+            <li>Acceso para estudiantes y docentes</li>
+
+        </ul>
+
+        <div class="campus">
+
+            APAXCO · TLAXCOAPAN · ATOTONILCO
+
         </div>
 
     </section>
 
-    <section class="panel-busqueda">
+    <!-- FORMULARIO DE ACCESO -->
 
-        <h3>BÚSQUEDA DE PUBLICACIONES ACADÉMICAS</h3>
+    <section class="acceso">
 
-        <form id="formularioArticulos">
+        <h2>Iniciar sesión</h2>
 
-            <div class="filtros">
+        <p class="subtitulo">
 
-                <div class="campo">
-                    <label for="carrera">CARRERA</label>
-                    <select id="carrera">
-                        <option value="">Todas las carreras</option>
-                    </select>
-                </div>
+            Bienvenido a nuestra biblioteca digital.
+            Ingresa con tu correo electrónico y contraseña
+            registrados.
 
-                <div class="campo">
-                    <label for="cuatrimestre">CUATRIMESTRE / PERIODO</label>
-                    <select id="cuatrimestre">
-                        <option value="">Todos</option>
-                    </select>
-                </div>
+        </p>
 
-                <div class="campo">
-                    <label for="asignatura">ASIGNATURA</label>
-                    <select id="asignatura">
-                        <option value="">Todas las asignaturas</option>
-                    </select>
-                </div>
+        <div
+            id="mensaje"
+            class="mensaje"
+            role="status"
+            aria-live="polite">
+        </div>
 
-                <div class="campo">
-                    <label for="tema">TÍTULO, TEMA O DOI</label>
-                    <input type="search" id="tema"
-                           placeholder="Buscar publicaciones científicas">
-                </div>
+        <form id="formulario-acceso">
 
-                <div class="campo">
-                    <label for="autor">AUTOR O INVESTIGADOR</label>
-                    <input type="text" id="autor"
-                           placeholder="Nombre del autor">
-                </div>
+            <div class="campo">
 
-                <div class="campo">
-                    <label for="anio">AÑO DE PUBLICACIÓN</label>
-                    <select id="anio">
-                        <option value="">Todos</option>
-                    </select>
-                </div>
+                <label for="correo">
 
-                <div class="campo">
-                    <label for="idioma">IDIOMA</label>
-                    <select id="idioma">
-                        <option value="">Todos</option>
-                        <option value="es">Español</option>
-                        <option value="en">Inglés</option>
-                        <option value="pt">Portugués</option>
-                    </select>
-                </div>
+                    Correo electrónico
 
-                <div class="campo">
-                    <label for="orden">ORDENAR POR</label>
-                    <select id="orden">
-                        <option value="recientes">Más recientes</option>
-                        <option value="titulo">Título</option>
-                        <option value="autor">Autor</option>
-                    </select>
+                </label>
+
+                <input
+                    type="email"
+                    id="correo"
+                    autocomplete="username"
+                    placeholder="correo@ejemplo.com"
+                    required
+                >
+
+            </div>
+
+            <div class="campo">
+
+                <label for="contrasena">
+
+                    Contraseña
+
+                </label>
+
+                <div class="contrasena">
+
+                    <input
+                        type="password"
+                        id="contrasena"
+                        autocomplete="current-password"
+                        placeholder="Ingresa tu contraseña"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="mostrar-contrasena"
+                        class="mostrar">
+
+                        Mostrar
+
+                    </button>
+
                 </div>
 
             </div>
 
-            <div class="acciones-busqueda">
-                <button type="reset" class="boton-limpiar">LIMPIAR FILTROS</button>
-                <button type="submit">BUSCAR ARTÍCULOS</button>
+            <!-- RECUPERACION DE CONTRASEÑA -->
+
+            <div
+                class="recuperacion"
+                id="opcion-recuperacion"
+                hidden>
+
+                <a href="recuperar.html">
+
+                    ¿Olvidaste tu contraseña?
+
+                </a>
+
             </div>
+
+            <button
+                type="submit"
+                id="boton-acceso"
+                class="boton-acceso"
+                disabled>
+
+                Iniciar sesión
+
+            </button>
 
         </form>
 
-    </section>
+        <div
+            id="estado-sistema"
+            class="estado-sistema"
+            role="status">
 
-    <section>
+            Comprobando componentes del sistema...
 
-        <div class="resultados-encabezado">
-            <h2>Publicaciones científicas</h2>
-            <span class="contador" id="contador" role="status">Cargando catálogo...</span>
         </div>
 
-        <div id="resultados"></div>
+        <!-- REGISTRO DE NUEVOS USUARIOS -->
+
+        <div
+            id="opcion-registro"
+            hidden>
+
+            <div class="separador">
+
+                NUEVOS USUARIOS
+
+            </div>
+
+            <div class="registro">
+
+                <h3>¿No tienes una cuenta?</h3>
+
+                <p>
+
+                    Si eres estudiante o docente de la UTI,
+                    solicita tu registro para acceder a
+                    nuestros recursos académicos.
+
+                </p>
+
+                <a
+                    href="registro.html"
+                    class="boton-registro">
+
+                    Crear una cuenta
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- SEGURIDAD -->
+
+        <div class="seguridad">
+
+            <strong>🔒 Acceso mediante autenticación</strong>
+
+            <br>
+
+            La Biblioteca Digital UTI utiliza cuentas
+            individuales y permisos de acceso para
+            administrar la información de sus usuarios.
+
+            <br><br>
+
+            Puedes ingresar con un correo personal
+            o institucional previamente registrado.
+
+        </div>
+
+        <div class="enlaces-legales">
+
+            <a
+                href="privacidad.html"
+                target="_blank"
+                rel="noopener">
+
+                Aviso de privacidad
+
+            </a>
+
+        </div>
+
+        <div class="pie">
+
+            BIBLIOTECA DIGITAL UTI
+
+            <br>
+
+            Universidad Tecnológica Internacional
+
+            <br>
+
+            Versión 3.0
+
+        </div>
 
     </section>
-
-    <div class="aviso-academico">
-        <strong>INTEGRIDAD ACADÉMICA</strong>
-        <p>La Biblioteca Digital UTI promueve el reconocimiento de la autoría intelectual, el uso responsable de las publicaciones científicas y su correcta citación bibliográfica.</p>
-    </div>
 
 </main>
 
-<footer class="footer">
-    <p><strong>UNIVERSIDAD TECNOLÓGICA INTERNACIONAL</strong></p>
-    <p>Biblioteca Digital UTI | Servicios Académicos</p>
-    <p>Campus Apaxco · Tlaxcoapan · Atotonilco</p>
-    <p>Hacia un saber sin fronteras</p>
-</footer>
+<!-- LIBRERIA SUPABASE -->
 
-<script src="biblioteca.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="config.js"></script>
+
+<script src="supabase.js"></script>
+
+<script src="sesion.js"></script>
+
+<script>
+
+"use strict";
+
+/* ==========================================
+   CONFIGURACION TEMPORAL DE FUNCIONALIDADES
+   ========================================== */
+
+// Cambiar a true cuando el registro público
+// esté autorizado y correctamente configurado.
+
+const REGISTRO_HABILITADO = false;
+
+// Cambiar a true cuando recuperar.html y
+// nueva-contrasena.html estén publicados
+// y el envío de correos esté configurado.
+
+const RECUPERACION_HABILITADA = false;
+
+
+/* ==========================================
+   ELEMENTOS DEL FORMULARIO
+   ========================================== */
+
+const formulario = document.getElementById(
+    "formulario-acceso"
+);
+
+const correo = document.getElementById(
+    "correo"
+);
+
+const contrasena = document.getElementById(
+    "contrasena"
+);
+
+const boton = document.getElementById(
+    "boton-acceso"
+);
+
+const mensaje = document.getElementById(
+    "mensaje"
+);
+
+const estado = document.getElementById(
+    "estado-sistema"
+);
+
+
+/* ==========================================
+   MOSTRAR MENSAJES
+   ========================================== */
+
+function mostrarMensaje(texto, tipo) {
+
+    mensaje.textContent = texto;
+
+    mensaje.className = "mensaje " + tipo;
+
+}
+
+
+/* ==========================================
+   MOSTRAR U OCULTAR CONTRASEÑA
+   ========================================== */
+
+document.getElementById(
+
+    "mostrar-contrasena"
+
+).addEventListener("click", function () {
+
+    const visible = contrasena.type === "text";
+
+    contrasena.type = visible
+        ? "password"
+        : "text";
+
+    this.textContent = visible
+        ? "Mostrar"
+        : "Ocultar";
+
+});
+
+
+/* ==========================================
+   INICIALIZAR SISTEMA
+   ========================================== */
+
+function inicializarSistema() {
+
+    document.getElementById(
+
+        "opcion-registro"
+
+    ).hidden = !REGISTRO_HABILITADO;
+
+    document.getElementById(
+
+        "opcion-recuperacion"
+
+    ).hidden = !RECUPERACION_HABILITADA;
+
+
+    if (!window.UTI_CONFIG) {
+
+        estado.textContent =
+            "Error: no se cargó config.js";
+
+        estado.className =
+            "estado-sistema inactivo";
+
+        return;
+
+    }
+
+
+    if (!window.UTI_DB) {
+
+        estado.textContent =
+            "Error: no se inicializó Supabase.";
+
+        estado.className =
+            "estado-sistema inactivo";
+
+        return;
+
+    }
+
+
+    if (
+
+        !window.UTI_SESION ||
+
+        typeof window.UTI_SESION.iniciarSesion
+
+        !== "function"
+
+    ) {
+
+        estado.textContent =
+            "Error: no se cargó sesion.js.";
+
+        estado.className =
+            "estado-sistema inactivo";
+
+        return;
+
+    }
+
+
+    boton.disabled = false;
+
+    estado.textContent =
+        "● Sistema inicializado. Listo para ingresar.";
+
+    estado.className =
+        "estado-sistema activo";
+
+}
+
+
+/* ==========================================
+   INICIAR SESION
+   ========================================== */
+
+formulario.addEventListener(
+
+    "submit",
+
+    async function (evento) {
+
+        evento.preventDefault();
+
+        if (
+
+            !window.UTI_DB ||
+
+            !window.UTI_SESION
+
+        ) {
+
+            mostrarMensaje(
+
+                "El servicio de autenticación no está disponible.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+
+        if (
+
+            !correo.value.trim() ||
+
+            !contrasena.value
+
+        ) {
+
+            mostrarMensaje(
+
+                "Escribe tu correo y contraseña.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+
+        boton.disabled = true;
+
+        boton.textContent = "Verificando acceso...";
+
+
+        mostrarMensaje(
+
+            "Validando tus credenciales.",
+
+            "info"
+
+        );
+
+
+        const aviso = setTimeout(() => {
+
+            mostrarMensaje(
+
+                "El servidor está tardando en responder. " +
+                "Comprueba tu conexión a Internet.",
+
+                "info"
+
+            );
+
+        }, 12000);
+
+
+        try {
+
+            const perfil = await window.UTI_SESION
+
+                .iniciarSesion(
+
+                    correo.value.trim(),
+
+                    contrasena.value
+
+                );
+
+
+            if (!perfil || !perfil.activo) {
+
+                throw new Error(
+
+                    "Tu cuenta todavía no está autorizada."
+
+                );
+
+            }
+
+
+            mostrarMensaje(
+
+                "Acceso autorizado. Bienvenido a la Biblioteca Digital UTI.",
+
+                "correcto"
+
+            );
+
+
+            estado.textContent =
+                "● Sesión iniciada correctamente.";
+
+
+            contrasena.value = "";
+
+
+            window.location.replace(
+
+                "index.html"
+
+            );
+
+
+        } catch (error) {
+
+            console.error(error);
+
+
+            mostrarMensaje(
+
+                error.message ||
+
+                "No fue posible iniciar sesión.",
+
+                "error"
+
+            );
+
+
+        } finally {
+
+            clearTimeout(aviso);
+
+            boton.disabled = false;
+
+            boton.textContent = "Iniciar sesión";
+
+        }
+
+    }
+
+);
+
+
+/* ==========================================
+   ACTIVAR FORMULARIO
+   ========================================== */
+
+inicializarSistema();
+
+</script>
 
 </body>
+
 </html>
