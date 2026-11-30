@@ -4,268 +4,144 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
+<meta name="robots" content="noindex,nofollow">
 
 <title>Aviso de privacidad | Biblioteca Digital UTI</title>
 
+<link rel="stylesheet" href="estilos.css?v=4.0">
+
 <style>
 
-* {
-    box-sizing: border-box;
-}
+/* ==================================================
+   BIBLIOTECA DIGITAL UTI
+   AVISO DE PRIVACIDAD
+   VERSION 4.1
+   ================================================== */
 
-:root {
-    --azul: #12365b;
-    --oscuro: #071b30;
-    --dorado: #c6a15b;
-    --gris: #64748b;
-    --fondo: #f1f5f9;
-}
-
-body {
-    margin: 0;
-    background: var(--fondo);
-    font-family: Arial, sans-serif;
-    color: #334155;
-    line-height: 1.8;
-}
-
-/* ENCABEZADO */
-
-.encabezado {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    background: white;
-    padding: 25px 45px;
-    border-bottom: 5px solid var(--dorado);
-}
-
-.logo {
-    width: 170px;
-    height: 170px;
-    object-fit: contain;
-}
-
-.titulo {
-    font-size: 35px;
-    color: var(--azul);
-    font-weight: 800;
-    margin: 0;
-}
-
-.subtitulo {
-    color: var(--gris);
-    font-size: 17px;
-}
-
-/* CONTENIDO */
-
-.contenedor {
-    max-width: 1100px;
-    margin: 35px auto;
-    padding: 20px;
-}
-
-.portada {
-    background: linear-gradient(
-        120deg,
-        #071b30,
-        #12365b,
-        #24557e
-    );
-    color: white;
-    padding: 35px;
-    border-radius: 15px 15px 0 0;
-}
-
-.portada h1 {
-    margin: 10px 0;
-    font-size: 30px;
-}
-
-.portada p {
-    color: #e2e8f0;
-    margin-bottom: 0;
-}
-
-.etiqueta {
-    display: inline-block;
-    background: var(--dorado);
-    color: var(--oscuro);
-    padding: 5px 13px;
-    border-radius: 5px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.documento {
-    background: white;
+.privacidad-documento {
+    background: #ffffff;
+    border: 1px solid #dbe4ee;
+    border-radius: 16px;
     padding: 40px;
-    border-radius: 0 0 15px 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+    margin-top: 25px;
+    box-shadow: 0 6px 25px rgba(7,27,48,.07);
 }
 
-.seccion {
-    margin-bottom: 32px;
-}
-
-.seccion h2 {
-    color: var(--azul);
-    font-size: 21px;
-    border-bottom: 1px solid #e2e8f0;
+.privacidad-documento h2 {
+    color: #12365b;
+    font-size: 20px;
+    border-bottom: 1px solid #dbe4ee;
     padding-bottom: 12px;
-}
-
-.seccion p,
-.seccion li {
-    font-size: 15px;
-}
-
-.seccion li {
-    margin-bottom: 8px;
-}
-
-/* AVISOS */
-
-.aviso {
-    background: #eff6ff;
-    border-left: 5px solid var(--azul);
-    padding: 20px;
-    border-radius: 8px;
-    margin: 25px 0;
-}
-
-.pendiente {
-    background: #fff7ed;
-    border-left: 5px solid #c2410c;
-    padding: 20px;
-    border-radius: 8px;
-    margin: 25px 0;
-}
-
-.tabla {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    font-size: 14px;
-}
-
-.tabla th {
-    background: var(--azul);
-    color: white;
-    padding: 15px;
-    text-align: left;
-}
-
-.tabla td {
-    border-bottom: 1px solid #e2e8f0;
-    padding: 15px;
-}
-
-.tabla tr:nth-child(even) {
-    background: #f8fafc;
-}
-
-.tabla-contenedor {
-    overflow-x: auto;
-}
-
-/* BOTONES */
-
-.acciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    justify-content: center;
     margin-top: 35px;
 }
 
-.boton {
-    background: var(--azul);
-    color: white;
-    padding: 13px 22px;
-    border: none;
-    border-radius: 7px;
+.privacidad-documento p,
+.privacidad-documento li {
+    color: #475569;
     font-size: 14px;
-    font-weight: bold;
-    text-decoration: none;
-    cursor: pointer;
+    line-height: 1.9;
 }
 
-.boton:hover {
-    background: var(--oscuro);
+.privacidad-documento li {
+    margin-bottom: 8px;
 }
 
-.secundario {
-    background: #e2e8f0;
-    color: var(--azul);
+.privacidad-control {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 22px;
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+    margin: 25px 0;
 }
 
-/* PIE DE PAGINA */
+.privacidad-control small {
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 7px;
+}
 
-.pie {
-    background: var(--oscuro);
-    color: #cbd5e1;
+.privacidad-control strong {
+    color: #12365b;
+    font-size: 14px;
+}
+
+.privacidad-pendiente {
+    background: #fffbeb;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.privacidad-acciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #dbe4ee;
+}
+
+.privacidad-cierre {
     text-align: center;
+    color: #12365b;
     padding: 30px;
-    margin-top: 40px;
-    font-size: 13px;
+    margin-top: 35px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border-top: 3px solid #c6a15b;
 }
 
-@media (max-width: 700px) {
+@media(max-width: 750px) {
 
-    .encabezado {
-        flex-direction: column;
-        text-align: center;
-        padding: 20px;
-    }
-
-    .logo {
-        width: 120px;
-        height: 120px;
-    }
-
-    .titulo {
-        font-size: 24px;
-    }
-
-    .contenedor {
-        padding: 12px;
-        margin: 15px auto;
-    }
-
-    .documento,
-    .portada {
+    .privacidad-documento {
         padding: 22px;
     }
 
-    .portada h1 {
-        font-size: 25px;
+    .privacidad-control {
+        grid-template-columns: 1fr;
+    }
+
+    .privacidad-acciones {
+        flex-direction: column;
+        align-items: stretch;
     }
 
 }
 
 @media print {
 
+    #uti-pie,
+    .privacidad-acciones {
+        display: none !important;
+    }
+
     body {
-        background: white;
+        background: white !important;
     }
 
-    .acciones,
-    .pie {
-        display: none;
-    }
-
-    .contenedor {
-        max-width: none;
-        margin: 0;
-        padding: 0;
-    }
-
-    .documento {
+    .privacidad-documento {
+        border: none;
         box-shadow: none;
+        padding: 10px;
+    }
+
+    .uti-encabezado,
+    .uti-portada {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    h2 {
+        break-after: avoid;
     }
 
 }
@@ -276,570 +152,583 @@ body {
 
 <body>
 
-<header class="encabezado">
+<!-- ENCABEZADO INSTITUCIONAL -->
 
-    <img
-        src="Imagen2.jpg"
-        alt="Logotipo UTI"
-        class="logo"
-    >
+<header class="uti-encabezado">
 
-    <div>
+    <div class="uti-identidad">
 
-        <h1 class="titulo">
-            BIBLIOTECA DIGITAL UTI
-        </h1>
+        <a
+            class="logo-institucional"
+            href="acceso.html">
 
-        <div class="subtitulo">
-            Universidad Tecnológica Internacional
-        </div>
+            <img
+                src="Imagen2.jpg"
+                alt="Universidad Tecnológica Internacional">
 
-        <div class="subtitulo">
-            Protección de datos personales
+        </a>
+
+        <div class="uti-identidad-texto">
+
+            <span class="uti-distintivo">
+
+                PROTECCIÓN DE DATOS PERSONALES
+
+            </span>
+
+            <h1 class="uti-titulo">
+
+                BIBLIOTECA DIGITAL UTI
+
+            </h1>
+
+            <div class="uti-universidad">
+
+                Universidad Tecnológica Internacional
+
+            </div>
+
+            <div class="uti-descripcion">
+
+                APAXCO · TLAXCOAPAN · ATOTONILCO
+
+            </div>
+
         </div>
 
     </div>
 
 </header>
 
-<main class="contenedor">
 
-    <section class="portada">
+<main class="uti-contenedor uti-contenedor-mediano">
 
-        <span class="etiqueta">
-            DOCUMENTO EN REVISIÓN
+    <!-- PORTADA -->
+
+    <section class="uti-portada">
+
+        <span
+            data-uti-icono="seguridad"
+            data-tamanio="38">
+
         </span>
 
         <h1>Aviso de privacidad integral</h1>
 
+        <div class="uti-linea-dorada"></div>
+
         <p>
-            Tratamiento y protección de los datos personales
-            de los usuarios de la Biblioteca Digital UTI.
+
+            Tratamiento y protección de los datos
+            personales de los usuarios de la
+            Biblioteca Digital UTI.
+
         </p>
 
     </section>
 
-    <article class="documento">
 
-        <div class="pendiente">
+    <!-- DOCUMENTO -->
 
-            <strong>Aviso importante:</strong>
+    <article class="privacidad-documento">
 
-            Este documento constituye una propuesta
-            de aviso de privacidad institucional,
-            pendiente de revisión y autorización
-            por parte de la Universidad.
+        <div class="privacidad-control">
 
-            El registro público de usuarios deberá
-            permanecer deshabilitado hasta que
-            se publique la versión definitiva.
+            <div>
+
+                <small>CLAVE PROPUESTA</small>
+
+                <strong>BD-UTI-AP-001</strong>
+
+            </div>
+
+            <div>
+
+                <small>VERSIÓN DEL DOCUMENTO</small>
+
+                <strong>0.2 PRELIMINAR</strong>
+
+            </div>
+
+            <div>
+
+                <small>ESTADO</small>
+
+                <span class="uti-estado uti-estado-pendiente">
+
+                    Pendiente de aprobación
+
+                </span>
+
+            </div>
 
         </div>
 
-        <section class="seccion">
 
-            <h2>01. Identidad del responsable</h2>
+        <div class="privacidad-pendiente">
 
-            <p>
-
-                La Biblioteca Digital UTI es una plataforma
-                destinada a facilitar el acceso a recursos
-                bibliográficos y materiales académicos
-                de la comunidad universitaria.
-
-            </p>
+            <strong>DOCUMENTO EN REVISIÓN</strong>
 
             <p>
 
-                <strong>Responsable del tratamiento:</strong>
-                [RAZÓN SOCIAL DEL RESPONSABLE].
+                El presente aviso constituye una
+                propuesta preliminar y está sujeto
+                a revisión y aprobación institucional.
+
+                No deberá habilitarse el registro
+                público hasta contar con el aviso
+                definitivo.
 
             </p>
+
+        </div>
+
+
+        <!-- 01 -->
+
+        <h2>1. Identidad del responsable</h2>
+
+        <p>
+
+            La Universidad Tecnológica Internacional,
+            por conducto del responsable institucional
+            que se determine, gestionará el tratamiento
+            de los datos personales relacionados con
+            la operación de la Biblioteca Digital UTI.
+
+        </p>
+
+        <p>
+
+            <strong>Razón social:</strong>
+            Pendiente de confirmación institucional.
+
+        </p>
+
+        <p>
+
+            <strong>Domicilio:</strong>
+            Pendiente de confirmación institucional.
+
+        </p>
+
+        <p>
+
+            <strong>Contacto de privacidad:</strong>
+            Pendiente de autorización institucional.
+
+        </p>
+
+
+        <!-- 02 -->
+
+        <h2>2. Datos personales objeto de tratamiento</h2>
+
+        <p>
+
+            Para la prestación de los servicios
+            de la Biblioteca Digital UTI se contempla
+            el tratamiento de los siguientes datos:
+
+        </p>
+
+        <ul>
+
+            <li>Nombre completo.</li>
+
+            <li>Correo electrónico.</li>
+
+            <li>Matrícula institucional.</li>
+
+            <li>Programa académico o carrera.</li>
+
+            <li>Campus de adscripción.</li>
+
+            <li>Modalidad educativa.</li>
+
+            <li>Grado o cuatrimestre.</li>
+
+            <li>Número de empleado, cuando corresponda.</li>
+
+            <li>Área académica del personal docente.</li>
+
+            <li>Perfil y estado de autorización.</li>
+
+            <li>Registros de autenticación y acceso.</li>
+
+            <li>Historial de consultas bibliográficas.</li>
+
+            <li>Registros de descargas iniciadas.</li>
+
+            <li>Recursos guardados como favoritos.</li>
+
+        </ul>
+
+
+        <!-- 03 -->
+
+        <h2>3. Finalidades del tratamiento</h2>
+
+        <p>
+
+            Los datos personales se utilizarán
+            para las siguientes finalidades
+            relacionadas con el servicio:
+
+        </p>
+
+        <ul>
+
+            <li>
+
+                Identificar y autenticar a los usuarios.
+
+            </li>
+
+            <li>
+
+                Verificar su pertenencia a la
+                comunidad universitaria.
+
+            </li>
+
+            <li>
+
+                Autorizar cuentas de estudiantes
+                y docentes.
+
+            </li>
+
+            <li>
+
+                Administrar perfiles y permisos.
+
+            </li>
+
+            <li>
+
+                Facilitar la consulta de recursos
+                académicos y bibliográficos.
+
+            </li>
+
+            <li>
+
+                Proporcionar un historial personal
+                de consultas y recursos favoritos.
+
+            </li>
+
+            <li>
+
+                Gestionar la recuperación de cuentas.
+
+            </li>
+
+            <li>
+
+                Generar estadísticas institucionales
+                sobre la utilización de la biblioteca.
+
+            </li>
+
+            <li>
+
+                Prevenir y atender incidentes
+                relacionados con la seguridad
+                de la plataforma.
+
+            </li>
+
+        </ul>
+
+
+        <!-- 04 -->
+
+        <h2>4. Servicios tecnológicos externos</h2>
+
+        <p>
+
+            La infraestructura tecnológica de
+            la Biblioteca Digital UTI contempla
+            la utilización de los siguientes servicios:
+
+        </p>
+
+        <ul>
+
+            <li>
+
+                <strong>GitHub:</strong>
+
+                alojamiento de la interfaz web.
+
+            </li>
+
+            <li>
+
+                <strong>Supabase:</strong>
+
+                autenticación, base de datos y
+                administración de usuarios.
+
+            </li>
+
+            <li>
+
+                <strong>Microsoft SharePoint y OneDrive:</strong>
+
+                almacenamiento y distribución de
+                recursos documentales.
+
+            </li>
+
+        </ul>
+
+        <p>
+
+            Las condiciones aplicables a las
+            remisiones y transferencias de datos,
+            incluidas aquellas de carácter
+            internacional, deberán determinarse
+            antes de aprobar el aviso definitivo.
+
+        </p>
+
+
+        <!-- 05 -->
+
+        <h2>5. Seguridad de la información</h2>
+
+        <p>
+
+            La plataforma contempla la implementación
+            de medidas de seguridad orientadas a
+            proteger los datos personales mediante
+            controles de autenticación, autorización
+            y administración de permisos.
+
+        </p>
+
+        <ul>
+
+            <li>Autenticación individual de usuarios.</li>
+
+            <li>Confirmación del correo electrónico.</li>
+
+            <li>Administración de perfiles autorizados.</li>
+
+            <li>Restricciones de acceso según el rol.</li>
+
+            <li>Recuperación segura de contraseñas.</li>
+
+            <li>Registros de actividad y auditoría.</li>
+
+        </ul>
+
+        <p>
+
+            El navegador podrá conservar información
+            necesaria para mantener la sesión del
+            usuario. Se recomienda cerrar sesión
+            después de utilizar equipos compartidos.
+
+        </p>
+
+
+        <!-- 06 -->
+
+        <h2>6. Derechos ARCO y revocación</h2>
+
+        <p>
+
+            Los titulares podrán ejercer, conforme
+            a la legislación aplicable, sus derechos de:
+
+        </p>
+
+        <ul>
+
+            <li>
+
+                <strong>Acceso:</strong>
+
+                conocer los datos personales
+                objeto de tratamiento.
+
+            </li>
+
+            <li>
+
+                <strong>Rectificación:</strong>
+
+                solicitar la corrección de datos
+                inexactos o incompletos.
+
+            </li>
+
+            <li>
+
+                <strong>Cancelación:</strong>
+
+                solicitar la cancelación de sus
+                datos cuando resulte procedente.
+
+            </li>
+
+            <li>
+
+                <strong>Oposición:</strong>
+
+                oponerse al tratamiento de sus
+                datos en los supuestos aplicables.
+
+            </li>
+
+        </ul>
+
+        <p>
+
+            Asimismo, podrán solicitar la revocación
+            del consentimiento y la limitación del
+            uso o divulgación de sus datos,
+            cuando legalmente corresponda.
+
+        </p>
+
+        <div class="privacidad-pendiente">
+
+            El correo electrónico, domicilio,
+            requisitos y procedimiento institucional
+            para atender estas solicitudes se
+            encuentran pendientes de aprobación.
+
+        </div>
+
+
+        <!-- 07 -->
+
+        <h2>7. Conservación de datos y menores de edad</h2>
+
+        <p>
+
+            Los periodos de conservación de los
+            datos personales deberán establecerse
+            conforme a las finalidades del servicio
+            y las obligaciones legales aplicables.
+
+        </p>
+
+        <p>
+
+            Los mecanismos de autorización y
+            protección aplicables a estudiantes
+            menores de edad deberán definirse
+            antes de habilitar su registro.
+
+        </p>
+
+
+        <!-- 08 -->
+
+        <h2>8. Modificaciones al aviso de privacidad</h2>
+
+        <p>
+
+            El presente documento podrá actualizarse
+            conforme a las modificaciones de la
+            plataforma, las disposiciones legales
+            aplicables y las necesidades
+            institucionales.
+
+        </p>
+
+        <p>
+
+            El medio y procedimiento para comunicar
+            las modificaciones a los titulares
+            deberán establecerse en la versión
+            definitiva.
+
+        </p>
+
+
+        <!-- CIERRE INSTITUCIONAL -->
+
+        <div class="privacidad-cierre">
+
+            <span
+                data-uti-icono="seguridad"
+                data-tamanio="35">
+
+            </span>
+
+            <h3>
+
+                BIBLIOTECA DIGITAL UTI
+
+            </h3>
 
             <p>
 
-                <strong>Domicilio:</strong>
-                [DOMICILIO OFICIAL DEL RESPONSABLE].
-
-            </p>
-
-            <p>
-
-                <strong>Contacto para protección de datos:</strong>
-                [CORREO ELECTRÓNICO AUTORIZADO].
-
-            </p>
-
-        </section>
-
-        <section class="seccion">
-
-            <h2>02. Datos personales recabados</h2>
-
-            <p>
-
-                Para administrar el acceso a la plataforma,
-                podrán tratarse las siguientes categorías
-                de información:
-
-            </p>
-
-            <div class="tabla-contenedor">
-
-                <table class="tabla">
-
-                    <thead>
-
-                        <tr>
-                            <th>Categoría</th>
-                            <th>Información</th>
-                        </tr>
-
-                    </thead>
-
-                    <tbody>
-
-                        <tr>
-                            <td>Identificación</td>
-                            <td>Nombre completo.</td>
-                        </tr>
-
-                        <tr>
-                            <td>Contacto</td>
-                            <td>Correo electrónico.</td>
-                        </tr>
-
-                        <tr>
-                            <td>Información académica</td>
-                            <td>
-                                Matrícula, carrera, campus,
-                                modalidad y cuatrimestre.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>Información docente</td>
-                            <td>
-                                Número de empleado y área académica.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>Autenticación</td>
-                            <td>
-                                Credenciales y datos necesarios
-                                para gestionar la sesión.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>Actividad</td>
-                            <td>
-                                Registros de ingreso, consultas,
-                                descargas iniciadas y favoritos.
-                            </td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
-        <section class="seccion">
-
-            <h2>03. Finalidades del tratamiento</h2>
-
-            <p>
-                Los datos personales podrán utilizarse para:
-            </p>
-
-            <ul>
-
-                <li>Registrar y autenticar usuarios.</li>
-
-                <li>
-                    Verificar la pertenencia a la comunidad
-                    universitaria.
-                </li>
-
-                <li>
-                    Autorizar el acceso a recursos académicos.
-                </li>
-
-                <li>
-                    Administrar perfiles y permisos.
-                </li>
-
-                <li>
-                    Mantener el historial personal de consultas.
-                </li>
-
-                <li>
-                    Administrar libros favoritos.
-                </li>
-
-                <li>
-                    Recuperar el acceso a las cuentas.
-                </li>
-
-                <li>
-                    Generar estadísticas institucionales
-                    de utilización de la biblioteca.
-                </li>
-
-                <li>
-                    Prevenir accesos no autorizados y
-                    atender incidentes de seguridad.
-                </li>
-
-            </ul>
-
-        </section>
-
-        <section class="seccion">
-
-            <h2>04. Registro de actividad bibliográfica</h2>
-
-            <p>
-
-                La plataforma podrá registrar la fecha
-                de ingreso, los libros seleccionados
-                para consulta y las descargas iniciadas
-                desde sus páginas.
-
-            </p>
-
-            <p>
-
-                Estos registros podrán utilizarse para
-                ofrecer un historial personal, evaluar
-                la utilización de los recursos académicos
-                y mejorar los servicios bibliotecarios.
-
-            </p>
-
-            <p>
-
-                El registro de una consulta no implica
-                necesariamente que el usuario haya leído
-                completamente el documento.
-
-            </p>
-
-        </section>
-
-        <section class="seccion">
-
-            <h2>05. Seguridad de la información</h2>
-
-            <p>
-
-                La plataforma está diseñada para incorporar
-                mecanismos de autenticación, control de
-                permisos y restricciones de acceso a la
-                información personal.
-
-            </p>
-
-            <ul>
-
-                <li>Autenticación individual.</li>
-
-                <li>Control de perfiles de usuario.</li>
-
-                <li>Restricciones de acceso a registros.</li>
-
-                <li>Validación de cuentas autorizadas.</li>
-
-                <li>Registro de operaciones administrativas.</li>
-
-            </ul>
-
-            <p>
-
-                Los usuarios deberán conservar sus
-                credenciales de manera confidencial
-                y comunicar cualquier acceso sospechoso.
-
-            </p>
-
-        </section>
-
-        <section class="seccion">
-
-            <h2>06. Servicios tecnológicos externos</h2>
-
-            <p>
-
-                Para su funcionamiento, la Biblioteca
-                Digital UTI utiliza servicios tecnológicos
-                de terceros, entre ellos:
-
-            </p>
-
-            <ul>
-
-                <li>GitHub, para alojamiento de páginas.</li>
-
-                <li>
-                    Supabase, para autenticación y
-                    almacenamiento de registros.
-                </li>
-
-                <li>
-                    Microsoft SharePoint y OneDrive,
-                    para gestión de recursos bibliográficos.
-                </li>
-
-            </ul>
-
-            <p>
-
-                La infraestructura de estos servicios
-                puede encontrarse fuera de México.
-
-                El responsable deberá determinar las
-                condiciones aplicables al tratamiento
-                y, en su caso, a las remisiones o
-                transferencias de datos personales.
-
-            </p>
-
-        </section>
-
-        <section class="seccion">
-
-            <h2>07. Derechos ARCO</h2>
-
-            <p>
-
-                Los titulares podrán solicitar el ejercicio
-                de sus derechos de acceso, rectificación,
-                cancelación y oposición respecto de sus
-                datos personales, conforme a la normativa
-                aplicable.
-
-            </p>
-
-            <div class="tabla-contenedor">
-
-                <table class="tabla">
-
-                    <tr>
-
-                        <th>Derecho</th>
-                        <th>Descripción</th>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Acceso</td>
-                        <td>
-                            Conocer los datos personales
-                            objeto de tratamiento.
-                        </td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Rectificación</td>
-                        <td>
-                            Solicitar la corrección
-                            de información inexacta.
-                        </td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Cancelación</td>
-                        <td>
-                            Solicitar la cancelación
-                            de datos cuando proceda.
-                        </td>
-
-                    </tr>
-
-                    <tr>
-
-                        <td>Oposición</td>
-                        <td>
-                            Oponerse al tratamiento
-                            en los supuestos aplicables.
-                        </td>
-
-                    </tr>
-
-                </table>
-
-            </div>
-
-            <p>
-
-                Las solicitudes deberán dirigirse
-                al área institucional responsable:
-
-            </p>
-
-            <div class="aviso">
-
-                <strong>Correo de atención:</strong>
-
-                [CORREO OFICIAL PARA SOLICITUDES ARCO].
+                Universidad Tecnológica Internacional
 
                 <br>
 
-                <strong>Procedimiento:</strong>
-
-                [PROCEDIMIENTO INSTITUCIONAL AUTORIZADO].
-
-            </div>
-
-        </section>
-
-        <section class="seccion">
-
-            <h2>08. Conservación de la información</h2>
-
-            <p>
-
-                Los datos personales deberán conservarse
-                durante los periodos necesarios para cumplir
-                las finalidades del tratamiento y las
-                obligaciones aplicables.
+                Protección de datos personales
+                y seguridad de la información.
 
             </p>
 
-            <p>
+        </div>
 
-                Los plazos específicos de conservación
-                deberán establecerse mediante las
-                políticas institucionales correspondientes.
 
-            </p>
+        <!-- BOTONES -->
 
-        </section>
+        <div class="privacidad-acciones">
 
-        <section class="seccion">
+            <a
+                href="acceso.html"
+                class="uti-boton">
 
-            <h2>09. Almacenamiento local y sesiones</h2>
+                <span
+                    data-uti-icono="regresar"
+                    data-tamanio="18">
 
-            <p>
+                </span>
 
-                La plataforma puede utilizar mecanismos
-                de almacenamiento local del navegador
-                para mantener la sesión del usuario.
+                Volver al acceso
 
-                Estos mecanismos permiten navegar entre
-                las diferentes páginas sin introducir
-                nuevamente las credenciales.
+            </a>
 
-            </p>
 
-            <p>
+            <a
+                href="registro.html"
+                class="uti-boton uti-boton-secundario">
 
-                Se recomienda cerrar sesión al finalizar
-                el uso de equipos compartidos.
+                <span
+                    data-uti-icono="usuarioAgregar"
+                    data-tamanio="18">
 
-            </p>
-
-        </section>
-
-        <section class="seccion">
-
-            <h2>10. Usuarios menores de edad</h2>
-
-            <p>
-
-                Cuando corresponda, el responsable deberá
-                establecer los mecanismos de información,
-                autorización y protección aplicables
-                al tratamiento de datos de menores de edad.
-
-            </p>
-
-        </section>
-
-        <section class="seccion">
-
-            <h2>11. Modificaciones al aviso</h2>
-
-            <p>
-
-                Las modificaciones al aviso de privacidad
-                deberán comunicarse mediante los mecanismos
-                que determine el responsable y publicarse
-                en esta sección de la biblioteca.
-
-            </p>
-
-        </section>
-
-        <section class="seccion">
-
-            <h2>12. Control documental</h2>
-
-            <div class="tabla-contenedor">
-
-                <table class="tabla">
-
-                    <tr>
-                        <td>Documento</td>
-                        <td>Aviso de privacidad integral</td>
-                    </tr>
-
-                    <tr>
-                        <td>Clave documental propuesta</td>
-                        <td>BD-UTI-AP-001</td>
-                    </tr>
-
-                    <tr>
-                        <td>Versión</td>
-                        <td>0.1</td>
-                    </tr>
-
-                    <tr>
-                        <td>Estado</td>
-                        <td>Pendiente de autorización</td>
-                    </tr>
-
-                    <tr>
-                        <td>Fecha de aprobación</td>
-                        <td>Pendiente</td>
-                    </tr>
-
-                </table>
-
-            </div>
-
-        </section>
-
-        <div class="acciones">
-
-            <a href="registro.html" class="boton">
+                </span>
 
                 Volver al registro
 
             </a>
 
-            <a href="acceso.html"
-               class="boton secundario">
-
-                Inicio de sesión
-
-            </a>
 
             <button
                 type="button"
-                class="boton"
+                class="uti-boton uti-boton-dorado"
                 onclick="window.print()">
 
-                Imprimir documento / PDF
+                <span
+                    data-uti-icono="imprimir"
+                    data-tamanio="18">
+
+                </span>
+
+                Imprimir / Guardar PDF
 
             </button>
 
@@ -849,23 +738,17 @@ body {
 
 </main>
 
-<footer class="pie">
 
-    <strong>BIBLIOTECA DIGITAL UTI</strong>
+<!-- PIE INSTITUCIONAL COMPARTIDO -->
 
-    <br>
+<div id="uti-pie" data-publico="true"></div>
 
-    Universidad Tecnológica Internacional
 
-    <br>
+<!-- COMPONENTES COMPARTIDOS -->
 
-    Protección y tratamiento de datos personales
+<script src="iconos.js?v=4.0"></script>
 
-    <br>
-
-    Documento en revisión institucional
-
-</footer>
+<script src="pie.js?v=4.0"></script>
 
 </body>
 
