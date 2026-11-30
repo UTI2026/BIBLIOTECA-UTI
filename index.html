@@ -1,104 +1,2027 @@
-/* ==========================================
-   ENCABEZADO INSTITUCIONAL MEJORADO
-   ========================================== */
+<!DOCTYPE html>
+<html lang="es" translate="no">
 
-.encabezado {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-    padding: 25px 40px;
-    background: #ffffff;
-    border-bottom: 5px solid #c6a15b;
-    min-height: 180px;
-}
+<head>
 
-.identidad {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
+    <meta charset="UTF-8">
 
-.identidad .logo {
-    width: 150px;
-    height: 150px;
-    object-fit: contain;
-    flex-shrink: 0;
-}
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-.identidad .titulo {
-    font-size: 36px;
-    font-weight: 800;
-    color: #12365b;
-    letter-spacing: 0.5px;
-}
+    <meta name="google" content="notranslate">
 
-.identidad .subtitulo {
-    font-size: 18px;
-    color: #334155;
-    margin-top: 8px;
-}
+    <title>Biblioteca Digital UTI</title>
 
-.identidad .subtitulo:last-child {
-    font-size: 15px;
-    color: #64748b;
-}
+    <style>
 
-.usuario {
-    min-width: 280px;
-    max-width: 380px;
-    background: #f8fafc;
-    border: 1px solid #dbe4ee;
-    border-radius: 12px;
-    padding: 18px;
-}
+        /* ======================================
+           CONFIGURACION GENERAL
+           ====================================== */
 
-.contenedor {
-    width: 100%;
-    max-width: 1450px;
-    margin: 0 auto;
-    padding: 25px;
-}
+        * {
+            box-sizing: border-box;
+        }
 
-.menu {
-    justify-content: center;
-    gap: 8px;
-}
+        :root {
 
-.menu a {
-    font-size: 15px;
-    padding: 18px 20px;
-}
+            --azul: #12365b;
+            --azul-oscuro: #071b30;
+            --azul-claro: #24557e;
+            --dorado: #c6a15b;
+            --fondo: #f1f5f9;
+            --gris: #64748b;
+            --blanco: #ffffff;
 
-@media (max-width: 800px) {
+        }
 
-    .encabezado {
-        flex-direction: column;
-        padding: 20px;
-        gap: 15px;
-    }
+        html, body {
 
-    .identidad .logo {
-        width: 95px;
-        height: 95px;
-    }
+            width: 100%;
+            margin: 0;
+            padding: 0;
 
-    .identidad .titulo {
-        font-size: 23px;
-    }
+        }
 
-    .identidad .subtitulo {
-        font-size: 13px;
-    }
+        body {
 
-    .usuario {
-        width: 100%;
-        min-width: 0;
-        max-width: none;
-    }
+            font-family: Arial, sans-serif;
+            background: var(--fondo);
+            color: #334155;
 
-    .menu a {
-        font-size: 12px;
-        padding: 12px;
-    }
-}
+        }
+
+        [hidden] {
+
+            display: none !important;
+
+        }
+
+        button, input {
+
+            font-family: inherit;
+
+        }
+
+        /* ======================================
+           ENCABEZADO INSTITUCIONAL
+           ====================================== */
+
+        .encabezado {
+
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 30px;
+            padding: 25px 40px;
+
+            background: white;
+            border-bottom: 5px solid var(--dorado);
+
+        }
+
+        .identidad {
+
+            display: flex;
+            align-items: center;
+
+            gap: 28px;
+
+            flex: 1;
+            min-width: 0;
+
+        }
+
+        .logo {
+
+            width: 170px;
+            height: 170px;
+
+            object-fit: contain;
+
+            flex-shrink: 0;
+
+        }
+
+        .titulo {
+
+            font-size: 38px;
+            font-weight: 800;
+
+            color: var(--azul);
+
+            line-height: 1.2;
+            letter-spacing: 0.5px;
+
+            margin: 0 0 10px;
+
+        }
+
+        .subtitulo {
+
+            font-size: 18px;
+
+            color: #334155;
+
+            margin-top: 8px;
+
+        }
+
+        .descripcion-institucional {
+
+            font-size: 15px;
+
+            color: var(--gris);
+
+            line-height: 1.6;
+
+            margin-top: 8px;
+
+        }
+
+        /* ======================================
+           INFORMACION DEL USUARIO
+           ====================================== */
+
+        .usuario {
+
+            width: 350px;
+            max-width: 100%;
+            min-width: 0;
+
+            flex-shrink: 0;
+
+            background: #f8fafc;
+
+            padding: 18px 20px;
+
+            border: 1px solid #dbe4ee;
+            border-radius: 12px;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,0.05);
+
+            overflow-wrap: anywhere;
+
+        }
+
+        .usuario-superior {
+
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+
+            border-bottom: 1px solid #e2e8f0;
+
+        }
+
+        .avatar {
+
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--azul);
+
+            color: white;
+
+            border-radius: 50%;
+
+            font-size: 18px;
+            font-weight: bold;
+
+            flex-shrink: 0;
+
+        }
+
+        .usuario-nombre {
+
+            color: var(--azul);
+
+            font-size: 16px;
+            font-weight: bold;
+
+            margin-bottom: 5px;
+
+        }
+
+        .usuario-correo {
+
+            color: var(--gris);
+
+            font-size: 12px;
+
+            overflow-wrap: anywhere;
+
+        }
+
+        .usuario-dato {
+
+            font-size: 13px;
+
+            color: #475569;
+
+            margin: 5px 0;
+
+        }
+
+        .rol {
+
+            display: inline-block;
+
+            background: #e0eaf5;
+            color: var(--azul);
+
+            font-size: 11px;
+            font-weight: bold;
+
+            padding: 6px 12px;
+
+            border-radius: 6px;
+
+            margin-top: 8px;
+
+        }
+
+        .sesion-activa {
+
+            color: #15803d;
+
+            font-size: 12px;
+            font-weight: bold;
+
+            margin-top: 10px;
+
+        }
+
+        .acciones-usuario {
+
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+            margin-top: 15px;
+
+        }
+
+        .acciones-usuario a {
+
+            color: var(--azul);
+
+            font-size: 13px;
+            font-weight: bold;
+
+            text-decoration: none;
+
+        }
+
+        .cerrar-sesion {
+
+            background: #b91c1c;
+            color: white;
+
+            border: none;
+            border-radius: 6px;
+
+            padding: 9px 14px;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+        }
+
+        .cerrar-sesion:hover {
+
+            background: #991b1b;
+
+        }
+
+        /* ======================================
+           MENU DE NAVEGACION
+           ====================================== */
+
+        .menu {
+
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+
+            gap: 5px;
+
+            padding: 0 20px;
+
+            background: var(--azul);
+
+        }
+
+        .menu a {
+
+            display: block;
+
+            padding: 18px 20px;
+
+            color: white;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            text-decoration: none;
+
+            transition: background 0.2s;
+
+        }
+
+        .menu a:hover,
+        .menu a.activo {
+
+            background: var(--azul-claro);
+
+        }
+
+        /* ======================================
+           CONTENIDO PRINCIPAL
+           ====================================== */
+
+        .contenedor {
+
+            width: 100%;
+            max-width: 1500px;
+
+            margin: 0 auto;
+
+            padding: 30px;
+
+        }
+
+        /* ======================================
+           BIENVENIDA Y BUSCADOR
+           ====================================== */
+
+        .bienvenida {
+
+            width: 100%;
+
+            padding: 40px;
+
+            color: white;
+
+            border-radius: 15px;
+
+            background: linear-gradient(
+                120deg,
+                #071b30,
+                #12365b,
+                #24557e
+            );
+
+        }
+
+        .bienvenida h1 {
+
+            font-size: 32px;
+
+            line-height: 1.3;
+
+            margin: 0 0 18px;
+
+        }
+
+        .bienvenida p {
+
+            max-width: 950px;
+
+            font-size: 15px;
+            line-height: 1.8;
+
+            color: #e2e8f0;
+
+        }
+
+        .buscador {
+
+            display: flex;
+            align-items: stretch;
+
+            gap: 12px;
+
+            margin-top: 25px;
+
+        }
+
+        .buscador input {
+
+            flex: 1;
+
+            min-width: 0;
+
+            padding: 16px;
+
+            border: none;
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            outline: none;
+
+        }
+
+        .buscador button {
+
+            padding: 16px 28px;
+
+            border: none;
+            border-radius: 8px;
+
+            background: var(--dorado);
+            color: var(--azul-oscuro);
+
+            font-weight: bold;
+            font-size: 14px;
+
+            cursor: pointer;
+
+        }
+
+        .buscador button:hover {
+
+            background: #d8b778;
+
+        }
+
+        /* ======================================
+           RECURSOS ACADEMICOS
+           ====================================== */
+
+        .titulo-seccion {
+
+            color: var(--azul);
+
+            font-size: 25px;
+
+            margin: 35px 0 22px;
+
+        }
+
+        .modulos {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 20px;
+
+        }
+
+        .tarjeta {
+
+            display: flex;
+            flex-direction: column;
+
+            min-width: 0;
+
+            background: white;
+
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+
+            padding: 26px;
+
+            box-shadow:
+                0 4px 12px rgba(0,0,0,0.05);
+
+            transition:
+                transform 0.2s,
+                box-shadow 0.2s;
+
+        }
+
+        .tarjeta:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 7px 18px rgba(0,0,0,0.08);
+
+        }
+
+        .icono {
+
+            font-size: 38px;
+
+            margin-bottom: 12px;
+
+        }
+
+        .tarjeta h3 {
+
+            color: var(--azul);
+
+            font-size: 19px;
+
+            margin: 8px 0 12px;
+
+        }
+
+        .tarjeta p {
+
+            color: var(--gris);
+
+            font-size: 14px;
+
+            line-height: 1.7;
+
+            flex: 1;
+
+            margin-bottom: 20px;
+
+        }
+
+        .boton {
+
+            display: inline-block;
+            align-self: flex-start;
+
+            padding: 12px 18px;
+
+            background: var(--azul);
+            color: white;
+
+            border: none;
+            border-radius: 7px;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            text-decoration: none;
+
+            cursor: pointer;
+
+        }
+
+        .boton:hover {
+
+            background: var(--azul-claro);
+
+        }
+
+        /* ======================================
+           PANEL ADMINISTRATIVO
+           ====================================== */
+
+        .administracion {
+
+            background: #eaf0f7;
+
+            margin-top: 35px;
+
+            padding: 28px;
+
+            border: 1px solid #d8e2ed;
+            border-radius: 14px;
+
+        }
+
+        .administracion h2 {
+
+            color: var(--azul);
+
+            font-size: 25px;
+
+            margin: 0 0 12px;
+
+        }
+
+        .administracion > p {
+
+            color: #475569;
+
+            font-size: 15px;
+
+            line-height: 1.7;
+
+            margin-bottom: 22px;
+
+        }
+
+        /* ======================================
+           PANTALLA DE CARGA
+           ====================================== */
+
+        #pantalla-carga {
+
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 16px;
+
+            padding: 25px;
+
+            text-align: center;
+
+            background: var(--fondo);
+            color: var(--azul);
+
+        }
+
+        .logo-carga {
+
+            width: 160px;
+            height: 160px;
+
+            object-fit: contain;
+
+        }
+
+        .cargador {
+
+            width: 45px;
+            height: 45px;
+
+            border: 4px solid #dbe4ee;
+
+            border-top-color: var(--azul);
+
+            border-radius: 50%;
+
+            animation: girar 1s linear infinite;
+
+        }
+
+        @keyframes girar {
+
+            to {
+
+                transform: rotate(360deg);
+
+            }
+
+        }
+
+        #mensaje-error {
+
+            max-width: 650px;
+
+            background: #fee2e2;
+            color: #991b1b;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+        }
+
+        /* ======================================
+           PIE DE PAGINA
+           ====================================== */
+
+        .pie {
+
+            width: 100%;
+
+            margin-top: 40px;
+
+            padding: 30px;
+
+            background: var(--azul-oscuro);
+
+            color: #cbd5e1;
+
+            text-align: center;
+
+            font-size: 13px;
+            line-height: 1.8;
+
+        }
+
+        .pie strong {
+
+            color: white;
+
+            font-size: 16px;
+
+        }
+
+        /* ======================================
+           TABLETAS
+           ====================================== */
+
+        @media (max-width: 1100px) {
+
+            .encabezado {
+
+                padding: 22px;
+
+                gap: 20px;
+
+            }
+
+            .logo {
+
+                width: 130px;
+                height: 130px;
+
+            }
+
+            .titulo {
+
+                font-size: 28px;
+
+            }
+
+            .subtitulo {
+
+                font-size: 16px;
+
+            }
+
+            .usuario {
+
+                width: 300px;
+
+            }
+
+            .contenedor {
+
+                padding: 22px;
+
+            }
+
+        }
+
+        /* ======================================
+           TELEFONOS CELULARES
+           ====================================== */
+
+        @media (max-width: 800px) {
+
+            .encabezado {
+
+                flex-direction: column;
+
+                align-items: stretch;
+
+                padding: 20px;
+
+                gap: 20px;
+
+            }
+
+            .identidad {
+
+                gap: 15px;
+
+            }
+
+            .logo {
+
+                width: 100px;
+                height: 100px;
+
+            }
+
+            .titulo {
+
+                font-size: 24px;
+
+            }
+
+            .subtitulo {
+
+                font-size: 13px;
+
+            }
+
+            .descripcion-institucional {
+
+                font-size: 12px;
+
+            }
+
+            .usuario {
+
+                width: 100%;
+
+                max-width: none;
+
+            }
+
+            .menu {
+
+                padding: 5px;
+
+            }
+
+            .menu a {
+
+                font-size: 12px;
+
+                padding: 12px;
+
+            }
+
+            .contenedor {
+
+                padding: 15px;
+
+            }
+
+            .bienvenida {
+
+                padding: 25px;
+
+            }
+
+            .bienvenida h1 {
+
+                font-size: 24px;
+
+            }
+
+            .buscador {
+
+                flex-direction: column;
+
+            }
+
+            .modulos {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .administracion {
+
+                padding: 20px;
+
+            }
+
+        }
+
+        @media (max-width: 420px) {
+
+            .identidad {
+
+                flex-direction: column;
+
+                text-align: center;
+
+            }
+
+            .logo {
+
+                width: 120px;
+                height: 120px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ======================================
+         PANTALLA DE VALIDACION
+         ====================================== -->
+
+    <div id="pantalla-carga">
+
+        <img
+            src="Imagen2.jpg"
+            alt="Logotipo UTI"
+            class="logo-carga"
+        >
+
+        <div
+            class="cargador"
+            id="cargador">
+        </div>
+
+        <h2>Biblioteca Digital UTI</h2>
+
+        <p id="estado-carga">
+
+            Verificando tu sesión...
+
+        </p>
+
+        <div
+            id="mensaje-error"
+            hidden>
+        </div>
+
+        <button
+            id="reintentar"
+            class="boton"
+            hidden>
+
+            Reintentar
+
+        </button>
+
+        <a
+            href="acceso.html"
+            id="volver-acceso"
+            class="boton"
+            hidden>
+
+            Volver al inicio de sesión
+
+        </a>
+
+    </div>
+
+    <!-- ======================================
+         CONTENIDO AUTORIZADO
+         ====================================== -->
+
+    <div id="aplicacion" hidden>
+
+        <!-- ENCABEZADO -->
+
+        <header class="encabezado">
+
+            <div class="identidad">
+
+                <img
+                    src="Imagen2.jpg"
+                    alt="Universidad Tecnológica Internacional"
+                    class="logo"
+                >
+
+                <div>
+
+                    <h1 class="titulo">
+
+                        BIBLIOTECA DIGITAL UTI
+
+                    </h1>
+
+                    <div class="subtitulo">
+
+                        Universidad Tecnológica Internacional
+
+                    </div>
+
+                    <div class="descripcion-institucional">
+
+                        Plataforma institucional de recursos
+                        académicos, investigación y conocimiento.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- USUARIO -->
+
+            <div class="usuario">
+
+                <div class="usuario-superior">
+
+                    <div
+                        class="avatar"
+                        id="usuario-avatar">
+                    </div>
+
+                    <div>
+
+                        <div
+                            id="usuario-nombre"
+                            class="usuario-nombre">
+                        </div>
+
+                        <div
+                            id="usuario-correo"
+                            class="usuario-correo">
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div
+                    id="usuario-matricula"
+                    class="usuario-dato">
+                </div>
+
+                <div
+                    id="usuario-carrera"
+                    class="usuario-dato">
+                </div>
+
+                <div
+                    id="usuario-cuatrimestre"
+                    class="usuario-dato">
+                </div>
+
+                <div
+                    id="usuario-campus"
+                    class="usuario-dato">
+                </div>
+
+                <div
+                    id="usuario-modalidad"
+                    class="usuario-dato">
+                </div>
+
+                <div
+                    id="usuario-rol"
+                    class="rol">
+                </div>
+
+                <div class="sesion-activa">
+
+                    ● Sesión activa
+
+                </div>
+
+                <div class="acciones-usuario">
+
+                    <a href="perfil.html">
+
+                        Mi perfil
+
+                    </a>
+
+                    <button
+                        type="button"
+                        id="cerrar-sesion"
+                        class="cerrar-sesion">
+
+                        Cerrar sesión
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ======================================
+             MENU PRINCIPAL
+             ====================================== -->
+
+        <nav class="menu">
+
+            <a
+                href="index.html"
+                class="activo">
+
+                Inicio
+
+            </a>
+
+            <a href="libros.html">
+
+                Libros digitales
+
+            </a>
+
+            <a href="articulos.html">
+
+                Artículos
+
+            </a>
+
+            <a href="historial.html">
+
+                Mi historial
+
+            </a>
+
+            <a href="favoritos.html">
+
+                Mis favoritos
+
+            </a>
+
+            <a
+                href="administrador.html"
+                data-admin
+                hidden>
+
+                Administración
+
+            </a>
+
+            <a
+                href="usuarios.html"
+                data-admin
+                hidden>
+
+                Usuarios
+
+            </a>
+
+            <a
+                href="estadisticas.html"
+                data-admin
+                hidden>
+
+                Estadísticas
+
+            </a>
+
+            <a
+                href="auditoria.html"
+                data-superadmin
+                hidden>
+
+                Auditoría
+
+            </a>
+
+        </nav>
+
+        <!-- ======================================
+             CONTENIDO PRINCIPAL
+             ====================================== -->
+
+        <main class="contenedor">
+
+            <section class="bienvenida">
+
+                <h1 id="bienvenida-usuario">
+
+                    Bienvenido a la Biblioteca Digital UTI
+
+                </h1>
+
+                <p>
+
+                    Explora nuestros recursos bibliográficos,
+                    libros digitales, artículos académicos
+                    y materiales de apoyo para tu formación
+                    profesional.
+
+                </p>
+
+                <form
+                    id="formulario-busqueda"
+                    class="buscador">
+
+                    <input
+                        type="search"
+                        id="busqueda"
+                        placeholder="Buscar por título, autor o tema..."
+                        required
+                    >
+
+                    <button type="submit">
+
+                        Buscar libros
+
+                    </button>
+
+                </form>
+
+            </section>
+
+            <!-- RECURSOS ACADEMICOS -->
+
+            <h2 class="titulo-seccion">
+
+                Recursos académicos
+
+            </h2>
+
+            <section class="modulos">
+
+                <article class="tarjeta">
+
+                    <div class="icono">📚</div>
+
+                    <h3>Libros digitales</h3>
+
+                    <p>
+
+                        Consulta nuestro catálogo de libros
+                        y materiales bibliográficos.
+
+                    </p>
+
+                    <a
+                        href="libros.html"
+                        class="boton">
+
+                        Consultar catálogo
+
+                    </a>
+
+                </article>
+
+                <article class="tarjeta">
+
+                    <div class="icono">📄</div>
+
+                    <h3>Artículos académicos</h3>
+
+                    <p>
+
+                        Recursos de investigación y consulta
+                        para tu formación profesional.
+
+                    </p>
+
+                    <a
+                        href="articulos.html"
+                        class="boton">
+
+                        Consultar artículos
+
+                    </a>
+
+                </article>
+
+                <article class="tarjeta">
+
+                    <div class="icono">🕒</div>
+
+                    <h3>Mi historial</h3>
+
+                    <p>
+
+                        Revisa el registro de los libros
+                        que has consultado.
+
+                    </p>
+
+                    <a
+                        href="historial.html"
+                        class="boton">
+
+                        Ver historial
+
+                    </a>
+
+                </article>
+
+                <article class="tarjeta">
+
+                    <div class="icono">⭐</div>
+
+                    <h3>Mis favoritos</h3>
+
+                    <p>
+
+                        Organiza tus recursos bibliográficos
+                        de mayor interés.
+
+                    </p>
+
+                    <a
+                        href="favoritos.html"
+                        class="boton">
+
+                        Ver favoritos
+
+                    </a>
+
+                </article>
+
+            </section>
+
+            <!-- ======================================
+                 PANEL ADMINISTRATIVO
+                 ====================================== -->
+
+            <section
+                class="administracion"
+                data-admin
+                hidden>
+
+                <h2>
+
+                    Panel de administración
+
+                </h2>
+
+                <p>
+
+                    Herramientas de gestión institucional
+                    de la Biblioteca Digital UTI.
+
+                </p>
+
+                <div class="modulos">
+
+                    <article class="tarjeta">
+
+                        <div class="icono">📖</div>
+
+                        <h3>
+
+                            Administrar biblioteca
+
+                        </h3>
+
+                        <p>
+
+                            Gestionar los recursos
+                            bibliográficos y el catálogo
+                            institucional.
+
+                        </p>
+
+                        <a
+                            href="administrador.html"
+                            class="boton">
+
+                            Administrar
+
+                        </a>
+
+                    </article>
+
+                    <article class="tarjeta">
+
+                        <div class="icono">👥</div>
+
+                        <h3>Usuarios</h3>
+
+                        <p>
+
+                            Consultar y gestionar usuarios
+                            registrados en la biblioteca.
+
+                        </p>
+
+                        <a
+                            href="usuarios.html"
+                            class="boton">
+
+                            Gestionar usuarios
+
+                        </a>
+
+                    </article>
+
+                    <article class="tarjeta">
+
+                        <div class="icono">📊</div>
+
+                        <h3>Estadísticas</h3>
+
+                        <p>
+
+                            Consultar indicadores de acceso
+                            y utilización de la biblioteca.
+
+                        </p>
+
+                        <a
+                            href="estadisticas.html"
+                            class="boton">
+
+                            Ver estadísticas
+
+                        </a>
+
+                    </article>
+
+                    <article
+                        class="tarjeta"
+                        data-superadmin
+                        hidden>
+
+                        <div class="icono">🛡️</div>
+
+                        <h3>
+
+                            Administración superior
+
+                        </h3>
+
+                        <p>
+
+                            Control de perfiles, permisos
+                            y auditoría institucional.
+
+                        </p>
+
+                        <a
+                            href="auditoria.html"
+                            class="boton">
+
+                            Acceder
+
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- PIE DE PAGINA -->
+
+        <footer class="pie">
+
+            <strong>
+
+                BIBLIOTECA DIGITAL UTI
+
+            </strong>
+
+            <br>
+
+            Universidad Tecnológica Internacional
+
+            <br>
+
+            Sistema institucional de consulta académica
+
+            <br><br>
+
+            Versión 2.3
+
+        </footer>
+
+    </div>
+
+    <!-- ======================================
+         CONEXION CON SUPABASE
+         ====================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="config.js"></script>
+
+    <script src="supabase.js"></script>
+
+    <script src="sesion.js"></script>
+
+    <script>
+
+        "use strict";
+
+        let perfilActual = null;
+
+        // ======================================
+        // ASIGNAR TEXTO
+        // ======================================
+
+        function asignar(id, texto) {
+
+            const elemento =
+                document.getElementById(id);
+
+            if (elemento) {
+
+                elemento.textContent = texto;
+
+            }
+
+        }
+
+        // ======================================
+        // GENERAR INICIALES
+        // ======================================
+
+        function generarIniciales(nombre) {
+
+            return String(nombre || "Usuario UTI")
+
+                .trim()
+
+                .split(/\s+/)
+
+                .slice(0, 2)
+
+                .map(palabra => palabra.charAt(0))
+
+                .join("")
+
+                .toUpperCase();
+
+        }
+
+        // ======================================
+        // MOSTRAR PERFIL
+        // ======================================
+
+        function mostrarPerfil(perfil) {
+
+            asignar(
+
+                "usuario-avatar",
+
+                generarIniciales(
+                    perfil.nombre_completo
+                )
+
+            );
+
+            asignar(
+
+                "usuario-nombre",
+
+                perfil.nombre_completo ||
+                "Usuario UTI"
+
+            );
+
+            asignar(
+
+                "usuario-correo",
+
+                perfil.correo || ""
+
+            );
+
+            asignar(
+
+                "usuario-matricula",
+
+                "Matrícula: " +
+                (perfil.matricula || "No asignada")
+
+            );
+
+            asignar(
+
+                "usuario-carrera",
+
+                "Carrera: " +
+                (perfil.carrera || "No asignada")
+
+            );
+
+            asignar(
+
+                "usuario-cuatrimestre",
+
+                "Cuatrimestre: " +
+                (perfil.cuatrimestre || "No asignado")
+
+            );
+
+            asignar(
+
+                "usuario-campus",
+
+                "Campus: " +
+                (perfil.campus || "No asignado")
+
+            );
+
+            asignar(
+
+                "usuario-modalidad",
+
+                "Modalidad: " +
+                (perfil.modalidad || "No asignada")
+
+            );
+
+            asignar(
+
+                "usuario-rol",
+
+                String(perfil.rol).toUpperCase()
+
+            );
+
+            asignar(
+
+                "bienvenida-usuario",
+
+                "Bienvenido, " +
+                (
+                    perfil.nombre_completo ||
+                    "Usuario UTI"
+                )
+
+            );
+
+            // Los administradores sin datos
+            // académicos no mostrarán campos vacíos.
+
+            if (
+                perfil.rol === "administrador" ||
+                perfil.rol === "superadministrador"
+            ) {
+
+                document.getElementById(
+                    "usuario-matricula"
+                ).hidden = !perfil.matricula;
+
+                document.getElementById(
+                    "usuario-carrera"
+                ).hidden = !perfil.carrera;
+
+                document.getElementById(
+                    "usuario-cuatrimestre"
+                ).hidden = !perfil.cuatrimestre;
+
+                document.getElementById(
+                    "usuario-modalidad"
+                ).hidden = !perfil.modalidad;
+
+                if (!perfil.campus) {
+
+                    document.getElementById(
+                        "usuario-campus"
+                    ).hidden = true;
+
+                }
+
+            }
+
+        }
+
+        // ======================================
+        // CONTROL DE PERMISOS
+        // ======================================
+
+        function controlarPermisos(perfil) {
+
+            const administrador =
+
+                perfil.activo &&
+                (
+                    perfil.rol === "administrador" ||
+                    perfil.rol === "superadministrador"
+                );
+
+            const superadministrador =
+
+                perfil.activo &&
+                perfil.rol === "superadministrador";
+
+            document.querySelectorAll(
+
+                "[data-admin]"
+
+            ).forEach(elemento => {
+
+                elemento.hidden = !administrador;
+
+            });
+
+            document.querySelectorAll(
+
+                "[data-superadmin]"
+
+            ).forEach(elemento => {
+
+                elemento.hidden = !superadministrador;
+
+            });
+
+        }
+
+        // ======================================
+        // MENSAJES DE ERROR
+        // ======================================
+
+        function mostrarError(texto) {
+
+            document.getElementById(
+
+                "cargador"
+
+            ).hidden = true;
+
+            const mensaje = document.getElementById(
+
+                "mensaje-error"
+
+            );
+
+            mensaje.textContent = texto;
+
+            mensaje.hidden = false;
+
+            asignar(
+
+                "estado-carga",
+
+                "No fue posible completar el acceso."
+
+            );
+
+            document.getElementById(
+
+                "reintentar"
+
+            ).hidden = false;
+
+            document.getElementById(
+
+                "volver-acceso"
+
+            ).hidden = false;
+
+        }
+
+        // ======================================
+        // VALIDAR SESION
+        // ======================================
+
+        async function inicializarBiblioteca() {
+
+            try {
+
+                if (
+                    !window.UTI_DB ||
+                    !window.UTI_SESION
+                ) {
+
+                    throw new Error(
+
+                        "No se cargaron los archivos de autenticación."
+
+                    );
+
+                }
+
+                asignar(
+
+                    "estado-carga",
+
+                    "Consultando sesión de Supabase..."
+
+                );
+
+                const { data, error } =
+
+                    await UTI_DB.auth.getSession();
+
+                if (error) {
+
+                    throw error;
+
+                }
+
+                if (!data.session) {
+
+                    window.location.replace(
+
+                        "acceso.html"
+
+                    );
+
+                    return;
+
+                }
+
+                asignar(
+
+                    "estado-carga",
+
+                    "Verificando identidad y perfil..."
+
+                );
+
+                const perfil =
+
+                    await UTI_SESION.obtenerPerfil();
+
+                if (!perfil) {
+
+                    throw new Error(
+
+                        "No se encontró el perfil del usuario."
+
+                    );
+
+                }
+
+                if (!perfil.activo) {
+
+                    await UTI_DB.auth.signOut({
+
+                        scope: "local"
+
+                    });
+
+                    throw new Error(
+
+                        "La cuenta está pendiente de autorización."
+
+                    );
+
+                }
+
+                const rolesValidos = [
+
+                    "estudiante",
+
+                    "docente",
+
+                    "administrador",
+
+                    "superadministrador"
+
+                ];
+
+                if (!rolesValidos.includes(perfil.rol)) {
+
+                    throw new Error(
+
+                        "El perfil no tiene permisos válidos."
+
+                    );
+
+                }
+
+                perfilActual = perfil;
+
+                mostrarPerfil(perfil);
+
+                controlarPermisos(perfil);
+
+                document.getElementById(
+
+                    "pantalla-carga"
+
+                ).hidden = true;
+
+                document.getElementById(
+
+                    "aplicacion"
+
+                ).hidden = false;
+
+            } catch (error) {
+
+                console.error(error);
+
+                mostrarError(
+
+                    error.message ||
+                    "Error al verificar la sesión."
+
+                );
+
+            }
+
+        }
+
+        // ======================================
+        // CERRAR SESION
+        // ======================================
+
+        document.getElementById(
+
+            "cerrar-sesion"
+
+        ).addEventListener(
+
+            "click",
+
+            async function () {
+
+                if (!confirm(
+
+                    "¿Deseas cerrar tu sesión?"
+
+                )) {
+
+                    return;
+
+                }
+
+                try {
+
+                    await UTI_SESION.cerrarSesion();
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    alert(
+
+                        "No fue posible cerrar la sesión."
+
+                    );
+
+                }
+
+            }
+
+        );
+
+        // ======================================
+        // BUSCADOR DE LIBROS
+        // ======================================
+
+        document.getElementById(
+
+            "formulario-busqueda"
+
+        ).addEventListener(
+
+            "submit",
+
+            function (evento) {
+
+                evento.preventDefault();
+
+                const consulta =
+
+                    document.getElementById(
+
+                        "busqueda"
+
+                    ).value.trim();
+
+                if (consulta) {
+
+                    window.location.href =
+
+                        "libros.html?q=" +
+
+                        encodeURIComponent(consulta);
+
+                }
+
+            }
+
+        );
+
+        // ======================================
+        // REINTENTAR
+        // ======================================
+
+        document.getElementById(
+
+            "reintentar"
+
+        ).addEventListener(
+
+            "click",
+
+            function () {
+
+                window.location.reload();
+
+            }
+
+        );
+
+        // ======================================
+        // DETECTAR CIERRE DE SESION
+        // ======================================
+
+        if (window.UTI_DB) {
+
+            UTI_DB.auth.onAuthStateChange(
+
+                function (evento) {
+
+                    if (evento === "SIGNED_OUT") {
+
+                        window.location.replace(
+
+                            "acceso.html"
+
+                        );
+
+                    }
+
+                }
+
+            );
+
+        }
+
+        // ======================================
+        // INICIAR SISTEMA
+        // ======================================
+
+        inicializarBiblioteca();
+
+    </script>
+
+</body>
+</html>
