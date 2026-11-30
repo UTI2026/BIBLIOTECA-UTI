@@ -1,848 +1,633 @@
+// ==================================================
+// BIBLIOTECA DIGITAL UTI
+// SISTEMA DE AUTENTICACION Y CONTROL DE SESIONES
+// VERSION 2.0
+// ==================================================
+
 "use strict";
 
-/* ==================================================
-   BIBLIOTECA DIGITAL UTI
-   IDENTIFICACIÓN ESTUDIANTIL Y CONTROL DE SESIÓN
-   ================================================== */
+window.UTI_SESION = {
 
-const SesionUTI = (() => {
+    // ==============================================
+    // INICIAR SESION
+    // ==============================================
 
-    const CLAVE_SESION = "BIBLIOTECA_UTI_ESTUDIANTE";
+    async iniciarSesion(correo, contrasena) {
 
-    const obtenerElemento = id =>
-        document.getElementById(id);
+        const { data, error } =
+            await UTI_DB.auth.signInWithPassword({
+                email: correo.trim(),
+                password: contrasena
+            });
 
-    /* NORMALIZAR TEXTO */
+        if (error) {
 
-    function limpiarTexto(texto) {
+            throw new Error(
+                "Correo electrónico o contraseña incorrectos."
+            );
 
-        return String(texto ?? "")
-            .trim()
-            .replace(/\s+/g, " ");
-
-    }
-
-    /* OBTENER SESIÓN ACTUAL */
-
-    function obtener() {
+        }
 
         try {
 
-            const datos = JSON.parse(
-                sessionStorage.getItem(CLAVE_SESION)
-            );
+            const perfil = await this.obtenerPerfil();
 
-            if (!datos) return null;
+            if (!perfil) {
 
-            if (
-                !datos.nombre ||
-                !datos.matricula ||
-                !datos.carrera ||
-                !datos.nombreCarrera ||
-                !/^[1-9]$/.test(String(datos.periodo))
-            ) {
-
-                return null;
+                throw new Error(
+                    "No se encontró el perfil del usuario."
+                );
 
             }
 
-            return datos;
+            if (!perfil.activo) {
 
-        } catch {
+                throw new Error(
+                    "Tu cuenta está pendiente de autorización."
+                );
+
+            }
+
+            await this.registrarAcceso();
+
+            return perfil;
+
+        } catch (error) {
+
+            await UTI_DB.auth.signOut();
+
+            throw error;
+
+        }
+
+    },
+
+    // ==============================================
+    // OBTENER USUARIO AUTENTICADO
+    // ==============================================
+
+    async obtenerUsuario() {
+
+        const { data, error } =
+            await UTI_DB.auth.getUser();
+
+        if (error || !data.user) {
 
             return null;
 
         }
 
-    }
+        return data.user;
 
-    /* GUARDAR SESIÓN */
+    },
 
-    function guardar(datos) {
+    // ==============================================
+    // OBTENER INFORMACION DEL PERFIL
+    // ==============================================
 
-        sessionStorage.setItem(
-            CLAVE_SESION,
-            JSON.stringify(datos)
-        );
+    async obtenerPerfil() {
 
-    }
+        const usuario =
+            await this.obtenerUsuario();
 
-    /* CERRAR SESIÓN */
+        if (!usuario) {
 
-    function cerrar() {
-
-        const confirmar = window.confirm(
-            "¿Deseas cerrar tu sesión en la Biblioteca Digital UTI?"
-        );
-
-        if (!confirmar) return;
-
-        sessionStorage.removeItem(CLAVE_SESION);
-
-        window.location.replace("acceso.html");
-
-    }
-
-    /* IDENTIFICAR PÁGINA ACTUAL */
-
-    function paginaActual() {
-
-        const nombre = window.location.pathname
-            .split("/")
-            .pop();
-
-        return nombre || "index.html";
-
-    }
-
-    /* PROTEGER NAVEGACIÓN ESTUDIANTIL */
-
-    function verificarAcceso() {
-
-        const pagina = paginaActual();
-
-        if (
-            pagina === "acceso.html" ||
-            pagina === "admin.html"
-        ) {
-
-            return true;
+            return null;
 
         }
 
-        const estudiante = obtener();
+        const { data, error } = await UTI_DB
+            .from("usuarios")
+            .select("*")
+            .eq("id", usuario.id)
+            .single();
 
-        if (!estudiante) {
+        if (error || !data) {
+
+            throw new Error(
+                "No se pudo recuperar el perfil del usuario."
+            );
+
+        }
+
+        return data;
+
+    },
+
+    // ==============================================
+    // REGISTRAR INGRESO A LA BIBLIOTECA
+    // ==============================================
+
+    async registrarAcceso() {
+
+        const usuario =
+            await this.obtenerUsuario();
+
+        if (!usuario) {
+
+            throw new Error(
+                "No existe una sesión válida."
+            );
+
+        }
+
+        const { error } = await UTI_DB
+            .from("accesos")
+            .insert({
+                usuario_id: usuario.id
+            });
+
+        if (error) {
+
+            console.error(error);
+
+            throw new Error(
+                "No se pudo registrar el acceso."
+            );
+
+        }
+
+    },
+
+    // ==============================================
+    // PROTEGER PAGINAS PRIVADAS
+    // ==============================================
+
+    async protegerPagina(rolesPermitidos = []) {
+
+        try {
+
+            const perfil =
+                await this.obtenerPerfil();
+
+            if (!perfil || !perfil.activo) {
+
+                await UTI_DB.auth.signOut();
+
+                window.location.replace("acceso.html");
+
+                return null;
+
+            }
+
+            if (
+                rolesPermitidos.length > 0 &&
+                !rolesPermitidos.includes(perfil.rol)
+            ) {
+
+                window.location.replace("index.html");
+
+                return null;
+
+            }
+
+            return perfil;
+
+        } catch (error) {
+
+            console.error(error);
 
             window.location.replace("acceso.html");
 
-            return false;
+            return null;
+
+        }
+
+    },
+
+    // ==============================================
+    // IDENTIFICAR ESTUDIANTE
+    // ==============================================
+
+    esEstudiante(perfil) {
+
+        return Boolean(
+            perfil?.activo &&
+            perfil.rol === "estudiante"
+        );
+
+    },
+
+    // ==============================================
+    // IDENTIFICAR ADMINISTRADOR
+    // ==============================================
+
+    esAdministrador(perfil) {
+
+        return Boolean(
+            perfil?.activo &&
+            (
+                perfil.rol === "administrador" ||
+                perfil.rol === "superadministrador"
+            )
+        );
+
+    },
+
+    // ==============================================
+    // IDENTIFICAR SUPERADMINISTRADOR
+    // ==============================================
+
+    esSuperadministrador(perfil) {
+
+        return Boolean(
+            perfil?.activo &&
+            perfil.rol === "superadministrador"
+        );
+
+    },
+
+    // ==============================================
+    // REGISTRAR NUEVO ESTUDIANTE
+    // ==============================================
+
+    async registrarEstudiante(datos) {
+
+        const { data, error } =
+            await UTI_DB.auth.signUp({
+
+                email: datos.correo.trim(),
+
+                password: datos.contrasena,
+
+                options: {
+
+                    data: {
+
+                        nombre_completo:
+                            datos.nombre_completo
+
+                    }
+
+                }
+
+            });
+
+        if (error) {
+
+            throw new Error(error.message);
+
+        }
+
+        return data;
+
+    },
+
+    // ==============================================
+    // RECUPERAR CONTRASENA
+    // ==============================================
+
+    async recuperarContrasena(correo) {
+
+        const direccion = new URL(
+            "recuperar.html",
+            window.location.href
+        ).href;
+
+        const { error } =
+            await UTI_DB.auth.resetPasswordForEmail(
+
+                correo.trim(),
+
+                {
+                    redirectTo: direccion
+                }
+
+            );
+
+        if (error) {
+
+            throw new Error(error.message);
 
         }
 
         return true;
 
-    }
+    },
 
-    /* MOSTRAR MENSAJES */
+    // ==============================================
+    // CAMBIAR CONTRASENA
+    // ==============================================
 
-    function mostrarError(texto) {
+    async cambiarContrasena(nuevaContrasena) {
 
-        const mensaje = obtenerElemento(
-            "mensajeAcceso"
-        );
+        const { error } =
+            await UTI_DB.auth.updateUser({
 
-        if (!mensaje) return;
+                password: nuevaContrasena
 
-        mensaje.textContent = texto;
+            });
 
-        mensaje.hidden = false;
+        if (error) {
 
-    }
+            throw new Error(error.message);
 
-    /* CARGAR CARRERAS */
+        }
 
-    async function cargarCarreras() {
+        return true;
 
-        const selector = obtenerElemento(
-            "carreraAlumno"
-        );
+    },
 
-        if (!selector) return [];
+    // ==============================================
+    // REGISTRAR LIBRO CONSULTADO
+    // ==============================================
 
-        const respuesta = await fetch(
-            "carreras.json",
-            { cache: "no-store" }
-        );
+    async registrarConsulta(libro) {
 
-        if (!respuesta.ok) {
+        const usuario =
+            await this.obtenerUsuario();
+
+        if (!usuario) {
+
+            throw new Error("Sesión no válida.");
+
+        }
+
+        if (!libro || libro.id == null || !libro.titulo) {
 
             throw new Error(
-                "No se pudo cargar el catálogo de carreras."
+                "Información del libro incompleta."
             );
 
         }
 
-        const carreras = await respuesta.json();
+        const { error } = await UTI_DB
+            .from("consultas")
+            .insert({
 
-        if (!Array.isArray(carreras)) {
+                usuario_id: usuario.id,
+
+                libro_id: String(libro.id),
+
+                titulo_libro: libro.titulo,
+
+                autor: libro.autor || null,
+
+                categoria: libro.categoria || null
+
+            });
+
+        if (error) {
+
+            console.error(error);
+
+            throw error;
+
+        }
+
+        return true;
+
+    },
+
+    // ==============================================
+    // REGISTRAR DESCARGA INICIADA
+    // ==============================================
+
+    async registrarDescarga(libro) {
+
+        const usuario =
+            await this.obtenerUsuario();
+
+        if (!usuario) {
+
+            throw new Error("Sesión no válida.");
+
+        }
+
+        if (!libro || libro.id == null || !libro.titulo) {
 
             throw new Error(
-                "El catálogo de carreras no es válido."
+                "Información del libro incompleta."
             );
 
         }
 
-        selector.replaceChildren(
+        const { error } = await UTI_DB
+            .from("descargas")
+            .insert({
 
-            new Option(
-                "Selecciona tu carrera",
-                ""
-            )
+                usuario_id: usuario.id,
 
-        );
+                libro_id: String(libro.id),
 
-        carreras.forEach(carrera => {
+                titulo_libro: libro.titulo
 
-            if (carrera.id && carrera.nombre) {
+            });
 
-                selector.add(
+        if (error) {
 
-                    new Option(
-                        carrera.nombre,
-                        carrera.id
-                    )
-
-                );
-
-            }
-
-        });
-
-        return carreras;
-
-    }
-
-    /* REGISTRAR IDENTIFICACIÓN */
-
-    async function configurarAcceso() {
-
-        const formulario = obtenerElemento(
-            "formularioAcceso"
-        );
-
-        if (!formulario) return;
-
-        const boton = obtenerElemento(
-            "btnIngresar"
-        );
-
-        let carreras;
-
-        try {
-
-            carreras = await cargarCarreras();
-
-        } catch (error) {
-
-            mostrarError(error.message);
-
-            return;
+            throw error;
 
         }
 
-        if (!carreras.length) {
+        return true;
 
-            mostrarError(
-                "No existen carreras disponibles."
-            );
+    },
 
-            return;
+    // ==============================================
+    // OBTENER HISTORIAL PERSONAL DE CONSULTAS
+    // ==============================================
 
-        }
+    async obtenerHistorial() {
 
-        boton.disabled = false;
+        const usuario =
+            await this.obtenerUsuario();
 
-        /* RECUPERAR DATOS PARA EDITAR PERFIL */
+        if (!usuario) {
 
-        const estudiante = obtener();
-
-        const editar = new URLSearchParams(
-            window.location.search
-        ).get("editar");
-
-        if (estudiante && editar !== "1") {
-
-            window.location.replace("index.html");
-
-            return;
+            throw new Error("Sesión no válida.");
 
         }
 
-        if (estudiante && editar === "1") {
+        const { data, error } = await UTI_DB
+            .from("consultas")
+            .select("*")
+            .eq("usuario_id", usuario.id)
+            .order("fecha_consulta", {
 
-            obtenerElemento("nombreAlumno").value =
-                estudiante.nombre;
+                ascending: false
 
-            obtenerElemento("matriculaAlumno").value =
-                estudiante.matricula;
+            });
 
-            obtenerElemento("carreraAlumno").value =
-                estudiante.carrera;
+        if (error) {
 
-            obtenerElemento("periodoAlumno").value =
-                estudiante.periodo;
-
-            boton.textContent =
-                "GUARDAR DATOS ACADÉMICOS";
+            throw error;
 
         }
 
-        formulario.addEventListener(
+        return data || [];
 
-            "submit",
+    },
 
-            evento => {
+    // ==============================================
+    // OBTENER HISTORIAL PERSONAL DE DESCARGAS
+    // ==============================================
 
-                evento.preventDefault();
+    async obtenerDescargas() {
 
-                const nombre = limpiarTexto(
+        const usuario =
+            await this.obtenerUsuario();
 
-                    obtenerElemento(
-                        "nombreAlumno"
-                    ).value
+        if (!usuario) {
 
-                );
+            throw new Error("Sesión no válida.");
 
-                const matricula = limpiarTexto(
+        }
 
-                    obtenerElemento(
-                        "matriculaAlumno"
-                    ).value
+        const { data, error } = await UTI_DB
+            .from("descargas")
+            .select("*")
+            .eq("usuario_id", usuario.id)
+            .order("fecha_descarga", {
 
-                ).toUpperCase();
+                ascending: false
 
-                const carreraId = obtenerElemento(
-                    "carreraAlumno"
-                ).value;
+            });
 
-                const periodo = obtenerElemento(
-                    "periodoAlumno"
-                ).value;
+        if (error) {
 
-                const carrera = carreras.find(
+            throw error;
 
-                    item =>
-                        String(item.id) === carreraId
+        }
 
-                );
+        return data || [];
 
-                if (nombre.length < 3) {
+    },
 
-                    mostrarError(
-                        "Escribe tu nombre completo."
-                    );
+    // ==============================================
+    // AGREGAR LIBRO A FAVORITOS
+    // ==============================================
 
-                    return;
+    async agregarFavorito(libro) {
 
-                }
+        const usuario =
+            await this.obtenerUsuario();
 
-                if (
-                    !/^[A-Z0-9-]{3,30}$/.test(matricula)
-                ) {
+        if (!usuario) {
 
-                    mostrarError(
-                        "La matrícula debe contener letras, números o guiones."
-                    );
+            throw new Error("Sesión no válida.");
 
-                    return;
+        }
 
-                }
+        if (!libro || libro.id == null || !libro.titulo) {
 
-                if (!carrera) {
-
-                    mostrarError(
-                        "Selecciona una carrera válida."
-                    );
-
-                    return;
-
-                }
-
-                if (!/^[1-9]$/.test(periodo)) {
-
-                    mostrarError(
-                        "Selecciona un periodo del 1 al 9."
-                    );
-
-                    return;
-
-                }
-
-                const datos = {
-
-                    nombre: nombre,
-
-                    matricula: matricula,
-
-                    carrera: carreraId,
-
-                    nombreCarrera: carrera.nombre,
-
-                    periodo: periodo,
-
-                    fechaAcceso: new Date()
-                        .toISOString()
-
-                };
-
-                try {
-
-                    guardar(datos);
-
-                    window.location.replace(
-                        "index.html"
-                    );
-
-                } catch {
-
-                    mostrarError(
-                        "Tu navegador no permite guardar la sesión."
-                    );
-
-                }
-
-            }
-
-        );
-
-    }
-
-    /* ESTILOS DEL PERFIL ESTUDIANTIL */
-
-    function cargarEstilosPerfil() {
-
-        if (
-            document.getElementById(
-                "estilosPerfilUTI"
-            )
-        ) return;
-
-        const estilo = document.createElement(
-            "style"
-        );
-
-        estilo.id = "estilosPerfilUTI";
-
-        estilo.textContent = `
-
-            .perfil-estudiante {
-
-                display: flex;
-                align-items: center;
-                gap: 13px;
-                background: #E5F5F6;
-                padding: 15px;
-                border-radius: 12px;
-                max-width: 420px;
-
-            }
-
-            .avatar-estudiante {
-
-                width: 48px;
-                height: 48px;
-                min-width: 48px;
-                border-radius: 50%;
-                background: #003B50;
-                color: white;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                font-size: 18px;
-                font-weight: bold;
-
-            }
-
-            .datos-estudiante {
-
-                min-width: 0;
-
-            }
-
-            .datos-estudiante strong {
-
-                display: block;
-                color: #003B50;
-                font-size: 14px;
-                line-height: 1.5;
-                overflow-wrap: anywhere;
-
-            }
-
-            .datos-estudiante small {
-
-                display: block;
-                color: #64748B;
-                font-size: 11px;
-                margin-top: 4px;
-
-            }
-
-            .acciones-perfil {
-
-                display: flex;
-                align-items: center;
-                flex-wrap: wrap;
-                gap: 10px;
-                margin-top: 10px;
-
-            }
-
-            .acciones-perfil a,
-            .acciones-perfil button {
-
-                background: transparent;
-                color: #007580;
-                font-size: 11px;
-                font-weight: 600;
-                padding: 0;
-                cursor: pointer;
-
-            }
-
-            .acciones-perfil button:hover {
-
-                color: #B91C1C;
-                background: transparent;
-
-            }
-
-            @media(max-width:800px) {
-
-                .perfil-estudiante {
-
-                    width: 100%;
-                    max-width: 100%;
-
-                }
-
-                .encabezado {
-
-                    flex-wrap: wrap;
-
-                }
-
-            }
-
-            @media(max-width:600px) {
-
-                .perfil-estudiante {
-
-                    text-align: left;
-
-                }
-
-            }
-
-        `;
-
-        document.head.appendChild(estilo);
-
-    }
-
-    /* CREAR ELEMENTOS DEL PERFIL */
-
-    function crearElemento(etiqueta, texto, clase) {
-
-        const nodo = document.createElement(
-            etiqueta
-        );
-
-        nodo.textContent = texto || "";
-
-        if (clase) nodo.className = clase;
-
-        return nodo;
-
-    }
-
-    /* MOSTRAR IDENTIFICACIÓN EN ENCABEZADO */
-
-    function mostrarPerfil() {
-
-        const estudiante = obtener();
-
-        const encabezado = document.querySelector(
-            ".encabezado"
-        );
-
-        if (!estudiante || !encabezado) return;
-
-        if (
-            document.getElementById(
-                "perfilEstudiante"
-            )
-        ) return;
-
-        cargarEstilosPerfil();
-
-        const perfil = crearElemento(
-
-            "div",
-
-            "",
-
-            "perfil-estudiante"
-
-        );
-
-        perfil.id = "perfilEstudiante";
-
-        const iniciales = estudiante.nombre
-
-            .split(/\s+/)
-
-            .slice(0, 2)
-
-            .map(palabra => palabra.charAt(0))
-
-            .join("")
-
-            .toUpperCase();
-
-        const avatar = crearElemento(
-
-            "div",
-
-            iniciales,
-
-            "avatar-estudiante"
-
-        );
-
-        const datos = crearElemento(
-
-            "div",
-
-            "",
-
-            "datos-estudiante"
-
-        );
-
-        datos.append(
-
-            crearElemento(
-
-                "strong",
-
-                "Hola, " + estudiante.nombre
-
-            )
-
-        );
-
-        datos.append(
-
-            crearElemento(
-
-                "small",
-
-                estudiante.nombreCarrera +
-                " · Periodo " +
-                estudiante.periodo
-
-            )
-
-        );
-
-        /* MOSTRAR MATRÍCULA PARCIAL */
-
-        const matricula = estudiante.matricula;
-
-        const matriculaVisible =
-            matricula.length > 4
-
-                ? "••••" + matricula.slice(-4)
-
-                : "••••";
-
-        datos.append(
-
-            crearElemento(
-
-                "small",
-
-                "Matrícula: " + matriculaVisible
-
-            )
-
-        );
-
-        const acciones = crearElemento(
-
-            "div",
-
-            "",
-
-            "acciones-perfil"
-
-        );
-
-        const editar = crearElemento(
-
-            "a",
-
-            "Editar perfil"
-
-        );
-
-        editar.href = "acceso.html?editar=1";
-
-        const salir = crearElemento(
-
-            "button",
-
-            "Cerrar sesión"
-
-        );
-
-        salir.type = "button";
-
-        salir.addEventListener(
-            "click",
-            cerrar
-        );
-
-        acciones.append(
-            editar,
-            salir
-        );
-
-        datos.append(acciones);
-
-        perfil.append(
-            avatar,
-            datos
-        );
-
-        encabezado.appendChild(perfil);
-
-    }
-
-    /* PERSONALIZAR FILTROS ACADÉMICOS */
-
-    function aplicarFiltros() {
-
-        const estudiante = obtener();
-
-        if (!estudiante) return;
-
-        if (
-            !["libros.html", "articles.html"]
-                .includes(paginaActual())
-        ) return;
-
-        const carrera = obtenerElemento(
-            "carrera"
-        );
-
-        const periodo = obtenerElemento(
-            "cuatrimestre"
-        );
-
-        if (!carrera || !periodo) return;
-
-        const carreraDisponible = Array.from(
-
-            carrera.options
-
-        ).some(
-
-            opcion =>
-                opcion.value === estudiante.carrera
-
-        );
-
-        if (!carreraDisponible) return;
-
-        carrera.value = estudiante.carrera;
-
-        carrera.dispatchEvent(
-
-            new Event(
-                "change",
-                { bubbles: true }
-            )
-
-        );
-
-        const periodoDisponible = Array.from(
-
-            periodo.options
-
-        ).some(
-
-            opcion =>
-                opcion.value === estudiante.periodo
-
-        );
-
-        if (periodoDisponible) {
-
-            periodo.value = estudiante.periodo;
-
-            periodo.dispatchEvent(
-
-                new Event(
-                    "change",
-                    { bubbles: true }
-                )
-
+            throw new Error(
+                "Información del libro incompleta."
             );
 
         }
 
-    }
+        const { error } = await UTI_DB
+            .from("favoritos")
+            .insert({
 
-    /* INICIAR SISTEMA */
+                usuario_id: usuario.id,
 
-    function iniciar() {
+                libro_id: String(libro.id),
 
-        const anio = obtenerElemento(
-            "anioActual"
-        );
+                titulo_libro: libro.titulo
 
-        if (anio) {
+            });
 
-            anio.textContent =
-                new Date().getFullYear();
+        if (error && error.code !== "23505") {
 
-        }
-
-        if (paginaActual() === "acceso.html") {
-
-            configurarAcceso();
-
-            return;
+            throw error;
 
         }
 
-        if (!verificarAcceso()) return;
+        return true;
 
-        mostrarPerfil();
+    },
+
+    // ==============================================
+    // OBTENER LIBROS FAVORITOS
+    // ==============================================
+
+    async obtenerFavoritos() {
+
+        const usuario =
+            await this.obtenerUsuario();
+
+        if (!usuario) {
+
+            throw new Error("Sesión no válida.");
+
+        }
+
+        const { data, error } = await UTI_DB
+            .from("favoritos")
+            .select("*")
+            .eq("usuario_id", usuario.id)
+            .order("fecha_registro", {
+
+                ascending: false
+
+            });
+
+        if (error) {
+
+            throw error;
+
+        }
+
+        return data || [];
+
+    },
+
+    // ==============================================
+    // ELIMINAR LIBRO DE FAVORITOS
+    // ==============================================
+
+    async eliminarFavorito(libroId) {
+
+        const usuario =
+            await this.obtenerUsuario();
+
+        if (!usuario) {
+
+            throw new Error("Sesión no válida.");
+
+        }
+
+        const { error } = await UTI_DB
+            .from("favoritos")
+            .delete()
+            .eq("usuario_id", usuario.id)
+            .eq("libro_id", String(libroId));
+
+        if (error) {
+
+            throw error;
+
+        }
+
+        return true;
+
+    },
+
+    // ==============================================
+    // CERRAR SESION
+    // ==============================================
+
+    async cerrarSesion() {
+
+        const { error } =
+            await UTI_DB.auth.signOut({
+                scope: "local"
+            });
+
+        if (error) {
+
+            throw error;
+
+        }
+
+        window.location.replace("acceso.html");
 
     }
 
-    /* FUNCIONES DISPONIBLES */
+};
 
-    return {
-
-        obtener,
-
-        guardar,
-
-        cerrar,
-
-        verificarAcceso,
-
-        mostrarPerfil,
-
-        aplicarFiltros,
-
-        iniciar
-
-    };
-
-})();
-
-/* INICIALIZACIÓN */
-
-document.addEventListener(
-
-    "DOMContentLoaded",
-
-    SesionUTI.iniciar
-
+console.log(
+    "Sistema de sesiones Biblioteca Digital UTI cargado."
 );
