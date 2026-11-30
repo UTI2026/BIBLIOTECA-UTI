@@ -10,399 +10,295 @@
 
 <title>Recuperar contraseña | Biblioteca Digital UTI</title>
 
+<link rel="stylesheet" href="estilos.css?v=4.0">
+
 <style>
 
-* {
-    box-sizing: border-box;
-}
+/* ==========================================
+   BIBLIOTECA DIGITAL UTI
+   RECUPERACION DE CONTRASEÑA
+   VERSION 4.0
+   ========================================== */
 
-:root {
-    --azul: #12365b;
-    --oscuro: #071b30;
-    --dorado: #c6a15b;
-    --gris: #64748b;
-    --fondo: #f8fafc;
-}
+.recuperar-pagina {
 
-[hidden] {
-    display: none !important;
-}
-
-body {
-    margin: 0;
     min-height: 100vh;
-    font-family: Arial, sans-serif;
+
     background: linear-gradient(
         135deg,
         #071b30,
         #12365b,
         #24557e
     );
+
+}
+
+.recuperar-principal {
+
+    min-height: 85vh;
+
     display: flex;
+
     align-items: center;
+
     justify-content: center;
-    padding: 30px;
+
+    padding: 40px 25px;
+
 }
 
-.contenedor {
-    width: 100%;
-    max-width: 1100px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    background: white;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 25px 80px rgba(0,0,0,.30);
-}
+.recuperar-icono {
 
-/* IDENTIDAD INSTITUCIONAL */
+    width: 70px;
 
-.institucional {
-    padding: 45px;
-    background: linear-gradient(
-        155deg,
-        #071b30,
-        #12365b,
-        #24557e
-    );
-    color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
+    height: 70px;
 
-.logo-contenedor {
-    width: 170px;
-    height: 170px;
-    padding: 12px;
-    background: white;
-    border: 3px solid var(--dorado);
-    border-radius: 18px;
-    margin-bottom: 30px;
-}
-
-.logo {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-.distintivo {
-    align-self: flex-start;
-    padding: 8px 14px;
-    border: 1px solid rgba(198,161,91,.5);
-    border-radius: 6px;
-    color: #e5c78e;
-    background: rgba(198,161,91,.12);
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 20px;
-}
-
-.institucional h1 {
-    font-size: 38px;
-    line-height: 1.2;
-    margin: 0;
-}
-
-.linea {
-    width: 80px;
-    height: 4px;
-    background: var(--dorado);
-    margin: 25px 0;
-}
-
-.institucional h2 {
-    font-size: 17px;
-    color: #e2e8f0;
-    font-weight: normal;
-    line-height: 1.6;
-}
-
-.descripcion {
-    color: #cbd5e1;
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-.campus {
-    color: #cbd5e1;
-    font-size: 12px;
-    margin-top: 25px;
-}
-
-/* FORMULARIO */
-
-.recuperacion {
-    padding: 45px;
-}
-
-.icono {
-    width: 65px;
-    height: 65px;
     background: #eaf0f7;
-    color: var(--azul);
-    border-radius: 14px;
+
+    color: #12365b;
+
+    border-radius: 15px;
+
     display: flex;
+
     align-items: center;
+
     justify-content: center;
+
     margin-bottom: 22px;
+
 }
 
-.icono svg {
-    width: 32px;
-    height: 32px;
-}
+.recuperar-descripcion {
 
-.recuperacion h2 {
-    font-size: 30px;
-    color: var(--azul);
-    margin: 0 0 15px;
-}
+    color: #64748b;
 
-.subtitulo {
-    color: var(--gris);
     font-size: 14px;
+
     line-height: 1.8;
+
     margin-bottom: 25px;
+
 }
 
-/* PASOS DE RECUPERACION */
+.recuperar-pasos {
 
-.pasos {
     background: #f8fafc;
+
     border: 1px solid #dbe4ee;
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 25px;
-}
 
-.paso {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #475569;
-    font-size: 13px;
-    margin-bottom: 15px;
-}
-
-.paso:last-child {
-    margin-bottom: 0;
-}
-
-.numero {
-    width: 28px;
-    height: 28px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--azul);
-    color: white;
-    border-radius: 50%;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-label {
-    display: block;
-    color: #334155;
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 9px;
-}
-
-input {
-    width: 100%;
-    padding: 16px;
-    font-size: 15px;
-    border: 1px solid #cbd5e1;
-    border-radius: 9px;
-    background: var(--fondo);
-    outline: none;
-    font-family: inherit;
-}
-
-input:focus {
-    border-color: var(--azul);
-    background: white;
-    box-shadow: 0 0 0 3px rgba(18,54,91,.10);
-}
-
-.ayuda {
-    color: var(--gris);
-    font-size: 12px;
-    line-height: 1.7;
-    margin: 10px 0 22px;
-}
-
-/* BOTONES */
-
-.boton {
-    display: block;
-    width: 100%;
-    padding: 16px;
-    background: var(--azul);
-    color: white;
-    border: none;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: bold;
-    font-family: inherit;
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
-}
-
-.boton:hover {
-    background: var(--oscuro);
-}
-
-.boton:disabled {
-    opacity: .6;
-    cursor: wait;
-}
-
-.secundario {
-    background: white;
-    color: var(--azul);
-    border: 2px solid var(--azul);
-    margin-top: 15px;
-}
-
-.secundario:hover {
-    background: #eaf0f7;
-}
-
-/* MENSAJES */
-
-.mensaje {
-    padding: 16px;
-    font-size: 13px;
-    line-height: 1.7;
-    border-radius: 8px;
-    margin-bottom: 20px;
-}
-
-.mensaje.error {
-    background: #fee2e2;
-    color: #991b1b;
-    border-left: 4px solid #dc2626;
-}
-
-.mensaje.correcto {
-    background: #dcfce7;
-    color: #166534;
-    border-left: 4px solid #16a34a;
-}
-
-.mensaje.info {
-    background: #dbeafe;
-    color: #1e40af;
-    border-left: 4px solid #2563eb;
-}
-
-/* CONFIRMACION */
-
-.confirmacion {
-    text-align: center;
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    padding: 25px;
     border-radius: 12px;
+
+    padding: 22px;
+
+    margin-bottom: 25px;
+
 }
 
-.confirmacion-icono {
-    width: 65px;
-    height: 65px;
+.recuperar-paso {
+
     display: flex;
+
     align-items: center;
-    justify-content: center;
-    margin: 0 auto 20px;
-    border-radius: 50%;
-    background: #dcfce7;
-    color: #15803d;
-    font-size: 32px;
-}
 
-.confirmacion h3 {
-    color: #166534;
-    font-size: 22px;
-}
+    gap: 14px;
 
-.confirmacion p {
+    font-size: 13px;
+
     color: #475569;
-    line-height: 1.8;
-    font-size: 14px;
+
+    margin-bottom: 16px;
+
 }
 
-/* SEGURIDAD */
+.recuperar-paso:last-child {
 
-.seguridad {
-    margin-top: 30px;
-    border-top: 1px solid #e2e8f0;
-    padding-top: 20px;
+    margin-bottom: 0;
+
+}
+
+.recuperar-numero {
+
+    width: 30px;
+
+    height: 30px;
+
+    min-width: 30px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #12365b;
+
+    color: white;
+
+    border-radius: 50%;
+
+    font-weight: 700;
+
     font-size: 12px;
-    line-height: 1.8;
-    color: var(--gris);
+
 }
 
-.seguridad strong {
-    color: var(--azul);
+.recuperar-campo {
+
+    position: relative;
+
 }
 
-.pie {
-    text-align: center;
-    color: #94a3b8;
-    font-size: 11px;
-    line-height: 1.8;
+.recuperar-campo-icono {
+
+    position: absolute;
+
+    left: 15px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #64748b;
+
+    display: flex;
+
+    align-items: center;
+
+    pointer-events: none;
+
+}
+
+.recuperar-campo input {
+
+    padding-left: 48px;
+
+    min-height: 50px;
+
+}
+
+.recuperar-acciones {
+
+    display: grid;
+
+    gap: 15px;
+
+    margin-top: 22px;
+
+}
+
+.recuperar-acciones button,
+
+.recuperar-acciones a {
+
+    min-height: 48px;
+
+}
+
+.recuperar-seguridad {
+
+    padding-top: 22px;
+
     margin-top: 25px;
+
+    border-top: 1px solid #e2e8f0;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
 }
 
-.pie a {
-    color: var(--azul);
-    text-decoration: none;
+.recuperar-seguridad strong {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #12365b;
+
+    margin-bottom: 8px;
+
 }
 
-/* DISEÑO RESPONSIVO */
+.recuperar-confirmacion {
 
-@media (max-width: 850px) {
+    padding: 28px;
 
-    body {
+    text-align: center;
+
+    border: 1px solid #bbf7d0;
+
+    background: #f0fdf4;
+
+    border-radius: 14px;
+
+}
+
+.recuperar-confirmacion-icono {
+
+    width: 75px;
+
+    height: 75px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+
+    color: #15803d;
+
+    background: #dcfce7;
+
+}
+
+.recuperar-confirmacion h3 {
+
+    color: #166534;
+
+    font-size: 23px;
+
+}
+
+.recuperar-confirmacion p {
+
+    color: #475569;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+}
+
+#uti-pie .uti-footer {
+
+    margin-top: 0;
+
+}
+
+@media(max-width: 800px) {
+
+    .recuperar-principal {
+
         padding: 15px;
+
     }
 
-    .contenedor {
-        grid-template-columns: 1fr;
-        max-width: 650px;
-    }
+    .recuperar-icono {
 
-    .institucional,
-    .recuperacion {
-        padding: 30px;
-    }
+        width: 60px;
 
-    .logo-contenedor {
-        width: 120px;
-        height: 120px;
-    }
+        height: 60px;
 
-    .institucional h1 {
-        font-size: 28px;
-    }
-
-    .recuperacion h2 {
-        font-size: 26px;
-    }
-
-}
-
-@media (max-width: 420px) {
-
-    .institucional,
-    .recuperacion {
-        padding: 22px;
     }
 
 }
@@ -411,242 +307,322 @@ input:focus {
 
 </head>
 
-<body>
+<body class="recuperar-pagina">
 
-<main class="contenedor">
+<main class="recuperar-principal">
 
-    <!-- IDENTIDAD INSTITUCIONAL -->
+    <div class="uti-auth-contenedor">
 
-    <section class="institucional">
+        <!-- ======================================
+             IDENTIDAD INSTITUCIONAL
+             ====================================== -->
 
-        <div class="logo-contenedor">
+        <section class="uti-auth-institucional">
 
-            <img
-                src="Imagen2.jpg"
-                alt="Logotipo Universidad Tecnológica Internacional"
-                class="logo"
-            >
+            <a href="acceso.html"
+               class="logo-institucional">
 
-        </div>
+                <img
+                    src="Imagen2.jpg"
+                    alt="Universidad Tecnológica Internacional">
 
-        <span class="distintivo">
-            SEGURIDAD DE CUENTAS
-        </span>
-
-        <h1>
-            BIBLIOTECA<br>
-            DIGITAL UTI
-        </h1>
-
-        <div class="linea"></div>
-
-        <h2>
-            Universidad Tecnológica Internacional
-        </h2>
-
-        <p class="descripcion">
-
-            Recupera el acceso a tu cuenta para continuar
-            consultando nuestros recursos académicos
-            y bibliográficos.
-
-        </p>
-
-        <div class="campus">
-            APAXCO · TLAXCOAPAN · ATOTONILCO
-        </div>
-
-    </section>
-
-    <!-- RECUPERACION DE CONTRASEÑA -->
-
-    <section class="recuperacion">
-
-        <div class="icono">
-
-            <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true">
-
-                <rect x="3" y="11"
-                      width="18" height="11" rx="2"/>
-
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-
-                <circle cx="12" cy="16" r="1"/>
-
-                <path d="M12 17v2"/>
-
-            </svg>
-
-        </div>
-
-        <h2>Recuperar contraseña</h2>
-
-        <p class="subtitulo">
-
-            Ingresa el correo electrónico asociado
-            a tu cuenta de la Biblioteca Digital UTI.
-
-        </p>
-
-        <div class="pasos">
-
-            <div class="paso">
-
-                <span class="numero">1</span>
-
-                Escribe tu correo registrado.
-
-            </div>
-
-            <div class="paso">
-
-                <span class="numero">2</span>
-
-                Revisa el enlace enviado a tu correo.
-
-            </div>
-
-            <div class="paso">
-
-                <span class="numero">3</span>
-
-                Establece una nueva contraseña.
-
-            </div>
-
-        </div>
-
-        <div
-            id="mensaje"
-            class="mensaje"
-            role="status"
-            aria-live="polite"
-            hidden>
-        </div>
-
-        <form id="formulario-recuperacion">
-
-            <label for="correo">
-                Correo electrónico registrado
-            </label>
-
-            <input
-                type="email"
-                id="correo"
-                name="correo"
-                autocomplete="email"
-                placeholder="correo@ejemplo.com"
-                required
-            >
-
-            <p class="ayuda">
-
-                Utiliza el mismo correo electrónico
-                con el que creaste tu cuenta.
-
-            </p>
-
-            <button
-                type="submit"
-                id="enviar"
-                class="boton"
-                disabled>
-
-                Enviar enlace de recuperación
-
-            </button>
-
-        </form>
-
-        <!-- CONFIRMACION DE SOLICITUD -->
-
-        <div
-            id="confirmacion"
-            class="confirmacion"
-            role="status"
-            hidden>
-
-            <div class="confirmacion-icono">
-                ✓
-            </div>
-
-            <h3>Solicitud procesada</h3>
-
-            <p>
-
-                Si el correo electrónico corresponde a una
-                cuenta registrada y el servicio de correo
-                está disponible, recibirás un enlace para
-                restablecer tu contraseña.
-
-            </p>
-
-            <p>
-
-                Revisa tu bandeja de entrada y la carpeta
-                de correo no deseado o spam.
-
-            </p>
-
-        </div>
-
-        <a
-            href="acceso.html"
-            class="boton secundario">
-
-            Volver al inicio de sesión
-
-        </a>
-
-        <div class="seguridad">
-
-            <strong>Protección de tu cuenta</strong>
-
-            <br>
-
-            Por seguridad, nunca te enviaremos tu
-            contraseña anterior por correo electrónico.
-
-            <br><br>
-
-            El enlace de recuperación es temporal
-            y debe utilizarse únicamente por el titular
-            de la cuenta.
-
-        </div>
-
-        <div class="pie">
-
-            BIBLIOTECA DIGITAL UTI
-
-            <br>
-
-            Universidad Tecnológica Internacional
-
-            <br><br>
-
-            <a href="privacidad.html">
-                Aviso de privacidad
             </a>
 
-            <br>
+            <span class="uti-auth-distintivo">
 
-            Versión 3.0
+                SEGURIDAD Y AUTENTICACIÓN
 
-        </div>
+            </span>
 
-    </section>
+            <h1>
+
+                BIBLIOTECA<br>
+                DIGITAL UTI
+
+            </h1>
+
+            <div class="uti-linea-dorada"></div>
+
+            <h2>
+
+                Universidad Tecnológica Internacional
+
+            </h2>
+
+            <p>
+
+                Un espacio institucional para el
+                aprendizaje, la investigación y
+                el acceso al conocimiento.
+
+            </p>
+
+            <p>
+
+                Recupera el acceso a tu cuenta
+                de manera segura para continuar
+                consultando nuestros recursos
+                académicos y bibliográficos.
+
+            </p>
+
+            <div class="uti-auth-campus">
+
+                APAXCO · TLAXCOAPAN · ATOTONILCO
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             FORMULARIO DE RECUPERACION
+             ====================================== -->
+
+        <section class="uti-auth-panel">
+
+            <div
+                class="recuperar-icono"
+                data-uti-icono="llave"
+                data-tamanio="36">
+
+            </div>
+
+            <h2>
+
+                Recuperar contraseña
+
+            </h2>
+
+            <p class="recuperar-descripcion">
+
+                Ingresa el correo electrónico
+                asociado a tu cuenta de la
+                Biblioteca Digital UTI.
+
+            </p>
+
+
+            <!-- INSTRUCCIONES -->
+
+            <div class="recuperar-pasos">
+
+                <div class="recuperar-paso">
+
+                    <span class="recuperar-numero">1</span>
+
+                    Escribe tu correo registrado.
+
+                </div>
+
+                <div class="recuperar-paso">
+
+                    <span class="recuperar-numero">2</span>
+
+                    Revisa el enlace enviado a tu correo.
+
+                </div>
+
+                <div class="recuperar-paso">
+
+                    <span class="recuperar-numero">3</span>
+
+                    Establece una nueva contraseña.
+
+                </div>
+
+            </div>
+
+
+            <!-- MENSAJES DEL SISTEMA -->
+
+            <div
+                id="mensaje"
+                class="uti-mensaje"
+                role="status"
+                aria-live="polite"
+                hidden>
+
+            </div>
+
+
+            <!-- FORMULARIO -->
+
+            <form id="formulario">
+
+                <div class="uti-campo">
+
+                    <label for="correo">
+
+                        Correo electrónico registrado
+
+                    </label>
+
+                    <div class="recuperar-campo">
+
+                        <span
+                            class="recuperar-campo-icono"
+                            data-uti-icono="correo"
+                            data-tamanio="21">
+
+                        </span>
+
+                        <input
+                            type="email"
+                            id="correo"
+                            class="uti-input"
+                            autocomplete="email"
+                            placeholder="correo@ejemplo.com"
+                            required>
+
+                    </div>
+
+                    <div class="uti-ayuda">
+
+                        Utiliza el correo electrónico
+                        con el que registraste tu cuenta.
+
+                    </div>
+
+                </div>
+
+                <div class="recuperar-acciones">
+
+                    <button
+                        type="submit"
+                        id="enviar"
+                        class="uti-boton uti-boton-completo"
+                        disabled>
+
+                        <span
+                            data-uti-icono="correo"
+                            data-tamanio="19">
+
+                        </span>
+
+                        Enviar enlace de recuperación
+
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!-- CONFIRMACION -->
+
+            <section
+                id="confirmacion"
+                class="recuperar-confirmacion"
+                hidden>
+
+                <div
+                    class="recuperar-confirmacion-icono"
+                    data-uti-icono="verificar"
+                    data-tamanio="42">
+
+                </div>
+
+                <h3>
+
+                    Solicitud procesada
+
+                </h3>
+
+                <p>
+
+                    Si el correo corresponde a una
+                    cuenta registrada y el servicio
+                    está disponible, recibirás un
+                    enlace para establecer una
+                    nueva contraseña.
+
+                </p>
+
+                <p>
+
+                    Revisa tu bandeja de entrada
+                    y la carpeta de correo no
+                    deseado o spam.
+
+                </p>
+
+            </section>
+
+
+            <!-- REGRESAR -->
+
+            <div class="recuperar-acciones">
+
+                <a
+                    href="acceso.html"
+                    class="uti-boton uti-boton-secundario">
+
+                    <span
+                        data-uti-icono="regresar"
+                        data-tamanio="18">
+
+                    </span>
+
+                    Volver al inicio de sesión
+
+                </a>
+
+            </div>
+
+
+            <!-- SEGURIDAD -->
+
+            <div class="recuperar-seguridad">
+
+                <strong>
+
+                    <span
+                        data-uti-icono="seguridad"
+                        data-tamanio="18">
+
+                    </span>
+
+                    Protección de tu cuenta
+
+                </strong>
+
+                Por seguridad, nunca enviaremos
+                tu contraseña anterior por correo
+                electrónico.
+
+                <br><br>
+
+                El enlace de recuperación es
+                temporal y debe utilizarse
+                únicamente por el titular
+                de la cuenta.
+
+            </div>
+
+            <div class="uti-auth-pie">
+
+                BIBLIOTECA DIGITAL UTI
+
+                <br>
+
+                Sistema institucional · Versión 4.0
+
+            </div>
+
+        </section>
+
+    </div>
 
 </main>
 
-<!-- CONEXION CON SUPABASE -->
+
+<!-- PIE INSTITUCIONAL COMPARTIDO -->
+
+<div id="uti-pie" data-publico="true"></div>
+
+
+<!-- COMPONENTES DEL SISTEMA -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -654,75 +630,60 @@ input:focus {
 
 <script src="supabase.js"></script>
 
+<script src="iconos.js?v=4.0"></script>
+
+<script src="pie.js?v=4.0"></script>
+
+
 <script>
 
 "use strict";
 
-const formulario = document.getElementById(
-    "formulario-recuperacion"
-);
+(function () {
 
-const correo = document.getElementById(
-    "correo"
-);
+    const campo = id =>
+        document.getElementById(id);
 
-const boton = document.getElementById(
-    "enviar"
-);
+    const formulario = campo("formulario");
 
-const mensaje = document.getElementById(
-    "mensaje"
-);
+    const boton = campo("enviar");
 
-const confirmacion = document.getElementById(
-    "confirmacion"
-);
+    const correo = campo("correo");
 
-/* MOSTRAR MENSAJES */
+    let procesando = false;
 
-function mostrarMensaje(texto, tipo) {
 
-    mensaje.textContent = texto;
+    /* ======================================
+       MOSTRAR MENSAJES
+       ====================================== */
 
-    mensaje.className = "mensaje " + tipo;
+    function mostrarMensaje(texto, tipo) {
 
-    mensaje.hidden = false;
+        const mensaje = campo("mensaje");
 
-}
+        mensaje.textContent = texto;
 
-/* COMPROBAR CONEXION */
+        mensaje.className =
 
-if (window.UTI_DB) {
+            "uti-mensaje uti-mensaje-" + tipo;
 
-    boton.disabled = false;
+        mensaje.hidden = false;
 
-} else {
+    }
 
-    mostrarMensaje(
 
-        "El servicio de recuperación no se encuentra disponible.",
+    /* ======================================
+       VERIFICAR COMPONENTES
+       ====================================== */
 
-        "error"
-
-    );
-
-}
-
-/* ENVIAR SOLICITUD */
-
-formulario.addEventListener(
-
-    "submit",
-
-    async function(evento) {
-
-        evento.preventDefault();
+    function inicializar() {
 
         if (!window.UTI_DB) {
 
             mostrarMensaje(
 
-                "No se encuentra disponible el servicio de autenticación.",
+                "El servicio de autenticación " +
+                "no se encuentra disponible.",
 
                 "error"
 
@@ -732,115 +693,169 @@ formulario.addEventListener(
 
         }
 
-        const email = correo.value.trim().toLowerCase();
-
-        if (!email) {
-
-            mostrarMensaje(
-
-                "Escribe tu correo electrónico.",
-
-                "error"
-
-            );
-
-            return;
-
-        }
-
-        boton.disabled = true;
-
-        boton.textContent = "Procesando solicitud...";
-
-        mostrarMensaje(
-
-            "Estamos procesando tu solicitud de recuperación.",
-
-            "info"
-
-        );
-
-        try {
-
-            const direccion = new URL(
-
-                "nueva-contrasena.html",
-
-                window.location.href
-
-            ).href;
-
-            const { error } =
-
-                await UTI_DB.auth.resetPasswordForEmail(
-
-                    email,
-
-                    {
-                        redirectTo: direccion
-                    }
-
-                );
-
-            if (error) {
-
-                throw error;
-
-            }
-
-            mensaje.hidden = true;
-
-            formulario.hidden = true;
-
-            confirmacion.hidden = false;
-
-        } catch (error) {
-
-            console.error(
-
-                "Error de recuperación:",
-
-                error.status || error.code || "desconocido"
-
-            );
-
-            if (error.status === 429) {
-
-                mostrarMensaje(
-
-                    "Se han realizado demasiadas solicitudes. Inténtalo más tarde.",
-
-                    "error"
-
-                );
-
-            } else {
-
-                mostrarMensaje(
-
-                    "No fue posible procesar la solicitud. Inténtalo nuevamente o contacta con la administración.",
-
-                    "error"
-
-                );
-
-            }
-
-        } finally {
-
-            boton.disabled = false;
-
-            boton.textContent =
-
-                "Enviar enlace de recuperación";
-
-        }
+        boton.disabled = false;
 
     }
 
-);
+
+    /* ======================================
+       RECUPERAR CONTRASEÑA
+       ====================================== */
+
+    formulario.addEventListener(
+
+        "submit",
+
+        async function (evento) {
+
+            evento.preventDefault();
+
+            if (procesando || !window.UTI_DB) {
+
+                return;
+
+            }
+
+            const email =
+
+                correo.value.trim().toLowerCase();
+
+            if (!email) {
+
+                mostrarMensaje(
+
+                    "Escribe tu correo electrónico.",
+
+                    "error"
+
+                );
+
+                return;
+
+            }
+
+            procesando = true;
+
+            boton.disabled = true;
+
+            boton.textContent =
+
+                "Procesando solicitud...";
+
+
+            mostrarMensaje(
+
+                "Procesando tu solicitud de recuperación.",
+
+                "info"
+
+            );
+
+
+            try {
+
+                const direccion = new URL(
+
+                    "nueva-contrasena.html",
+
+                    window.location.href
+
+                ).href;
+
+
+                const { error } =
+
+                    await UTI_DB.auth.resetPasswordForEmail(
+
+                        email,
+
+                        {
+
+                            redirectTo: direccion
+
+                        }
+
+                    );
+
+
+                if (error) {
+
+                    throw error;
+
+                }
+
+
+                correo.value = "";
+
+                campo("mensaje").hidden = true;
+
+                formulario.hidden = true;
+
+                campo("confirmacion").hidden = false;
+
+
+            } catch (error) {
+
+                console.error(
+
+                    error.code ||
+
+                    error.status ||
+
+                    "Error de recuperación"
+
+                );
+
+
+                if (error.status === 429) {
+
+                    mostrarMensaje(
+
+                        "Se han realizado demasiadas " +
+                        "solicitudes. Inténtalo más tarde.",
+
+                        "alerta"
+
+                    );
+
+                } else {
+
+                    mostrarMensaje(
+
+                        "No fue posible procesar la " +
+                        "solicitud. Inténtalo nuevamente " +
+                        "o contacta con la administración.",
+
+                        "error"
+
+                    );
+
+                }
+
+
+            } finally {
+
+                procesando = false;
+
+                boton.disabled = false;
+
+                boton.textContent =
+
+                    "Enviar enlace de recuperación";
+
+            }
+
+        }
+
+    );
+
+
+    inicializar();
+
+})();
 
 </script>
 
 </body>
+
 </html>
