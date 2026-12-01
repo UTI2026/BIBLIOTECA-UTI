@@ -366,7 +366,7 @@
                             id="contrasena"
                             class="uti-input"
                             autocomplete="new-password"
-                            minlength="10"
+                            minlength="8"
                             required>
 
                         <button
@@ -726,7 +726,7 @@ const existeCodigo =
 
         const valor = campo("contrasena").value;
 
-        const longitud = valor.length >= 10;
+        const longitud = valor.length >= 8;
 
         const mayuscula = /[A-Z]/.test(valor);
 
@@ -744,7 +744,7 @@ const existeCodigo =
         requisito(
             "longitud",
             longitud,
-            "Mínimo 10 caracteres"
+            "Mínimo 8 caracteres"
         );
 
         requisito(
