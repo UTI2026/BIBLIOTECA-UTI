@@ -4,772 +4,341 @@
 <head>
 
 <meta charset="UTF-8">
-
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
+<meta name="robots" content="noindex,nofollow">
 
-<meta name="robots" content="noindex, nofollow">
+<title>Artículos científicos | Biblioteca Digital UTI</title>
 
-<title>Acceso | Biblioteca Digital UTI</title>
+<link rel="stylesheet" href="estilos.css?v=4.0">
 
 <style>
 
-/* ==========================================
-   CONFIGURACION GENERAL
-   ========================================== */
+/* ==================================================
+   BIBLIOTECA DIGITAL UTI
+   ARTÍCULOS CIENTÍFICOS
+   VERSIÓN 4.1
+   ================================================== */
 
-* {
-    box-sizing: border-box;
-}
-
-:root {
-
-    --azul: #12365b;
-    --oscuro: #071b30;
-    --azul-claro: #24557e;
-    --dorado: #c6a15b;
-    --gris: #64748b;
-    --blanco: #ffffff;
-    --fondo: #f8fafc;
-
-}
-
-[hidden] {
-    display: none !important;
-}
-
-body {
-
-    margin: 0;
-    min-height: 100vh;
-
-    font-family: Arial, sans-serif;
-
-    background: linear-gradient(
-        135deg,
-        #071b30,
-        #12365b,
-        #24557e
-    );
-
-    display: flex;
+.articulos-distintivo {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-
-    padding: 30px;
-
-}
-
-button, input {
-    font-family: inherit;
-}
-
-/* ==========================================
-   CONTENEDOR PRINCIPAL
-   ========================================== */
-
-.contenedor {
-
-    width: 100%;
-    max-width: 1150px;
-
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-
-    background: white;
-
-    border-radius: 22px;
-
-    overflow: hidden;
-
-    box-shadow: 0 25px 80px rgba(0,0,0,.35);
-
-}
-
-/* ==========================================
-   IDENTIDAD INSTITUCIONAL
-   ========================================== */
-
-.institucional {
-
-    background: linear-gradient(
-        155deg,
-        #071b30,
-        #12365b,
-        #24557e
-    );
-
-    color: white;
-
-    padding: 50px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-
-}
-
-.logo-contenedor {
-
-    width: 165px;
-    height: 165px;
-
-    background: white;
-
-    border: 3px solid var(--dorado);
-    border-radius: 18px;
-
-    padding: 12px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    margin-bottom: 28px;
-
-}
-
-.logo {
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: contain;
-
-}
-
-.distintivo {
-
-    display: inline-block;
-    align-self: flex-start;
-
-    background: rgba(198,161,91,.16);
-
-    color: #e5c78e;
-
-    border: 1px solid rgba(198,161,91,.4);
-
-    border-radius: 6px;
-
-    padding: 8px 12px;
-
+    gap: 8px;
+    padding: 8px 14px;
+    background: rgba(198,161,91,.15);
+    border: 1px solid #c6a15b;
+    color: #e8d3a5;
+    border-radius: 8px;
     font-size: 11px;
-    font-weight: bold;
-
+    font-weight: 700;
     letter-spacing: 1px;
-
-    margin-bottom: 20px;
-
+    margin-bottom: 18px;
 }
 
-.institucional h1 {
+/* ENCABEZADOS */
 
-    font-size: 42px;
-
-    line-height: 1.15;
-
-    margin: 0 0 18px;
-
-}
-
-.institucional h2 {
-
-    font-size: 18px;
-    font-weight: normal;
-
-    line-height: 1.6;
-
-    color: #e2e8f0;
-
-}
-
-.linea {
-
-    width: 85px;
-    height: 4px;
-
-    background: var(--dorado);
-
-    margin: 20px 0;
-
-}
-
-.descripcion {
-
-    font-size: 15px;
-    line-height: 1.8;
-
-    color: #e2e8f0;
-
-}
-
-.beneficios {
-
-    list-style: none;
-
-    padding: 0;
-    margin: 25px 0;
-
-}
-
-.beneficios li {
-
-    padding: 12px 0;
-
-    font-size: 14px;
-
-    border-bottom: 1px solid rgba(255,255,255,.08);
-
-}
-
-.beneficios li::before {
-
-    content: "✓";
-
-    color: var(--dorado);
-
-    font-weight: bold;
-
-    margin-right: 12px;
-
-}
-
-.campus {
-
-    font-size: 12px;
-
-    letter-spacing: .5px;
-
-    color: #cbd5e1;
-
-    margin-top: 20px;
-
-}
-
-/* ==========================================
-   FORMULARIO DE ACCESO
-   ========================================== */
-
-.acceso {
-
-    padding: 45px;
-
-}
-
-.acceso h2 {
-
-    color: var(--azul);
-
-    font-size: 32px;
-
-    margin: 0 0 12px;
-
-}
-
-.subtitulo {
-
-    color: var(--gris);
-
-    font-size: 14px;
-
-    line-height: 1.7;
-
+.articulos-seccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
     margin-bottom: 25px;
-
 }
 
-.campo {
-
-    margin-bottom: 22px;
-
+.articulos-identidad {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
-label {
-
-    display: block;
-
-    color: #334155;
-
-    font-size: 14px;
-    font-weight: bold;
-
-    margin-bottom: 9px;
-
+.articulos-icono {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    background: #eaf0f7;
+    color: #12365b;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-input {
-
-    width: 100%;
-
-    padding: 16px;
-
-    background: var(--fondo);
-
-    border: 1px solid #cbd5e1;
-
-    border-radius: 9px;
-
-    outline: none;
-
-    font-size: 15px;
-
+.articulos-seccion h2 {
+    margin: 0;
+    color: #12365b;
+    font-size: 21px;
 }
 
-input:focus {
-
-    border-color: var(--azul);
-
-    background: white;
-
-    box-shadow: 0 0 0 3px rgba(18,54,91,.10);
-
+.articulos-seccion p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 6px 0 0;
 }
 
-/* ==========================================
-   CONTRASEÑA
-   ========================================== */
+/* BUSCADOR */
 
-.contrasena {
-
+.articulos-buscador {
     position: relative;
-
+    margin: 20px 0;
 }
 
-.contrasena input {
-
-    padding-right: 90px;
-
+.articulos-buscador input {
+    width: 100%;
+    min-height: 55px;
+    padding-left: 50px;
+    font-size: 15px;
 }
 
-.mostrar {
-
+.articulos-buscador-icono {
     position: absolute;
-
-    right: 13px;
-    top: 16px;
-
-    border: none;
-
-    background: transparent;
-
-    color: var(--azul);
-
-    font-size: 12px;
-
-    font-weight: bold;
-
-    cursor: pointer;
-
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    pointer-events: none;
 }
 
-.recuperacion {
+/* FILTROS */
 
+.articulos-filtros {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.articulos-filtros select {
+    min-height: 48px;
+}
+
+.articulos-limpiar {
     display: flex;
     justify-content: flex-end;
-
-    margin-top: -8px;
-    margin-bottom: 22px;
-
+    margin-top: 20px;
 }
 
-.recuperacion a {
+/* ACCESOS RÁPIDOS */
 
-    color: var(--azul);
-
-    font-size: 13px;
-
-    font-weight: bold;
-
-    text-decoration: none;
-
+.articulos-accesos {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin: 25px 0;
 }
 
-.recuperacion a:hover {
-
-    text-decoration: underline;
-
-}
-
-/* ==========================================
-   BOTONES
-   ========================================== */
-
-.boton-acceso {
-
-    width: 100%;
-
-    padding: 16px;
-
-    background: var(--azul);
-
-    color: white;
-
-    border: none;
-
-    border-radius: 9px;
-
-    font-size: 15px;
-
-    font-weight: bold;
-
-    cursor: pointer;
-
-    transition: background .2s;
-
-}
-
-.boton-acceso:hover {
-
-    background: var(--oscuro);
-
-}
-
-.boton-acceso:disabled {
-
-    opacity: .60;
-
-    cursor: wait;
-
-}
-
-.separador {
-
+.articulos-acceso {
     display: flex;
     align-items: center;
-
     gap: 15px;
-
-    margin: 25px 0;
-
-    color: #94a3b8;
-
-    font-size: 12px;
-
-}
-
-.separador::before,
-.separador::after {
-
-    content: "";
-
-    flex: 1;
-
-    height: 1px;
-
-    background: #e2e8f0;
-
-}
-
-.registro {
-
-    background: #f8fafc;
-
-    border: 1px solid #dbe4ee;
-
-    border-radius: 11px;
-
-    padding: 20px;
-
-    text-align: center;
-
-}
-
-.registro h3 {
-
-    color: var(--azul);
-
-    font-size: 17px;
-
-    margin: 0 0 9px;
-
-}
-
-.registro p {
-
-    color: var(--gris);
-
-    font-size: 13px;
-
-    line-height: 1.6;
-
-}
-
-.boton-registro {
-
-    display: block;
-
-    width: 100%;
-
-    border: 2px solid var(--azul);
-
-    border-radius: 8px;
-
-    padding: 13px;
-
-    color: var(--azul);
-
     background: white;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+    padding: 20px;
+    color: #12365b;
+    text-decoration: none;
+    transition: .2s ease;
+}
 
+.articulos-acceso:hover {
+    border-color: #c6a15b;
+    box-shadow: 0 5px 18px rgba(7,27,48,.08);
+    transform: translateY(-2px);
+}
+
+.articulos-acceso strong {
+    display: block;
     font-size: 14px;
-
-    font-weight: bold;
-
-    text-decoration: none;
-
-    cursor: pointer;
-
 }
 
-.boton-registro:hover {
-
-    background: #eaf0f7;
-
-}
-
-/* ==========================================
-   MENSAJES DEL SISTEMA
-   ========================================== */
-
-.mensaje {
-
-    display: none;
-
-    padding: 15px;
-
-    margin-bottom: 20px;
-
-    border-radius: 8px;
-
-    font-size: 13px;
-
-    line-height: 1.6;
-
-}
-
-.mensaje.error {
-
+.articulos-acceso small {
     display: block;
-
-    background: #fee2e2;
-
-    color: #991b1b;
-
-    border-left: 4px solid #dc2626;
-
-}
-
-.mensaje.correcto {
-
-    display: block;
-
-    background: #dcfce7;
-
-    color: #166534;
-
-    border-left: 4px solid #16a34a;
-
-}
-
-.mensaje.info {
-
-    display: block;
-
-    background: #dbeafe;
-
-    color: #1e40af;
-
-    border-left: 4px solid #2563eb;
-
-}
-
-.estado-sistema {
-
-    margin-top: 18px;
-
-    padding: 12px;
-
-    border-radius: 7px;
-
-    background: #f1f5f9;
-
     color: #64748b;
-
     font-size: 12px;
-
+    margin-top: 5px;
 }
 
-.estado-sistema.activo {
+/* RESULTADOS */
 
-    background: #dcfce7;
-
-    color: #166534;
-
-}
-
-.estado-sistema.inactivo {
-
-    background: #fee2e2;
-
-    color: #991b1b;
-
-}
-
-/* ==========================================
-   SEGURIDAD Y PRIVACIDAD
-   ========================================== */
-
-.seguridad {
-
-    margin-top: 25px;
-
-    padding-top: 20px;
-
-    border-top: 1px solid #e2e8f0;
-
-    color: var(--gris);
-
-    font-size: 12px;
-
-    line-height: 1.8;
-
-}
-
-.seguridad strong {
-
-    color: var(--azul);
-
-}
-
-.enlaces-legales {
-
+.articulos-resultados {
     display: flex;
-    justify-content: center;
+    align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
-
     gap: 15px;
-
-    margin-top: 20px;
-
+    margin: 30px 0 20px;
 }
 
-.enlaces-legales a {
-
-    color: var(--azul);
-
-    font-size: 12px;
-
-    font-weight: bold;
-
-    text-decoration: none;
-
+.articulos-contador {
+    background: #eaf0f7;
+    color: #12365b;
+    border: 1px solid #dbe4ee;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
 }
 
-.enlaces-legales a:hover {
-
-    text-decoration: underline;
-
+.articulos-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill,minmax(300px,1fr));
+    gap: 22px;
 }
 
-.pie {
+/* TARJETAS GENERADAS POR BIBLIOTECA.JS */
 
-    text-align: center;
+.mod-card {
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+    border-top: 3px solid #c6a15b;
+    transition: .2s ease;
+}
 
-    margin-top: 25px;
+.mod-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(7,27,48,.12);
+}
 
-    color: #94a3b8;
+.mod-card h3 {
+    font-size: 18px;
+    color: #12365b;
+    line-height: 1.6;
+    margin: 15px 0 10px;
+}
 
-    font-size: 11px;
-
+.mod-card p {
+    color: #64748b;
+    font-size: 13px;
     line-height: 1.8;
-
 }
 
-/* ==========================================
-   DISEÑO RESPONSIVO
-   ========================================== */
+.mod-cover {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    padding: 15px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    border: 1px solid #dbe4ee;
+}
 
-@media (max-width: 900px) {
+.mod-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 18px;
+}
 
-    body {
+.mod-actions button {
+    width: 100%;
+    min-height: 42px;
+    font-size: 12px;
+}
 
-        padding: 18px;
+.articulos-grid .uti-vacio {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px;
+    background: white;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+}
 
-    }
+/* FUENTES DE INVESTIGACIÓN */
 
-    .contenedor {
+.articulos-fuentes {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
 
+.articulos-fuente {
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.articulos-fuente h3 {
+    color: #12365b;
+    font-size: 18px;
+    margin: 12px 0;
+}
+
+.articulos-fuente p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.articulos-fuente a {
+    margin-top: auto;
+}
+
+/* INTEGRIDAD ACADÉMICA */
+
+.articulos-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px;
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-left: 4px solid #c6a15b;
+    border-radius: 10px;
+    margin-top: 35px;
+}
+
+.articulos-aviso h3 {
+    color: #12365b;
+    font-size: 15px;
+    margin: 0 0 10px;
+}
+
+.articulos-aviso p {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media(max-width:800px) {
+
+    .articulos-filtros,
+    .articulos-accesos {
         grid-template-columns: 1fr;
-
-        max-width: 650px;
-
     }
 
-    .institucional {
-
-        padding: 30px;
-
-    }
-
-    .logo-contenedor {
-
-        width: 125px;
-        height: 125px;
-
-    }
-
-    .institucional h1 {
-
-        font-size: 30px;
-
-    }
-
-    .institucional h2 {
-
-        font-size: 15px;
-
-    }
-
-    .beneficios {
-
-        display: none;
-
-    }
-
-    .acceso {
-
-        padding: 30px;
-
+    .articulos-grid {
+        grid-template-columns:
+            repeat(auto-fill,minmax(240px,1fr));
     }
 
 }
 
-@media (max-width: 420px) {
+@media(max-width:480px) {
 
-    body {
-
-        padding: 10px;
-
+    .articulos-grid {
+        grid-template-columns: 1fr;
     }
 
-    .institucional,
-    .acceso {
-
-        padding: 23px;
-
+    .articulos-seccion h2 {
+        font-size: 18px;
     }
 
-    .institucional h1 {
-
-        font-size: 27px;
-
-    }
-
-    .acceso h2 {
-
-        font-size: 26px;
-
+    .articulos-resultados {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
 }
@@ -778,270 +347,749 @@ input:focus {
 
 </head>
 
-<body>
 
-<main class="contenedor">
+<body
+    data-modulo="articulos.html"
+    data-roles="estudiante,docente,administrador,superadministrador">
 
-    <!-- IDENTIDAD INSTITUCIONAL -->
 
-    <section class="institucional">
+<!-- ==============================================
+     VALIDACIÓN DE SESIÓN
+     ============================================== -->
 
-        <div class="logo-contenedor">
+<div id="carga" class="uti-carga">
 
-            <img
-                src="Imagen2.jpg"
-                alt="Logotipo Universidad Tecnológica Internacional"
-                class="logo"
-            >
+    <div class="logo-institucional">
 
-        </div>
+        <img
+            src="Imagen2.jpg"
+            alt="Universidad Tecnológica Internacional">
 
-        <span class="distintivo">
+    </div>
 
-            PLATAFORMA ACADÉMICA
+    <div class="uti-spinner"></div>
 
-        </span>
+    <h2>Biblioteca Digital UTI</h2>
 
-        <h1>
+    <p id="carga-texto">
 
-            BIBLIOTECA<br>
-            DIGITAL UTI
+        Validando acceso a los recursos de investigación...
 
-        </h1>
+    </p>
 
-        <div class="linea"></div>
+    <a
+        href="acceso.html"
+        class="uti-boton uti-boton-secundario">
 
-        <h2>
+        Volver al acceso
 
-            Universidad Tecnológica Internacional
+    </a>
 
-        </h2>
+</div>
 
-        <p class="descripcion">
 
-            Un espacio digital para el aprendizaje,
-            la investigación y el acceso al conocimiento
-            de nuestra comunidad universitaria.
+<!-- ==============================================
+     APLICACIÓN PROTEGIDA
+     ============================================== -->
 
-        </p>
+<div id="aplicacion" hidden>
 
-        <ul class="beneficios">
 
-            <li>Consulta de libros digitales</li>
+    <!-- ENCABEZADO INSTITUCIONAL -->
 
-            <li>Artículos y recursos académicos</li>
+    <div id="uti-encabezado"></div>
 
-            <li>Historial personal de consultas</li>
 
-            <li>Biblioteca personal de favoritos</li>
+    <main class="uti-contenedor">
 
-            <li>Acceso para estudiantes y docentes</li>
 
-        </ul>
+        <!-- PORTADA -->
 
-        <div class="campus">
+        <section class="uti-portada">
 
-            APAXCO · TLAXCOAPAN · ATOTONILCO
+            <div class="articulos-distintivo">
 
-        </div>
+                <span
+                    data-uti-icono="articulos"
+                    data-tamanio="17">
 
-    </section>
+                </span>
 
-    <!-- FORMULARIO DE ACCESO -->
+                INVESTIGACIÓN Y CONOCIMIENTO
 
-    <section class="acceso">
+            </div>
 
-        <h2>Iniciar sesión</h2>
+            <div
+                data-uti-icono="documento"
+                data-tamanio="45">
 
-        <p class="subtitulo">
+            </div>
 
-            Bienvenido a nuestra biblioteca digital.
-            Ingresa con tu correo electrónico y contraseña
-            registrados.
+            <h1>
 
-        </p>
+                Artículos científicos y académicos
+
+            </h1>
+
+            <div class="uti-linea-dorada"></div>
+
+            <p>
+
+                Consulta publicaciones académicas,
+                investigaciones y recursos científicos
+                para fortalecer tu formación profesional
+                y el desarrollo de proyectos de investigación.
+
+            </p>
+
+        </section>
+
+
+        <!-- MENSAJES DEL SISTEMA -->
 
         <div
             id="mensaje"
-            class="mensaje"
+            class="uti-mensaje"
             role="status"
-            aria-live="polite">
+            aria-live="polite"
+            hidden>
+
         </div>
 
-        <form id="formulario-acceso">
 
-            <div class="campo">
+        <!-- ======================================
+             ACCESOS RÁPIDOS
+             ====================================== -->
 
-                <label for="correo">
+        <div class="articulos-accesos">
 
-                    Correo electrónico
+            <a
+                href="libros.html"
+                class="articulos-acceso">
 
-                </label>
-
-                <input
-                    type="email"
-                    id="correo"
-                    autocomplete="username"
-                    placeholder="correo@ejemplo.com"
-                    required
-                >
-
-            </div>
-
-            <div class="campo">
-
-                <label for="contrasena">
-
-                    Contraseña
-
-                </label>
-
-                <div class="contrasena">
-
-                    <input
-                        type="password"
-                        id="contrasena"
-                        autocomplete="current-password"
-                        placeholder="Ingresa tu contraseña"
-                        required
-                    >
-
-                    <button
-                        type="button"
-                        id="mostrar-contrasena"
-                        class="mostrar">
-
-                        Mostrar
-
-                    </button>
+                <div
+                    class="articulos-icono"
+                    data-uti-icono="libros"
+                    data-tamanio="27">
 
                 </div>
 
-            </div>
+                <div>
 
-            <!-- RECUPERACION DE CONTRASEÑA -->
+                    <strong>Libros digitales</strong>
 
-            <div
-                class="recuperacion"
-                id="opcion-recuperacion"
-                hidden>
+                    <small>
 
-                <a href="recuperar.html">
+                        Explora el catálogo bibliográfico
 
-                    ¿Olvidaste tu contraseña?
+                    </small>
 
-                </a>
+                </div>
 
-            </div>
+            </a>
 
-            <button
-                type="submit"
-                id="boton-acceso"
-                class="boton-acceso"
-                disabled>
-
-                Iniciar sesión
-
-            </button>
-
-        </form>
-
-        <div
-            id="estado-sistema"
-            class="estado-sistema"
-            role="status">
-
-            Comprobando componentes del sistema...
-
-        </div>
-
-        <!-- REGISTRO DE NUEVOS USUARIOS -->
-
-        <div
-            id="opcion-registro"
-            hidden>
-
-            <div class="separador">
-
-                NUEVOS USUARIOS
-
-            </div>
-
-            <div class="registro">
-
-                <h3>¿No tienes una cuenta?</h3>
-
-                <p>
-
-                    Si eres estudiante o docente de la UTI,
-                    solicita tu registro para acceder a
-                    nuestros recursos académicos.
-
-                </p>
-
-                <a
-                    href="registro.html"
-                    class="boton-registro">
-
-                    Crear una cuenta
-
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- SEGURIDAD -->
-
-        <div class="seguridad">
-
-            <strong>🔒 Acceso mediante autenticación</strong>
-
-            <br>
-
-            La Biblioteca Digital UTI utiliza cuentas
-            individuales y permisos de acceso para
-            administrar la información de sus usuarios.
-
-            <br><br>
-
-            Puedes ingresar con un correo personal
-            o institucional previamente registrado.
-
-        </div>
-
-        <div class="enlaces-legales">
 
             <a
-                href="privacidad.html"
-                target="_blank"
-                rel="noopener">
+                href="favoritos.html"
+                class="articulos-acceso">
 
-                Aviso de privacidad
+                <div
+                    class="articulos-icono"
+                    data-uti-icono="favoritos"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Mis favoritos</strong>
+
+                    <small>
+
+                        Consulta tus recursos guardados
+
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <a
+                href="historial.html"
+                class="articulos-acceso">
+
+                <div
+                    class="articulos-icono"
+                    data-uti-icono="historial"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Mi historial</strong>
+
+                    <small>
+
+                        Revisa tus consultas académicas
+
+                    </small>
+
+                </div>
 
             </a>
 
         </div>
 
-        <div class="pie">
 
-            BIBLIOTECA DIGITAL UTI
+        <!-- ======================================
+             BUSCADOR DE ARTÍCULOS
+             ====================================== -->
 
-            <br>
+        <section class="uti-panel">
 
-            Universidad Tecnológica Internacional
+            <div class="articulos-seccion">
 
-            <br>
+                <div class="articulos-identidad">
 
-            Versión 3.0
+                    <div
+                        class="articulos-icono"
+                        data-uti-icono="buscar"
+                        data-tamanio="28">
 
-        </div>
+                    </div>
 
-    </section>
+                    <div>
 
-</main>
+                        <h2>Buscador científico</h2>
 
-<!-- LIBRERIA SUPABASE -->
+                        <p>
+
+                            Localiza publicaciones por título,
+                            autor, DOI o temática.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <label for="buscar">
+
+                Buscar artículo científico
+
+            </label>
+
+
+            <div class="articulos-buscador">
+
+                <span
+                    class="articulos-buscador-icono"
+                    data-uti-icono="buscar"
+                    data-tamanio="24">
+
+                </span>
+
+                <input
+                    id="buscar"
+                    type="search"
+                    class="uti-input"
+                    autocomplete="off"
+                    placeholder="Escribe el título, autor, DOI o tema de investigación...">
+
+            </div>
+
+
+            <!-- FILTROS ACADÉMICOS -->
+
+            <div class="articulos-filtros">
+
+                <div class="uti-campo">
+
+                    <label for="carrera">
+
+                        Programa académico
+
+                    </label>
+
+                    <select
+                        id="carrera"
+                        class="uti-select">
+
+                        <option value="">
+
+                            Todas las carreras
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="uti-campo">
+
+                    <label for="periodo">
+
+                        Grado / Cuatrimestre
+
+                    </label>
+
+                    <select
+                        id="periodo"
+                        class="uti-select">
+
+                        <option value="">
+
+                            Todos
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="uti-campo">
+
+                    <label for="materia">
+
+                        Asignatura
+
+                    </label>
+
+                    <select
+                        id="materia"
+                        class="uti-select">
+
+                        <option value="">
+
+                            Todas las asignaturas
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="articulos-limpiar">
+
+                <button
+                    type="button"
+                    id="limpiar"
+                    class="uti-boton uti-boton-secundario">
+
+                    <span
+                        data-uti-icono="actualizar"
+                        data-tamanio="18">
+
+                    </span>
+
+                    Limpiar filtros
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             RESULTADOS
+             ====================================== -->
+
+        <section>
+
+            <div class="articulos-resultados">
+
+                <div class="articulos-identidad">
+
+                    <div
+                        class="articulos-icono"
+                        data-uti-icono="articulos"
+                        data-tamanio="27">
+
+                    </div>
+
+                    <div>
+
+                        <h2 class="uti-titulo-seccion">
+
+                            Artículos disponibles
+
+                        </h2>
+
+                        <p class="uti-subtitulo">
+
+                            Catálogo institucional de investigación
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="contador"
+                    class="articulos-contador"
+                    aria-live="polite">
+
+                    Cargando publicaciones...
+
+                </div>
+
+            </div>
+
+
+            <!-- RESULTADOS GENERADOS POR BIBLIOTECA.JS -->
+
+            <div
+                id="resultados"
+                class="articulos-grid">
+
+                <div class="uti-vacio">
+
+                    Cargando catálogo científico...
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             FUENTES EXTERNAS DE INVESTIGACIÓN
+             ====================================== -->
+
+        <section class="uti-panel" style="margin-top:35px">
+
+            <div class="articulos-seccion">
+
+                <div class="articulos-identidad">
+
+                    <div
+                        class="articulos-icono"
+                        data-uti-icono="biblioteca"
+                        data-tamanio="28">
+
+                    </div>
+
+                    <div>
+
+                        <h2>
+
+                            Fuentes externas de investigación
+
+                        </h2>
+
+                        <p>
+
+                            Explora plataformas y repositorios
+                            académicos complementarios.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="articulos-fuentes">
+
+
+                <!-- GOOGLE ACADÉMICO -->
+
+                <article class="articulos-fuente">
+
+                    <div
+                        class="articulos-icono"
+                        data-uti-icono="buscar"
+                        data-tamanio="27">
+
+                    </div>
+
+                    <h3>Google Académico</h3>
+
+                    <p>
+
+                        Buscador especializado en literatura
+                        académica, publicaciones científicas,
+                        tesis y referencias bibliográficas.
+
+                    </p>
+
+                    <a
+                        href="https://scholar.google.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="uti-boton uti-boton-secundario">
+
+                        Consultar plataforma
+
+                    </a>
+
+                </article>
+
+
+                <!-- SCIELO -->
+
+                <article class="articulos-fuente">
+
+                    <div
+                        class="articulos-icono"
+                        data-uti-icono="articulos"
+                        data-tamanio="27">
+
+                    </div>
+
+                    <h3>SciELO</h3>
+
+                    <p>
+
+                        Biblioteca electrónica de revistas
+                        científicas y publicaciones académicas
+                        de acceso abierto.
+
+                    </p>
+
+                    <a
+                        href="https://scielo.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="uti-boton uti-boton-secundario">
+
+                        Consultar plataforma
+
+                    </a>
+
+                </article>
+
+
+                <!-- REDALYC -->
+
+                <article class="articulos-fuente">
+
+                    <div
+                        class="articulos-icono"
+                        data-uti-icono="documento"
+                        data-tamanio="27">
+
+                    </div>
+
+                    <h3>Redalyc</h3>
+
+                    <p>
+
+                        Sistema de información científica
+                        con publicaciones académicas de
+                        acceso abierto.
+
+                    </p>
+
+                    <a
+                        href="https://www.redalyc.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="uti-boton uti-boton-secundario">
+
+                        Consultar plataforma
+
+                    </a>
+
+                </article>
+
+
+                <!-- DOAJ -->
+
+                <article class="articulos-fuente">
+
+                    <div
+                        class="articulos-icono"
+                        data-uti-icono="libroAbierto"
+                        data-tamanio="27">
+
+                    </div>
+
+                    <h3>DOAJ</h3>
+
+                    <p>
+
+                        Directorio internacional de revistas
+                        científicas de acceso abierto en
+                        diferentes disciplinas académicas.
+
+                    </p>
+
+                    <a
+                        href="https://doaj.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="uti-boton uti-boton-secundario">
+
+                        Consultar plataforma
+
+                    </a>
+
+                </article>
+
+
+                <!-- DIALNET -->
+
+                <article class="articulos-fuente">
+
+                    <div
+                        class="articulos-icono"
+                        data-uti-icono="biblioteca"
+                        data-tamanio="27">
+
+                    </div>
+
+                    <h3>Dialnet</h3>
+
+                    <p>
+
+                        Portal bibliográfico especializado
+                        en literatura científica, especialmente
+                        en ciencias sociales y humanidades.
+
+                    </p>
+
+                    <a
+                        href="https://dialnet.unirioja.es/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="uti-boton uti-boton-secundario">
+
+                        Consultar plataforma
+
+                    </a>
+
+                </article>
+
+
+                <!-- CROSSREF -->
+
+                <article class="articulos-fuente">
+
+                    <div
+                        class="articulos-icono"
+                        data-uti-icono="enlace"
+                        data-tamanio="27">
+
+                    </div>
+
+                    <h3>Crossref</h3>
+
+                    <p>
+
+                        Herramienta para localizar metadatos
+                        bibliográficos e identificadores DOI
+                        de publicaciones académicas.
+
+                    </p>
+
+                    <a
+                        href="https://search.crossref.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="uti-boton uti-boton-secundario">
+
+                        Consultar plataforma
+
+                    </a>
+
+                </article>
+
+            </div>
+
+
+            <div
+                class="uti-mensaje uti-mensaje-info"
+                style="margin-top:25px">
+
+                Las plataformas externas cuentan con sus
+                propias condiciones de acceso. No todas
+                las publicaciones ofrecen texto completo
+                gratuito.
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             INTEGRIDAD ACADÉMICA
+             ====================================== -->
+
+        <section class="articulos-aviso">
+
+            <div
+                class="articulos-icono"
+                data-uti-icono="seguridad"
+                data-tamanio="27">
+
+            </div>
+
+            <div>
+
+                <h3>
+
+                    Integridad académica y uso responsable
+
+                </h3>
+
+                <p>
+
+                    Las publicaciones científicas deberán
+                    utilizarse respetando los derechos
+                    de autor y las condiciones de sus
+                    respectivas licencias.
+
+                    Toda información incorporada en trabajos
+                    académicos deberá contar con la cita
+                    y referencia bibliográfica correspondiente.
+
+                    Verifica los datos de las referencias
+                    antes de incorporarlas a tus investigaciones.
+
+                    Las consultas realizadas desde el catálogo
+                    institucional podrán registrarse en tu
+                    historial personal.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+
+    <div
+        id="uti-pie"
+        data-publico="false">
+
+    </div>
+
+</div>
+
+
+<!-- ==============================================
+     COMPONENTES DEL SISTEMA
+     ============================================== -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -1051,333 +1099,64 @@ input:focus {
 
 <script src="sesion.js"></script>
 
+<script src="iconos.js?v=4.0"></script>
+
+<script src="encabezado.js?v=4.0"></script>
+
+<script src="pie.js?v=4.0"></script>
+
+<script src="biblioteca.js?v=4.1"></script>
+
+
+<!-- LIMPIAR FILTROS -->
+
 <script>
 
 "use strict";
 
-/* ==========================================
-   CONFIGURACION TEMPORAL DE FUNCIONALIDADES
-   ========================================== */
+document.getElementById("limpiar")
+    .addEventListener("click", function () {
 
-// Cambiar a true cuando el registro público
-// esté autorizado y correctamente configurado.
+        document.getElementById("buscar").value = "";
 
-const REGISTRO_HABILITADO = false;
+        document.getElementById("carrera").value = "";
 
-// Cambiar a true cuando recuperar.html y
-// nueva-contrasena.html estén publicados
-// y el envío de correos esté configurado.
+        document.getElementById("periodo").value = "";
 
-const RECUPERACION_HABILITADA = false;
+        document.getElementById("materia").value = "";
 
 
-/* ==========================================
-   ELEMENTOS DEL FORMULARIO
-   ========================================== */
+        document.getElementById("carrera")
+            .dispatchEvent(
 
-const formulario = document.getElementById(
-    "formulario-acceso"
-);
-
-const correo = document.getElementById(
-    "correo"
-);
-
-const contrasena = document.getElementById(
-    "contrasena"
-);
-
-const boton = document.getElementById(
-    "boton-acceso"
-);
-
-const mensaje = document.getElementById(
-    "mensaje"
-);
-
-const estado = document.getElementById(
-    "estado-sistema"
-);
-
-
-/* ==========================================
-   MOSTRAR MENSAJES
-   ========================================== */
-
-function mostrarMensaje(texto, tipo) {
-
-    mensaje.textContent = texto;
-
-    mensaje.className = "mensaje " + tipo;
-
-}
-
-
-/* ==========================================
-   MOSTRAR U OCULTAR CONTRASEÑA
-   ========================================== */
-
-document.getElementById(
-
-    "mostrar-contrasena"
-
-).addEventListener("click", function () {
-
-    const visible = contrasena.type === "text";
-
-    contrasena.type = visible
-        ? "password"
-        : "text";
-
-    this.textContent = visible
-        ? "Mostrar"
-        : "Ocultar";
-
-});
-
-
-/* ==========================================
-   INICIALIZAR SISTEMA
-   ========================================== */
-
-function inicializarSistema() {
-
-    document.getElementById(
-
-        "opcion-registro"
-
-    ).hidden = !REGISTRO_HABILITADO;
-
-    document.getElementById(
-
-        "opcion-recuperacion"
-
-    ).hidden = !RECUPERACION_HABILITADA;
-
-
-    if (!window.UTI_CONFIG) {
-
-        estado.textContent =
-            "Error: no se cargó config.js";
-
-        estado.className =
-            "estado-sistema inactivo";
-
-        return;
-
-    }
-
-
-    if (!window.UTI_DB) {
-
-        estado.textContent =
-            "Error: no se inicializó Supabase.";
-
-        estado.className =
-            "estado-sistema inactivo";
-
-        return;
-
-    }
-
-
-    if (
-
-        !window.UTI_SESION ||
-
-        typeof window.UTI_SESION.iniciarSesion
-
-        !== "function"
-
-    ) {
-
-        estado.textContent =
-            "Error: no se cargó sesion.js.";
-
-        estado.className =
-            "estado-sistema inactivo";
-
-        return;
-
-    }
-
-
-    boton.disabled = false;
-
-    estado.textContent =
-        "● Sistema inicializado. Listo para ingresar.";
-
-    estado.className =
-        "estado-sistema activo";
-
-}
-
-
-/* ==========================================
-   INICIAR SESION
-   ========================================== */
-
-formulario.addEventListener(
-
-    "submit",
-
-    async function (evento) {
-
-        evento.preventDefault();
-
-        if (
-
-            !window.UTI_DB ||
-
-            !window.UTI_SESION
-
-        ) {
-
-            mostrarMensaje(
-
-                "El servicio de autenticación no está disponible.",
-
-                "error"
+                new Event("change")
 
             );
 
-            return;
 
-        }
+        document.getElementById("buscar")
+            .dispatchEvent(
 
-
-        if (
-
-            !correo.value.trim() ||
-
-            !contrasena.value
-
-        ) {
-
-            mostrarMensaje(
-
-                "Escribe tu correo y contraseña.",
-
-                "error"
+                new Event("input")
 
             );
 
-            return;
 
-        }
+        const url = new URL(window.location.href);
 
+        url.searchParams.delete("q");
 
-        boton.disabled = true;
+        window.history.replaceState(
 
-        boton.textContent = "Verificando acceso...";
+            null,
 
+            "",
 
-        mostrarMensaje(
-
-            "Validando tus credenciales.",
-
-            "info"
+            url
 
         );
 
-
-        const aviso = setTimeout(() => {
-
-            mostrarMensaje(
-
-                "El servidor está tardando en responder. " +
-                "Comprueba tu conexión a Internet.",
-
-                "info"
-
-            );
-
-        }, 12000);
-
-
-        try {
-
-            const perfil = await window.UTI_SESION
-
-                .iniciarSesion(
-
-                    correo.value.trim(),
-
-                    contrasena.value
-
-                );
-
-
-            if (!perfil || !perfil.activo) {
-
-                throw new Error(
-
-                    "Tu cuenta todavía no está autorizada."
-
-                );
-
-            }
-
-
-            mostrarMensaje(
-
-                "Acceso autorizado. Bienvenido a la Biblioteca Digital UTI.",
-
-                "correcto"
-
-            );
-
-
-            estado.textContent =
-                "● Sesión iniciada correctamente.";
-
-
-            contrasena.value = "";
-
-
-            window.location.replace(
-
-                "index.html"
-
-            );
-
-
-        } catch (error) {
-
-            console.error(error);
-
-
-            mostrarMensaje(
-
-                error.message ||
-
-                "No fue posible iniciar sesión.",
-
-                "error"
-
-            );
-
-
-        } finally {
-
-            clearTimeout(aviso);
-
-            boton.disabled = false;
-
-            boton.textContent = "Iniciar sesión";
-
-        }
-
-    }
-
-);
-
-
-/* ==========================================
-   ACTIVAR FORMULARIO
-   ========================================== */
-
-inicializarSistema();
+    });
 
 </script>
 
