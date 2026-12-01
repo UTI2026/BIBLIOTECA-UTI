@@ -4,155 +4,210 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex,nofollow">
 
-<title>Administración | Biblioteca Digital UTI</title>
+<title>Administración bibliográfica | Biblioteca Digital UTI</title>
 
 <link rel="stylesheet" href="estilos.css?v=4.0">
 
 <style>
 
-.admin-acciones {
+/* ==================================================
+   BIBLIOTECA DIGITAL UTI
+   PANEL DE ADMINISTRACION BIBLIOGRAFICA
+   VERSION 4.1
+   ================================================== */
+
+.mod-table {
+    overflow: auto;
+}
+
+.mod-table table {
+    min-width: 650px;
+}
+
+.mod-actions {
     display: flex;
+    gap: 8px;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    margin: 20px 0;
 }
 
-.admin-etiqueta {
-    display: inline-block;
-    padding: 6px 12px;
-    background: #f7f1e5;
-    color: #89672c;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 12px;
-}
-
-.admin-navegacion {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 25px;
-}
-
-.admin-navegacion a {
-    background: white;
-    color: #12365b;
-    border: 1px solid #dbe4ee;
-    padding: 12px 18px;
+.mod-cover {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    background: #eef2f7;
     border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
+}
+
+.mod-meta {
+    color: #64748b;
     font-size: 13px;
 }
 
-.admin-navegacion a:hover {
-    background: #eaf0f7;
-    border-color: #12365b;
+.mod-card {
+    overflow-wrap: anywhere;
 }
 
-.uti-kpi {
-    min-height: 140px;
+.mod-progress {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
 }
 
-.uti-tabla {
-    min-width: 850px;
+.mod-progress span {
+    display: block;
+    height: 100%;
+    background: #c6a15b;
 }
 
-.uti-tabla td {
-    font-size: 12px;
+.mod-status {
+    margin: 12px 0;
 }
 
-.estado-activo {
-    display: inline-block;
-    color: #166534;
-    background: #dcfce7;
-    padding: 6px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-}
+/* ENCABEZADOS DE SECCIONES */
 
-.cobertura-verde {
-    color: #166534;
-    background: #dcfce7;
-    font-weight: bold;
-}
-
-.cobertura-amarilla {
-    color: #854d0e;
-    background: #fef9c3;
-    font-weight: bold;
-}
-
-.cobertura-naranja {
-    color: #9a3412;
-    background: #ffedd5;
-    font-weight: bold;
-}
-
-.cobertura-roja {
-    color: #991b1b;
-    background: #fee2e2;
-    font-weight: bold;
-}
-
-.leyenda {
+.admin-seccion {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 12px;
-    margin: 20px 0;
+    gap: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #dbe4ee;
 }
 
-.leyenda span {
-    padding: 7px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
+.admin-seccion-identidad {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
-.admin-icono {
-    width: 42px;
-    height: 42px;
+.admin-seccion-icono {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
     background: #eaf0f7;
     color: #12365b;
-    border-radius: 10px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 12px;
 }
 
-.admin-icono svg {
-    width: 24px;
-    height: 24px;
+.admin-seccion h2 {
+    color: #12365b;
+    font-size: 21px;
+    margin: 0;
 }
 
-.admin-nota {
+.admin-seccion p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+
+/* ACCESOS ADMINISTRATIVOS */
+
+.admin-accesos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.admin-acceso {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #12365b;
+    transition: .2s ease;
+}
+
+.admin-acceso:hover {
+    border-color: #c6a15b;
+    box-shadow: 0 5px 18px rgba(7,27,48,.09);
+    transform: translateY(-2px);
+}
+
+.admin-acceso strong {
+    display: block;
+    font-size: 15px;
+}
+
+.admin-acceso small {
+    display: block;
     color: #64748b;
     font-size: 12px;
-    line-height: 1.7;
+    margin-top: 5px;
 }
 
-section[id] {
-    scroll-margin-top: 25px;
+/* TABLAS */
+
+.admin-tabla {
+    margin-top: 22px;
 }
 
-@media(max-width: 700px) {
+/* COBERTURA ACADEMICA */
 
-    .admin-navegacion {
+.admin-leyenda {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+    gap: 14px;
+    margin: 25px 0;
+}
+
+.admin-leyenda-item {
+    border: 1px solid #dbe4ee;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.admin-leyenda-item p {
+    color: #64748b;
+    font-size: 12px;
+    margin: 12px 0 0;
+    line-height: 1.6;
+}
+
+.admin-distintivo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: rgba(198,161,91,.15);
+    border: 1px solid #c6a15b;
+    color: #e8d3a5;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+@media(max-width: 750px) {
+
+    .admin-seccion {
+        align-items: flex-start;
         flex-direction: column;
     }
 
-    .admin-acciones {
-        align-items: stretch;
-        flex-direction: column;
+    .admin-seccion h2 {
+        font-size: 18px;
+    }
+
+    .admin-accesos {
+        grid-template-columns: 1fr;
     }
 
 }
@@ -161,544 +216,303 @@ section[id] {
 
 </head>
 
-<body>
 
-<!-- ======================================
-     VALIDACION DE ACCESO
-     ====================================== -->
+<body
+    data-modulo="administrador.html"
+    data-roles="administrador,superadministrador">
 
-<div id="pantalla-carga" class="uti-carga">
+
+<!-- ==============================================
+     PANTALLA DE VALIDACION DE SESION
+     ============================================== -->
+
+<div id="carga" class="uti-carga">
 
     <div class="logo-institucional">
 
-        <img src="Imagen2.jpg" alt="Logotipo UTI">
+        <img
+            src="Imagen2.jpg"
+            alt="Universidad Tecnológica Internacional">
 
     </div>
 
-    <div class="uti-spinner" id="cargador"></div>
+    <div class="uti-spinner"></div>
 
-    <h2>Administración Biblioteca Digital UTI</h2>
+    <h2>Biblioteca Digital UTI</h2>
 
-    <p id="estado-carga">
-        Verificando permisos administrativos...
+    <p id="carga-texto">
+
+        Validando sesión y permisos administrativos...
+
     </p>
 
-    <a href="acceso.html"
-       id="volver-acceso"
-       class="uti-boton"
-       hidden>
+    <a
+        href="acceso.html"
+        class="uti-boton uti-boton-secundario">
 
-        Volver al inicio de sesión
+        Volver al acceso
 
     </a>
 
 </div>
 
 
-<!-- ======================================
-     APLICACION ADMINISTRATIVA
-     ====================================== -->
+<!-- ==============================================
+     APLICACION PROTEGIDA
+     ============================================== -->
 
 <div id="aplicacion" hidden>
 
 
-<!-- ENCABEZADO INSTITUCIONAL -->
+    <!-- ENCABEZADO COMPARTIDO -->
 
-<header class="uti-encabezado">
+    <div id="uti-encabezado"></div>
 
-    <div class="uti-identidad">
 
-        <div class="logo-institucional">
+    <main class="uti-contenedor">
 
-            <img
-                src="Imagen2.jpg"
-                alt="Universidad Tecnológica Internacional"
-            >
 
-        </div>
+        <!-- PORTADA ADMINISTRATIVA -->
 
-        <div class="uti-identidad-texto">
+        <section class="uti-portada">
 
-            <span class="uti-distintivo">
-                SISTEMA DE GESTIÓN INSTITUCIONAL
-            </span>
+            <div class="admin-distintivo">
 
-            <h1 class="uti-titulo">
+                <span
+                    data-uti-icono="seguridad"
+                    data-tamanio="17">
 
-                BIBLIOTECA DIGITAL UTI
+                </span>
+
+                ACCESO ADMINISTRATIVO
+
+            </div>
+
+            <div
+                data-uti-icono="administracion"
+                data-tamanio="42">
+
+            </div>
+
+            <h1>
+
+                Administración bibliográfica
 
             </h1>
 
-            <div class="uti-universidad">
+            <div class="uti-linea-dorada"></div>
 
-                Universidad Tecnológica Internacional
+            <p>
 
-            </div>
+                Supervisión institucional del catálogo,
+                recursos bibliográficos y cobertura académica
+                de la Biblioteca Digital UTI.
 
-            <div class="uti-descripcion">
+            </p>
 
-                Administración y gestión de recursos bibliográficos
-
-            </div>
-
-        </div>
-
-    </div>
+        </section>
 
 
-    <!-- INFORMACION DEL USUARIO -->
-
-    <div class="uti-usuario">
-
-        <div class="uti-usuario-superior">
-
-            <div
-                id="usuario-avatar"
-                class="uti-avatar">
-            </div>
-
-            <div>
-
-                <div
-                    id="usuario-nombre"
-                    class="uti-usuario-nombre">
-                </div>
-
-                <div
-                    id="usuario-correo"
-                    class="uti-usuario-correo">
-                </div>
-
-            </div>
-
-        </div>
+        <!-- MENSAJES DEL SISTEMA -->
 
         <div
-            id="usuario-campus"
-            class="uti-usuario-dato">
-        </div>
-
-        <span
-            id="usuario-rol"
-            class="uti-rol">
-        </span>
-
-        <div class="uti-sesion">
-
-            Sesión activa
+            id="mensaje"
+            role="status"
+            aria-live="polite"
+            class="uti-mensaje"
+            hidden>
 
         </div>
 
-        <div class="uti-usuario-acciones">
+
+        <!-- ======================================
+             ACCESOS ADMINISTRATIVOS
+             ====================================== -->
+
+        <div class="admin-accesos">
 
             <a
-                href="index.html"
-                class="uti-boton uti-boton-secundario uti-boton-pequeno">
+                href="usuarios.html"
+                class="admin-acceso">
 
-                Inicio
+                <div
+                    class="admin-seccion-icono"
+                    data-uti-icono="usuarios"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Gestión de usuarios</strong>
+
+                    <small>
+
+                        Autorizaciones y perfiles
+
+                    </small>
+
+                </div>
 
             </a>
 
-            <button
-                id="cerrar-sesion"
-                type="button"
-                class="uti-boton uti-boton-rojo uti-boton-pequeno">
 
-                Cerrar sesión
+            <a
+                href="estadisticas.html"
+                class="admin-acceso">
 
-            </button>
+                <div
+                    class="admin-seccion-icono"
+                    data-uti-icono="estadisticas"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Estadísticas</strong>
+
+                    <small>
+
+                        Consultas y actividad institucional
+
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <a
+                href="auditoria.html"
+                class="admin-acceso"
+                data-superadmin
+                hidden>
+
+                <div
+                    class="admin-seccion-icono"
+                    data-uti-icono="auditoria"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Auditoría del sistema</strong>
+
+                    <small>
+
+                        Seguridad y movimientos registrados
+
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <a
+                href="libros.html"
+                class="admin-acceso">
+
+                <div
+                    class="admin-seccion-icono"
+                    data-uti-icono="libros"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Biblioteca digital</strong>
+
+                    <small>
+
+                        Consultar recursos publicados
+
+                    </small>
+
+                </div>
+
+            </a>
 
         </div>
 
-    </div>
 
-</header>
+        <!-- ======================================
+             INDICADORES INSTITUCIONALES
+             ====================================== -->
 
-
-<!-- ======================================
-     MENU INSTITUCIONAL
-     ====================================== -->
-
-<nav class="uti-menu">
-
-    <a href="index.html">Inicio</a>
-
-    <a href="libros.html">Libros digitales</a>
-
-    <a href="articulos.html">Artículos</a>
-
-    <a href="historial.html">Mi historial</a>
-
-    <a href="favoritos.html">Mis favoritos</a>
-
-    <a href="administrador.html"
-       class="activo"
-       aria-current="page">
-
-        Administración
-
-    </a>
-
-    <a href="usuarios.html">Usuarios</a>
-
-    <a href="estadisticas.html">Estadísticas</a>
-
-    <a
-        href="auditoria.html"
-        data-superadmin
-        hidden>
-
-        Auditoría
-
-    </a>
-
-</nav>
+        <div id="kpis" class="uti-kpi-grid"></div>
 
 
-<!-- ======================================
-     CONTENIDO PRINCIPAL
-     ====================================== -->
+        <!-- ======================================
+             CATALOGO BIBLIOGRAFICO
+             ====================================== -->
 
-<main class="uti-contenedor">
+        <section class="uti-panel">
 
+            <div class="admin-seccion">
 
-    <!-- PORTADA ADMINISTRATIVA -->
+                <div class="admin-seccion-identidad">
 
-    <section class="uti-portada">
+                    <div
+                        class="admin-seccion-icono"
+                        data-uti-icono="biblioteca"
+                        data-tamanio="28">
 
-        <span class="admin-etiqueta">
+                    </div>
 
-            PANEL ADMINISTRATIVO
+                    <div>
 
-        </span>
+                        <h2>Catálogo publicado</h2>
 
-        <h1>
+                        <p>
 
-            Administración de la Biblioteca Digital
+                            Consulta y supervisión de los
+                            recursos bibliográficos.
 
-        </h1>
+                        </p>
 
-        <div class="uti-linea-dorada"></div>
-
-        <p>
-
-            Consulta y supervisa los recursos bibliográficos,
-            la cobertura de los programas académicos y el
-            estado del catálogo institucional.
-
-        </p>
-
-    </section>
-
-
-    <!-- NAVEGACION INTERNA -->
-
-    <div class="admin-navegacion">
-
-        <a href="#indicadores">
-
-            Resumen general
-
-        </a>
-
-        <a href="#gestion-catalogo">
-
-            Catálogo bibliográfico
-
-        </a>
-
-        <a href="#cobertura">
-
-            Cobertura académica
-
-        </a>
-
-        <a href="#reportes">
-
-            Exportación de reportes
-
-        </a>
-
-    </div>
-
-
-    <!-- ======================================
-         INDICADORES
-         ====================================== -->
-
-    <section id="indicadores">
-
-        <h2 class="uti-titulo-seccion">
-
-            Indicadores institucionales
-
-        </h2>
-
-        <div class="uti-kpi-grid">
-
-            <article class="uti-kpi">
-
-                <div class="admin-icono">
-
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.7">
-
-                        <path d="M4 4h13a3 3 0 0 1 3 3v14H7a3 3 0 0 1-3-3z"/>
-                        <path d="M4 17h16M8 7h8"/>
-
-                    </svg>
+                    </div>
 
                 </div>
 
-                <div class="uti-kpi-etiqueta">
+                <button
+                    type="button"
+                    id="exportar"
+                    class="uti-boton uti-boton-dorado">
 
-                    Libros publicados
+                    <span
+                        data-uti-icono="excel"
+                        data-tamanio="19">
 
-                </div>
+                    </span>
 
-                <div id="totalLibros" class="uti-kpi-valor">
+                    Exportar catálogo CSV
 
-                    —
-
-                </div>
-
-                <div class="uti-kpi-detalle">
-
-                    Recursos bibliográficos disponibles
-
-                </div>
-
-            </article>
-
-
-            <article class="uti-kpi">
-
-                <div class="admin-icono">
-
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.7">
-
-                        <path d="M6 3h9l5 5v13H6z"/>
-                        <path d="M15 3v6h5M9 13h8M9 17h8"/>
-
-                    </svg>
-
-                </div>
-
-                <div class="uti-kpi-etiqueta">
-
-                    Artículos académicos
-
-                </div>
-
-                <div id="totalArticulos" class="uti-kpi-valor">
-
-                    —
-
-                </div>
-
-                <div class="uti-kpi-detalle">
-
-                    Artículos publicados
-
-                </div>
-
-            </article>
-
-
-            <article class="uti-kpi">
-
-                <div class="admin-icono">
-
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.7">
-
-                        <path d="M2 9l10-6 10 6-10 6z"/>
-                        <path d="M6 12v6c4 3 8 3 12 0v-6"/>
-
-                    </svg>
-
-                </div>
-
-                <div class="uti-kpi-etiqueta">
-
-                    Programas académicos
-
-                </div>
-
-                <div id="totalCarreras" class="uti-kpi-valor">
-
-                    —
-
-                </div>
-
-                <div class="uti-kpi-detalle">
-
-                    Carreras incorporadas
-
-                </div>
-
-            </article>
-
-
-            <article class="uti-kpi">
-
-                <div class="admin-icono">
-
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.7">
-
-                        <path d="M3 3v18h18"/>
-                        <path d="M7 17v-5M12 17V8M17 17V4"/>
-
-                    </svg>
-
-                </div>
-
-                <div class="uti-kpi-etiqueta">
-
-                    Cobertura bibliográfica
-
-                </div>
-
-                <div id="totalCobertura" class="uti-kpi-valor">
-
-                    —
-
-                </div>
-
-                <div class="uti-kpi-detalle">
-
-                    Asignaturas con cobertura completa
-
-                </div>
-
-            </article>
-
-        </div>
-
-    </section>
-
-
-    <!-- ======================================
-         ESTADO DEL CATALOGO
-         ====================================== -->
-
-    <section class="uti-panel">
-
-        <div class="uti-panel-superior">
-
-            <div>
-
-                <h2 style="margin:0">
-
-                    Estado del catálogo
-
-                </h2>
-
-                <p class="uti-subtitulo">
-
-                    Disponibilidad de los datos bibliográficos
-
-                </p>
+                </button>
 
             </div>
 
-            <span
-                id="estadoCatalogo"
-                class="uti-estado uti-estado-pendiente">
 
-                VERIFICANDO
+            <!-- FILTROS -->
 
-            </span>
+            <div class="uti-filtros">
 
-        </div>
+                <div class="uti-campo">
 
-        <div class="uti-mensaje uti-mensaje-info">
+                    <label for="buscar">
 
-            El panel consulta los archivos institucionales
-            catalogo.json, carreras.json y asignaturas.json.
-
-            La sincronización automática con SharePoint
-            está pendiente de implementación.
-
-        </div>
-
-        <p class="admin-nota">
-
-            Un catálogo cargado correctamente puede contener
-            cero registros. Esto no significa que exista
-            un error de conexión.
-
-        </p>
-
-    </section>
-
-
-    <!-- ======================================
-         CATALOGO BIBLIOGRAFICO
-         ====================================== -->
-
-    <section id="gestion-catalogo" class="uti-panel">
-
-        <h2>
-
-            Catálogo bibliográfico institucional
-
-        </h2>
-
-        <p class="uti-subtitulo">
-
-            Consulta los libros y artículos publicados
-            mediante los filtros académicos.
-
-        </p>
-
-        <form id="formularioCatalogo">
-
-            <div class="uti-formulario-grid">
-
-                <div class="uti-campo uti-campo-completo">
-
-                    <label for="busqueda">
-
-                        Buscar recurso bibliográfico
+                        Buscar recurso
 
                     </label>
 
                     <input
-                        type="search"
-                        id="busqueda"
+                        id="buscar"
                         class="uti-input"
-                        placeholder="Título, autor, ISBN, DOI o tema..."
-                    >
-
-                </div>
-
-
-                <div class="uti-campo">
-
-                    <label for="tipoRecurso">
-
-                        Tipo de recurso
-
-                    </label>
-
-                    <select id="tipoRecurso" class="uti-select">
-
-                        <option value="">Todos los recursos</option>
-                        <option value="LIBRO">Libros digitales</option>
-                        <option value="ARTICULO">Artículos académicos</option>
-
-                    </select>
+                        type="search"
+                        placeholder="Título, autor, ISBN...">
 
                 </div>
 
@@ -711,9 +525,15 @@ section[id] {
 
                     </label>
 
-                    <select id="carrera" class="uti-select">
+                    <select
+                        id="carrera"
+                        class="uti-select">
 
-                        <option value="">Todas las carreras</option>
+                        <option value="">
+
+                            Todos
+
+                        </option>
 
                     </select>
 
@@ -722,15 +542,21 @@ section[id] {
 
                 <div class="uti-campo">
 
-                    <label for="cuatrimestre">
+                    <label for="periodo">
 
                         Cuatrimestre
 
                     </label>
 
-                    <select id="cuatrimestre" class="uti-select">
+                    <select
+                        id="periodo"
+                        class="uti-select">
 
-                        <option value="">Todos</option>
+                        <option value="">
+
+                            Todos
+
+                        </option>
 
                     </select>
 
@@ -739,50 +565,21 @@ section[id] {
 
                 <div class="uti-campo">
 
-                    <label for="asignatura">
+                    <label for="materia">
 
                         Asignatura
 
                     </label>
 
-                    <select id="asignatura" class="uti-select">
+                    <select
+                        id="materia"
+                        class="uti-select">
 
-                        <option value="">Todas las asignaturas</option>
+                        <option value="">
 
-                    </select>
+                            Todas
 
-                </div>
-
-
-                <div class="uti-campo">
-
-                    <label for="autor">
-
-                        Autor
-
-                    </label>
-
-                    <input
-                        type="text"
-                        id="autor"
-                        class="uti-input"
-                        placeholder="Nombre del autor"
-                    >
-
-                </div>
-
-
-                <div class="uti-campo">
-
-                    <label for="anio">
-
-                        Año de publicación
-
-                    </label>
-
-                    <select id="anio" class="uti-select">
-
-                        <option value="">Todos los años</option>
+                        </option>
 
                     </select>
 
@@ -791,415 +588,270 @@ section[id] {
             </div>
 
 
-            <div class="admin-acciones">
+            <!-- TABLA DEL CATALOGO -->
 
-                <button type="submit" class="uti-boton">
+            <div
+                class="uti-tabla-contenedor mod-table admin-tabla">
 
-                    Consultar catálogo
+                <table class="uti-tabla">
 
-                </button>
+                    <thead>
 
-                <button
-                    type="reset"
-                    class="uti-boton uti-boton-secundario">
+                        <tr>
 
-                    Limpiar filtros
+                            <th>Folio</th>
 
-                </button>
+                            <th>Tipo</th>
+
+                            <th>Título</th>
+
+                            <th>Autor</th>
+
+                            <th>Año</th>
+
+                            <th>Asignaturas</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="filas">
+
+                        <tr>
+
+                            <td colspan="6">
+
+                                Cargando catálogo bibliográfico...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
 
             </div>
 
-        </form>
+        </section>
 
 
-        <div class="uti-tabla-contenedor">
+        <!-- ======================================
+             COBERTURA BIBLIOGRAFICA
+             ====================================== -->
 
-            <table class="uti-tabla">
+        <section class="uti-panel">
 
-                <thead>
+            <div class="admin-seccion">
 
-                    <tr>
+                <div class="admin-seccion-identidad">
 
-                        <th>Folio</th>
-                        <th>Tipo</th>
-                        <th>Título</th>
-                        <th>Autor</th>
-                        <th>Año</th>
-                        <th>Asignaturas</th>
-                        <th>Estatus</th>
+                    <div
+                        class="admin-seccion-icono"
+                        data-uti-icono="graficaCircular"
+                        data-tamanio="28">
 
-                    </tr>
+                    </div>
 
-                </thead>
+                    <div>
 
-                <tbody id="tablaCatalogo">
+                        <h2>Cobertura por asignatura</h2>
 
-                    <tr>
+                        <p>
 
-                        <td colspan="7"
-                            style="text-align:center;padding:30px">
+                            Seguimiento de la disponibilidad
+                            de recursos bibliográficos.
 
-                            Cargando catálogo institucional...
+                        </p>
 
-                        </td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </section>
-
-
-    <!-- ======================================
-         COBERTURA BIBLIOGRAFICA
-         ====================================== -->
-
-    <section id="cobertura" class="uti-panel">
-
-        <h2>
-
-            Cobertura bibliográfica por asignatura
-
-        </h2>
-
-        <p class="uti-subtitulo">
-
-            Identifica las asignaturas que requieren
-            incorporar mayores recursos bibliográficos.
-
-        </p>
-
-
-        <div class="uti-mensaje uti-mensaje-info">
-
-            <strong>Criterio de cobertura:</strong>
-
-            El indicador utiliza un mínimo de tres libros
-            de acceso abierto, texto completo y acceso
-            verificado por asignatura.
-
-            Este criterio es interno del sistema y no
-            constituye por sí mismo una acreditación oficial.
-
-        </div>
-
-
-        <div class="leyenda">
-
-            <span class="cobertura-verde">
-
-                Completa: 3 o más
-
-            </span>
-
-            <span class="cobertura-amarilla">
-
-                Parcial: 2 libros
-
-            </span>
-
-            <span class="cobertura-naranja">
-
-                Insuficiente: 1 libro
-
-            </span>
-
-            <span class="cobertura-roja">
-
-                Sin cobertura: 0 libros
-
-            </span>
-
-        </div>
-
-
-        <div class="uti-filtros">
-
-            <div class="uti-campo">
-
-                <label for="carreraCobertura">
-
-                    Programa académico
-
-                </label>
-
-                <select
-                    id="carreraCobertura"
-                    class="uti-select">
-
-                    <option value="">Todas las carreras</option>
-
-                </select>
-
-            </div>
-
-
-            <div class="uti-campo">
-
-                <label for="periodoCobertura">
-
-                    Cuatrimestre
-
-                </label>
-
-                <select
-                    id="periodoCobertura"
-                    class="uti-select">
-
-                    <option value="">Todos</option>
-
-                </select>
-
-            </div>
-
-
-            <div class="uti-campo">
-
-                <label for="nivelCobertura">
-
-                    Nivel de cobertura
-
-                </label>
-
-                <select
-                    id="nivelCobertura"
-                    class="uti-select">
-
-                    <option value="">Todos los niveles</option>
-
-                    <option value="COMPLETA">Completa</option>
-
-                    <option value="PARCIAL">Parcial</option>
-
-                    <option value="INSUFICIENTE">Insuficiente</option>
-
-                    <option value="SIN_COBERTURA">Sin cobertura</option>
-
-                </select>
-
-            </div>
-
-        </div>
-
-
-        <div class="admin-acciones">
-
-            <button
-                type="button"
-                id="btnConsultarCobertura"
-                class="uti-boton">
-
-                Consultar cobertura
-
-            </button>
-
-        </div>
-
-
-        <div class="uti-tabla-contenedor">
-
-            <table class="uti-tabla">
-
-                <thead>
-
-                    <tr>
-
-                        <th>Carrera</th>
-
-                        <th>Cuatrimestre</th>
-
-                        <th>Asignatura</th>
-
-                        <th>Libros verificados</th>
-
-                        <th>Artículos</th>
-
-                        <th>Cobertura</th>
-
-                    </tr>
-
-                </thead>
-
-                <tbody id="tablaCobertura">
-
-                    <tr>
-
-                        <td colspan="6"
-                            style="text-align:center;padding:30px">
-
-                            Cargando cobertura bibliográfica...
-
-                        </td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </section>
-
-
-    <!-- ======================================
-         REPORTES
-         ====================================== -->
-
-    <section id="reportes" class="uti-panel">
-
-        <h2>
-
-            Exportación de reportes institucionales
-
-        </h2>
-
-        <p class="uti-subtitulo">
-
-            Descarga información bibliográfica
-            en archivos compatibles con Microsoft Excel.
-
-        </p>
-
-
-        <div class="uti-grid">
-
-            <article class="uti-tarjeta">
-
-                <div class="admin-icono">
-
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.7">
-
-                        <path d="M12 3v12M7 10l5 5 5-5"/>
-                        <path d="M4 17v4h16v-4"/>
-
-                    </svg>
+                    </div>
 
                 </div>
 
-                <h3>
-
-                    Catálogo institucional
-
-                </h3>
-
-                <p>
-
-                    Descarga la relación general de libros
-                    y artículos publicados.
-
-                </p>
-
                 <button
                     type="button"
-                    id="btnExportar"
-                    class="uti-boton uti-boton-verde"
-                    disabled>
+                    id="exportar-cobertura"
+                    class="uti-boton uti-boton-dorado">
 
-                    Descargar catálogo CSV
+                    <span
+                        data-uti-icono="excel"
+                        data-tamanio="19">
+
+                    </span>
+
+                    Exportar cobertura CSV
 
                 </button>
 
-            </article>
+            </div>
 
 
-            <article class="uti-tarjeta">
+            <div class="uti-mensaje uti-mensaje-info">
 
-                <div class="admin-icono">
+                <strong>
 
-                    <svg viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.7">
+                    Indicador interno de cobertura bibliográfica
 
-                        <rect x="4" y="3"
-                              width="16" height="18" rx="2"/>
+                </strong>
 
-                        <path d="M8 8h8M8 12h8M8 16h8"/>
+                <p>
 
-                    </svg>
+                    La cobertura se calcula considerando
+                    libros distintos de acceso abierto,
+                    texto completo y acceso verificado,
+                    relacionados con cada asignatura.
+
+                </p>
+
+            </div>
+
+
+            <!-- SEMAFORO -->
+
+            <div class="admin-leyenda">
+
+                <div class="admin-leyenda-item">
+
+                    <span class="uti-estado uti-estado-activo">
+
+                        COMPLETA
+
+                    </span>
+
+                    <p>
+
+                        Tres o más libros disponibles.
+
+                    </p>
 
                 </div>
 
-                <h3>
 
-                    Cobertura bibliográfica
+                <div class="admin-leyenda-item">
 
-                </h3>
+                    <span class="uti-estado uti-estado-pendiente">
 
-                <p>
+                        PARCIAL
 
-                    Exporta los resultados de cobertura
-                    de acuerdo con los filtros seleccionados.
+                    </span>
 
-                </p>
+                    <p>
 
-                <button
-                    type="button"
-                    id="btnExportarCobertura"
-                    class="uti-boton uti-boton-verde"
-                    disabled>
+                        Dos libros disponibles.
 
-                    Descargar cobertura CSV
+                    </p>
 
-                </button>
-
-            </article>
-
-        </div>
-
-    </section>
-
-</main>
+                </div>
 
 
-<!-- ======================================
-     PIE INSTITUCIONAL
-     ====================================== -->
+                <div class="admin-leyenda-item">
 
-<footer class="uti-pie">
+                    <span class="uti-estado uti-estado-inactivo">
 
-    <strong>
+                        INSUFICIENTE
 
-        BIBLIOTECA DIGITAL UTI
+                    </span>
 
-    </strong>
+                    <p>
 
-    <br>
+                        Un libro disponible.
 
-    Universidad Tecnológica Internacional
+                    </p>
 
-    <br>
+                </div>
 
-    Administración de recursos académicos
 
-    <br>
+                <div class="admin-leyenda-item">
 
-    Apaxco · Tlaxcoapan · Atotonilco
+                    <span
+                        class="uti-estado"
+                        style="background:#e2e8f0;color:#475569">
 
-    <br><br>
+                        SIN COBERTURA
 
-    Sistema institucional · Versión 4.0
+                    </span>
 
-    <br>
+                    <p>
 
-    © <span id="anioActual"></span>
+                        Sin libros disponibles.
 
-</footer>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- TABLA GENERADA POR BIBLIOTECA.JS -->
+
+            <div
+                id="cobertura"
+                class="uti-tabla-contenedor mod-table">
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMACION DE SEGURIDAD -->
+
+        <section class="uti-panel">
+
+            <div class="admin-seccion-identidad">
+
+                <div
+                    class="admin-seccion-icono"
+                    data-uti-icono="seguridad"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <h3>
+
+                        Seguridad y control institucional
+
+                    </h3>
+
+                    <p class="mod-meta">
+
+                        Módulo reservado al personal autorizado
+                        de la Biblioteca Digital UTI.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="uti-mensaje uti-mensaje-info">
+
+                La administración de usuarios y los registros
+                institucionales están sujetos a los permisos
+                establecidos en la base de datos.
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIE DE PAGINA COMPARTIDO -->
+
+    <div
+        id="uti-pie"
+        data-publico="false">
+
+    </div>
 
 </div>
 
 
-<!-- ======================================
-     AUTENTICACION SUPABASE
-     ====================================== -->
+<!-- ==============================================
+     COMPONENTES DEL SISTEMA
+     ============================================== -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -1209,320 +861,13 @@ section[id] {
 
 <script src="sesion.js"></script>
 
-<script>
+<script src="iconos.js?v=4.0"></script>
 
-"use strict";
+<script src="encabezado.js?v=4.0"></script>
 
-(function () {
+<script src="pie.js?v=4.0"></script>
 
-    const campo = id => document.getElementById(id);
-
-    function iniciales(nombre) {
-
-        return String(nombre || "Usuario UTI")
-
-            .trim()
-
-            .split(/\s+/)
-
-            .slice(0, 2)
-
-            .map(palabra => palabra.charAt(0))
-
-            .join("")
-
-            .toUpperCase();
-
-    }
-
-
-    /* MOSTRAR PERFIL */
-
-    function mostrarPerfil(perfil) {
-
-        campo("usuario-avatar").textContent =
-
-            iniciales(perfil.nombre_completo);
-
-
-        campo("usuario-nombre").textContent =
-
-            perfil.nombre_completo ||
-            "Administrador UTI";
-
-
-        campo("usuario-correo").textContent =
-
-            perfil.correo || "";
-
-
-        campo("usuario-campus").textContent =
-
-            perfil.campus
-                ? "Campus: " + perfil.campus
-                : perfil.rol === "superadministrador"
-                    ? "Administración general"
-                    : "Campus no asignado";
-
-
-        campo("usuario-rol").textContent =
-
-            String(perfil.rol).toUpperCase();
-
-
-        if (perfil.rol === "superadministrador") {
-
-            campo("usuario-rol").classList.add(
-
-                "uti-rol-superior"
-
-            );
-
-        }
-
-
-        document.querySelectorAll(
-
-            "[data-superadmin]"
-
-        ).forEach(elemento => {
-
-            elemento.hidden =
-
-                perfil.rol !== "superadministrador";
-
-        });
-
-    }
-
-
-    /* MOSTRAR ERRORES */
-
-    function mostrarError(texto) {
-
-        campo("cargador").hidden = true;
-
-        campo("estado-carga").textContent = texto;
-
-        campo("volver-acceso").hidden = false;
-
-    }
-
-
-    /* CARGAR MOTOR BIBLIOGRAFICO */
-
-    function cargarBiblioteca() {
-
-        return new Promise((resolve, reject) => {
-
-            const script = document.createElement("script");
-
-            script.src = "biblioteca.js";
-
-            script.onload = resolve;
-
-            script.onerror = () => reject(
-
-                new Error(
-                    "No fue posible cargar biblioteca.js"
-                )
-
-            );
-
-            document.body.appendChild(script);
-
-        });
-
-    }
-
-
-    /* VALIDACION ADMINISTRATIVA */
-
-    async function iniciarAdministracion() {
-
-        try {
-
-            if (!window.UTI_DB || !window.UTI_SESION) {
-
-                throw new Error(
-
-                    "No se cargaron los componentes de autenticación."
-
-                );
-
-            }
-
-
-            const perfil =
-
-                await UTI_SESION.protegerPagina([
-
-                    "administrador",
-
-                    "superadministrador"
-
-                ]);
-
-
-            if (!perfil) {
-
-                return;
-
-            }
-
-
-            mostrarPerfil(perfil);
-
-
-            campo("estado-carga").textContent =
-
-                "Cargando información bibliográfica...";
-
-
-            await cargarBiblioteca();
-
-
-            if (typeof iniciar !== "function") {
-
-                throw new Error(
-
-                    "El motor bibliográfico no está disponible."
-
-                );
-
-            }
-
-
-            await iniciar();
-
-
-            if (!BASE.conectado) {
-
-                campo("estadoCatalogo").textContent =
-
-                    "SIN CONEXIÓN";
-
-                campo("estadoCatalogo").className =
-
-                    "uti-estado uti-estado-inactivo";
-
-            }
-
-
-            campo("pantalla-carga").hidden = true;
-
-            campo("aplicacion").hidden = false;
-
-
-        } catch (error) {
-
-            console.error(error);
-
-            mostrarError(
-
-                error.message ||
-
-                "No fue posible iniciar la administración."
-
-            );
-
-        }
-
-    }
-
-
-    /* CERRAR SESION */
-
-    campo("cerrar-sesion").addEventListener(
-
-        "click",
-
-        async function () {
-
-            if (!confirm("¿Deseas cerrar tu sesión?")) {
-
-                return;
-
-            }
-
-            try {
-
-                await UTI_SESION.cerrarSesion();
-
-            } catch (error) {
-
-                alert("No fue posible cerrar la sesión.");
-
-            }
-
-        }
-
-    );
-
-
-    /* ACTUALIZAR FILTROS DE COBERTURA */
-
-    campo("carreraCobertura").addEventListener(
-
-        "change",
-
-        function () {
-
-            if (typeof mostrarCobertura === "function") {
-
-                mostrarCobertura();
-
-            }
-
-        }
-
-    );
-
-
-    /* DETECTAR CIERRE DE SESION */
-
-    if (window.UTI_DB) {
-
-        UTI_DB.auth.onAuthStateChange(
-
-            function (evento) {
-
-                if (evento === "SIGNED_OUT") {
-
-                    window.location.replace("acceso.html");
-
-                }
-
-            }
-
-        );
-
-    }
-
-
-    /* INICIAR PANEL DESPUES DE CARGAR EL DOM */
-
-    if (document.readyState === "loading") {
-
-        document.addEventListener(
-
-            "DOMContentLoaded",
-
-            iniciarAdministracion,
-
-            { once: true }
-
-        );
-
-    } else {
-
-        iniciarAdministracion();
-
-    }
-
-})();
-
-</script>
+<script src="biblioteca.js?v=4.1"></script>
 
 </body>
 
