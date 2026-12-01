@@ -1,406 +1,956 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" translate="no">
 
 <head>
 
-    <meta charset="UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex,nofollow">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+<title>Libros digitales | Biblioteca Digital UTI</title>
 
-    <title>Libros Digitales | Biblioteca UTI</title>
+<link rel="stylesheet" href="estilos.css?v=4.0">
 
-    <link rel="stylesheet" href="estilos.css">
+<style>
+
+/* ==================================================
+   BIBLIOTECA DIGITAL UTI
+   CATALOGO DE LIBROS DIGITALES
+   VERSION 4.1
+   ================================================== */
+
+.libros-distintivo {
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: rgba(198,161,91,.15);
+    border: 1px solid #c6a15b;
+    color: #e8d3a5;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+
+}
+
+/* BUSCADOR */
+
+.libros-buscador {
+
+    position: relative;
+    margin: 20px 0;
+
+}
+
+.libros-buscador input {
+
+    width: 100%;
+    min-height: 55px;
+    padding-left: 50px;
+    font-size: 15px;
+
+}
+
+.libros-buscador-icono {
+
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    pointer-events: none;
+
+}
+
+/* ENCABEZADOS */
+
+.libros-seccion {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 25px;
+
+}
+
+.libros-seccion-identidad {
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+}
+
+.libros-seccion-icono {
+
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    background: #eaf0f7;
+    color: #12365b;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.libros-seccion h2 {
+
+    margin: 0;
+    color: #12365b;
+    font-size: 21px;
+
+}
+
+.libros-seccion p {
+
+    margin: 6px 0 0;
+    color: #64748b;
+    font-size: 13px;
+
+}
+
+/* FILTROS */
+
+.libros-filtros {
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+
+}
+
+.libros-filtros select {
+
+    min-height: 48px;
+
+}
+
+.libros-limpiar {
+
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+
+}
+
+/* RESULTADOS */
+
+.libros-resultados-superior {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0 20px;
+
+}
+
+.libros-contador {
+
+    background: #eaf0f7;
+    color: #12365b;
+    border: 1px solid #dbe4ee;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+/* TARJETAS BIBLIOGRAFICAS */
+
+.libros-grid {
+
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(260px, 1fr));
+
+    gap: 22px;
+
+}
+
+.mod-card {
+
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+    border-top: 3px solid #c6a15b;
+    transition: .2s ease;
+
+}
+
+.mod-card:hover {
+
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(7,27,48,.12);
+
+}
+
+.mod-card h3 {
+
+    font-size: 18px;
+    color: #12365b;
+    line-height: 1.5;
+    margin: 15px 0 10px;
+
+}
+
+.mod-card p {
+
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+
+}
+
+.mod-cover {
+
+    width: 100%;
+    height: 235px;
+    object-fit: contain;
+    padding: 15px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    border: 1px solid #dbe4ee;
+
+}
+
+.mod-actions {
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 18px;
+
+}
+
+.mod-actions button {
+
+    width: 100%;
+    min-height: 40px;
+    font-size: 12px;
+
+}
+
+.libros-grid .uti-vacio {
+
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px;
+    background: white;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+
+}
+
+/* ACCESOS RAPIDOS */
+
+.libros-accesos {
+
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin: 25px 0;
+
+}
+
+.libros-acceso {
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+    padding: 20px;
+    color: #12365b;
+    text-decoration: none;
+    transition: .2s ease;
+
+}
+
+.libros-acceso:hover {
+
+    border-color: #c6a15b;
+    box-shadow: 0 5px 18px rgba(7,27,48,.08);
+
+}
+
+.libros-acceso strong {
+
+    display: block;
+    font-size: 14px;
+
+}
+
+.libros-acceso small {
+
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 5px;
+
+}
+
+/* USO RESPONSABLE */
+
+.libros-aviso {
+
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px;
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-left: 4px solid #c6a15b;
+    border-radius: 10px;
+    margin-top: 35px;
+
+}
+
+.libros-aviso h3 {
+
+    color: #12365b;
+    font-size: 15px;
+    margin: 0 0 10px;
+
+}
+
+.libros-aviso p {
+
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.8;
+    margin: 0;
+
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media(max-width: 800px) {
+
+    .libros-filtros {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .libros-accesos {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .libros-grid {
+
+        grid-template-columns:
+            repeat(auto-fill, minmax(220px, 1fr));
+
+    }
+
+}
+
+@media(max-width: 480px) {
+
+    .libros-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .libros-seccion h2 {
+
+        font-size: 18px;
+
+    }
+
+    .libros-resultados-superior {
+
+        align-items: flex-start;
+        flex-direction: column;
+
+    }
+
+}
+
+</style>
 
 </head>
 
-<body>
 
-<!-- ENCABEZADO INSTITUCIONAL -->
+<body
+    data-modulo="libros.html"
+    data-roles="estudiante,docente,administrador,superadministrador">
 
-<header class="encabezado">
 
-    <img src="Imagen2.jpg"
-         class="logo-uti"
-         alt="Logotipo UTI">
+<!-- ==============================================
+     VALIDACION DE SESION
+     ============================================== -->
 
-    <div class="divisor"></div>
+<div id="carga" class="uti-carga">
 
-    <div class="identidad">
+    <div class="logo-institucional">
 
-        <h1>
-            Biblioteca Digital <span>UTI</span>
-        </h1>
-
-        <p>
-            Sistema Institucional de Recursos
-            Bibliográficos y Académicos
-        </p>
+        <img
+            src="Imagen2.jpg"
+            alt="Universidad Tecnológica Internacional">
 
     </div>
 
-</header>
+    <div class="uti-spinner"></div>
 
-<!-- MENÚ PRINCIPAL -->
+    <h2>Biblioteca Digital UTI</h2>
 
-<nav class="menu" aria-label="Navegación principal">
+    <p id="carga-texto">
 
-    <a href="index.html">
-        Inicio
-    </a>
+        Validando tu acceso a la biblioteca...
 
-    <a href="libros.html"
-       class="activo"
-       aria-current="page">
-        Libros Digitales
-    </a>
-
-    <a href="articles.html">
-        Artículos Científicos
-    </a>
-
-    <a href="admin.html">
-        Panel Administrativo
-    </a>
-
-</nav>
-
-<main class="contenedor">
-
-<!-- BANNER INSTITUCIONAL -->
-
-<section class="banner banner-libros">
-
-    <svg viewBox="0 0 24 24"
-         fill="none"
-         stroke="currentColor"
-         stroke-width="1.5"
-         stroke-linecap="round"
-         stroke-linejoin="round"
-         aria-hidden="true">
-
-        <path d="M12 6C8 3 4 3 2 4v15c4-1 7 0 10 2"/>
-
-        <path d="M12 6c4-3 8-3 10-2v15c-4-1-7 0-10 2"/>
-
-        <path d="M12 6v15"/>
-
-    </svg>
-
-    <div>
-
-        <h2>Libros Digitales</h2>
-
-        <p>
-            Consulta los recursos bibliográficos
-            de tu carrera y fortalece tu formación
-            académica y profesional.
-        </p>
-
-    </div>
-
-</section>
-
-<!-- BUSCADOR INTERNO -->
-
-<section class="panel-busqueda">
-
-    <h3>BÚSQUEDA BIBLIOGRÁFICA</h3>
-
-    <form id="formularioLibros">
-
-        <div class="filtros">
-
-            <!-- CARRERA -->
-
-            <div class="campo">
-
-                <label for="carrera">
-                    CARRERA
-                </label>
-
-                <select id="carrera">
-
-                    <option value="">
-                        Todas las carreras
-                    </option>
-
-                </select>
-
-            </div>
-
-            <!-- PERIODO -->
-
-            <div class="campo">
-
-                <label for="cuatrimestre">
-                    PERIODO
-                </label>
-
-                <select id="cuatrimestre">
-
-                    <option value="">
-                        Todos los periodos
-                    </option>
-
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-
-                </select>
-
-            </div>
-
-            <!-- ASIGNATURA -->
-
-            <div class="campo">
-
-                <label for="asignatura">
-                    ASIGNATURA
-                </label>
-
-                <select id="asignatura">
-
-                    <option value="">
-                        Todas las asignaturas
-                    </option>
-
-                </select>
-
-            </div>
-
-            <!-- BÚSQUEDA POR PALABRA -->
-
-            <div class="campo">
-
-                <label for="busqueda">
-                    TÍTULO, AUTOR, ISBN O TEMA
-                </label>
-
-                <input
-                    type="search"
-                    id="busqueda"
-                    placeholder="Buscar en el catálogo institucional"
-                >
-
-            </div>
-
-            <!-- IDIOMA -->
-
-            <div class="campo">
-
-                <label for="idioma">
-                    IDIOMA
-                </label>
-
-                <select id="idioma">
-
-                    <option value="">
-                        Todos los idiomas
-                    </option>
-
-                    <option value="es">
-                        Español
-                    </option>
-
-                    <option value="en">
-                        Inglés
-                    </option>
-
-                    <option value="pt">
-                        Portugués
-                    </option>
-
-                </select>
-
-            </div>
-
-            <!-- AÑO DE PUBLICACIÓN -->
-
-            <div class="campo">
-
-                <label for="anio">
-                    AÑO DE PUBLICACIÓN
-                </label>
-
-                <select id="anio">
-
-                    <option value="">
-                        Todos los años
-                    </option>
-
-                </select>
-
-            </div>
-
-            <!-- ORDEN DE RESULTADOS -->
-
-            <div class="campo">
-
-                <label for="orden">
-                    ORDENAR POR
-                </label>
-
-                <select id="orden">
-
-                    <option value="titulo">
-                        Título
-                    </option>
-
-                    <option value="recientes">
-                        Más recientes
-                    </option>
-
-                    <option value="autor">
-                        Autor
-                    </option>
-
-                </select>
-
-            </div>
-
-        </div>
-
-        <!-- BOTONES -->
-
-        <div class="acciones-busqueda">
-
-            <button type="reset"
-                    class="boton-limpiar">
-
-                LIMPIAR FILTROS
-
-            </button>
-
-            <button type="submit">
-
-                BUSCAR LIBROS
-
-            </button>
-
-        </div>
-
-    </form>
-
-</section>
-
-<!-- RESULTADOS DEL CATÁLOGO -->
-
-<section>
-
-    <div class="resultados-encabezado">
-
-        <h2>
-            Catálogo bibliográfico
-        </h2>
-
-        <span class="contador"
-              id="contador"
-              role="status">
-
-            Cargando catálogo...
-
-        </span>
-
-    </div>
-
-    <div id="catalogo"
-         class="catalogo"
-         aria-live="polite">
-
-        <div class="estado-catalogo">
-
-            <svg viewBox="0 0 24 24"
-                 fill="none"
-                 stroke="currentColor"
-                 stroke-width="1.5"
-                 aria-hidden="true">
-
-                <path d="M12 6C8 3 4 3 2 4v15c4-1 7 0 10 2"/>
-
-                <path d="M12 6c4-3 8-3 10-2v15c-4-1-7 0-10 2"/>
-
-                <path d="M12 6v15"/>
-
-            </svg>
-
-            <h3>
-                Cargando recursos bibliográficos
-            </h3>
-
-            <p>
-                Espera mientras se consulta
-                el catálogo institucional.
-            </p>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- AVISO INSTITUCIONAL -->
-
-<div class="aviso-biblioteca">
-
-    <strong>
-        ACCESO RESPONSABLE AL CONOCIMIENTO
-    </strong>
-
-    <p>
-        La Biblioteca Digital UTI promueve el acceso
-        legal a los recursos bibliográficos,
-        el reconocimiento de la autoría intelectual
-        y el uso responsable de los materiales
-        académicos.
     </p>
 
-    <p>
-        La lectura, descarga y reproducción de
-        los recursos estarán sujetas a las
-        condiciones establecidas por sus autores
-        y editoriales.
-    </p>
+    <a
+        href="acceso.html"
+        class="uti-boton uti-boton-secundario">
+
+        Volver al acceso
+
+    </a>
 
 </div>
 
-</main>
 
-<!-- PIE DE PÁGINA -->
+<!-- ==============================================
+     APLICACION PROTEGIDA
+     ============================================== -->
 
-<footer class="footer">
+<div id="aplicacion" hidden>
 
-    <p>
 
-        <strong>
-            UNIVERSIDAD TECNOLÓGICA INTERNACIONAL
-        </strong>
+    <!-- ENCABEZADO INSTITUCIONAL -->
 
-    </p>
+    <div id="uti-encabezado"></div>
 
-    <p>
-        Biblioteca Digital UTI | Servicios Académicos
-    </p>
 
-    <p>
-        Campus Apaxco · Tlaxcoapan · Atotonilco
-    </p>
+    <main class="uti-contenedor">
 
-    <p>
-        Hacia un saber sin fronteras
-    </p>
 
-</footer>
+        <!-- PORTADA -->
 
-<!-- CONEXIÓN CON EL MOTOR DE BÚSQUEDA -->
+        <section class="uti-portada">
 
-<script src="biblioteca.js" defer></script>
+            <div class="libros-distintivo">
+
+                <span
+                    data-uti-icono="biblioteca"
+                    data-tamanio="17">
+
+                </span>
+
+                RECURSOS BIBLIOGRÁFICOS
+
+            </div>
+
+
+            <div
+                data-uti-icono="libroAbierto"
+                data-tamanio="45">
+
+            </div>
+
+
+            <h1>
+
+                Biblioteca de libros digitales
+
+            </h1>
+
+
+            <div class="uti-linea-dorada"></div>
+
+
+            <p>
+
+                Explora los recursos bibliográficos
+                disponibles para fortalecer tu
+                formación académica, aprendizaje
+                e investigación.
+
+            </p>
+
+        </section>
+
+
+        <!-- MENSAJES DEL SISTEMA -->
+
+        <div
+            id="mensaje"
+            class="uti-mensaje"
+            role="status"
+            aria-live="polite"
+            hidden>
+
+        </div>
+
+
+        <!-- ACCESOS RAPIDOS -->
+
+        <div class="libros-accesos">
+
+
+            <a
+                href="favoritos.html"
+                class="libros-acceso">
+
+                <div
+                    class="libros-seccion-icono"
+                    data-uti-icono="favoritos"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Mis favoritos</strong>
+
+                    <small>
+
+                        Consulta tus libros guardados
+
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <a
+                href="historial.html"
+                class="libros-acceso">
+
+                <div
+                    class="libros-seccion-icono"
+                    data-uti-icono="historial"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Mi historial</strong>
+
+                    <small>
+
+                        Revisa tus consultas anteriores
+
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <a
+                href="articulos.html"
+                class="libros-acceso">
+
+                <div
+                    class="libros-seccion-icono"
+                    data-uti-icono="articulos"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Artículos científicos</strong>
+
+                    <small>
+
+                        Explora recursos de investigación
+
+                    </small>
+
+                </div>
+
+            </a>
+
+
+        </div>
+
+
+        <!-- ======================================
+             BUSCADOR BIBLIOGRAFICO
+             ====================================== -->
+
+        <section class="uti-panel">
+
+
+            <div class="libros-seccion">
+
+                <div class="libros-seccion-identidad">
+
+                    <div
+                        class="libros-seccion-icono"
+                        data-uti-icono="buscar"
+                        data-tamanio="28">
+
+                    </div>
+
+                    <div>
+
+                        <h2>Buscador bibliográfico</h2>
+
+                        <p>
+
+                            Encuentra libros por título,
+                            autor, ISBN o temática.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUSQUEDA GENERAL -->
+
+            <label for="buscar">
+
+                Buscar en la biblioteca
+
+            </label>
+
+            <div class="libros-buscador">
+
+                <span
+                    class="libros-buscador-icono"
+                    data-uti-icono="buscar"
+                    data-tamanio="24">
+
+                </span>
+
+                <input
+                    id="buscar"
+                    type="search"
+                    class="uti-input"
+                    autocomplete="off"
+                    placeholder="Escribe el título, autor, ISBN o tema del libro...">
+
+            </div>
+
+
+            <!-- FILTROS ACADEMICOS -->
+
+            <div class="libros-filtros">
+
+
+                <div class="uti-campo">
+
+                    <label for="carrera">
+
+                        Programa académico
+
+                    </label>
+
+                    <select
+                        id="carrera"
+                        class="uti-select">
+
+                        <option value="">
+
+                            Todas las carreras
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="uti-campo">
+
+                    <label for="periodo">
+
+                        Grado / Cuatrimestre
+
+                    </label>
+
+                    <select
+                        id="periodo"
+                        class="uti-select">
+
+                        <option value="">
+
+                            Todos
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="uti-campo">
+
+                    <label for="materia">
+
+                        Asignatura
+
+                    </label>
+
+                    <select
+                        id="materia"
+                        class="uti-select">
+
+                        <option value="">
+
+                            Todas las asignaturas
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- LIMPIAR FILTROS -->
+
+            <div class="libros-limpiar">
+
+                <button
+                    type="button"
+                    id="limpiar"
+                    class="uti-boton uti-boton-secundario">
+
+                    <span
+                        data-uti-icono="actualizar"
+                        data-tamanio="18">
+
+                    </span>
+
+                    Limpiar filtros
+
+                </button>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ======================================
+             RESULTADOS DEL CATALOGO
+             ====================================== -->
+
+        <section>
+
+
+            <div class="libros-resultados-superior">
+
+                <div class="libros-seccion-identidad">
+
+                    <div
+                        class="libros-seccion-icono"
+                        data-uti-icono="libros"
+                        data-tamanio="27">
+
+                    </div>
+
+                    <div>
+
+                        <h2 class="uti-titulo-seccion">
+
+                            Libros disponibles
+
+                        </h2>
+
+                        <p class="uti-subtitulo">
+
+                            Catálogo bibliográfico institucional
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="contador"
+                    class="libros-contador"
+                    aria-live="polite">
+
+                    Cargando recursos...
+
+                </div>
+
+
+            </div>
+
+
+            <!-- TARJETAS GENERADAS POR BIBLIOTECA.JS -->
+
+            <div
+                id="resultados"
+                class="libros-grid">
+
+                <div class="uti-vacio">
+
+                    Cargando catálogo bibliográfico...
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ======================================
+             USO RESPONSABLE DE LOS RECURSOS
+             ====================================== -->
+
+        <section class="libros-aviso">
+
+            <div
+                class="libros-seccion-icono"
+                data-uti-icono="seguridad"
+                data-tamanio="27">
+
+            </div>
+
+            <div>
+
+                <h3>
+
+                    Uso responsable de los recursos digitales
+
+                </h3>
+
+                <p>
+
+                    Los recursos bibliográficos deberán
+                    utilizarse conforme a sus licencias,
+                    derechos de autor y condiciones
+                    de acceso.
+
+                    La disponibilidad de un documento
+                    no implica autorización para su
+                    reproducción o distribución.
+
+                    Las consultas y solicitudes de
+                    descarga podrán registrarse en
+                    tu historial personal.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- PIE INSTITUCIONAL COMPARTIDO -->
+
+    <div
+        id="uti-pie"
+        data-publico="false">
+
+    </div>
+
+
+</div>
+
+
+<!-- ==============================================
+     COMPONENTES DEL SISTEMA
+     ============================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="config.js"></script>
+
+<script src="supabase.js"></script>
+
+<script src="sesion.js"></script>
+
+<script src="iconos.js?v=4.0"></script>
+
+<script src="encabezado.js?v=4.0"></script>
+
+<script src="pie.js?v=4.0"></script>
+
+<script src="biblioteca.js?v=4.1"></script>
+
+
+<!-- LIMPIAR FILTROS -->
+
+<script>
+
+"use strict";
+
+document.getElementById("limpiar")
+    .addEventListener("click", function () {
+
+        document.getElementById("buscar").value = "";
+
+        document.getElementById("carrera").value = "";
+
+        document.getElementById("periodo").value = "";
+
+        document.getElementById("materia").value = "";
+
+
+        document.getElementById("carrera")
+            .dispatchEvent(
+
+                new Event("change")
+
+            );
+
+
+        document.getElementById("buscar")
+            .dispatchEvent(
+
+                new Event("input")
+
+            );
+
+
+        const url = new URL(window.location.href);
+
+        url.searchParams.delete("q");
+
+        window.history.replaceState(
+
+            null,
+
+            "",
+
+            url
+
+        );
+
+    });
+
+</script>
 
 </body>
 
