@@ -1,1625 +1,1831 @@
-<!DOCTYPE html>
-<html lang="es" translate="no">
-
-<head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google" content="notranslate">
-<meta name="robots" content="noindex, nofollow">
-
-<title>Inicio | Biblioteca Digital UTI</title>
-
-<link rel="stylesheet" href="estilos.css?v=4.0">
-
-<style>
-
-/* ==================================================
+/* ======================================================
    BIBLIOTECA DIGITAL UTI
-   PAGINA PRINCIPAL
-   VERSION 5.1 - IDENTIFICACION PERSONALIZADA
-   ================================================== */
+   SISTEMA DE DISEÑO INSTITUCIONAL
+   VERSION 5.2 - INTERFAZ COMPACTA
+   ====================================================== */
+
+
+/* 01. IDENTIDAD VISUAL */
+
+:root {
+
+    --azul-oscuro: #071b30;
+    --azul: #12365b;
+    --azul-medio: #1c466e;
+    --azul-claro: #24557e;
+
+    --dorado: #c6a15b;
+    --dorado-claro: #e5c78e;
+
+    --blanco: #ffffff;
+    --fondo: #f1f5f9;
+
+    --texto: #334155;
+    --gris: #64748b;
+    --borde: #dbe4ee;
+
+    --verde: #15803d;
+    --rojo: #b91c1c;
+    --amarillo: #b45309;
+
+    --radio: 12px;
+
+    --sombra: 0 4px 18px rgba(7,27,48,.07);
+
+    --sombra-elevada: 0 10px 30px rgba(7,27,48,.12);
+
+}
+
+
+/* 02. CONFIGURACION GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background: var(--fondo);
+    color: var(--texto);
+
+    font-size: 15px;
+    line-height: 1.6;
+
+}
 
 [hidden] {
     display: none !important;
 }
 
-#aplicacion {
-    min-height: 100vh;
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
 }
 
-/* PORTADA PRINCIPAL */
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
 
-.inicio-portada {
-    position: relative;
-    overflow: hidden;
-    padding: 45px;
+a {
+    color: var(--azul);
+}
+
+img {
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+
+    color: var(--azul);
+    line-height: 1.3;
+
+}
+
+
+/* 03. LOGOTIPO INSTITUCIONAL */
+
+.logo-institucional,
+.logo-contenedor {
+
+    width: 170px;
+    height: 170px;
+    min-width: 170px;
+
+    background: white;
+    border: 2px solid var(--dorado);
     border-radius: 18px;
-    background: linear-gradient(
-        115deg,
-        #071b30,
-        #12365b,
-        #24557e
-    );
-    color: white;
-    box-shadow: 0 10px 30px rgba(7,27,48,.12);
-}
 
-.inicio-portada::before {
-    content: "";
-    position: absolute;
-    width: 350px;
-    height: 350px;
-    right: -80px;
-    top: -120px;
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 50%;
-    pointer-events: none;
-}
+    padding: 12px;
 
-.inicio-portada::after {
-    content: "";
-    position: absolute;
-    width: 280px;
-    height: 280px;
-    right: -30px;
-    bottom: -180px;
-    border: 1px solid rgba(198,161,91,.25);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.inicio-portada-contenido {
-    position: relative;
-    z-index: 1;
-}
-
-.inicio-etiqueta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(198,161,91,.13);
-    color: #e5c78e;
-    border: 1px solid rgba(198,161,91,.35);
-    border-radius: 6px;
-    padding: 7px 13px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 20px;
-}
-
-.inicio-portada h1 {
-    color: white;
-    font-size: 36px;
-    font-weight: 750;
-    line-height: 1.25;
-    margin: 0 0 15px;
-    overflow-wrap: anywhere;
-}
-
-.inicio-nombre-bienvenida {
-    color: #e5c78e;
-}
-
-.inicio-portada p {
-    color: #dbe7f3;
-    font-size: 15px;
-    line-height: 1.8;
-    max-width: 950px;
-}
-
-.inicio-fecha {
-    color: #cbd5e1;
-    font-size: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 18px;
-}
-
-/* IDENTIFICACION PERSONALIZADA */
-
-.inicio-identificacion {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin: 18px 0 22px;
-}
-
-.inicio-identificacion-dato {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 7px 12px;
-    border-radius: 6px;
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.18);
-    font-size: 12px;
-    color: #e2e8f0;
-    overflow-wrap: anywhere;
-}
-
-/* BUSCADOR PRINCIPAL */
-
-.inicio-buscador {
-    display: flex;
-    align-items: stretch;
-    gap: 12px;
-    margin-top: 28px;
-}
-
-.inicio-buscador-campo {
-    position: relative;
-    flex: 1;
-    min-width: 0;
-}
-
-.inicio-buscador-icono {
-    position: absolute;
-    top: 50%;
-    left: 16px;
-    transform: translateY(-50%);
-    color: #64748b;
-    display: flex;
-    align-items: center;
-    pointer-events: none;
-}
-
-.inicio-buscador input {
-    width: 100%;
-    height: 55px;
-    box-sizing: border-box;
-    padding: 15px 15px 15px 48px;
-    background: white;
-    border: 1px solid #dbe4ee;
-    border-radius: 9px;
-    color: #334155;
-    font-size: 15px;
-}
-
-.inicio-buscador button {
-    min-width: 180px;
-    font-size: 14px;
-    padding: 15px 25px;
-}
-
-/* INFORMACION RAPIDA */
-
-.inicio-informacion {
-    display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 18px;
-    margin: 25px 0 35px;
-}
-
-.inicio-info-tarjeta {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    background: white;
-    border: 1px solid #dbe4ee;
-    border-radius: 12px;
-    padding: 18px;
-    box-shadow: 0 4px 15px rgba(7,27,48,.04);
-}
-
-.inicio-info-contenido {
-    min-width: 0;
-    flex: 1;
-}
-
-.inicio-info-icono {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #12365b;
-    background: #eaf0f7;
+
+    flex-shrink: 0;
+
+    box-shadow: 0 6px 20px rgba(7,27,48,.10);
+
 }
 
-.inicio-info-titulo {
-    color: #64748b;
-    font-size: 11px;
-    font-weight: 600;
+.logo-institucional img,
+.logo-contenedor img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    display: block;
+
 }
 
-.inicio-info-valor {
-    color: #12365b;
-    font-size: 14px;
-    font-weight: 700;
-    overflow-wrap: anywhere;
+.logo-mediano {
+
+    width: 135px;
+    height: 135px;
+    min-width: 135px;
+
 }
 
-.inicio-info-nombre {
-    color: #12365b;
-    font-size: 13px;
-    font-weight: 750;
-    line-height: 1.5;
-    margin-top: 5px;
-    overflow-wrap: anywhere;
+.logo-pequeno {
+
+    width: 85px;
+    height: 85px;
+    min-width: 85px;
+
 }
 
-.inicio-info-secundario {
-    color: #64748b;
-    font-size: 11px;
-    margin-top: 4px;
-    overflow-wrap: anywhere;
-}
 
-.inicio-estado-activo {
-    color: #15803d;
-}
+/* 04. ENCABEZADO INSTITUCIONAL COMPACTO */
 
-/* TITULOS DE SECCION */
+.uti-encabezado {
 
-.inicio-seccion-cabecera {
+    width: 100%;
+
+    background: white;
+
+    border-bottom: 3px solid var(--dorado);
+
+    padding: 12px 30px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin: 30px 0 20px;
+
+    gap: 20px;
+
 }
 
-.inicio-seccion-cabecera h2 {
-    color: #12365b;
-    font-size: 25px;
-    margin: 0;
+.uti-identidad {
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    flex: 1;
+    min-width: 0;
+
 }
 
-.inicio-seccion-cabecera p {
-    color: #64748b;
+.uti-encabezado .logo-institucional {
+
+    width: 95px;
+    height: 95px;
+    min-width: 95px;
+
+    padding: 7px;
+
+    border-width: 1px;
+    border-radius: 12px;
+
+    box-shadow: 0 3px 12px rgba(7,27,48,.08);
+
+}
+
+.uti-identidad-texto {
+    min-width: 0;
+}
+
+.uti-titulo {
+
+    color: var(--azul);
+
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: .3px;
+
+    margin: 0 0 3px;
+
+}
+
+.uti-universidad {
+
+    color: #334155;
+
+    font-size: 14px;
+    font-weight: 500;
+
+}
+
+.uti-descripcion {
+
+    color: var(--gris);
+
+    font-size: 11px;
+
+    margin-top: 3px;
+
+}
+
+.uti-distintivo {
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 3px 8px;
+
+    border-radius: 4px;
+
+    background: #f7f1e5;
+    color: #89672c;
+
+    font-size: 8px;
+    font-weight: 700;
+
+    letter-spacing: .8px;
+
+    margin-bottom: 5px;
+
+}
+
+
+/* 05. TARJETA COMPACTA DEL USUARIO */
+
+.uti-usuario {
+
+    width: 340px;
+    max-width: 100%;
+
+    flex-shrink: 0;
+
+    background: #f8fafc;
+
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+
+    padding: 10px 14px;
+
+    box-shadow: 0 2px 10px rgba(7,27,48,.05);
+
+    overflow-wrap: anywhere;
+
+}
+
+.uti-usuario-superior {
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 0;
+    padding-bottom: 0;
+
+    border-bottom: none;
+
+}
+
+.uti-avatar {
+
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        var(--azul-oscuro),
+        var(--azul-claro)
+    );
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     font-size: 13px;
-    margin: 6px 0 0;
+    font-weight: 700;
+
 }
 
-/* TARJETAS DE RECURSOS */
+.uti-usuario-nombre {
 
-.inicio-modulos {
+    color: var(--azul);
+
+    font-weight: 750;
+    font-size: 12px;
+
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+
+}
+
+.uti-usuario-correo {
+
+    color: var(--gris);
+
+    font-size: 11px;
+
+    margin-top: 3px;
+
+}
+
+.uti-usuario-dato {
+
+    font-size: 12px;
+    color: #475569;
+
+    margin: 3px 0;
+
+}
+
+
+/* IDENTIFICACION SIMPLIFICADA EN EL ENCABEZADO */
+
+.uti-encabezado .uti-usuario-correo,
+.uti-encabezado .uti-usuario-dato,
+.uti-encabezado .uti-rol {
+
+    display: none !important;
+
+}
+
+
+/* ETIQUETAS DE PERFIL */
+
+.uti-rol {
+
+    display: inline-flex;
+    align-items: center;
+
+    padding: 5px 10px;
+
+    border-radius: 5px;
+
+    color: var(--azul);
+    background: #e0eaf5;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: .3px;
+
+    margin-top: 8px;
+
+}
+
+.uti-rol-superior {
+
+    background: #f7f1e5;
+    color: #89672c;
+
+}
+
+
+/* INDICADOR DE SESION */
+
+.uti-sesion {
+
+    color: var(--verde);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    margin-top: 3px;
+
+}
+
+.uti-sesion::before {
+
+    content: "";
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--verde);
+
+}
+
+
+/* BOTONES DE LA CUENTA */
+
+.uti-usuario-acciones {
+
+    display: flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-top: 7px;
+
+}
+
+.uti-usuario-acciones .uti-boton {
+
+    padding: 5px 10px;
+
+    font-size: 11px;
+
+    border-radius: 6px;
+
+    gap: 5px;
+
+}
+
+.uti-usuario-acciones .uti-boton svg {
+
+    width: 14px;
+    height: 14px;
+
+}
+
+
+/* 06. MENU DE NAVEGACION */
+
+.uti-menu {
+
+    width: 100%;
+
+    background: var(--azul-oscuro);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 2px;
+
+    padding: 0 15px;
+
+}
+
+.uti-menu a {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-height: 44px;
+
+    padding: 9px 16px;
+
+    border-bottom: 3px solid transparent;
+
+    color: #e2e8f0;
+
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: .2s ease;
+
+}
+
+.uti-menu a:hover {
+
+    background: var(--azul-medio);
+    color: white;
+
+}
+
+.uti-menu a.activo {
+
+    background: var(--azul);
+    border-bottom-color: var(--dorado);
+    color: white;
+
+}
+
+.uti-menu svg {
+
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+}
+
+
+/* 07. CONTENEDORES */
+
+.uti-contenedor {
+
+    width: 100%;
+    max-width: 1500px;
+
+    margin: 0 auto;
+
+    padding: 20px 30px;
+
+}
+
+.uti-contenedor-mediano {
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+    padding: 25px;
+
+}
+
+.uti-contenedor-estrecho {
+
+    max-width: 750px;
+
+    margin: 0 auto;
+    padding: 25px;
+
+}
+
+.uti-panel {
+
+    background: white;
+
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+
+    box-shadow: var(--sombra);
+
+    padding: 25px;
+    margin-bottom: 25px;
+
+}
+
+.uti-panel-superior {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+
+/* 08. PORTADAS Y TITULOS */
+
+.uti-portada {
+
+    background: linear-gradient(
+        120deg,
+        var(--azul-oscuro),
+        var(--azul),
+        var(--azul-claro)
+    );
+
+    color: white;
+
+    padding: 35px;
+
+    border-radius: 15px;
+
+    box-shadow: var(--sombra);
+
+    margin-bottom: 30px;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.uti-portada::after {
+
+    content: "";
+
+    position: absolute;
+
+    right: -80px;
+    top: -120px;
+
+    width: 300px;
+    height: 300px;
+
+    border: 1px solid rgba(255,255,255,.08);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+}
+
+.uti-portada h1,
+.uti-portada h2 {
+
+    color: white;
+
+    font-size: 30px;
+    font-weight: 700;
+
+    margin: 0 0 12px;
+
+}
+
+.uti-portada p {
+
+    color: #dbe7f3;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    margin: 0;
+
+}
+
+.uti-linea-dorada {
+
+    width: 70px;
+    height: 4px;
+
+    background: var(--dorado);
+
+    border-radius: 2px;
+
+    margin: 20px 0;
+
+}
+
+.uti-titulo-seccion {
+
+    color: var(--azul);
+
+    font-size: 24px;
+    font-weight: 700;
+
+    margin: 25px 0 18px;
+
+}
+
+.uti-subtitulo {
+
+    color: var(--gris);
+
+    font-size: 14px;
+
+}
+
+
+/* 09. TARJETAS INSTITUCIONALES */
+
+.uti-grid {
+
     display: grid;
-    grid-template-columns: repeat(4,minmax(0,1fr));
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(250px, 1fr));
+
     gap: 22px;
+
 }
 
-.inicio-tarjeta {
+.uti-tarjeta {
+
+    min-width: 0;
+
     display: flex;
     flex-direction: column;
-    min-width: 0;
-    min-height: 280px;
+
     background: white;
-    border: 1px solid #dbe4ee;
+
+    padding: 26px;
+
+    border: 1px solid var(--borde);
     border-radius: 14px;
-    padding: 25px;
-    box-shadow: 0 4px 18px rgba(7,27,48,.06);
-    transition: transform .2s, box-shadow .2s;
+
+    box-shadow: var(--sombra);
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+
 }
 
-.inicio-tarjeta:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 28px rgba(7,27,48,.12);
+.uti-tarjeta:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: var(--sombra-elevada);
+
 }
 
-.inicio-tarjeta-icono {
-    width: 58px;
-    height: 58px;
+.uti-tarjeta-icono {
+
+    width: 52px;
+    height: 52px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    border-radius: 12px;
+
+    color: var(--azul);
+
     background: #eaf0f7;
-    color: #12365b;
-    border-radius: 13px;
-    margin-bottom: 20px;
+
+    margin-bottom: 15px;
+
 }
 
-.inicio-tarjeta h3 {
-    color: #12365b;
-    font-size: 19px;
+.uti-tarjeta-icono svg {
+
+    width: 27px;
+    height: 27px;
+
+    stroke-width: 1.8;
+
+}
+
+.uti-tarjeta h3 {
+
+    font-size: 18px;
     font-weight: 700;
-    margin: 0 0 12px;
+
+    margin: 0 0 10px;
+
 }
 
-.inicio-tarjeta p {
-    color: #64748b;
+.uti-tarjeta p {
+
+    color: var(--gris);
+
     font-size: 13px;
     line-height: 1.8;
-    margin: 0 0 22px;
+
     flex: 1;
+
+    margin: 0 0 20px;
+
 }
 
-.inicio-tarjeta a {
-    align-self: flex-start;
-}
 
-.inicio-tarjeta-dorada {
-    border-top: 3px solid #c6a15b;
-}
+/* 10. BOTONES */
 
-/* PANEL ADMINISTRATIVO */
+.uti-boton {
 
-.inicio-admin {
-    margin-top: 35px;
-    background: #eaf0f7;
-    border: 1px solid #dbe4ee;
-    border-radius: 16px;
-    padding: 28px;
-}
+    display: inline-flex;
 
-.inicio-admin-cabecera {
-    display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 25px;
-}
+    justify-content: center;
 
-.inicio-admin-icono {
-    width: 55px;
-    height: 55px;
-    min-width: 55px;
-    border-radius: 12px;
-    background: #12365b;
+    gap: 8px;
+
+    background: var(--azul);
     color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
 
-.inicio-admin-cabecera h2 {
-    color: #12365b;
-    margin: 0;
-    font-size: 24px;
-}
+    border: 1px solid transparent;
+    border-radius: 8px;
 
-.inicio-admin-cabecera p {
-    color: #64748b;
+    padding: 11px 19px;
+
     font-size: 13px;
-    margin: 5px 0 0;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: .2s ease;
+
 }
 
-.inicio-admin .inicio-tarjeta {
-    min-height: 260px;
+.uti-boton:hover {
+    background: var(--azul-oscuro);
 }
 
-/* COMUNIDAD UNIVERSITARIA */
+.uti-boton:disabled {
 
-.inicio-comunidad {
-    display: flex;
-    align-items: center;
-    gap: 25px;
+    opacity: .55;
+    cursor: not-allowed;
+
+}
+
+.uti-boton svg {
+
+    width: 17px;
+    height: 17px;
+
+}
+
+.uti-boton-dorado {
+
+    background: var(--dorado);
+    color: var(--azul-oscuro);
+
+}
+
+.uti-boton-dorado:hover {
+    background: var(--dorado-claro);
+}
+
+.uti-boton-secundario {
+
     background: white;
-    border: 1px solid #dbe4ee;
-    border-left: 4px solid #c6a15b;
-    border-radius: 12px;
-    padding: 28px;
-    margin-top: 35px;
-    box-shadow: 0 4px 18px rgba(7,27,48,.05);
+    color: var(--azul);
+    border-color: var(--azul);
+
 }
 
-.inicio-comunidad-icono {
-    width: 70px;
-    height: 70px;
-    min-width: 70px;
+.uti-boton-secundario:hover {
+    background: #eaf0f7;
+}
+
+.uti-boton-verde {
+    background: var(--verde);
+}
+
+.uti-boton-verde:hover {
+    background: #166534;
+}
+
+.uti-boton-rojo {
+    background: var(--rojo);
+}
+
+.uti-boton-rojo:hover {
+    background: #991b1b;
+}
+
+.uti-boton-completo {
+    width: 100%;
+}
+
+.uti-boton-pequeno {
+
+    font-size: 11px;
+    padding: 7px 12px;
+
+}
+
+
+/* 11. FORMULARIOS */
+
+.uti-formulario-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+
+    gap: 20px;
+
+}
+
+.uti-campo {
+    margin-bottom: 18px;
+}
+
+.uti-campo-completo {
+    grid-column: 1 / -1;
+}
+
+.uti-campo label {
+
+    display: block;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    color: var(--texto);
+
+    margin-bottom: 8px;
+
+}
+
+.uti-input,
+.uti-select,
+.uti-textarea {
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px 15px;
+
+    background: #f8fafc;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
+    font-size: 14px;
+    color: var(--texto);
+
+    outline: none;
+
+    transition: .2s ease;
+
+}
+
+.uti-input:focus,
+.uti-select:focus,
+.uti-textarea:focus {
+
+    background: white;
+    border-color: var(--azul);
+
+    box-shadow:
+        0 0 0 3px rgba(18,54,91,.09);
+
+}
+
+.uti-textarea {
+
+    min-height: 120px;
+    resize: vertical;
+
+}
+
+.uti-ayuda {
+
+    color: var(--gris);
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    margin-top: 6px;
+
+}
+
+.uti-filtros {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(170px,1fr));
+
+    gap: 15px;
+
+    align-items: end;
+
+    margin-bottom: 22px;
+
+}
+
+
+/* 12. BUSCADOR */
+
+.uti-buscador {
+
+    display: flex;
+    align-items: stretch;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+}
+
+.uti-buscador input {
+
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 14px;
+
+    border-radius: 8px;
+    border: 1px solid var(--borde);
+
+    font-size: 14px;
+
+}
+
+
+/* 13. TABLAS ADMINISTRATIVAS */
+
+.uti-tabla-contenedor {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+
+}
+
+.uti-tabla {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: white;
+
+    font-size: 13px;
+
+}
+
+.uti-tabla th {
+
+    background: var(--azul);
+
+    color: white;
+
+    text-align: left;
+
+    padding: 15px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+.uti-tabla td {
+
+    padding: 14px 15px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    vertical-align: middle;
+
+}
+
+.uti-tabla tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.uti-tabla tbody tr:hover {
+    background: #eaf0f7;
+}
+
+.uti-tabla tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* 14. ESTADOS Y ETIQUETAS */
+
+.uti-estado {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    border-radius: 20px;
+
+    padding: 5px 11px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    white-space: nowrap;
+
+}
+
+.uti-estado-activo {
+
+    color: #166534;
+    background: #dcfce7;
+
+}
+
+.uti-estado-pendiente {
+
+    color: #92400e;
+    background: #fef3c7;
+
+}
+
+.uti-estado-inactivo {
+
+    color: #991b1b;
+    background: #fee2e2;
+
+}
+
+.uti-estado-informacion {
+
+    color: #1e40af;
+    background: #dbeafe;
+
+}
+
+
+/* 15. INDICADORES ESTADISTICOS */
+
+.uti-kpi-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(200px,1fr));
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+
+}
+
+.uti-kpi {
+
+    background: white;
+
+    border: 1px solid var(--borde);
+    border-left: 4px solid var(--dorado);
+
+    border-radius: 12px;
+
+    padding: 22px;
+
+    box-shadow: var(--sombra);
+
+}
+
+.uti-kpi-etiqueta {
+
+    color: var(--gris);
+
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+.uti-kpi-valor {
+
+    color: var(--azul);
+
+    font-size: 34px;
+    font-weight: 750;
+
+    margin-top: 6px;
+
+}
+
+.uti-kpi-detalle {
+
+    color: var(--gris);
+
+    font-size: 11px;
+
+    margin-top: 8px;
+
+}
+
+
+/* 16. MENSAJES DEL SISTEMA */
+
+.uti-mensaje {
+
+    padding: 15px 18px;
+
+    border-radius: 8px;
+
+    margin-bottom: 20px;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+}
+
+.uti-mensaje-error {
+
+    background: #fee2e2;
+    color: #991b1b;
+
+    border-left: 4px solid #dc2626;
+
+}
+
+.uti-mensaje-correcto {
+
+    background: #dcfce7;
+    color: #166534;
+
+    border-left: 4px solid #16a34a;
+
+}
+
+.uti-mensaje-info {
+
+    background: #dbeafe;
+    color: #1e40af;
+
+    border-left: 4px solid #2563eb;
+
+}
+
+.uti-mensaje-alerta {
+
+    background: #fef3c7;
+    color: #92400e;
+
+    border-left: 4px solid #d97706;
+
+}
+
+
+/* 17. PANTALLAS DE AUTENTICACION */
+
+.uti-auth-body {
+
+    min-height: 100vh;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #12365b;
-    background: #f7f1e5;
-    border-radius: 15px;
+
+    padding: 30px;
+
+    background: linear-gradient(
+        135deg,
+        var(--azul-oscuro),
+        var(--azul),
+        var(--azul-claro)
+    );
+
 }
 
-.inicio-comunidad h3 {
-    color: #12365b;
-    margin: 0 0 8px;
-    font-size: 20px;
+.uti-auth-contenedor {
+
+    width: 100%;
+
+    max-width: 1120px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    background: white;
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.30);
+
 }
 
-.inicio-comunidad p {
-    color: #64748b;
-    font-size: 13px;
+.uti-auth-institucional {
+
+    background: linear-gradient(
+        155deg,
+        var(--azul-oscuro),
+        var(--azul),
+        var(--azul-claro)
+    );
+
+    color: white;
+
+    padding: 45px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+}
+
+.uti-auth-institucional
+.logo-institucional {
+
+    margin-bottom: 25px;
+
+}
+
+.uti-auth-institucional h1 {
+
+    font-size: 39px;
+    line-height: 1.15;
+    font-weight: 750;
+
+    color: white;
+
+    margin: 0 0 15px;
+
+}
+
+.uti-auth-institucional h2 {
+
+    font-size: 17px;
+    font-weight: 500;
+
+    color: #e2e8f0;
+
+}
+
+.uti-auth-institucional p {
+
+    color: #cbd5e1;
+
+    font-size: 14px;
     line-height: 1.8;
-    margin: 0;
-}
-
-/* DISEÑO RESPONSIVO */
-
-@media (max-width:1200px) {
-
-    .inicio-modulos {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-    }
 
 }
 
-@media (max-width:800px) {
+.uti-auth-panel {
 
-    .inicio-portada {
-        padding: 28px;
+    background: white;
+
+    padding: 45px;
+
+    min-width: 0;
+
+}
+
+.uti-auth-panel h2 {
+
+    color: var(--azul);
+
+    font-size: 30px;
+
+    margin: 0 0 15px;
+
+}
+
+.uti-auth-distintivo {
+
+    align-self: flex-start;
+
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    margin-bottom: 20px;
+
+    border: 1px solid rgba(198,161,91,.5);
+    border-radius: 5px;
+
+    color: var(--dorado-claro);
+
+    background: rgba(198,161,91,.10);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+}
+
+.uti-auth-campus {
+
+    color: #cbd5e1;
+
+    font-size: 11px;
+
+    letter-spacing: .5px;
+
+    margin-top: 25px;
+
+}
+
+.uti-auth-pie {
+
+    color: #94a3b8;
+
+    font-size: 11px;
+
+    text-align: center;
+
+    line-height: 1.8;
+
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid #e2e8f0;
+
+}
+
+
+/* 18. PANTALLA DE CARGA */
+
+.uti-carga {
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    gap: 20px;
+
+    text-align: center;
+
+    background: var(--fondo);
+
+}
+
+.uti-spinner {
+
+    width: 45px;
+    height: 45px;
+
+    border: 4px solid var(--borde);
+
+    border-top-color: var(--azul);
+
+    border-radius: 50%;
+
+    animation: uti-girar .8s linear infinite;
+
+}
+
+@keyframes uti-girar {
+
+    to {
+        transform: rotate(360deg);
     }
 
-    .inicio-portada h1 {
-        font-size: 27px;
+}
+
+
+/* 19. ESTADOS SIN INFORMACION */
+
+.uti-vacio {
+
+    text-align: center;
+
+    padding: 45px 20px;
+
+    background: white;
+
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+
+    color: var(--gris);
+
+}
+
+.uti-vacio svg {
+
+    width: 50px;
+    height: 50px;
+
+    color: #94a3b8;
+
+    margin-bottom: 12px;
+
+}
+
+.uti-vacio h3 {
+
+    font-size: 18px;
+
+    margin: 10px 0;
+
+}
+
+
+/* 20. PIE INSTITUCIONAL */
+
+.uti-pie {
+
+    width: 100%;
+
+    margin-top: 30px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background: var(--azul-oscuro);
+
+    border-top: 3px solid var(--dorado);
+
+    color: #cbd5e1;
+
+    font-size: 12px;
+    line-height: 1.9;
+
+}
+
+.uti-pie strong {
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    letter-spacing: .5px;
+
+}
+
+.uti-pie a {
+
+    color: var(--dorado-claro);
+
+    text-decoration: none;
+
+}
+
+
+/* 21. ACCESIBILIDAD */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+
+    outline: 3px solid var(--dorado);
+
+    outline-offset: 3px;
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation-duration: .01ms !important;
+
+        transition-duration: .01ms !important;
+
+        scroll-behavior: auto !important;
+
     }
 
-    .inicio-buscador {
+}
+
+
+/* 22. DISEÑO RESPONSIVO - TABLETAS */
+
+@media (max-width: 1100px) {
+
+    .uti-encabezado {
+
+        padding: 10px 20px;
+
+        gap: 15px;
+
+    }
+
+    .uti-encabezado .logo-institucional {
+
+        width: 80px;
+        height: 80px;
+        min-width: 80px;
+
+    }
+
+    .uti-titulo {
+        font-size: 23px;
+    }
+
+    .uti-universidad {
+        font-size: 13px;
+    }
+
+    .uti-usuario {
+        width: 280px;
+    }
+
+    .uti-menu a {
+
+        padding: 9px 12px;
+        font-size: 12px;
+
+    }
+
+    .uti-contenedor {
+        padding: 18px;
+    }
+
+}
+
+
+/* 23. DISEÑO RESPONSIVO - CELULARES */
+
+@media (max-width: 800px) {
+
+    .uti-encabezado {
+
         flex-direction: column;
+
+        align-items: stretch;
+
+        padding: 12px;
+
+        gap: 10px;
+
     }
 
-    .inicio-informacion {
-        grid-template-columns: 1fr;
+    .uti-identidad {
+
+        gap: 12px;
+
     }
 
-    .inicio-admin {
-        padding: 20px;
+    .uti-encabezado .logo-institucional {
+
+        width: 70px;
+        height: 70px;
+        min-width: 70px;
+
     }
 
-    .inicio-admin-cabecera h2 {
-        font-size: 20px;
+    .uti-titulo {
+        font-size: 21px;
     }
 
-}
-
-@media (max-width:550px) {
-
-    .inicio-modulos {
-        grid-template-columns: 1fr;
+    .uti-universidad {
+        font-size: 12px;
     }
 
-    .inicio-tarjeta {
-        min-height: 230px;
+    .uti-descripcion {
+        display: none;
     }
 
-    .inicio-comunidad {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 22px;
+    .uti-usuario {
+
+        width: 100%;
+
+        padding: 10px 12px;
+
     }
 
-    .inicio-portada {
-        padding: 22px;
+    .uti-menu {
+
+        padding: 4px;
+
+        flex-wrap: nowrap;
+
+        justify-content: flex-start;
+
+        overflow-x: auto;
+
     }
 
-    .inicio-portada h1 {
+    .uti-menu a {
+
+        flex-shrink: 0;
+
+        min-height: 40px;
+
+        padding: 7px 11px;
+
+        font-size: 11px;
+
+        white-space: nowrap;
+
+    }
+
+    .uti-contenedor,
+    .uti-contenedor-mediano {
+
+        padding: 15px;
+
+    }
+
+    .uti-portada {
+        padding: 25px;
+    }
+
+    .uti-portada h1,
+    .uti-portada h2 {
+
         font-size: 24px;
+
+    }
+
+    .uti-formulario-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .uti-buscador {
+        flex-direction: column;
+    }
+
+    .uti-auth-body {
+        padding: 15px;
+    }
+
+    .uti-auth-contenedor {
+
+        grid-template-columns: 1fr;
+
+        max-width: 650px;
+
+    }
+
+    .uti-auth-institucional,
+    .uti-auth-panel {
+
+        padding: 28px;
+
+    }
+
+    .uti-auth-institucional h1 {
+        font-size: 29px;
+    }
+
+    .uti-auth-institucional
+    .logo-institucional {
+
+        width: 130px;
+        height: 130px;
+        min-width: 130px;
+
     }
 
 }
 
-</style>
 
-</head>
+/* 24. CELULARES PEQUEÑOS */
 
-<body>
+@media (max-width: 420px) {
 
-<!-- PANTALLA DE CARGA -->
+    .uti-identidad {
 
-<div id="pantalla-carga" class="uti-carga">
+        flex-direction: row;
 
-    <div class="logo-institucional">
-
-        <img
-            src="Imagen2.jpg"
-            alt="Logotipo UTI">
-
-    </div>
-
-    <div class="uti-spinner" id="cargador"></div>
-
-    <h2>Biblioteca Digital UTI</h2>
-
-    <p id="estado-carga">
-        Verificando tu sesión...
-    </p>
-
-    <div
-        id="mensaje-error"
-        class="uti-mensaje uti-mensaje-error"
-        role="alert"
-        hidden>
-    </div>
-
-    <button
-        id="reintentar"
-        class="uti-boton"
-        type="button"
-        hidden>
-
-        Reintentar
-
-    </button>
-
-    <a
-        href="acceso.html"
-        id="volver-acceso"
-        class="uti-boton uti-boton-secundario"
-        hidden>
-
-        Volver al inicio de sesión
-
-    </a>
-
-</div>
-
-
-<!-- APLICACION AUTORIZADA -->
-
-<div id="aplicacion" hidden>
-
-    <div id="uti-encabezado"></div>
-
-    <main class="uti-contenedor">
-
-        <!-- BIENVENIDA PERSONALIZADA -->
-
-        <section class="inicio-portada">
-
-            <div class="inicio-portada-contenido">
-
-                <span class="inicio-etiqueta">
-
-                    <span
-                        data-uti-icono="biblioteca"
-                        data-tamanio="17">
-                    </span>
-
-                    PLATAFORMA ACADÉMICA INSTITUCIONAL
-
-                </span>
-
-                <h1 id="bienvenida">
-
-                    Bienvenido,
-
-                    <span
-                        id="nombre-bienvenida"
-                        class="inicio-nombre-bienvenida">
-                    </span>
-
-                </h1>
-
-                <div class="uti-linea-dorada"></div>
-
-                <!-- DATOS ACADEMICOS -->
-
-                <div
-                    id="identificacion-academica"
-                    class="inicio-identificacion"
-                    data-estudiante
-                    hidden>
-
-                    <span
-                        id="bienvenida-matricula"
-                        class="inicio-identificacion-dato"
-                        hidden>
-                    </span>
-
-                    <span
-                        id="bienvenida-carrera"
-                        class="inicio-identificacion-dato"
-                        hidden>
-                    </span>
-
-                    <span
-                        id="bienvenida-cuatrimestre"
-                        class="inicio-identificacion-dato"
-                        hidden>
-                    </span>
-
-                    <span
-                        id="bienvenida-modalidad"
-                        class="inicio-identificacion-dato"
-                        hidden>
-                    </span>
-
-                </div>
-
-                <p>
-
-                    Explora nuestros recursos bibliográficos,
-                    libros digitales y artículos académicos.
-                    Un espacio diseñado para fortalecer tu
-                    formación profesional, el aprendizaje
-                    y la investigación.
-
-                </p>
-
-                <!-- BUSCADOR -->
-
-                <form
-                    id="formulario-busqueda"
-                    class="inicio-buscador">
-
-                    <div class="inicio-buscador-campo">
-
-                        <span
-                            class="inicio-buscador-icono"
-                            data-uti-icono="buscar"
-                            data-tamanio="22">
-                        </span>
-
-                        <input
-                            type="search"
-                            id="busqueda"
-                            aria-label="Buscar libros"
-                            placeholder="Buscar por título, autor, asignatura o tema..."
-                            required>
-
-                    </div>
-
-                    <button
-                        type="submit"
-                        class="uti-boton uti-boton-dorado">
-
-                        <span
-                            data-uti-icono="buscar"
-                            data-tamanio="20">
-                        </span>
-
-                        Buscar libros
-
-                    </button>
-
-                </form>
-
-                <div class="inicio-fecha">
-
-                    <span
-                        data-uti-icono="calendario"
-                        data-tamanio="16">
-                    </span>
-
-                    <span id="fecha-actual"></span>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- INFORMACION INSTITUCIONAL -->
-
-        <section class="inicio-informacion">
-
-            <!-- CAMPUS -->
-
-            <article class="inicio-info-tarjeta">
-
-                <div
-                    class="inicio-info-icono"
-                    data-uti-icono="campus"
-                    data-tamanio="24">
-                </div>
-
-                <div class="inicio-info-contenido">
-
-                    <div class="inicio-info-titulo">
-
-                        Campus / Ámbito
-
-                    </div>
-
-                    <div
-                        class="inicio-info-valor"
-                        id="info-campus">
-
-                        —
-
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <!-- PERFIL PERSONALIZADO -->
-
-            <article class="inicio-info-tarjeta">
-
-                <div
-                    class="inicio-info-icono"
-                    data-uti-icono="credencial"
-                    data-tamanio="24">
-                </div>
-
-                <div class="inicio-info-contenido">
-
-                    <div class="inicio-info-titulo">
-
-                        Perfil institucional
-
-                    </div>
-
-                    <div
-                        class="inicio-info-valor"
-                        id="info-perfil">
-
-                        —
-
-                    </div>
-
-                    <div
-                        class="inicio-info-nombre"
-                        id="info-nombre">
-                    </div>
-
-                    <div
-                        class="inicio-info-secundario"
-                        id="info-matricula"
-                        hidden>
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <!-- ESTADO DE LA CUENTA -->
-
-            <article class="inicio-info-tarjeta">
-
-                <div
-                    class="inicio-info-icono"
-                    data-uti-icono="verificar"
-                    data-tamanio="24">
-                </div>
-
-                <div class="inicio-info-contenido">
-
-                    <div class="inicio-info-titulo">
-
-                        Estado de la cuenta
-
-                    </div>
-
-                    <div
-                        class="inicio-info-valor inicio-estado-activo"
-                        id="info-estado">
-
-                        Cuenta autorizada
-
-                    </div>
-
-                </div>
-
-            </article>
-
-        </section>
-
-
-        <!-- RECURSOS ACADEMICOS -->
-
-        <div class="inicio-seccion-cabecera">
-
-            <div>
-
-                <h2>Recursos académicos</h2>
-
-                <p>
-                    Consulta y organiza tus materiales bibliográficos.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <section class="inicio-modulos">
-
-            <!-- LIBROS DIGITALES -->
-
-            <article class="inicio-tarjeta inicio-tarjeta-dorada">
-
-                <div
-                    class="inicio-tarjeta-icono"
-                    data-uti-icono="libros"
-                    data-tamanio="30">
-                </div>
-
-                <h3>Libros digitales</h3>
-
-                <p>
-
-                    Consulta el catálogo bibliográfico
-                    institucional y localiza materiales
-                    relacionados con tu programa académico.
-
-                </p>
-
-                <a
-                    href="libros.html"
-                    class="uti-boton">
-
-                    Consultar catálogo
-
-                    <span
-                        data-uti-icono="avanzar"
-                        data-tamanio="17">
-                    </span>
-
-                </a>
-
-            </article>
-
-
-            <!-- ARTICULOS -->
-
-            <article class="inicio-tarjeta inicio-tarjeta-dorada">
-
-                <div
-                    class="inicio-tarjeta-icono"
-                    data-uti-icono="articulos"
-                    data-tamanio="30">
-                </div>
-
-                <h3>Artículos académicos</h3>
-
-                <p>
-
-                    Explora publicaciones científicas,
-                    artículos especializados y recursos
-                    de apoyo para la investigación.
-
-                </p>
-
-                <a
-                    href="articulos.html"
-                    class="uti-boton">
-
-                    Consultar artículos
-
-                    <span
-                        data-uti-icono="avanzar"
-                        data-tamanio="17">
-                    </span>
-
-                </a>
-
-            </article>
-
-
-            <!-- HISTORIAL -->
-
-            <article class="inicio-tarjeta inicio-tarjeta-dorada">
-
-                <div
-                    class="inicio-tarjeta-icono"
-                    data-uti-icono="historial"
-                    data-tamanio="30">
-                </div>
-
-                <h3>Mi historial</h3>
-
-                <p>
-
-                    Consulta los registros de tu actividad
-                    bibliográfica y recupera fácilmente
-                    los materiales revisados anteriormente.
-
-                </p>
-
-                <a
-                    href="historial.html"
-                    class="uti-boton">
-
-                    Ver historial
-
-                    <span
-                        data-uti-icono="avanzar"
-                        data-tamanio="17">
-                    </span>
-
-                </a>
-
-            </article>
-
-
-            <!-- FAVORITOS -->
-
-            <article class="inicio-tarjeta inicio-tarjeta-dorada">
-
-                <div
-                    class="inicio-tarjeta-icono"
-                    data-uti-icono="favoritos"
-                    data-tamanio="30">
-                </div>
-
-                <h3>Mi biblioteca personal</h3>
-
-                <p>
-
-                    Guarda tus libros y artículos favoritos
-                    para consultarlos posteriormente desde
-                    tu propia colección académica.
-
-                </p>
-
-                <a
-                    href="favoritos.html"
-                    class="uti-boton">
-
-                    Ver favoritos
-
-                    <span
-                        data-uti-icono="avanzar"
-                        data-tamanio="17">
-                    </span>
-
-                </a>
-
-            </article>
-
-        </section>
-
-
-        <!-- PANEL ADMINISTRATIVO -->
-
-        <section
-            class="inicio-admin"
-            data-admin
-            hidden>
-
-            <div class="inicio-admin-cabecera">
-
-                <div
-                    class="inicio-admin-icono"
-                    data-uti-icono="administracion"
-                    data-tamanio="28">
-                </div>
-
-                <div>
-
-                    <h2>Panel de administración</h2>
-
-                    <p>
-
-                        Herramientas institucionales de
-                        gestión y supervisión.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="inicio-modulos">
-
-                <!-- GESTION BIBLIOGRAFICA -->
-
-                <article class="inicio-tarjeta">
-
-                    <div
-                        class="inicio-tarjeta-icono"
-                        data-uti-icono="biblioteca"
-                        data-tamanio="30">
-                    </div>
-
-                    <h3>Gestión bibliográfica</h3>
-
-                    <p>
-
-                        Supervisa el catálogo institucional,
-                        los recursos disponibles y la
-                        cobertura bibliográfica.
-
-                    </p>
-
-                    <a
-                        href="administrador.html"
-                        class="uti-boton">
-
-                        Administrar biblioteca
-
-                    </a>
-
-                </article>
-
-
-                <!-- GESTION DE USUARIOS -->
-
-                <article class="inicio-tarjeta">
-
-                    <div
-                        class="inicio-tarjeta-icono"
-                        data-uti-icono="usuarios"
-                        data-tamanio="30">
-                    </div>
-
-                    <h3>Gestión de usuarios</h3>
-
-                    <p>
-
-                        Consulta solicitudes de registro,
-                        autoriza cuentas y administra
-                        los perfiles permitidos.
-
-                    </p>
-
-                    <a
-                        href="usuarios.html"
-                        class="uti-boton">
-
-                        Administrar usuarios
-
-                    </a>
-
-                </article>
-
-
-                <!-- ESTADISTICAS -->
-
-                <article class="inicio-tarjeta">
-
-                    <div
-                        class="inicio-tarjeta-icono"
-                        data-uti-icono="estadisticas"
-                        data-tamanio="30">
-                    </div>
-
-                    <h3>Estadísticas</h3>
-
-                    <p>
-
-                        Consulta indicadores de utilización,
-                        accesos, actividad bibliográfica
-                        y reportes institucionales.
-
-                    </p>
-
-                    <a
-                        href="estadisticas.html"
-                        class="uti-boton">
-
-                        Consultar indicadores
-
-                    </a>
-
-                </article>
-
-
-                <!-- PADRON INSTITUCIONAL -->
-
-                <article
-                    class="inicio-tarjeta"
-                    data-superadmin
-                    hidden>
-
-                    <div
-                        class="inicio-tarjeta-icono"
-                        data-uti-icono="credencial"
-                        data-tamanio="30">
-                    </div>
-
-                    <h3>Padrón institucional</h3>
-
-                    <p>
-
-                        Administra el padrón de estudiantes,
-                        sus datos académicos y la vinculación
-                        de cuentas institucionales.
-
-                    </p>
-
-                    <a
-                        href="padron.html"
-                        class="uti-boton">
-
-                        Administrar padrón
-
-                    </a>
-
-                </article>
-
-
-                <!-- AUDITORIA -->
-
-                <article
-                    class="inicio-tarjeta"
-                    data-superadmin
-                    hidden>
-
-                    <div
-                        class="inicio-tarjeta-icono"
-                        data-uti-icono="auditoria"
-                        data-tamanio="30">
-                    </div>
-
-                    <h3>Administración superior</h3>
-
-                    <p>
-
-                        Supervisa los movimientos
-                        administrativos, permisos y
-                        registros de auditoría institucional.
-
-                    </p>
-
-                    <a
-                        href="auditoria.html"
-                        class="uti-boton">
-
-                        Acceder a auditoría
-
-                    </a>
-
-                </article>
-
-            </div>
-
-        </section>
-
-
-        <!-- COMUNIDAD UNIVERSITARIA -->
-
-        <section class="inicio-comunidad">
-
-            <div
-                class="inicio-comunidad-icono"
-                data-uti-icono="estudiante"
-                data-tamanio="38">
-            </div>
-
-            <div>
-
-                <h3>
-
-                    Una biblioteca para nuestra comunidad universitaria
-
-                </h3>
-
-                <p>
-
-                    La Biblioteca Digital UTI fortalece
-                    el acceso al conocimiento y apoya
-                    la formación académica de estudiantes
-                    y docentes de los campus Apaxco,
-                    Tlaxcoapan y Atotonilco.
-
-                </p>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <div id="uti-pie"></div>
-
-</div>
-
-
-<!-- COMPONENTES DEL SISTEMA -->
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script src="config.js"></script>
-
-<script src="supabase.js"></script>
-
-<script src="sesion.js"></script>
-
-<script src="iconos.js?v=4.0"></script>
-
-<script src="encabezado.js?v=5.1"></script>
-
-<script src="pie.js?v=4.0"></script>
-
-
-<script>
-
-"use strict";
-
-(function () {
-
-    const campo = id =>
-        document.getElementById(id);
-
-
-    /* ==================================================
-       FUNCIONES AUXILIARES
-       ================================================== */
-
-    function texto(id, valor) {
-
-        const elemento = campo(id);
-
-        if (elemento) {
-
-            elemento.textContent = valor;
-
-        }
+        text-align: left;
 
     }
 
+    .uti-encabezado .logo-institucional {
 
-    function datoOpcional(id, etiqueta, valor) {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
 
-        const elemento = campo(id);
-
-        if (!elemento) return;
-
-        if (
-            valor === null ||
-            valor === undefined ||
-            String(valor).trim() === ""
-        ) {
-
-            elemento.textContent = "";
-            elemento.hidden = true;
-
-            return;
-
-        }
-
-        elemento.textContent =
-            etiqueta + ": " + valor;
-
-        elemento.hidden = false;
+        padding: 5px;
 
     }
 
+    .uti-titulo {
+        font-size: 17px;
+    }
 
-    /* ==================================================
-       MOSTRAR ERRORES
-       ================================================== */
+    .uti-universidad {
+        font-size: 11px;
+    }
 
-    function mostrarError(mensaje) {
+    .uti-distintivo {
 
-        campo("aplicacion").hidden = true;
-
-        campo("pantalla-carga").hidden = false;
-
-        campo("cargador").hidden = true;
-
-        campo("mensaje-error").textContent = mensaje;
-
-        campo("mensaje-error").hidden = false;
-
-        campo("estado-carga").textContent =
-            "No fue posible iniciar la plataforma.";
-
-        campo("reintentar").hidden = false;
-
-        campo("volver-acceso").hidden = false;
+        font-size: 7px;
+        letter-spacing: .2px;
 
     }
 
+    .uti-grid,
+    .uti-kpi-grid {
 
-    /* ==================================================
-       IDENTIFICACION PERSONALIZADA
-       ================================================== */
-
-    function mostrarInformacion(perfil) {
-
-        const nombre = String(
-            perfil.nombre_completo || ""
-        ).trim() || "Usuario UTI";
-
-
-        /* NOMBRE COMPLETO EN BIENVENIDA */
-
-        texto(
-            "nombre-bienvenida",
-            nombre.toUpperCase()
-        );
-
-
-        /* CAMPUS */
-
-        texto(
-            "info-campus",
-            perfil.campus ||
-            (
-                perfil.rol === "superadministrador"
-                ? "Administración general"
-                : "Campus no asignado"
-            )
-        );
-
-
-        /* PERFIL INSTITUCIONAL */
-
-        const nombresRoles = {
-
-            estudiante: "Estudiante",
-            docente: "Docente",
-            administrador: "Administrador",
-            superadministrador: "Superadministrador"
-
-        };
-
-
-        texto(
-            "info-perfil",
-            nombresRoles[perfil.rol] || "Usuario"
-        );
-
-
-        /* NOMBRE DEBAJO DEL PERFIL */
-
-        texto(
-            "info-nombre",
-            nombre.toUpperCase()
-        );
-
-
-        /* ESTADO DE LA CUENTA */
-
-        texto(
-            "info-estado",
-            "Cuenta autorizada"
-        );
-
-
-        /* INFORMACION DEL ESTUDIANTE */
-
-        if (perfil.rol === "estudiante") {
-
-            datoOpcional(
-                "info-matricula",
-                "Matrícula",
-                perfil.matricula
-            );
-
-            datoOpcional(
-                "bienvenida-matricula",
-                "Matrícula",
-                perfil.matricula
-            );
-
-            datoOpcional(
-                "bienvenida-carrera",
-                "Carrera",
-                perfil.carrera
-            );
-
-            datoOpcional(
-                "bienvenida-cuatrimestre",
-                "Cuatrimestre",
-                perfil.cuatrimestre
-            );
-
-            datoOpcional(
-                "bienvenida-modalidad",
-                "Modalidad",
-                perfil.modalidad
-            );
-
-        }
-
-
-        /* FECHA ACTUAL */
-
-        const fecha = new Date().toLocaleDateString(
-
-            "es-MX",
-
-            {
-
-                weekday: "long",
-
-                year: "numeric",
-
-                month: "long",
-
-                day: "numeric",
-
-                timeZone: "America/Mexico_City"
-
-            }
-
-        );
-
-
-        texto(
-            "fecha-actual",
-            fecha.charAt(0).toUpperCase() +
-            fecha.slice(1)
-        );
+        grid-template-columns: 1fr;
 
     }
 
+    .uti-auth-institucional,
+    .uti-auth-panel {
 
-    /* ==================================================
-       INICIALIZAR BIBLIOTECA
-       ================================================== */
-
-    async function iniciarBiblioteca() {
-
-        try {
-
-            if (
-
-                !window.UTI_DB ||
-                !window.UTI_SESION ||
-                !window.UTI_ENCABEZADO ||
-                !window.UTI_ICONOS ||
-                !window.UTI_PIE
-
-            ) {
-
-                throw new Error(
-
-                    "No se cargaron todos los componentes " +
-                    "de la Biblioteca Digital UTI. " +
-                    "Verifica los archivos del repositorio."
-
-                );
-
-            }
-
-
-            texto(
-                "estado-carga",
-                "Validando identidad y permisos..."
-            );
-
-
-            const perfil =
-
-                await window.UTI_ENCABEZADO.iniciar({
-
-                    contenedor: "uti-encabezado",
-
-                    roles: [
-
-                        "estudiante",
-
-                        "docente",
-
-                        "administrador",
-
-                        "superadministrador"
-
-                    ]
-
-                });
-
-
-            if (!perfil) {
-
-                return;
-
-            }
-
-
-            if (perfil.activo !== true) {
-
-                window.location.replace("acceso.html");
-
-                return;
-
-            }
-
-
-            /* MOSTRAR DATOS PERSONALES */
-
-            mostrarInformacion(perfil);
-
-
-            /* APLICAR PERMISOS */
-
-            window.UTI_ENCABEZADO.controlarPermisos(
-                perfil
-            );
-
-
-            /* CARGAR ICONOS */
-
-            window.UTI_ICONOS.cargar();
-
-
-            /* CARGAR PIE DE PAGINA */
-
-            window.UTI_PIE.iniciar({
-
-                contenedor: "uti-pie",
-
-                publico: false
-
-            });
-
-
-            /* MOSTRAR APLICACION */
-
-            campo("pantalla-carga").hidden = true;
-
-            campo("aplicacion").hidden = false;
-
-
-        } catch (error) {
-
-            console.error(error);
-
-            mostrarError(
-
-                error.message ||
-                "No fue posible verificar tu sesión."
-
-            );
-
-        }
+        padding: 22px;
 
     }
 
-
-    /* ==================================================
-       BUSCADOR
-       ================================================== */
-
-    campo("formulario-busqueda").addEventListener(
-
-        "submit",
-
-        function (evento) {
-
-            evento.preventDefault();
-
-            const consulta =
-                campo("busqueda").value.trim();
-
-            if (consulta) {
-
-                window.location.href =
-
-                    "libros.html?q=" +
-
-                    encodeURIComponent(consulta);
-
-            }
-
-        }
-
-    );
-
-
-    /* ==================================================
-       REINTENTAR
-       ================================================== */
-
-    campo("reintentar").addEventListener(
-
-        "click",
-
-        function () {
-
-            window.location.reload();
-
-        }
-
-    );
-
-
-    /* ==================================================
-       INICIAR APLICACION
-       ================================================== */
-
-    if (document.readyState === "loading") {
-
-        document.addEventListener(
-
-            "DOMContentLoaded",
-
-            iniciarBiblioteca,
-
-            { once: true }
-
-        );
-
-    } else {
-
-        iniciarBiblioteca();
-
+    .uti-auth-panel h2 {
+        font-size: 25px;
     }
 
-})();
+}
 
-</script>
 
-</body>
-
-</html>
+/* ======================================================
+   FIN DEL SISTEMA DE DISEÑO INSTITUCIONAL
+   BIBLIOTECA DIGITAL UTI - VERSION 5.2
+   ====================================================== */
