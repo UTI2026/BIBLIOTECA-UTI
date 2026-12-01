@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+
+<title>Mis favoritos | Biblioteca Digital UTI</title>
+
+<link rel="stylesheet" href="estilos.css?v=4.0">
+
+<style>
+
+/* ==================================================
+   BIBLIOTECA DIGITAL UTI
+   RECURSOS FAVORITOS
+   VERSION 4.1
+   ================================================== */
+
+.favoritos-distintivo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: rgba(198,161,91,.15);
+    border: 1px solid #c6a15b;
+    color: #e8d3a5;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+/* ENCABEZADOS */
+
+.favoritos-seccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #dbe4ee;
+}
+
+.favoritos-identidad {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.favoritos-icono {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    background: #eaf0f7;
+    color: #12365b;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.favoritos-seccion h2 {
+    color: #12365b;
+    font-size: 21px;
+    margin: 0;
+}
+
+.favoritos-seccion p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+
+/* ACCESOS RAPIDOS */
+
+.favoritos-accesos {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.favoritos-acceso {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+    padding: 20px;
+    color: #12365b;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.favoritos-acceso:hover {
+    border-color: #c6a15b;
+    box-shadow: 0 5px 18px rgba(7,27,48,.08);
+    transform: translateY(-2px);
+}
+
+.favoritos-acceso strong {
+    display: block;
+    font-size: 14px;
+}
+
+.favoritos-acceso small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* BUSCADOR */
+
+.favoritos-buscador {
+    position: relative;
+    margin: 20px 0;
+}
+
+.favoritos-buscador input {
+    width: 100%;
+    min-height: 52px;
+    padding-left: 48px;
+    font-size: 14px;
+}
+
+.favoritos-buscador-icono {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    pointer-events: none;
+}
+
+.favoritos-herramientas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.favoritos-herramientas small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* COLECCION PERSONAL */
+
+.favoritos-resultados {
+    margin: 30px 0 20px;
+}
+
+.favoritos-resultados h2 {
+    color: #12365b;
+    font-size: 22px;
+    margin: 0;
+}
+
+.favoritos-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill,minmax(260px,1fr));
+    gap: 22px;
+}
+
+.mod-card {
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+    border-top: 3px solid #c6a15b;
+    transition: .2s ease;
+}
+
+.mod-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(7,27,48,.12);
+}
+
+.mod-card h3 {
+    color: #12365b;
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 15px 0 10px;
+}
+
+.mod-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.mod-cover {
+    width: 100%;
+    height: 230px;
+    object-fit: contain;
+    background: #f1f5f9;
+    padding: 15px;
+    border: 1px solid #dbe4ee;
+    border-radius: 10px;
+}
+
+.mod-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.mod-actions button {
+    width: 100%;
+    min-height: 40px;
+    font-size: 12px;
+}
+
+.favoritos-grid .uti-tarjeta {
+    overflow-wrap: anywhere;
+}
+
+.favoritos-grid .uti-boton-rojo {
+    width: 100%;
+    margin-top: 15px;
+    min-height: 40px;
+}
+
+.favoritos-grid .uti-vacio {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px;
+    background: white;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+}
+
+/* OCULTAR BOTON DE GUARDAR EN RECURSOS
+   QUE YA PERTENECEN A FAVORITOS */
+
+.favoritos-grid .mod-actions
+button[data-favorito-guardado="true"] {
+    display: none;
+}
+
+/* INSTRUCCIONES */
+
+.favoritos-pasos {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(200px,1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.favoritos-paso {
+    padding: 24px;
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+}
+
+.favoritos-numero {
+    width: 35px;
+    height: 35px;
+    background: #12365b;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.favoritos-paso h3 {
+    color: #12365b;
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.favoritos-paso p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* PRIVACIDAD */
+
+.favoritos-privacidad {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-left: 4px solid #c6a15b;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.favoritos-privacidad h3 {
+    color: #12365b;
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.favoritos-privacidad p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.favoritos-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media(max-width:800px) {
+
+    .favoritos-accesos {
+        grid-template-columns: 1fr;
+    }
+
+    .favoritos-seccion {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .favoritos-seccion h2 {
+        font-size: 18px;
+    }
+
+    .favoritos-grid {
+        grid-template-columns:
+            repeat(auto-fill,minmax(220px,1fr));
+    }
+
+}
+
+@media(max-width:480px) {
+
+    .favoritos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .favoritos-privacidad {
+        flex-direction: column;
+    }
+
+    .favoritos-acciones {
+        flex-direction: column;
+    }
+
+    .favoritos-herramientas {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body
+    data-modulo="favoritos.html"
+    data-roles="estudiante,docente,administrador,superadministrador">
+
+
+<!-- ==============================================
+     VALIDACION DE SESION
+     ============================================== -->
+
+<div id="carga" class="uti-carga">
+
+    <div class="logo-institucional">
+
+        <img
+            src="Imagen2.jpg"
+            alt="Universidad Tecnológica Internacional">
+
+    </div>
+
+    <div class="uti-spinner"></div>
+
+    <h2>Biblioteca Digital UTI</h2>
+
+    <p id="carga-texto">
+
+        Validando sesión y recuperando tus favoritos...
+
+    </p>
+
+    <a
+        href="acceso.html"
+        class="uti-boton uti-boton-secundario">
+
+        Volver al acceso
+
+    </a>
+
+</div>
+
+
+<!-- ==============================================
+     APLICACION PROTEGIDA
+     ============================================== -->
+
+<div id="aplicacion" hidden>
+
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+
+    <div id="uti-encabezado"></div>
+
+
+    <main class="uti-contenedor">
+
+
+        <!-- PORTADA -->
+
+        <section class="uti-portada">
+
+            <div class="favoritos-distintivo">
+
+                <span
+                    data-uti-icono="favoritos"
+                    data-tamanio="17">
+
+                </span>
+
+                COLECCIÓN BIBLIOGRÁFICA PERSONAL
+
+            </div>
+
+            <div
+                data-uti-icono="favoritos"
+                data-tamanio="45">
+
+            </div>
+
+            <h1>Mi biblioteca personal</h1>
+
+            <div class="uti-linea-dorada"></div>
+
+            <p>
+
+                Organiza tus libros y artículos
+                científicos favoritos en un espacio
+                personal que facilite tus actividades
+                académicas y de investigación.
+
+            </p>
+
+        </section>
+
+
+        <!-- MENSAJES DEL SISTEMA -->
+
+        <div
+            id="mensaje"
+            class="uti-mensaje"
+            role="status"
+            aria-live="polite"
+            hidden>
+
+        </div>
+
+
+        <!-- ======================================
+             ACCESOS RAPIDOS
+             ====================================== -->
+
+        <div class="favoritos-accesos">
+
+
+            <a
+                href="libros.html"
+                class="favoritos-acceso">
+
+                <div
+                    class="favoritos-icono"
+                    data-uti-icono="libros"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Libros digitales</strong>
+
+                    <small>
+
+                        Encuentra nuevos libros
+
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <a
+                href="articulos.html"
+                class="favoritos-acceso">
+
+                <div
+                    class="favoritos-icono"
+                    data-uti-icono="articulos"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Artículos científicos</strong>
+
+                    <small>
+
+                        Explora publicaciones académicas
+
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <a
+                href="historial.html"
+                class="favoritos-acceso">
+
+                <div
+                    class="favoritos-icono"
+                    data-uti-icono="historial"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Mi historial</strong>
+
+                    <small>
+
+                        Recupera consultas anteriores
+
+                    </small>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- ======================================
+             BUSCADOR PERSONAL
+             ====================================== -->
+
+        <section class="uti-panel">
+
+
+            <div class="favoritos-seccion">
+
+                <div class="favoritos-identidad">
+
+                    <div
+                        class="favoritos-icono"
+                        data-uti-icono="favoritos"
+                        data-tamanio="28">
+
+                    </div>
+
+                    <div>
+
+                        <h2>Mis recursos guardados</h2>
+
+                        <p>
+
+                            Consulta y administra tu
+                            colección bibliográfica personal.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="actualizar"
+                    class="uti-boton uti-boton-dorado">
+
+                    <span
+                        data-uti-icono="actualizar"
+                        data-tamanio="18">
+
+                    </span>
+
+                    Actualizar favoritos
+
+                </button>
+
+            </div>
+
+
+            <label for="buscar">
+
+                Buscar en mi biblioteca personal
+
+            </label>
+
+
+            <div class="favoritos-buscador">
+
+                <span
+                    class="favoritos-buscador-icono"
+                    data-uti-icono="buscar"
+                    data-tamanio="22">
+
+                </span>
+
+                <input
+                    type="search"
+                    id="buscar"
+                    class="uti-input"
+                    autocomplete="off"
+                    placeholder="Escribe el título del recurso guardado...">
+
+            </div>
+
+
+            <div class="favoritos-herramientas">
+
+                <small>
+
+                    Los favoritos están asociados
+                    a tu cuenta institucional.
+
+                </small>
+
+                <button
+                    type="button"
+                    id="limpiar"
+                    class="uti-boton uti-boton-secundario">
+
+                    <span
+                        data-uti-icono="cerrar"
+                        data-tamanio="17">
+
+                    </span>
+
+                    Limpiar búsqueda
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             RECURSOS FAVORITOS
+             ====================================== -->
+
+        <section>
+
+
+            <div class="favoritos-resultados">
+
+                <div class="favoritos-identidad">
+
+                    <div
+                        class="favoritos-icono"
+                        data-uti-icono="marcador"
+                        data-tamanio="27">
+
+                    </div>
+
+                    <div>
+
+                        <h2>Mi colección</h2>
+
+                        <p
+                            class="uti-subtitulo"
+                            id="contador-favoritos"
+                            aria-live="polite">
+
+                            Cargando recursos favoritos...
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TARJETAS GENERADAS POR BIBLIOTECA.JS -->
+
+            <div
+                id="resultados"
+                class="favoritos-grid">
+
+                <div class="uti-vacio">
+
+                    Recuperando tus recursos guardados...
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ======================================
+             COMO GUARDAR FAVORITOS
+             ====================================== -->
+
+        <section
+            class="uti-panel"
+            style="margin-top:35px">
+
+
+            <div class="favoritos-seccion">
+
+                <div class="favoritos-identidad">
+
+                    <div
+                        class="favoritos-icono"
+                        data-uti-icono="ayuda"
+                        data-tamanio="28">
+
+                    </div>
+
+                    <div>
+
+                        <h2>
+
+                            ¿Cómo utilizar mis favoritos?
+
+                        </h2>
+
+                        <p>
+
+                            Organiza fácilmente tus
+                            recursos de consulta frecuente.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="favoritos-pasos">
+
+
+                <article class="favoritos-paso">
+
+                    <div class="favoritos-numero">1</div>
+
+                    <h3>Busca un recurso</h3>
+
+                    <p>
+
+                        Localiza un libro o artículo
+                        científico dentro del catálogo
+                        de la biblioteca.
+
+                    </p>
+
+                </article>
+
+
+                <article class="favoritos-paso">
+
+                    <div class="favoritos-numero">2</div>
+
+                    <h3>Guarda como favorito</h3>
+
+                    <p>
+
+                        Selecciona el botón
+                        Guardar favorito disponible
+                        en la tarjeta del recurso.
+
+                    </p>
+
+                </article>
+
+
+                <article class="favoritos-paso">
+
+                    <div class="favoritos-numero">3</div>
+
+                    <h3>Consulta tu colección</h3>
+
+                    <p>
+
+                        Ingresa a esta sección
+                        para recuperar tus recursos
+                        guardados anteriormente.
+
+                    </p>
+
+                </article>
+
+
+                <article class="favoritos-paso">
+
+                    <div class="favoritos-numero">4</div>
+
+                    <h3>Organiza tus recursos</h3>
+
+                    <p>
+
+                        Puedes quitar de tu colección
+                        aquellos libros o artículos
+                        que ya no necesites.
+
+                    </p>
+
+                </article>
+
+
+            </div>
+
+
+            <div class="favoritos-acciones">
+
+                <a
+                    href="libros.html"
+                    class="uti-boton">
+
+                    <span
+                        data-uti-icono="libros"
+                        data-tamanio="18">
+
+                    </span>
+
+                    Explorar libros
+
+                </a>
+
+
+                <a
+                    href="articulos.html"
+                    class="uti-boton uti-boton-secundario">
+
+                    <span
+                        data-uti-icono="articulos"
+                        data-tamanio="18">
+
+                    </span>
+
+                    Explorar artículos
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             PRIVACIDAD Y DISPONIBILIDAD
+             ====================================== -->
+
+        <section class="favoritos-privacidad">
+
+            <div
+                class="favoritos-icono"
+                data-uti-icono="seguridad"
+                data-tamanio="28">
+
+            </div>
+
+            <div>
+
+                <h3>
+
+                    Privacidad de tu biblioteca personal
+
+                </h3>
+
+                <p>
+
+                    Los recursos favoritos se encuentran
+                    asociados a tu cuenta personal.
+
+                    Al quitar un favorito únicamente
+                    se elimina su referencia de tu colección,
+                    sin afectar el catálogo institucional.
+
+                    Guardar un recurso como favorito
+                    no implica adquirir su propiedad
+                    ni obtener autorización para
+                    reproducirlo o distribuirlo.
+
+                    La disponibilidad de cada recurso
+                    dependerá de su publicación y
+                    condiciones de acceso.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <div class="favoritos-acciones">
+
+            <a
+                href="perfil.html"
+                class="uti-boton">
+
+                <span
+                    data-uti-icono="perfil"
+                    data-tamanio="18">
+
+                </span>
+
+                Mi perfil institucional
+
+            </a>
+
+
+            <a
+                href="index.html"
+                class="uti-boton uti-boton-secundario">
+
+                <span
+                    data-uti-icono="inicio"
+                    data-tamanio="18">
+
+                </span>
+
+                Volver al inicio
+
+            </a>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- PIE DE PAGINA INSTITUCIONAL -->
+
+    <div
+        id="uti-pie"
+        data-publico="false">
+
+    </div>
+
+</div>
+
+
+<!-- ==============================================
+     COMPONENTES DEL SISTEMA
+     ============================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="config.js"></script>
+
+<script src="supabase.js"></script>
+
+<script src="sesion.js"></script>
+
+<script src="iconos.js?v=4.0"></script>
+
+<script src="encabezado.js?v=4.0"></script>
+
+<script src="pie.js?v=4.0"></script>
+
+<script src="biblioteca.js?v=4.1"></script>
+
+
+<!-- ==============================================
+     HERRAMIENTAS DE FAVORITOS
+     ============================================== -->
+
+<script>
+
+"use strict";
+
+(function () {
+
+    const buscar =
+        document.getElementById("buscar");
+
+    const resultados =
+        document.getElementById("resultados");
+
+    const contador =
+        document.getElementById("contador-favoritos");
+
+
+    /* ACTUALIZAR FAVORITOS */
+
+    document.getElementById("actualizar")
+
+        .addEventListener("click", function () {
+
+            this.disabled = true;
+
+            this.textContent =
+                "Actualizando favoritos...";
+
+            window.location.reload();
+
+        });
+
+
+    /* LIMPIAR BUSQUEDA */
+
+    document.getElementById("limpiar")
+
+        .addEventListener("click", function () {
+
+            buscar.value = "";
+
+            buscar.dispatchEvent(
+
+                new Event("input")
+
+            );
+
+            buscar.focus();
+
+        });
+
+
+    /* ACTUALIZAR CONTADOR DE RECURSOS */
+
+    function actualizarColeccion() {
+
+        const tarjetas =
+
+            resultados.querySelectorAll(
+                ".uti-tarjeta"
+            );
+
+        const vacio =
+
+            resultados.querySelector(
+                ".uti-vacio"
+            );
+
+
+        if (tarjetas.length > 0) {
+
+            contador.textContent =
+
+                tarjetas.length === 1
+
+                    ? "1 recurso encontrado"
+
+                    : tarjetas.length +
+                      " recursos encontrados";
+
+        } else if (
+
+            vacio &&
+            !vacio.textContent.includes("Recuperando")
+
+        ) {
+
+            contador.textContent =
+
+                "Sin recursos para mostrar";
+
+        }
+
+
+        /* EVITAR MOSTRAR GUARDAR FAVORITO
+           EN RECURSOS YA GUARDADOS */
+
+        resultados.querySelectorAll(
+            ".mod-actions button"
+        ).forEach(boton => {
+
+            if (
+
+                boton.textContent.trim() ===
+                "Guardar favorito"
+
+            ) {
+
+                boton.dataset.favoritoGuardado =
+                    "true";
+
+            }
+
+        });
+
+    }
+
+
+    /* OBSERVAR CAMBIOS EN LA COLECCION */
+
+    const observador = new MutationObserver(
+
+        actualizarColeccion
+
+    );
+
+
+    observador.observe(resultados, {
+
+        childList: true,
+
+        subtree: true
+
+    });
+
+
+    actualizarColeccion();
+
+})();
+
+</script>
+
+</body>
+
+</html>
