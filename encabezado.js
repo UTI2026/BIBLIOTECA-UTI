@@ -1,7 +1,7 @@
 /* ======================================================
    BIBLIOTECA DIGITAL UTI
    ENCABEZADO INSTITUCIONAL COMPARTIDO
-   VERSION 4.0
+   ACCESO INTELIGENTE - VERSION 5.0
    ====================================================== */
 
 (function () {
@@ -9,18 +9,14 @@
     "use strict";
 
     let perfilActual = null;
-
     let suscripcionAuth = null;
 
     const ROLES_VALIDOS = [
-
         "estudiante",
         "docente",
         "administrador",
         "superadministrador"
-
     ];
-
 
     /* ==================================================
        01. ICONOS VECTORIALES
@@ -69,6 +65,13 @@
             <path d="M22 21v-2a6 6 0 0 0-4-6"/>
         `,
 
+        padron: `
+            <rect x="3" y="3" width="18" height="18" rx="2"/>
+            <circle cx="8" cy="9" r="2"/>
+            <path d="M5 15a3 3 0 0 1 6 0"/>
+            <path d="M14 7h4M14 11h4M14 15h4"/>
+        `,
+
         estadisticas: `
             <path d="M3 3v18h18"/>
             <path d="M7 17v-5M12 17V8M17 17V4"/>
@@ -115,6 +118,16 @@
         verificar: `
             <circle cx="12" cy="12" r="9"/>
             <path d="M8 12l3 3 5-6"/>
+        `,
+
+        excel: `
+            <rect x="4" y="3" width="16" height="18" rx="2"/>
+            <path d="M4 8h16M4 13h16M4 17h16M12 8v13"/>
+        `,
+
+        subir: `
+            <path d="M12 16V3M7 8l5-5 5 5"/>
+            <path d="M4 17v4h16v-4"/>
         `
 
     };
@@ -123,7 +136,6 @@
     function icono(nombre) {
 
         return `
-
             <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -139,7 +151,6 @@
                 ${ICONOS[nombre] || ""}
 
             </svg>
-
         `;
 
     }
@@ -152,17 +163,11 @@
     function iniciales(nombre) {
 
         return String(nombre || "Usuario UTI")
-
             .trim()
-
             .split(/\s+/)
-
             .slice(0, 2)
-
             .map(palabra => palabra.charAt(0))
-
             .join("")
-
             .toUpperCase();
 
     }
@@ -170,13 +175,10 @@
 
     function asignarTexto(id, valor) {
 
-        const elemento =
-            document.getElementById(id);
+        const elemento = document.getElementById(id);
 
         if (elemento) {
-
             elemento.textContent = valor;
-
         }
 
     }
@@ -184,12 +186,9 @@
 
     function asignarDato(id, etiqueta, valor) {
 
-        const elemento =
-            document.getElementById(id);
+        const elemento = document.getElementById(id);
 
-        if (!elemento) {
-            return;
-        }
+        if (!elemento) return;
 
         if (
             valor === null ||
@@ -198,14 +197,11 @@
         ) {
 
             elemento.hidden = true;
-
             return;
 
         }
 
-        elemento.textContent =
-            etiqueta + ": " + valor;
-
+        elemento.textContent = etiqueta + ": " + valor;
         elemento.hidden = false;
 
     }
@@ -216,11 +212,8 @@
         const nombres = {
 
             estudiante: "ESTUDIANTE",
-
             docente: "DOCENTE",
-
             administrador: "ADMINISTRADOR",
-
             superadministrador: "SUPERADMINISTRADOR"
 
         };
@@ -236,13 +229,9 @@
 
     function paginaActual() {
 
-        const archivo =
-
-            window.location.pathname
-                .split("/")
-                .pop();
-
-        return archivo || "index.html";
+        return window.location.pathname
+            .split("/")
+            .pop() || "index.html";
 
     }
 
@@ -253,12 +242,16 @@
 
     function crearMenu(perfil) {
 
-        const administrador =
+        const activo = perfil.activo === true;
+
+        const administrador = activo && (
 
             perfil.rol === "administrador" ||
-            perfil.rol === "superadministrador";
+            perfil.rol === "superadministrador"
 
-        const superior =
+        );
+
+        const superior = activo &&
 
             perfil.rol === "superadministrador";
 
@@ -298,6 +291,8 @@
         ];
 
 
+        /* MENU ADMINISTRATIVO */
+
         if (administrador) {
 
             opciones.push(
@@ -325,17 +320,25 @@
         }
 
 
+        /* MENU EXCLUSIVO SUPERADMINISTRADOR */
+
         if (superior) {
 
-            opciones.push({
+            opciones.push(
 
-                nombre: "Auditoría",
+                {
+                    nombre: "Padrón institucional",
+                    archivo: "padron.html",
+                    icono: "padron"
+                },
 
-                archivo: "auditoria.html",
+                {
+                    nombre: "Auditoría",
+                    archivo: "auditoria.html",
+                    icono: "auditoria"
+                }
 
-                icono: "auditoria"
-
-            });
+            );
 
         }
 
@@ -359,9 +362,7 @@
                         ${icono(opcion.icono)}
 
                         <span>
-
                             ${opcion.nombre}
-
                         </span>
 
                     </a>
@@ -544,6 +545,7 @@
 
             </header>
 
+
             ${crearMenu(perfil)}
 
         `;
@@ -558,145 +560,100 @@
     function mostrarPerfil(perfil) {
 
         asignarTexto(
-
             "uti-avatar",
-
             iniciales(perfil.nombre_completo)
-
         );
 
-
         asignarTexto(
-
             "uti-nombre",
-
             perfil.nombre_completo || "Usuario UTI"
-
         );
 
-
         asignarTexto(
-
             "uti-correo",
-
             perfil.correo || ""
-
         );
-
 
         asignarTexto(
-
             "uti-rol",
-
             nombreRol(perfil.rol)
-
         );
 
 
         asignarDato(
-
             "uti-campus",
-
             "Campus",
-
             perfil.campus
-
         );
-
 
         asignarDato(
-
             "uti-modalidad",
-
             "Modalidad",
-
             perfil.modalidad
-
         );
 
+
+        /* INFORMACION DEL ESTUDIANTE */
 
         if (perfil.rol === "estudiante") {
 
             asignarDato(
-
                 "uti-matricula",
-
                 "Matrícula",
-
                 perfil.matricula
-
             );
 
             asignarDato(
-
                 "uti-carrera",
-
                 "Carrera",
-
                 perfil.carrera
-
             );
 
             asignarDato(
-
                 "uti-cuatrimestre",
-
                 "Cuatrimestre",
-
                 perfil.cuatrimestre
-
             );
 
         }
 
+
+        /* INFORMACION DEL DOCENTE */
 
         if (perfil.rol === "docente") {
 
             asignarDato(
-
                 "uti-empleado",
-
                 "Número de empleado",
-
                 perfil.numero_empleado
-
             );
 
             asignarDato(
-
                 "uti-area",
-
                 "Área académica",
-
                 perfil.area_academica
-
             );
 
         }
 
 
+        /* INFORMACION DEL SUPERADMINISTRADOR */
+
         if (perfil.rol === "superadministrador") {
 
             document.getElementById(
-
                 "uti-rol"
-
-            ).classList.add(
-
+            )?.classList.add(
                 "uti-rol-superior"
-
             );
+
 
             if (!perfil.campus) {
 
                 asignarDato(
-
                     "uti-campus",
-
                     "Ámbito",
-
                     "Administración general"
-
                 );
 
             }
@@ -717,11 +674,9 @@
         const administrador = activo && (
 
             perfil.rol === "administrador" ||
-
             perfil.rol === "superadministrador"
 
         );
-
 
         const superior = activo &&
 
@@ -729,9 +684,7 @@
 
 
         document.querySelectorAll(
-
             "[data-admin]"
-
         ).forEach(elemento => {
 
             elemento.hidden = !administrador;
@@ -740,9 +693,7 @@
 
 
         document.querySelectorAll(
-
             "[data-superadmin]"
-
         ).forEach(elemento => {
 
             elemento.hidden = !superior;
@@ -751,30 +702,24 @@
 
 
         document.querySelectorAll(
-
             "[data-estudiante]"
-
         ).forEach(elemento => {
 
             elemento.hidden =
 
                 !activo ||
-
                 perfil.rol !== "estudiante";
 
         });
 
 
         document.querySelectorAll(
-
             "[data-docente]"
-
         ).forEach(elemento => {
 
             elemento.hidden =
 
                 !activo ||
-
                 perfil.rol !== "docente";
 
         });
@@ -800,9 +745,7 @@
 
 
         const boton = document.getElementById(
-
             "uti-cerrar-sesion"
-
         );
 
 
@@ -819,18 +762,15 @@
 
             await window.UTI_SESION.cerrarSesion();
 
+            perfilActual = null;
 
             window.location.replace(
-
                 "acceso.html"
-
             );
-
 
         } catch (error) {
 
             console.error(error);
-
 
             alert(
 
@@ -858,9 +798,8 @@
 
     function observarSesion() {
 
-        if (!window.UTI_DB) {
-            return;
-        }
+        if (!window.UTI_DB) return;
+
 
         if (suscripcionAuth) {
 
@@ -880,9 +819,7 @@
                         perfilActual = null;
 
                         window.location.replace(
-
                             "acceso.html"
-
                         );
 
                     }
@@ -892,9 +829,7 @@
             );
 
 
-        suscripcionAuth =
-
-            resultado.data.subscription;
+        suscripcionAuth = resultado.data.subscription;
 
     }
 
@@ -908,7 +843,6 @@
         if (
 
             !window.UTI_DB ||
-
             !window.UTI_SESION
 
         ) {
@@ -927,12 +861,10 @@
             await window.UTI_DB.auth.getUser();
 
 
-        if (error || !data.user) {
+        if (error || !data?.user) {
 
             window.location.replace(
-
                 "acceso.html"
-
             );
 
             return null;
@@ -954,9 +886,7 @@
             });
 
             window.location.replace(
-
                 "acceso.html"
-
             );
 
             return null;
@@ -978,9 +908,7 @@
         if (!rolesPermitidos.includes(perfil.rol)) {
 
             window.location.replace(
-
                 "index.html"
-
             );
 
             return null;
@@ -1015,13 +943,11 @@
             contenedor:
 
                 opciones.contenedor ||
-
                 "uti-encabezado",
 
             roles:
 
                 opciones.roles ||
-
                 ROLES_VALIDOS
 
         };
@@ -1045,20 +971,14 @@
         }
 
 
-        const perfil =
+        const perfil = await validarAcceso(
 
-            await validarAcceso(
+            configuracion.roles
 
-                configuracion.roles
-
-            );
+        );
 
 
-        if (!perfil) {
-
-            return null;
-
-        }
+        if (!perfil) return null;
 
 
         perfilActual = perfil;
@@ -1070,7 +990,6 @@
 
 
         mostrarPerfil(perfil);
-
 
         controlarPermisos(perfil);
 
@@ -1118,7 +1037,7 @@
 
         return Boolean(
 
-            perfilActual?.activo && (
+            perfilActual?.activo === true && (
 
                 perfilActual.rol === "administrador" ||
 
@@ -1135,7 +1054,7 @@
 
         return Boolean(
 
-            perfilActual?.activo &&
+            perfilActual?.activo === true &&
 
             perfilActual.rol === "superadministrador"
 
@@ -1145,7 +1064,7 @@
 
 
     /* ==================================================
-       13. PUBLICAR FUNCIONES
+       13. INTERFAZ PUBLICA DEL COMPONENTE
        ================================================== */
 
     window.UTI_ENCABEZADO = {
@@ -1162,9 +1081,7 @@
 
         cerrarSesion,
 
-        icono,
-
-        version: "4.0"
+        icono
 
     };
 
