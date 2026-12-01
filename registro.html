@@ -4,11 +4,12 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google" content="notranslate">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 
-<title>Registro | Biblioteca Digital UTI</title>
+<title>Registro institucional | Biblioteca Digital UTI</title>
 
 <link rel="stylesheet" href="estilos.css?v=4.0">
 
@@ -16,252 +17,193 @@
 
 /* ==================================================
    BIBLIOTECA DIGITAL UTI
-   REGISTRO DE USUARIOS
-   VERSION 4.0
+   AUTORREGISTRO INSTITUCIONAL INTELIGENTE
+   VERSION 5.0
    ================================================== */
 
-.registro-encabezado {
-
-    background: linear-gradient(
-        120deg,
-        #071b30,
-        #12365b,
-        #24557e
-    );
-
-    color: white;
-
-    border-bottom: 4px solid #c6a15b;
-
-    padding: 30px 40px;
-
+[hidden] {
+    display: none !important;
 }
 
-.registro-identidad {
-
-    max-width: 1250px;
-
-    margin: auto;
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 30px;
-
+* {
+    box-sizing: border-box;
 }
 
-.registro-identidad h1 {
+body {
 
-    color: white;
-
-    font-size: 36px;
-
-    font-weight: 750;
-
-    margin: 0 0 10px;
-
-}
-
-.registro-identidad p {
-
-    color: #cbd5e1;
-
-    font-size: 15px;
-
-    margin: 5px 0;
+    margin: 0;
+    background: #edf2f7;
+    color: #12365b;
 
 }
 
 .registro-contenedor {
 
-    max-width: 1100px;
-
-    margin: 35px auto;
-
-    padding: 20px;
+    width: min(1100px, 94%);
+    margin: 45px auto;
 
 }
 
-.registro-formulario {
+.registro-identidad {
 
-    background: white;
-
-    border: 1px solid #dbe4ee;
+    background: linear-gradient(
+        120deg,
+        #081f35,
+        #214d73
+    );
 
     border-radius: 16px;
-
     padding: 35px;
-
-    box-shadow: 0 6px 25px rgba(7,27,48,.07);
-
-}
-
-.registro-seccion {
-
-    margin-bottom: 35px;
-
-}
-
-.registro-seccion-titulo {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 14px;
-
-    border-bottom: 1px solid #e2e8f0;
-
-    padding-bottom: 15px;
-
+    color: white;
+    text-align: center;
     margin-bottom: 25px;
 
 }
 
-.registro-numero {
+.registro-logo {
 
-    width: 40px;
+    width: 125px;
+    padding: 12px;
+    background: white;
+    border-radius: 12px;
+    margin: 0 auto 22px;
 
-    height: 40px;
+}
 
-    min-width: 40px;
+.registro-logo img {
 
-    border-radius: 10px;
+    display: block;
+    width: 100%;
+    height: auto;
 
-    background: #12365b;
+}
 
+.registro-identidad h1 {
+
+    font-size: 28px;
     color: white;
+    margin: 15px 0;
 
-    display: flex;
+}
 
-    align-items: center;
+.registro-identidad p {
 
-    justify-content: center;
+    color: #dbeafe;
+    font-size: 14px;
+    line-height: 1.8;
 
-    font-size: 15px;
+}
 
+.registro-distintivo {
+
+    display: inline-block;
+    border: 1px solid #c6a15b;
+    border-radius: 7px;
+    padding: 9px 15px;
+    color: #e8d3a5;
+    font-size: 11px;
     font-weight: 700;
+    letter-spacing: 1px;
 
 }
 
-.registro-seccion-titulo h2 {
+.registro-linea {
 
-    font-size: 19px;
-
-    margin: 0;
-
-}
-
-.registro-seccion-titulo p {
-
-    color: #64748b;
-
-    font-size: 12px;
-
-    margin: 4px 0 0;
+    height: 4px;
+    width: 65px;
+    background: #c6a15b;
+    border-radius: 4px;
+    margin: 20px auto;
 
 }
 
-/* TIPOS DE USUARIO */
 
-.registro-tipos {
+/* DISTRIBUCION */
+
+.registro-grid {
 
     display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 20px;
-
-}
-
-.registro-tipo {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 18px;
-
-    padding: 24px;
-
-    border: 2px solid #dbe4ee;
-
-    border-radius: 12px;
-
-    background: #f8fafc;
-
-    cursor: pointer;
-
-    transition: .2s ease;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 25px;
+    align-items: start;
 
 }
 
-.registro-tipo:has(input:checked) {
-
-    border-color: #12365b;
-
-    background: #eaf0f7;
-
-    box-shadow: 0 4px 15px rgba(7,27,48,.08);
-
-}
-
-.registro-tipo input {
-
-    accent-color: #12365b;
-
-    width: 18px;
-
-    height: 18px;
-
-}
-
-.registro-tipo-icono {
-
-    width: 50px;
-
-    height: 50px;
-
-    min-width: 50px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
+.registro-panel {
 
     background: white;
-
-    border-radius: 10px;
-
-    color: #12365b;
-
-}
-
-.registro-tipo strong {
-
-    display: block;
-
-    color: #12365b;
-
-    font-size: 18px;
+    border: 1px solid #dbe4ee;
+    border-radius: 14px;
+    padding: 32px;
 
 }
 
-.registro-tipo small {
+.registro-panel h2 {
 
-    display: block;
+    color: #12365b;
+    font-size: 23px;
+    margin: 0 0 12px;
+
+}
+
+.registro-subtitulo {
 
     color: #64748b;
-
-    font-size: 12px;
-
-    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
 
 }
 
-/* CONTRASEÑAS */
+
+/* CAMPOS */
+
+.registro-campo {
+
+    margin-bottom: 22px;
+
+}
+
+.registro-campo label {
+
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #12365b;
+    margin-bottom: 9px;
+
+}
+
+.registro-campo input {
+
+    width: 100%;
+    min-height: 46px;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 14px;
+    color: #12365b;
+
+}
+
+.registro-campo input:focus {
+
+    outline: 2px solid #c6a15b;
+    border-color: #c6a15b;
+    background: white;
+
+}
+
+.registro-ayuda {
+
+    display: block;
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.7;
+    margin-top: 8px;
+
+}
 
 .registro-password {
 
@@ -271,237 +213,357 @@
 
 .registro-password input {
 
-    padding-right: 90px;
+    padding-right: 80px;
 
 }
 
-.registro-mostrar {
+.registro-ver {
 
     position: absolute;
-
-    right: 12px;
-
-    top: 11px;
-
+    right: 9px;
+    top: 8px;
     border: none;
-
-    background: transparent;
-
+    border-radius: 5px;
+    background: #eaf0f7;
     color: #12365b;
-
-    font-weight: 600;
-
-    font-size: 12px;
-
+    padding: 8px;
+    font-size: 11px;
     cursor: pointer;
 
 }
 
-.registro-barra {
+
+/* FORTALEZA DE CONTRASEÑA */
+
+.registro-fortaleza {
 
     height: 7px;
-
     background: #e2e8f0;
-
-    border-radius: 10px;
-
+    border-radius: 8px;
     overflow: hidden;
-
     margin-top: 12px;
 
 }
 
-.registro-barra-interior {
+.registro-fortaleza span {
 
-    width: 0;
-
+    display: block;
     height: 100%;
+    width: 0;
+    transition: .25s ease;
 
-    background: #dc2626;
+}
 
-    transition: .2s ease;
+.registro-fortaleza-texto {
+
+    display: block;
+    margin-top: 7px;
+    font-size: 11px;
+    color: #64748b;
 
 }
 
 .registro-requisitos {
 
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 8px;
-
-    background: #f8fafc;
-
-    border: 1px solid #dbe4ee;
-
-    border-radius: 10px;
-
-    padding: 20px;
-
-    margin-top: 15px;
-
-}
-
-.registro-requisito {
-
+    padding-left: 18px;
     color: #64748b;
-
     font-size: 12px;
+    line-height: 1.9;
 
 }
 
-.registro-requisito.cumplido {
+.registro-requisitos .cumplido {
 
     color: #15803d;
-
     font-weight: 600;
 
 }
+
 
 /* PRIVACIDAD */
 
 .registro-privacidad {
 
     display: flex;
-
     align-items: flex-start;
-
     gap: 12px;
-
-    padding: 20px;
-
-    border: 1px solid #dbe4ee;
-
-    border-radius: 10px;
-
+    padding: 18px;
     background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-radius: 9px;
+    margin: 24px 0;
 
 }
 
 .registro-privacidad input {
 
     width: 18px;
-
     height: 18px;
-
-    accent-color: #12365b;
-
-    flex-shrink: 0;
+    min-width: 18px;
+    margin-top: 3px;
 
 }
 
 .registro-privacidad label {
 
-    font-size: 13px;
-
+    color: #475569;
+    font-size: 12px;
     line-height: 1.8;
 
 }
 
-.registro-acciones {
+.registro-privacidad a {
 
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    flex-wrap: wrap;
-
-    gap: 15px;
-
-    margin-top: 30px;
+    color: #12365b;
+    font-weight: 700;
 
 }
+
+
+/* BOTONES */
+
+.registro-boton {
+
+    display: block;
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #12365b;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+}
+
+.registro-boton:hover {
+
+    background: #214d73;
+
+}
+
+.registro-boton:disabled {
+
+    opacity: .5;
+    cursor: not-allowed;
+
+}
+
+.registro-boton-secundario {
+
+    background: white;
+    border: 1px solid #12365b;
+    color: #12365b;
+    margin-top: 12px;
+
+}
+
+.registro-boton-secundario:hover {
+
+    background: #eaf0f7;
+
+}
+
+
+/* MENSAJES */
+
+.registro-mensaje {
+
+    padding: 17px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+    overflow-wrap: anywhere;
+
+}
+
+.registro-mensaje.error {
+
+    background: #fee2e2;
+    color: #991b1b;
+    border-left: 4px solid #dc2626;
+
+}
+
+.registro-mensaje.correcto {
+
+    background: #dcfce7;
+    color: #166534;
+    border-left: 4px solid #15803d;
+
+}
+
+.registro-mensaje.info {
+
+    background: #eaf0f7;
+    color: #12365b;
+    border-left: 4px solid #12365b;
+
+}
+
+.registro-mensaje.alerta {
+
+    background: #fff7e0;
+    color: #806020;
+    border-left: 4px solid #c6a15b;
+
+}
+
+
+/* INFORMACION LATERAL */
+
+.registro-informacion {
+
+    background: white;
+    border: 1px solid #dbe4ee;
+    border-top: 4px solid #c6a15b;
+    border-radius: 14px;
+    padding: 28px;
+
+}
+
+.registro-informacion h3 {
+
+    color: #12365b;
+    font-size: 19px;
+    margin-top: 0;
+
+}
+
+.registro-informacion p {
+
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.9;
+
+}
+
+.registro-paso {
+
+    display: flex;
+    gap: 15px;
+    margin: 24px 0;
+
+}
+
+.registro-numero {
+
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    background: #12365b;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+
+}
+
+.registro-paso strong {
+
+    color: #12365b;
+    font-size: 13px;
+
+}
+
+.registro-paso p {
+
+    margin: 5px 0 0;
+
+}
+
+.registro-seguridad {
+
+    background: #f8fafc;
+    border-left: 4px solid #c6a15b;
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 25px;
+
+}
+
+
+/* CONFIRMACION */
 
 .registro-confirmacion {
 
     text-align: center;
-
-    padding: 40px;
-
-    background: white;
-
-    border: 1px solid #bbf7d0;
-
-    border-radius: 15px;
+    padding: 30px 10px;
 
 }
 
 .registro-confirmacion-icono {
 
-    width: 80px;
-
-    height: 80px;
-
+    width: 75px;
+    height: 75px;
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
+    margin: 0 auto 25px;
     background: #dcfce7;
-
     color: #15803d;
-
     border-radius: 50%;
-
-    margin: 0 auto 20px;
+    font-size: 35px;
 
 }
 
-/* DISEÑO RESPONSIVO */
+.registro-confirmacion p {
 
-@media(max-width: 750px) {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.9;
 
-    .registro-encabezado {
+}
 
-        padding: 25px;
+.registro-pie {
 
-    }
+    text-align: center;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 35px;
 
-    .registro-identidad {
+}
 
-        flex-direction: column;
 
-        text-align: center;
+/* RESPONSIVO */
 
-    }
+@media(max-width: 800px) {
 
-    .registro-identidad h1 {
-
-        font-size: 26px;
-
-    }
-
-    .registro-contenedor {
-
-        padding: 12px;
-
-        margin: 15px auto;
-
-    }
-
-    .registro-formulario {
-
-        padding: 22px;
-
-    }
-
-    .registro-tipos,
-
-    .registro-requisitos {
+    .registro-grid {
 
         grid-template-columns: 1fr;
 
     }
 
-    .registro-acciones {
+    .registro-contenedor {
 
-        flex-direction: column;
+        margin: 20px auto;
 
-        align-items: stretch;
+    }
+
+    .registro-panel {
+
+        padding: 23px;
+
+    }
+
+    .registro-identidad {
+
+        padding: 25px 15px;
+
+    }
+
+    .registro-identidad h1 {
+
+        font-size: 23px;
 
     }
 
@@ -513,898 +575,543 @@
 
 <body>
 
-<!-- ==============================================
-     ENCABEZADO INSTITUCIONAL
-     ============================================== -->
+<main class="registro-contenedor">
 
-<header class="registro-encabezado">
+    <!-- IDENTIDAD INSTITUCIONAL -->
 
-    <div class="registro-identidad">
+    <header class="registro-identidad">
 
-        <a href="acceso.html"
-           class="logo-institucional">
+        <div class="registro-logo">
 
             <img
                 src="Imagen2.jpg"
                 alt="Universidad Tecnológica Internacional">
 
-        </a>
-
-        <div>
-
-            <span class="uti-auth-distintivo">
-
-                PLATAFORMA ACADÉMICA INSTITUCIONAL
-
-            </span>
-
-            <h1>
-
-                BIBLIOTECA DIGITAL UTI
-
-            </h1>
-
-            <p>
-
-                Universidad Tecnológica Internacional
-
-            </p>
-
-            <div class="uti-linea-dorada"></div>
-
-            <p>
-
-                APAXCO · TLAXCOAPAN · ATOTONILCO
-
-            </p>
-
         </div>
 
-    </div>
+        <span class="registro-distintivo">
 
-</header>
+            ACCESO INTELIGENTE INSTITUCIONAL
 
-
-<main class="registro-contenedor">
-
-    <!-- PORTADA -->
-
-    <section class="uti-portada">
-
-        <span
-            data-uti-icono="usuarioAgregar"
-            data-tamanio="38">
         </span>
 
-        <h1>Crear una cuenta</h1>
+        <h1>Biblioteca Digital UTI</h1>
+
+        <div class="registro-linea"></div>
 
         <p>
 
-            Solicita tu incorporación a la Biblioteca
-            Digital UTI y accede a nuestros recursos
-            académicos y bibliográficos.
+            Universidad Tecnológica Internacional
+
+            <br>
+
+            Registro institucional de estudiantes
 
         </p>
 
-    </section>
+    </header>
 
 
-    <div
-        id="mensaje"
-        class="uti-mensaje"
-        role="status"
-        aria-live="polite"
-        hidden>
-    </div>
+    <div class="registro-grid">
 
 
-    <div
-        id="aviso-registro"
-        class="uti-mensaje uti-mensaje-alerta">
+        <!-- FORMULARIO PRINCIPAL -->
 
-        El registro público se encuentra temporalmente
-        en preparación. La habilitación estará sujeta
-        a la autorización institucional.
+        <section class="registro-panel">
 
-    </div>
+            <div id="contenido-formulario">
 
+                <h2>Crear cuenta institucional</h2>
 
-    <form
-        id="formulario"
-        class="registro-formulario">
+                <p class="registro-subtitulo">
 
+                    Utiliza tu matrícula y el correo electrónico
+                    que registraste en la universidad.
 
-        <!-- ======================================
-             01. TIPO DE USUARIO
-             ====================================== -->
+                    Tus datos académicos serán recuperados
+                    automáticamente del padrón institucional.
 
-        <section class="registro-seccion">
-
-            <div class="registro-seccion-titulo">
-
-                <span class="registro-numero">01</span>
-
-                <div>
-
-                    <h2>Selecciona tu perfil</h2>
-
-                    <p>
-
-                        Identifica tu relación con la Universidad.
-
-                    </p>
-
-                </div>
-
-            </div>
+                </p>
 
 
-            <div class="registro-tipos">
-
-                <label class="registro-tipo">
-
-                    <input
-                        type="radio"
-                        name="tipo"
-                        value="estudiante"
-                        checked>
-
-                    <span
-                        class="registro-tipo-icono"
-                        data-uti-icono="estudiante"
-                        data-tamanio="30">
-                    </span>
-
-                    <span>
-
-                        <strong>Estudiante</strong>
-
-                        <small>
-
-                            Comunidad estudiantil UTI
-
-                        </small>
-
-                    </span>
-
-                </label>
-
-
-                <label class="registro-tipo">
-
-                    <input
-                        type="radio"
-                        name="tipo"
-                        value="docente">
-
-                    <span
-                        class="registro-tipo-icono"
-                        data-uti-icono="docente"
-                        data-tamanio="30">
-                    </span>
-
-                    <span>
-
-                        <strong>Docente</strong>
-
-                        <small>
-
-                            Personal académico UTI
-
-                        </small>
-
-                    </span>
-
-                </label>
-
-            </div>
-
-        </section>
-
-
-        <!-- ======================================
-             02. INFORMACION PERSONAL
-             ====================================== -->
-
-        <section class="registro-seccion">
-
-            <div class="registro-seccion-titulo">
-
-                <span class="registro-numero">02</span>
-
-                <div>
-
-                    <h2>Información personal</h2>
-
-                    <p>Completa tus datos de identificación.</p>
-
-                </div>
-
-            </div>
-
-
-            <div class="uti-formulario-grid">
-
-                <div class="uti-campo uti-campo-completo">
-
-                    <label for="nombre">
-
-                        Nombre completo
-
-                    </label>
-
-                    <input
-                        type="text"
-                        id="nombre"
-                        class="uti-input"
-                        autocomplete="name"
-                        maxlength="150"
-                        placeholder="Nombre y apellidos"
-                        required>
+                <div
+                    id="mensaje"
+                    class="registro-mensaje"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
 
                 </div>
 
 
-                <div class="uti-campo uti-campo-completo">
+                <form id="formulario-registro">
 
-                    <label for="correo">
 
-                        Correo electrónico
+                    <!-- MATRICULA -->
 
-                    </label>
+                    <div class="registro-campo">
 
-                    <input
-                        type="email"
-                        id="correo"
-                        class="uti-input"
-                        autocomplete="email"
-                        placeholder="correo@ejemplo.com"
-                        required>
+                        <label for="matricula">
 
-                    <div class="uti-ayuda">
+                            Matrícula institucional *
 
-                        Utiliza un correo electrónico
-                        personal o institucional al que
-                        tengas acceso.
-
-                    </div>
-
-                </div>
-
-
-                <div class="uti-campo">
-
-                    <label for="campus">Campus</label>
-
-                    <select
-                        id="campus"
-                        class="uti-select"
-                        required>
-
-                        <option value="">Seleccionar</option>
-
-                        <option value="APAXCO">Apaxco</option>
-
-                        <option value="TLAXCOAPAN">
-
-                            Tlaxcoapan
-
-                        </option>
-
-                        <option value="ATOTONILCO">
-
-                            Atotonilco
-
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <div class="uti-campo">
-
-                    <label for="modalidad">Modalidad</label>
-
-                    <select
-                        id="modalidad"
-                        class="uti-select"
-                        required>
-
-                        <option value="">Seleccionar</option>
-
-                        <option value="SEMANAL">
-
-                            Semanal
-
-                        </option>
-
-                        <option value="SABATINA">
-
-                            Ejecutiva / Sabatina
-
-                        </option>
-
-                        <option
-                            value="AMBAS"
-                            id="opcion-ambas"
-                            hidden>
-
-                            Ambas modalidades
-
-                        </option>
-
-                    </select>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ======================================
-             03. INFORMACION ESTUDIANTIL
-             ====================================== -->
-
-        <section
-            class="registro-seccion"
-            id="datos-estudiante">
-
-            <div class="registro-seccion-titulo">
-
-                <span class="registro-numero">03</span>
-
-                <div>
-
-                    <h2>Información académica</h2>
-
-                    <p>Datos correspondientes a tus estudios.</p>
-
-                </div>
-
-            </div>
-
-
-            <div class="uti-formulario-grid">
-
-                <div class="uti-campo">
-
-                    <label for="matricula">
-
-                        Matrícula institucional
-
-                    </label>
-
-                    <input
-                        type="text"
-                        id="matricula"
-                        class="uti-input"
-                        maxlength="50"
-                        placeholder="Escribe tu matrícula"
-                        required>
-
-                </div>
-
-
-                <div class="uti-campo">
-
-                    <label for="cuatrimestre">
-
-                        Grado / Cuatrimestre
-
-                    </label>
-
-                    <select
-                        id="cuatrimestre"
-                        class="uti-select"
-                        required>
-
-                        <option value="">Seleccionar</option>
-
-                        <option value="1">Primero</option>
-
-                        <option value="2">Segundo</option>
-
-                        <option value="3">Tercero</option>
-
-                        <option value="4">Cuarto</option>
-
-                        <option value="5">Quinto</option>
-
-                        <option value="6">Sexto</option>
-
-                        <option value="7">Séptimo</option>
-
-                        <option value="8">Octavo</option>
-
-                        <option value="9">Noveno</option>
-
-                    </select>
-
-                </div>
-
-
-                <div class="uti-campo uti-campo-completo">
-
-                    <label for="carrera">
-
-                        Programa académico
-
-                    </label>
-
-                    <select
-                        id="carrera"
-                        class="uti-select"
-                        required>
-
-                        <option value="">
-
-                            Seleccionar programa académico
-
-                        </option>
-
-                        <option value="ADMINISTRACION">
-
-                            Administración
-
-                        </option>
-
-                        <option value="DERECHO">
-
-                            Derecho
-
-                        </option>
-
-                        <option value="CRIMINOLOGIA Y CRIMINALISTICA">
-
-                            Criminología y Criminalística
-
-                        </option>
-
-                        <option value="PSICOLOGIA">
-
-                            Psicología
-
-                        </option>
-
-                        <option value="PEDAGOGIA">
-
-                            Pedagogía
-
-                        </option>
-
-                        <option value="INGENIERIA INDUSTRIAL">
-
-                            Ingeniería Industrial
-
-                        </option>
-
-                        <option value="INGENIERIA EN SISTEMAS">
-
-                            Ingeniería en Sistemas
-
-                        </option>
-
-                        <option value="MERCADOTECNIA">
-
-                            Mercadotecnia
-
-                        </option>
-
-                        <option value="FINANZAS Y CONTADURIA PUBLICA">
-
-                            Finanzas y Contaduría Pública
-
-                        </option>
-
-                        <option value="BACHILLERATO">
-
-                            Bachillerato
-
-                        </option>
-
-                        <option value="MAESTRIA EN EDUCACION">
-
-                            Maestría en Educación
-
-                        </option>
-
-                    </select>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ======================================
-             03. INFORMACION DOCENTE
-             ====================================== -->
-
-        <section
-            class="registro-seccion"
-            id="datos-docente"
-            hidden>
-
-            <div class="registro-seccion-titulo">
-
-                <span class="registro-numero">03</span>
-
-                <div>
-
-                    <h2>Información docente</h2>
-
-                    <p>Datos de tu actividad académica.</p>
-
-                </div>
-
-            </div>
-
-
-            <div class="uti-formulario-grid">
-
-                <div class="uti-campo">
-
-                    <label for="empleado">
-
-                        Número de empleado (opcional)
-
-                    </label>
-
-                    <input
-                        type="text"
-                        id="empleado"
-                        class="uti-input"
-                        maxlength="50">
-
-                </div>
-
-
-                <div class="uti-campo">
-
-                    <label for="area">
-
-                        Área académica
-
-                    </label>
-
-                    <select
-                        id="area"
-                        class="uti-select">
-
-                        <option value="">Seleccionar</option>
-
-                        <option value="NEGOCIOS E INGENIERIAS">
-
-                            Negocios e Ingenierías
-
-                        </option>
-
-                        <option value="CIENCIAS JURIDICAS">
-
-                            Ciencias Jurídicas
-
-                        </option>
-
-                        <option value="SALUD Y EDUCACION">
-
-                            Salud y Educación
-
-                        </option>
-
-                        <option value="MULTIDISCIPLINARIA">
-
-                            Multidisciplinaria
-
-                        </option>
-
-                    </select>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ======================================
-             04. SEGURIDAD DE LA CUENTA
-             ====================================== -->
-
-        <section class="registro-seccion">
-
-            <div class="registro-seccion-titulo">
-
-                <span class="registro-numero">04</span>
-
-                <div>
-
-                    <h2>Seguridad de tu cuenta</h2>
-
-                    <p>Establece una contraseña segura.</p>
-
-                </div>
-
-            </div>
-
-
-            <div class="uti-formulario-grid">
-
-                <div class="uti-campo">
-
-                    <label for="contrasena">
-
-                        Crear contraseña
-
-                    </label>
-
-                    <div class="registro-password">
+                        </label>
 
                         <input
-                            type="password"
-                            id="contrasena"
-                            class="uti-input"
-                            autocomplete="new-password"
-                            minlength="10"
+                            type="text"
+                            id="matricula"
+                            name="matricula"
+                            maxlength="50"
+                            autocomplete="off"
+                            autocapitalize="characters"
+                            placeholder="Escribe tu matrícula"
                             required>
 
-                        <button
-                            type="button"
-                            id="mostrar"
-                            class="registro-mostrar">
+                        <small class="registro-ayuda">
 
-                            Mostrar
+                            Captura exactamente la matrícula
+                            asignada por la universidad.
 
-                        </button>
+                        </small>
 
                     </div>
 
-                    <div class="registro-barra">
 
-                        <div
-                            class="registro-barra-interior"
-                            id="barra">
+                    <!-- CORREO -->
+
+                    <div class="registro-campo">
+
+                        <label for="correo">
+
+                            Correo electrónico registrado *
+
+                        </label>
+
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            maxlength="254"
+                            autocomplete="email"
+                            placeholder="correo@ejemplo.com"
+                            required>
+
+                        <small class="registro-ayuda">
+
+                            Debe coincidir con el correo
+                            registrado en el padrón institucional.
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- CONTRASEÑA -->
+
+                    <div class="registro-campo">
+
+                        <label for="password">
+
+                            Crear contraseña *
+
+                        </label>
+
+                        <div class="registro-password">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                autocomplete="new-password"
+                                minlength="10"
+                                maxlength="72"
+                                placeholder="Crea una contraseña segura"
+                                required>
+
+                            <button
+                                type="button"
+                                id="ver-password"
+                                class="registro-ver">
+
+                                Mostrar
+
+                            </button>
+
                         </div>
 
+
+                        <div class="registro-fortaleza">
+
+                            <span id="barra-fortaleza"></span>
+
+                        </div>
+
+                        <small
+                            id="texto-fortaleza"
+                            class="registro-fortaleza-texto">
+
+                            Fortaleza de contraseña
+
+                        </small>
+
+
+                        <ul class="registro-requisitos">
+
+                            <li id="req-longitud">
+
+                                Mínimo 10 caracteres
+
+                            </li>
+
+                            <li id="req-mayuscula">
+
+                                Una letra mayúscula
+
+                            </li>
+
+                            <li id="req-minuscula">
+
+                                Una letra minúscula
+
+                            </li>
+
+                            <li id="req-numero">
+
+                                Un número
+
+                            </li>
+
+                            <li id="req-especial">
+
+                                Un carácter especial
+
+                            </li>
+
+                        </ul>
+
                     </div>
 
-                </div>
+
+                    <!-- CONFIRMACION DE CONTRASEÑA -->
+
+                    <div class="registro-campo">
+
+                        <label for="confirmacion">
+
+                            Confirmar contraseña *
+
+                        </label>
+
+                        <div class="registro-password">
+
+                            <input
+                                type="password"
+                                id="confirmacion"
+                                name="confirmacion"
+                                autocomplete="new-password"
+                                minlength="10"
+                                maxlength="72"
+                                placeholder="Repite tu contraseña"
+                                required>
+
+                            <button
+                                type="button"
+                                id="ver-confirmacion"
+                                class="registro-ver">
+
+                                Mostrar
+
+                            </button>
+
+                        </div>
+
+                        <small
+                            id="coincidencia"
+                            class="registro-ayuda">
+
+                        </small>
+
+                    </div>
 
 
-                <div class="uti-campo">
+                    <!-- AVISO DE PRIVACIDAD -->
 
-                    <label for="confirmar">
+                    <div class="registro-privacidad">
 
-                        Confirmar contraseña
+                        <input
+                            type="checkbox"
+                            id="privacidad"
+                            required>
 
-                    </label>
+                        <label for="privacidad">
 
-                    <input
-                        type="password"
-                        id="confirmar"
-                        class="uti-input"
-                        autocomplete="new-password"
-                        required>
+                            He leído el
 
-                </div>
+                            <a
+                                href="privacidad.html"
+                                target="_blank"
+                                rel="noopener noreferrer">
 
-            </div>
+                                Aviso de privacidad
 
+                            </a>
 
-            <div class="registro-requisitos">
+                            y acepto el tratamiento de mis datos
+                            personales para la administración
+                            de mi cuenta y el acceso a los
+                            servicios de la Biblioteca Digital UTI.
 
-                <span
-                    id="req-longitud"
-                    class="registro-requisito">
+                        </label>
 
-                    ○ Mínimo 10 caracteres
-
-                </span>
-
-                <span
-                    id="req-mayuscula"
-                    class="registro-requisito">
-
-                    ○ Una letra mayúscula
-
-                </span>
-
-                <span
-                    id="req-minuscula"
-                    class="registro-requisito">
-
-                    ○ Una letra minúscula
-
-                </span>
-
-                <span
-                    id="req-numero"
-                    class="registro-requisito">
-
-                    ○ Un número
-
-                </span>
-
-                <span
-                    id="req-simbolo"
-                    class="registro-requisito">
-
-                    ○ Un símbolo especial
-
-                </span>
-
-                <span
-                    id="req-coinciden"
-                    class="registro-requisito">
-
-                    ○ Contraseñas coincidentes
-
-                </span>
-
-            </div>
-
-        </section>
+                    </div>
 
 
-        <!-- ======================================
-             05. PRIVACIDAD Y AUTORIZACION
-             ====================================== -->
+                    <!-- ACCIONES -->
 
-        <section class="registro-seccion">
+                    <button
+                        type="submit"
+                        id="registrar"
+                        class="registro-boton"
+                        disabled>
 
-            <div class="registro-seccion-titulo">
+                        Solicitar registro institucional
 
-                <span class="registro-numero">05</span>
-
-                <div>
-
-                    <h2>Privacidad y autorización</h2>
-
-                    <p>
-
-                        Condiciones para el acceso institucional.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <div class="uti-mensaje uti-mensaje-info">
-
-                <strong>Proceso de registro</strong>
-
-                <br>
-
-                1. Completa tu solicitud.
-
-                <br>
-
-                2. Confirma tu correo electrónico.
-
-                <br>
-
-                3. Espera la autorización administrativa.
-
-                <br>
-
-                4. Ingresa a la Biblioteca Digital UTI.
-
-            </div>
-
-
-            <div class="registro-privacidad">
-
-                <input
-                    type="checkbox"
-                    id="privacidad"
-                    required>
-
-                <label for="privacidad">
-
-                    Declaro que la información proporcionada
-                    es correcta y acepto el tratamiento de
-                    mis datos personales conforme al
+                    </button>
 
                     <a
-                        href="privacidad.html"
-                        target="_blank"
-                        rel="noopener">
+                        href="acceso.html"
+                        class="registro-boton registro-boton-secundario">
 
-                        aviso de privacidad institucional.
+                        Regresar al inicio de sesión
 
                     </a>
 
-                </label>
+                </form>
+
+            </div>
+
+
+            <!-- CONFIRMACION DE SOLICITUD -->
+
+            <div
+                id="confirmacion-registro"
+                class="registro-confirmacion"
+                hidden>
+
+                <div class="registro-confirmacion-icono">
+
+                    ✓
+
+                </div>
+
+                <h2>Solicitud recibida</h2>
+
+                <p>
+
+                    Si tus datos cumplen los requisitos
+                    institucionales, recibirás un mensaje
+                    de confirmación en tu correo electrónico.
+
+                </p>
+
+                <p>
+
+                    Revisa tu bandeja de entrada y
+                    la carpeta de correo no deseado.
+
+                </p>
+
+                <div class="registro-seguridad">
+
+                    <p>
+
+                        La confirmación de correo no sustituye
+                        la autorización institucional de acceso.
+
+                    </p>
+
+                </div>
+
+                <br>
+
+                <a
+                    href="acceso.html"
+                    class="registro-boton">
+
+                    Regresar al acceso
+
+                </a>
 
             </div>
 
         </section>
 
 
-        <div class="registro-acciones">
+        <!-- INFORMACION LATERAL -->
 
-            <a
-                href="acceso.html"
-                class="uti-boton uti-boton-secundario">
+        <aside class="registro-informacion">
 
-                <span data-uti-icono="regresar"
-                      data-tamanio="18"></span>
+            <h3>¿Cómo funciona el registro?</h3>
 
-                Volver al inicio de sesión
+            <p>
 
-            </a>
+                El acceso a la Biblioteca Digital UTI
+                está reservado a integrantes autorizados
+                de nuestra comunidad universitaria.
 
-
-            <button
-                type="submit"
-                id="registrar"
-                class="uti-boton"
-                disabled>
-
-                <span data-uti-icono="usuarioAgregar"
-                      data-tamanio="18"></span>
-
-                Crear mi cuenta
-
-            </button>
-
-        </div>
-
-    </form>
+            </p>
 
 
-    <!-- CONFIRMACION -->
+            <div class="registro-paso">
 
-    <section
-        id="confirmacion"
-        class="registro-confirmacion"
-        hidden>
+                <div class="registro-numero">1</div>
 
-        <div
-            class="registro-confirmacion-icono"
-            data-uti-icono="verificar"
-            data-tamanio="45">
-        </div>
+                <div>
 
-        <h2>Solicitud procesada</h2>
+                    <strong>Identificación institucional</strong>
 
-        <p>
+                    <p>
 
-            Si el registro es nuevo, recibirás un enlace
-            de confirmación en tu correo electrónico.
+                        Introduce tu matrícula y correo
+                        registrados en la universidad.
 
-        </p>
+                    </p>
 
-        <p>
+                </div>
 
-            Una vez confirmado, la administración
-            deberá verificar y autorizar tu acceso.
+            </div>
 
-        </p>
 
-        <a
-            href="acceso.html"
-            class="uti-boton">
+            <div class="registro-paso">
 
-            Volver al inicio de sesión
+                <div class="registro-numero">2</div>
 
-        </a>
+                <div>
 
-    </section>
+                    <strong>Validación inteligente</strong>
+
+                    <p>
+
+                        El sistema comprueba tus datos
+                        contra el padrón institucional.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="registro-paso">
+
+                <div class="registro-numero">3</div>
+
+                <div>
+
+                    <strong>Recuperación de datos académicos</strong>
+
+                    <p>
+
+                        Tu nombre, carrera, campus,
+                        modalidad y cuatrimestre se
+                        obtienen del registro oficial.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="registro-paso">
+
+                <div class="registro-numero">4</div>
+
+                <div>
+
+                    <strong>Confirmación de correo</strong>
+
+                    <p>
+
+                        Confirma tu dirección electrónica
+                        mediante el mensaje que recibas.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="registro-paso">
+
+                <div class="registro-numero">5</div>
+
+                <div>
+
+                    <strong>Autorización institucional</strong>
+
+                    <p>
+
+                        Una vez cumplidos los requisitos,
+                        tu cuenta podrá ser autorizada.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="registro-seguridad">
+
+                <h3>Protección de tu información</h3>
+
+                <p>
+
+                    Tus datos académicos no se muestran
+                    públicamente ni pueden modificarse
+                    desde este formulario.
+
+                </p>
+
+                <p>
+
+                    Si tu matrícula o correo requieren
+                    actualización, acude al área de
+                    servicios escolares de tu campus.
+
+                </p>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+
+    <footer class="registro-pie">
+
+        Universidad Tecnológica Internacional
+
+        <br>
+
+        Biblioteca Digital UTI · Acceso inteligente 5.0
+
+        <br>
+
+        Campus Apaxco · Tlaxcoapan · Atotonilco
+
+        <br>
+
+        Uso institucional
+
+    </footer>
 
 </main>
 
 
-<!-- PIE INSTITUCIONAL COMPARTIDO -->
-
-<div id="uti-pie" data-publico="true"></div>
-
-
-<!-- COMPONENTES DEL SISTEMA -->
+<!-- COMPONENTES DE AUTENTICACION -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -1412,327 +1119,417 @@
 
 <script src="supabase.js"></script>
 
-<script src="iconos.js?v=4.0"></script>
-
-<script src="pie.js?v=4.0"></script>
-
 
 <script>
 
 "use strict";
 
-/* ==============================================
-   CONFIGURACION TEMPORAL
+(function () {
 
-   Mantener en false hasta completar la
-   autorización institucional y la configuración
-   de seguridad en Supabase.
-   ============================================== */
-
-const REGISTRO_HABILITADO = false;
-
-const campo = id => document.getElementById(id);
-
-const formulario = campo("formulario");
-
-const boton = campo("registrar");
-
-let procesando = false;
+    const $ = id => document.getElementById(id);
 
 
-/* MENSAJES */
+    /* ==============================================
+       CONTROL DE DISPONIBILIDAD DEL REGISTRO
 
-function mostrarMensaje(texto, tipo) {
+       IMPORTANTE:
+       Mantener en false hasta finalizar las pruebas
+       de autenticacion y correo electronico.
 
-    const mensaje = campo("mensaje");
+       Este control es visual. La habilitacion real
+       debe administrarse tambien desde Supabase.
+       ============================================== */
 
-    mensaje.textContent = texto;
-
-    mensaje.className =
-        "uti-mensaje uti-mensaje-" + tipo;
-
-    mensaje.hidden = false;
-
-    mensaje.scrollIntoView({
-
-        behavior: "smooth",
-
-        block: "center"
-
-    });
-
-}
+    const REGISTRO_HABILITADO = false;
 
 
-/* OBTENER TIPO DE USUARIO */
+    const URL_CONFIRMACION =
 
-function obtenerTipo() {
-
-    return document.querySelector(
-
-        'input[name="tipo"]:checked'
-
-    ).value;
-
-}
+        "https://uti2026.github.io/BIBLIOTECA-UTI/acceso.html";
 
 
-/* FORMULARIO DINAMICO */
+    let procesando = false;
 
-function cambiarTipo() {
 
-    const docente = obtenerTipo() === "docente";
+    /* ==============================================
+       MENSAJES
+       ============================================== */
 
-    campo("datos-estudiante").hidden = docente;
+    function mensaje(texto, tipo = "info") {
 
-    campo("datos-docente").hidden = !docente;
+        $("mensaje").textContent = texto;
 
-    ["matricula", "carrera", "cuatrimestre"]
+        $("mensaje").className =
+            "registro-mensaje " + tipo;
 
-        .forEach(id => {
-
-            campo(id).required = !docente;
-
-            campo(id).disabled = docente;
-
-        });
-
-    campo("area").required = docente;
-
-    campo("area").disabled = !docente;
-
-    campo("empleado").disabled = !docente;
-
-    campo("opcion-ambas").hidden = !docente;
-
-    campo("opcion-ambas").disabled = !docente;
-
-    if (!docente &&
-        campo("modalidad").value === "AMBAS") {
-
-        campo("modalidad").value = "";
+        $("mensaje").hidden = false;
 
     }
 
-}
 
+    /* ==============================================
+       MOSTRAR Y OCULTAR CONTRASEÑA
+       ============================================== */
 
-document.querySelectorAll(
-
-    'input[name="tipo"]'
-
-).forEach(elemento => {
-
-    elemento.addEventListener("change", cambiarTipo);
-
-});
-
-
-/* MOSTRAR CONTRASEÑA */
-
-campo("mostrar").addEventListener(
-
-    "click",
-
-    function () {
+    function cambiarVisibilidad(campo, boton) {
 
         const visible =
-            campo("contrasena").type === "text";
+            $(campo).type === "text";
 
-        campo("contrasena").type =
+        $(campo).type =
             visible ? "password" : "text";
 
-        campo("confirmar").type =
-            visible ? "password" : "text";
-
-        this.textContent =
+        $(boton).textContent =
             visible ? "Mostrar" : "Ocultar";
 
     }
 
-);
 
+    $("ver-password").addEventListener(
 
-/* VALIDACION DE CONTRASEÑA */
+        "click",
 
-function requisito(id, valido, texto) {
+        () => cambiarVisibilidad(
 
-    campo(id).textContent =
+            "password",
 
-        (valido ? "✓ " : "○ ") + texto;
+            "ver-password"
 
-    campo(id).classList.toggle(
-
-        "cumplido",
-
-        valido
+        )
 
     );
 
-}
 
+    $("ver-confirmacion").addEventListener(
 
-function validarContrasena() {
+        "click",
 
-    const valor = campo("contrasena").value;
+        () => cambiarVisibilidad(
 
-    const longitud = valor.length >= 10;
+            "confirmacion",
 
-    const mayuscula = /[A-Z]/.test(valor);
+            "ver-confirmacion"
 
-    const minuscula = /[a-z]/.test(valor);
+        )
 
-    const numero = /[0-9]/.test(valor);
-
-    const simbolo = /[^A-Za-z0-9\s]/.test(valor);
-
-    const coinciden =
-
-        valor.length > 0 &&
-
-        valor === campo("confirmar").value;
-
-
-    requisito(
-        "req-longitud",
-        longitud,
-        "Mínimo 10 caracteres"
-    );
-
-    requisito(
-        "req-mayuscula",
-        mayuscula,
-        "Una letra mayúscula"
-    );
-
-    requisito(
-        "req-minuscula",
-        minuscula,
-        "Una letra minúscula"
-    );
-
-    requisito(
-        "req-numero",
-        numero,
-        "Un número"
-    );
-
-    requisito(
-        "req-simbolo",
-        simbolo,
-        "Un símbolo especial"
-    );
-
-    requisito(
-        "req-coinciden",
-        coinciden,
-        "Contraseñas coincidentes"
     );
 
 
-    const puntos = [
+    /* ==============================================
+       NORMALIZAR MATRICULA Y CORREO
+       ============================================== */
 
-        longitud,
-        mayuscula,
-        minuscula,
-        numero,
-        simbolo
+    $("matricula").addEventListener(
 
-    ].filter(Boolean).length;
+        "input",
 
+        function () {
 
-    campo("barra").style.width =
+            this.value = this.value.toUpperCase();
 
-        (puntos * 20) + "%";
+        }
 
-
-    campo("barra").style.background =
-
-        puntos <= 2
-
-            ? "#dc2626"
-
-            : puntos <= 4
-
-                ? "#d97706"
-
-                : "#15803d";
+    );
 
 
-    const valido =
+    $("correo").addEventListener(
 
-        longitud &&
+        "blur",
 
-        mayuscula &&
+        function () {
 
-        minuscula &&
+            this.value =
+                this.value.trim().toLowerCase();
 
-        numero &&
+        }
 
-        simbolo &&
-
-        coinciden;
-
-
-    boton.disabled =
-
-        !valido ||
-
-        !REGISTRO_HABILITADO ||
-
-        !window.UTI_DB ||
-
-        !campo("privacidad").checked ||
-
-        procesando;
+    );
 
 
-    return valido;
+    /* ==============================================
+       REQUISITOS DE CONTRASEÑA
+       ============================================== */
 
-}
+    function requisitos(password) {
+
+        return {
+
+            longitud:
+                password.length >= 10 &&
+                new TextEncoder().encode(password).length <= 72,
+
+            mayuscula:
+                /\p{Lu}/u.test(password),
+
+            minuscula:
+                /\p{Ll}/u.test(password),
+
+            numero:
+                /[0-9]/.test(password),
+
+            especial:
+                /[^\p{L}\p{N}\s]/u.test(password)
+
+        };
+
+    }
 
 
-campo("contrasena").addEventListener(
+    function actualizarFortaleza() {
 
-    "input",
+        const password = $("password").value;
 
-    validarContrasena
-
-);
-
-campo("confirmar").addEventListener(
-
-    "input",
-
-    validarContrasena
-
-);
-
-campo("privacidad").addEventListener(
-
-    "change",
-
-    validarContrasena
-
-);
+        const validaciones = requisitos(password);
 
 
-/* REGISTRAR USUARIO */
+        Object.entries(validaciones).forEach(
 
-formulario.addEventListener(
+            ([nombre, valido]) => {
 
-    "submit",
+                $("req-" + nombre).classList.toggle(
 
-    async function (evento) {
+                    "cumplido",
+
+                    valido
+
+                );
+
+            }
+
+        );
+
+
+        const puntos = Object.values(
+
+            validaciones
+
+        ).filter(Boolean).length;
+
+
+        const colores = [
+
+            "#e2e8f0",
+            "#dc2626",
+            "#dc2626",
+            "#d97706",
+            "#2563eb",
+            "#15803d"
+
+        ];
+
+
+        const textos = [
+
+            "Fortaleza de contraseña",
+            "Muy débil",
+            "Débil",
+            "Regular",
+            "Buena",
+            "Cumple los requisitos"
+
+        ];
+
+
+        $("barra-fortaleza").style.width =
+
+            (puntos * 20) + "%";
+
+
+        $("barra-fortaleza").style.background =
+
+            colores[puntos];
+
+
+        $("texto-fortaleza").textContent =
+
+            textos[puntos];
+
+
+        comprobarCoincidencia();
+
+    }
+
+
+    function comprobarCoincidencia() {
+
+        const password = $("password").value;
+
+        const confirmacion =
+            $("confirmacion").value;
+
+
+        if (!confirmacion) {
+
+            $("coincidencia").textContent = "";
+
+            return;
+
+        }
+
+
+        const iguales = password === confirmacion;
+
+
+        $("coincidencia").textContent =
+
+            iguales
+
+                ? "Las contraseñas coinciden."
+
+                : "Las contraseñas no coinciden.";
+
+
+        $("coincidencia").style.color =
+
+            iguales ? "#15803d" : "#dc2626";
+
+    }
+
+
+    $("password").addEventListener(
+
+        "input",
+
+        actualizarFortaleza
+
+    );
+
+
+    $("confirmacion").addEventListener(
+
+        "input",
+
+        comprobarCoincidencia
+
+    );
+
+
+    /* ==============================================
+       VALIDAR FORMULARIO
+       ============================================== */
+
+    function validarFormulario() {
+
+        const matricula =
+
+            $("matricula").value.trim().toUpperCase();
+
+
+        const correo =
+
+            $("correo").value.trim().toLowerCase();
+
+
+        const password = $("password").value;
+
+
+        const confirmacion =
+
+            $("confirmacion").value;
+
+
+        if (!matricula || matricula.length > 50) {
+
+            throw Error(
+
+                "Captura una matrícula institucional válida."
+
+            );
+
+        }
+
+
+        if (
+
+            correo.length > 254 ||
+
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)
+
+        ) {
+
+            throw Error(
+
+                "Captura un correo electrónico válido."
+
+            );
+
+        }
+
+
+        if (
+
+            !Object.values(
+
+                requisitos(password)
+
+            ).every(Boolean)
+
+        ) {
+
+            throw Error(
+
+                "La contraseña debe cumplir los requisitos indicados."
+
+            );
+
+        }
+
+
+        if (password !== confirmacion) {
+
+            throw Error(
+
+                "Las contraseñas no coinciden."
+
+            );
+
+        }
+
+
+        if (!$("privacidad").checked) {
+
+            throw Error(
+
+                "Debes aceptar el aviso de privacidad."
+
+            );
+
+        }
+
+
+        return {
+
+            matricula,
+
+            correo,
+
+            password
+
+        };
+
+    }
+
+
+    /* ==============================================
+       PROCESAR AUTORREGISTRO
+
+       La validacion institucional se realiza
+       directamente mediante el trigger de Supabase.
+
+       No se consulta publicamente el padron.
+       No se reciben datos academicos desde el usuario.
+       ============================================== */
+
+    async function registrar(evento) {
 
         evento.preventDefault();
 
 
         if (!REGISTRO_HABILITADO) {
 
-            mostrarMensaje(
+            mensaje(
 
-                "El registro todavía no se encuentra habilitado.",
+                "El registro institucional todavía no está habilitado.",
 
                 "alerta"
 
@@ -1743,100 +1540,19 @@ formulario.addEventListener(
         }
 
 
-        if (
-
-            procesando ||
-
-            !window.UTI_DB ||
-
-            !validarContrasena() ||
-
-            !campo("privacidad").checked
-
-        ) {
-
-            return;
-
-        }
+        if (procesando) return;
 
 
-        const tipo = obtenerTipo();
+        let datos;
 
 
-        const datos = {
+        try {
 
-            nombre_completo:
+            datos = validarFormulario();
 
-                campo("nombre").value.trim().toUpperCase(),
+        } catch (error) {
 
-            tipo_usuario: tipo,
-
-            campus: campo("campus").value,
-
-            modalidad: campo("modalidad").value,
-
-            matricula: tipo === "estudiante"
-
-                ? campo("matricula").value.trim().toUpperCase()
-
-                : null,
-
-            carrera: tipo === "estudiante"
-
-                ? campo("carrera").value
-
-                : null,
-
-            cuatrimestre: tipo === "estudiante"
-
-                ? campo("cuatrimestre").value
-
-                : null,
-
-            numero_empleado: tipo === "docente"
-
-                ? campo("empleado").value.trim()
-
-                : null,
-
-            area_academica: tipo === "docente"
-
-                ? campo("area").value
-
-                : null,
-
-            aviso_privacidad: true
-
-        };
-
-
-        if (
-
-            !datos.nombre_completo ||
-
-            !datos.campus ||
-
-            !datos.modalidad ||
-
-            (tipo === "estudiante" &&
-
-                (!datos.matricula ||
-
-                 !datos.carrera ||
-
-                 !datos.cuatrimestre)) ||
-
-            (tipo === "docente" && !datos.area_academica)
-
-        ) {
-
-            mostrarMensaje(
-
-                "Completa correctamente todos tus datos.",
-
-                "error"
-
-            );
+            mensaje(error.message, "error");
 
             return;
 
@@ -1845,39 +1561,56 @@ formulario.addEventListener(
 
         procesando = true;
 
-        boton.disabled = true;
 
-        boton.textContent = "Procesando solicitud...";
+        $("registrar").disabled = true;
+
+
+        $("registrar").textContent =
+
+            "Procesando solicitud...";
+
+
+        $("mensaje").hidden = true;
 
 
         try {
 
-            const direccion = new URL(
+            if (typeof UTI_DB === "undefined") {
 
-                "acceso.html",
+                throw Error(
 
-                window.location.href
+                    "Servicio de autenticación no disponible."
 
-            ).href;
+                );
+
+            }
 
 
             const { data, error } =
 
                 await UTI_DB.auth.signUp({
 
-                    email:
+                    email: datos.correo,
 
-                        campo("correo").value.trim().toLowerCase(),
-
-                    password:
-
-                        campo("contrasena").value,
+                    password: datos.password,
 
                     options: {
 
-                        data: datos,
+                        emailRedirectTo:
 
-                        emailRedirectTo: direccion
+                            URL_CONFIRMACION,
+
+                        data: {
+
+                            matricula:
+
+                                datos.matricula,
+
+                            aviso_privacidad:
+
+                                true
+
+                        }
 
                     }
 
@@ -1891,80 +1624,164 @@ formulario.addEventListener(
             }
 
 
-            if (data.session) {
+            /* Si existe sesion inmediata, se cierra.
+               La confirmacion por correo debe estar
+               activada directamente en Supabase. */
 
-                await UTI_DB.auth.signOut({
+            if (data?.session) {
+
+                const cierre = await UTI_DB.auth.signOut({
 
                     scope: "local"
 
                 });
 
+                if (cierre.error) {
+
+                    throw cierre.error;
+
+                }
+
+                throw Error(
+
+                    "La confirmación de correo no está configurada correctamente."
+
+                );
+
             }
 
 
-            formulario.reset();
+            $("formulario-registro").reset();
 
-            formulario.hidden = true;
 
-            campo("mensaje").hidden = true;
+            actualizarFortaleza();
 
-            campo("confirmacion").hidden = false;
+
+            $("contenido-formulario").hidden = true;
+
+
+            $("confirmacion-registro").hidden = false;
+
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "smooth"
+
+            });
 
 
         } catch (error) {
 
-            console.error(
+            /* No se muestran detalles de la base
+               de datos, existencia de matriculas
+               ni correos asociados a estudiantes. */
 
-                error.code || error.status || "Error de registro"
+            mensaje(
 
-            );
+                "No fue posible completar la solicitud de registro. " +
 
-            mostrarMensaje(
-
-                "No fue posible procesar la solicitud. " +
-
-                "Verifica tus datos o contacta con la administración.",
+                "Verifica tus datos o comunícate con servicios escolares.",
 
                 "error"
 
             );
 
 
+            $("password").value = "";
+
+            $("confirmacion").value = "";
+
+            actualizarFortaleza();
+
+
         } finally {
 
             procesando = false;
 
-            boton.textContent = "Crear mi cuenta";
 
-            validarContrasena();
+            $("registrar").disabled =
+
+                !REGISTRO_HABILITADO;
+
+
+            $("registrar").textContent =
+
+                "Solicitar registro institucional";
 
         }
 
     }
 
-);
 
+    $("formulario-registro").addEventListener(
 
-/* INICIALIZAR */
+        "submit",
 
-cambiarTipo();
-
-validarContrasena();
-
-campo("aviso-registro").hidden = REGISTRO_HABILITADO;
-
-
-if (!window.UTI_DB) {
-
-    mostrarMensaje(
-
-        "No fue posible conectar con el sistema de autenticación.",
-
-        "error"
+        registrar
 
     );
 
-}
+
+    /* ==============================================
+       INICIALIZACION
+       ============================================== */
+
+    function iniciar() {
+
+        if (!REGISTRO_HABILITADO) {
+
+            mensaje(
+
+                "Estamos preparando el registro inteligente institucional. " +
+
+                "La creación de nuevas cuentas permanece temporalmente deshabilitada.",
+
+                "alerta"
+
+            );
+
+
+            $("registrar").disabled = true;
+
+
+            $("registrar").textContent =
+
+                "Registro temporalmente deshabilitado";
+
+
+            return;
+
+        }
+
+
+        if (typeof UTI_DB === "undefined") {
+
+            mensaje(
+
+                "El servicio de autenticación no está disponible.",
+
+                "error"
+
+            );
+
+
+            $("registrar").disabled = true;
+
+            return;
+
+        }
+
+
+        $("registrar").disabled = false;
+
+    }
+
+
+    iniciar();
+
+})();
 
 </script>
 
