@@ -16,8 +16,13 @@
 
 /* ==================================================
    BIBLIOTECA DIGITAL UTI
-   PAGINA PRINCIPAL - VERSION 4.0
+   PAGINA PRINCIPAL
+   VERSION 5.1 - IDENTIFICACION PERSONALIZADA
    ================================================== */
+
+[hidden] {
+    display: none !important;
+}
 
 #aplicacion {
     min-height: 100vh;
@@ -90,6 +95,11 @@
     font-weight: 750;
     line-height: 1.25;
     margin: 0 0 15px;
+    overflow-wrap: anywhere;
+}
+
+.inicio-nombre-bienvenida {
+    color: #e5c78e;
 }
 
 .inicio-portada p {
@@ -106,6 +116,29 @@
     align-items: center;
     gap: 8px;
     margin-top: 18px;
+}
+
+/* IDENTIFICACION PERSONALIZADA */
+
+.inicio-identificacion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 0 22px;
+}
+
+.inicio-identificacion-dato {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    font-size: 12px;
+    color: #e2e8f0;
+    overflow-wrap: anywhere;
 }
 
 /* BUSCADOR PRINCIPAL */
@@ -137,6 +170,7 @@
 .inicio-buscador input {
     width: 100%;
     height: 55px;
+    box-sizing: border-box;
     padding: 15px 15px 15px 48px;
     background: white;
     border: 1px solid #dbe4ee;
@@ -155,7 +189,7 @@
 
 .inicio-informacion {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
+    grid-template-columns: repeat(3,minmax(0,1fr));
     gap: 18px;
     margin: 25px 0 35px;
 }
@@ -169,6 +203,11 @@
     border-radius: 12px;
     padding: 18px;
     box-shadow: 0 4px 15px rgba(7,27,48,.04);
+}
+
+.inicio-info-contenido {
+    min-width: 0;
+    flex: 1;
 }
 
 .inicio-info-icono {
@@ -194,6 +233,26 @@
     font-size: 14px;
     font-weight: 700;
     overflow-wrap: anywhere;
+}
+
+.inicio-info-nombre {
+    color: #12365b;
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.5;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.inicio-info-secundario {
+    color: #64748b;
+    font-size: 11px;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+.inicio-estado-activo {
+    color: #15803d;
 }
 
 /* TITULOS DE SECCION */
@@ -223,7 +282,7 @@
 
 .inicio-modulos {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0,1fr));
+    grid-template-columns: repeat(4,minmax(0,1fr));
     gap: 22px;
 }
 
@@ -367,7 +426,7 @@
 
 /* DISEÑO RESPONSIVO */
 
-@media (max-width: 1200px) {
+@media (max-width:1200px) {
 
     .inicio-modulos {
         grid-template-columns: repeat(2,minmax(0,1fr));
@@ -375,7 +434,7 @@
 
 }
 
-@media (max-width: 800px) {
+@media (max-width:800px) {
 
     .inicio-portada {
         padding: 28px;
@@ -403,7 +462,7 @@
 
 }
 
-@media (max-width: 550px) {
+@media (max-width:550px) {
 
     .inicio-modulos {
         grid-template-columns: 1fr;
@@ -435,16 +494,15 @@
 
 <body>
 
-<!-- ==================================================
-     PANTALLA DE CARGA Y VALIDACION
-     ================================================== -->
+<!-- PANTALLA DE CARGA -->
 
 <div id="pantalla-carga" class="uti-carga">
 
     <div class="logo-institucional">
 
-        <img src="Imagen2.jpg"
-             alt="Logotipo UTI">
+        <img
+            src="Imagen2.jpg"
+            alt="Logotipo UTI">
 
     </div>
 
@@ -453,14 +511,13 @@
     <h2>Biblioteca Digital UTI</h2>
 
     <p id="estado-carga">
-
         Verificando tu sesión...
-
     </p>
 
     <div
         id="mensaje-error"
         class="uti-mensaje uti-mensaje-error"
+        role="alert"
         hidden>
     </div>
 
@@ -487,26 +544,15 @@
 </div>
 
 
-<!-- ==================================================
-     APLICACION AUTORIZADA
-     ================================================== -->
+<!-- APLICACION AUTORIZADA -->
 
 <div id="aplicacion" hidden>
 
-
-    <!-- ENCABEZADO COMPARTIDO -->
-
     <div id="uti-encabezado"></div>
-
-
-    <!-- CONTENIDO PRINCIPAL -->
 
     <main class="uti-contenedor">
 
-
-        <!-- ==========================================
-             BIENVENIDA
-             ========================================== -->
+        <!-- BIENVENIDA PERSONALIZADA -->
 
         <section class="inicio-portada">
 
@@ -525,21 +571,62 @@
 
                 <h1 id="bienvenida">
 
-                    Bienvenido a la Biblioteca Digital UTI
+                    Bienvenido,
+
+                    <span
+                        id="nombre-bienvenida"
+                        class="inicio-nombre-bienvenida">
+                    </span>
 
                 </h1>
 
                 <div class="uti-linea-dorada"></div>
 
+                <!-- DATOS ACADEMICOS -->
+
+                <div
+                    id="identificacion-academica"
+                    class="inicio-identificacion"
+                    data-estudiante
+                    hidden>
+
+                    <span
+                        id="bienvenida-matricula"
+                        class="inicio-identificacion-dato"
+                        hidden>
+                    </span>
+
+                    <span
+                        id="bienvenida-carrera"
+                        class="inicio-identificacion-dato"
+                        hidden>
+                    </span>
+
+                    <span
+                        id="bienvenida-cuatrimestre"
+                        class="inicio-identificacion-dato"
+                        hidden>
+                    </span>
+
+                    <span
+                        id="bienvenida-modalidad"
+                        class="inicio-identificacion-dato"
+                        hidden>
+                    </span>
+
+                </div>
+
                 <p>
 
                     Explora nuestros recursos bibliográficos,
                     libros digitales y artículos académicos.
-                    Un espacio diseñado para fortalecer
-                    tu formación profesional, el aprendizaje
+                    Un espacio diseñado para fortalecer tu
+                    formación profesional, el aprendizaje
                     y la investigación.
 
                 </p>
+
+                <!-- BUSCADOR -->
 
                 <form
                     id="formulario-busqueda"
@@ -558,8 +645,7 @@
                             id="busqueda"
                             aria-label="Buscar libros"
                             placeholder="Buscar por título, autor, asignatura o tema..."
-                            required
-                        >
+                            required>
 
                     </div>
 
@@ -594,11 +680,11 @@
         </section>
 
 
-        <!-- ==========================================
-             INFORMACION RAPIDA DEL USUARIO
-             ========================================== -->
+        <!-- INFORMACION INSTITUCIONAL -->
 
         <section class="inicio-informacion">
+
+            <!-- CAMPUS -->
 
             <article class="inicio-info-tarjeta">
 
@@ -608,10 +694,12 @@
                     data-tamanio="24">
                 </div>
 
-                <div>
+                <div class="inicio-info-contenido">
 
                     <div class="inicio-info-titulo">
+
                         Campus / Ámbito
+
                     </div>
 
                     <div
@@ -627,6 +715,8 @@
             </article>
 
 
+            <!-- PERFIL PERSONALIZADO -->
+
             <article class="inicio-info-tarjeta">
 
                 <div
@@ -635,10 +725,12 @@
                     data-tamanio="24">
                 </div>
 
-                <div>
+                <div class="inicio-info-contenido">
 
                     <div class="inicio-info-titulo">
+
                         Perfil institucional
+
                     </div>
 
                     <div
@@ -649,10 +741,23 @@
 
                     </div>
 
+                    <div
+                        class="inicio-info-nombre"
+                        id="info-nombre">
+                    </div>
+
+                    <div
+                        class="inicio-info-secundario"
+                        id="info-matricula"
+                        hidden>
+                    </div>
+
                 </div>
 
             </article>
 
+
+            <!-- ESTADO DE LA CUENTA -->
 
             <article class="inicio-info-tarjeta">
 
@@ -662,15 +767,17 @@
                     data-tamanio="24">
                 </div>
 
-                <div>
+                <div class="inicio-info-contenido">
 
                     <div class="inicio-info-titulo">
+
                         Estado de la cuenta
+
                     </div>
 
                     <div
-                        class="inicio-info-valor"
-                        style="color:#15803d">
+                        class="inicio-info-valor inicio-estado-activo"
+                        id="info-estado">
 
                         Cuenta autorizada
 
@@ -683,9 +790,7 @@
         </section>
 
 
-        <!-- ==========================================
-             RECURSOS ACADEMICOS
-             ========================================== -->
+        <!-- RECURSOS ACADEMICOS -->
 
         <div class="inicio-seccion-cabecera">
 
@@ -694,10 +799,7 @@
                 <h2>Recursos académicos</h2>
 
                 <p>
-
-                    Consulta y organiza tus materiales
-                    bibliográficos.
-
+                    Consulta y organiza tus materiales bibliográficos.
                 </p>
 
             </div>
@@ -706,7 +808,6 @@
 
 
         <section class="inicio-modulos">
-
 
             <!-- LIBROS DIGITALES -->
 
@@ -854,10 +955,7 @@
         </section>
 
 
-        <!-- ==========================================
-             PANEL ADMINISTRATIVO
-             EXCLUSIVO PARA USUARIOS AUTORIZADOS
-             ========================================== -->
+        <!-- PANEL ADMINISTRATIVO -->
 
         <section
             class="inicio-admin"
@@ -878,8 +976,8 @@
 
                     <p>
 
-                        Herramientas institucionales
-                        de gestión y supervisión.
+                        Herramientas institucionales de
+                        gestión y supervisión.
 
                     </p>
 
@@ -890,8 +988,7 @@
 
             <div class="inicio-modulos">
 
-
-                <!-- ADMINISTRAR BIBLIOTECA -->
+                <!-- GESTION BIBLIOGRAFICA -->
 
                 <article class="inicio-tarjeta">
 
@@ -922,7 +1019,7 @@
                 </article>
 
 
-                <!-- USUARIOS -->
+                <!-- GESTION DE USUARIOS -->
 
                 <article class="inicio-tarjeta">
 
@@ -984,7 +1081,41 @@
                 </article>
 
 
-                <!-- SUPERADMINISTRADOR -->
+                <!-- PADRON INSTITUCIONAL -->
+
+                <article
+                    class="inicio-tarjeta"
+                    data-superadmin
+                    hidden>
+
+                    <div
+                        class="inicio-tarjeta-icono"
+                        data-uti-icono="credencial"
+                        data-tamanio="30">
+                    </div>
+
+                    <h3>Padrón institucional</h3>
+
+                    <p>
+
+                        Administra el padrón de estudiantes,
+                        sus datos académicos y la vinculación
+                        de cuentas institucionales.
+
+                    </p>
+
+                    <a
+                        href="padron.html"
+                        class="uti-boton">
+
+                        Administrar padrón
+
+                    </a>
+
+                </article>
+
+
+                <!-- AUDITORIA -->
 
                 <article
                     class="inicio-tarjeta"
@@ -1022,9 +1153,7 @@
         </section>
 
 
-        <!-- ==========================================
-             COMUNIDAD UNIVERSITARIA
-             ========================================== -->
+        <!-- COMUNIDAD UNIVERSITARIA -->
 
         <section class="inicio-comunidad">
 
@@ -1058,17 +1187,12 @@
 
     </main>
 
-
-    <!-- PIE INSTITUCIONAL COMPARTIDO -->
-
     <div id="uti-pie"></div>
 
 </div>
 
 
-<!-- ==================================================
-     COMPONENTES DEL SISTEMA
-     ================================================== -->
+<!-- COMPONENTES DEL SISTEMA -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -1080,7 +1204,7 @@
 
 <script src="iconos.js?v=4.0"></script>
 
-<script src="encabezado.js?v=4.0"></script>
+<script src="encabezado.js?v=5.1"></script>
 
 <script src="pie.js?v=4.0"></script>
 
@@ -1095,15 +1219,63 @@
         document.getElementById(id);
 
 
-    /* ==============================================
-       MOSTRAR MENSAJES DE ERROR
-       ============================================== */
+    /* ==================================================
+       FUNCIONES AUXILIARES
+       ================================================== */
 
-    function mostrarError(texto) {
+    function texto(id, valor) {
+
+        const elemento = campo(id);
+
+        if (elemento) {
+
+            elemento.textContent = valor;
+
+        }
+
+    }
+
+
+    function datoOpcional(id, etiqueta, valor) {
+
+        const elemento = campo(id);
+
+        if (!elemento) return;
+
+        if (
+            valor === null ||
+            valor === undefined ||
+            String(valor).trim() === ""
+        ) {
+
+            elemento.textContent = "";
+            elemento.hidden = true;
+
+            return;
+
+        }
+
+        elemento.textContent =
+            etiqueta + ": " + valor;
+
+        elemento.hidden = false;
+
+    }
+
+
+    /* ==================================================
+       MOSTRAR ERRORES
+       ================================================== */
+
+    function mostrarError(mensaje) {
+
+        campo("aplicacion").hidden = true;
+
+        campo("pantalla-carga").hidden = false;
 
         campo("cargador").hidden = true;
 
-        campo("mensaje-error").textContent = texto;
+        campo("mensaje-error").textContent = mensaje;
 
         campo("mensaje-error").hidden = false;
 
@@ -1117,49 +1289,110 @@
     }
 
 
-    /* ==============================================
-       MOSTRAR INFORMACION DEL USUARIO
-       ============================================== */
+    /* ==================================================
+       IDENTIFICACION PERSONALIZADA
+       ================================================== */
 
     function mostrarInformacion(perfil) {
 
-        campo("bienvenida").textContent =
-
-            "Bienvenido, " +
-
-            (perfil.nombre_completo || "Usuario UTI");
+        const nombre = String(
+            perfil.nombre_completo || ""
+        ).trim() || "Usuario UTI";
 
 
-        campo("info-campus").textContent =
+        /* NOMBRE COMPLETO EN BIENVENIDA */
 
+        texto(
+            "nombre-bienvenida",
+            nombre.toUpperCase()
+        );
+
+
+        /* CAMPUS */
+
+        texto(
+            "info-campus",
             perfil.campus ||
-
             (
                 perfil.rol === "superadministrador"
-
                 ? "Administración general"
-
                 : "Campus no asignado"
-            );
+            )
+        );
 
+
+        /* PERFIL INSTITUCIONAL */
 
         const nombresRoles = {
 
             estudiante: "Estudiante",
-
             docente: "Docente",
-
             administrador: "Administrador",
-
             superadministrador: "Superadministrador"
 
         };
 
 
-        campo("info-perfil").textContent =
+        texto(
+            "info-perfil",
+            nombresRoles[perfil.rol] || "Usuario"
+        );
 
-            nombresRoles[perfil.rol] || "Usuario";
 
+        /* NOMBRE DEBAJO DEL PERFIL */
+
+        texto(
+            "info-nombre",
+            nombre.toUpperCase()
+        );
+
+
+        /* ESTADO DE LA CUENTA */
+
+        texto(
+            "info-estado",
+            "Cuenta autorizada"
+        );
+
+
+        /* INFORMACION DEL ESTUDIANTE */
+
+        if (perfil.rol === "estudiante") {
+
+            datoOpcional(
+                "info-matricula",
+                "Matrícula",
+                perfil.matricula
+            );
+
+            datoOpcional(
+                "bienvenida-matricula",
+                "Matrícula",
+                perfil.matricula
+            );
+
+            datoOpcional(
+                "bienvenida-carrera",
+                "Carrera",
+                perfil.carrera
+            );
+
+            datoOpcional(
+                "bienvenida-cuatrimestre",
+                "Cuatrimestre",
+                perfil.cuatrimestre
+            );
+
+            datoOpcional(
+                "bienvenida-modalidad",
+                "Modalidad",
+                perfil.modalidad
+            );
+
+        }
+
+
+        /* FECHA ACTUAL */
 
         const fecha = new Date().toLocaleDateString(
 
@@ -1182,18 +1415,18 @@
         );
 
 
-        campo("fecha-actual").textContent =
-
+        texto(
+            "fecha-actual",
             fecha.charAt(0).toUpperCase() +
-
-            fecha.slice(1);
+            fecha.slice(1)
+        );
 
     }
 
 
-    /* ==============================================
-       INICIALIZAR LA PAGINA PRINCIPAL
-       ============================================== */
+    /* ==================================================
+       INICIALIZAR BIBLIOTECA
+       ================================================== */
 
     async function iniciarBiblioteca() {
 
@@ -1202,13 +1435,9 @@
             if (
 
                 !window.UTI_DB ||
-
                 !window.UTI_SESION ||
-
                 !window.UTI_ENCABEZADO ||
-
                 !window.UTI_ICONOS ||
-
                 !window.UTI_PIE
 
             ) {
@@ -1224,14 +1453,15 @@
             }
 
 
-            campo("estado-carga").textContent =
-
-                "Validando identidad y permisos...";
+            texto(
+                "estado-carga",
+                "Validando identidad y permisos..."
+            );
 
 
             const perfil =
 
-                await UTI_ENCABEZADO.iniciar({
+                await window.UTI_ENCABEZADO.iniciar({
 
                     contenedor: "uti-encabezado",
 
@@ -1259,31 +1489,33 @@
 
             if (perfil.activo !== true) {
 
-                window.location.replace(
-
-                    "acceso.html"
-
-                );
+                window.location.replace("acceso.html");
 
                 return;
 
             }
 
 
+            /* MOSTRAR DATOS PERSONALES */
+
             mostrarInformacion(perfil);
 
 
-            UTI_ENCABEZADO.controlarPermisos(
+            /* APLICAR PERMISOS */
 
+            window.UTI_ENCABEZADO.controlarPermisos(
                 perfil
-
             );
 
 
-            UTI_ICONOS.cargar();
+            /* CARGAR ICONOS */
+
+            window.UTI_ICONOS.cargar();
 
 
-            UTI_PIE.iniciar({
+            /* CARGAR PIE DE PAGINA */
+
+            window.UTI_PIE.iniciar({
 
                 contenedor: "uti-pie",
 
@@ -1291,6 +1523,8 @@
 
             });
 
+
+            /* MOSTRAR APLICACION */
 
             campo("pantalla-carga").hidden = true;
 
@@ -1304,7 +1538,6 @@
             mostrarError(
 
                 error.message ||
-
                 "No fue posible verificar tu sesión."
 
             );
@@ -1314,9 +1547,9 @@
     }
 
 
-    /* ==============================================
+    /* ==================================================
        BUSCADOR
-       ============================================== */
+       ================================================== */
 
     campo("formulario-busqueda").addEventListener(
 
@@ -1327,9 +1560,7 @@
             evento.preventDefault();
 
             const consulta =
-
                 campo("busqueda").value.trim();
-
 
             if (consulta) {
 
@@ -1346,9 +1577,9 @@
     );
 
 
-    /* ==============================================
+    /* ==================================================
        REINTENTAR
-       ============================================== */
+       ================================================== */
 
     campo("reintentar").addEventListener(
 
@@ -1363,9 +1594,9 @@
     );
 
 
-    /* ==============================================
+    /* ==================================================
        INICIAR APLICACION
-       ============================================== */
+       ================================================== */
 
     if (document.readyState === "loading") {
 
@@ -1390,4 +1621,5 @@
 </script>
 
 </body>
+
 </html>
