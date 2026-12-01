@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+
+<title>Estadísticas | Biblioteca Digital UTI</title>
+
+<link rel="stylesheet" href="estilos.css?v=4.0">
+
+<style>
+
+/* ==================================================
+   BIBLIOTECA DIGITAL UTI
+   ESTADÍSTICAS INSTITUCIONALES
+   VERSIÓN 4.1
+   ================================================== */
+
+.estadisticas-distintivo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: rgba(198,161,91,.15);
+    border: 1px solid #c6a15b;
+    color: #e8d3a5;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+/* ENCABEZADOS */
+
+.estadisticas-seccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #dbe4ee;
+}
+
+.estadisticas-identidad {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.estadisticas-icono {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    background: #eaf0f7;
+    color: #12365b;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.estadisticas-seccion h2 {
+    color: #12365b;
+    font-size: 21px;
+    margin: 0;
+}
+
+.estadisticas-seccion p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+
+/* INDICADORES PRINCIPALES */
+
+#kpis {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(190px,1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+#kpis .uti-kpi {
+    background: white;
+    border: 1px solid #dbe4ee;
+    border-top: 4px solid #12365b;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(7,27,48,.06);
+    transition: .2s ease;
+}
+
+#kpis .uti-kpi:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(7,27,48,.12);
+}
+
+#kpis .uti-kpi:nth-child(2) {
+    border-top-color: #15803d;
+}
+
+#kpis .uti-kpi:nth-child(3) {
+    border-top-color: #24557e;
+}
+
+#kpis .uti-kpi:nth-child(4) {
+    border-top-color: #c6a15b;
+}
+
+#kpis .uti-kpi:nth-child(5) {
+    border-top-color: #64748b;
+}
+
+#kpis .uti-kpi-etiqueta {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+
+#kpis .uti-kpi-valor {
+    font-size: 36px;
+    color: #12365b;
+    font-weight: 750;
+    margin-top: 15px;
+}
+
+/* DISTRIBUCIÓN DEL PANEL */
+
+.estadisticas-distribucion {
+    display: grid;
+    grid-template-columns:
+        minmax(0,2fr) minmax(260px,1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+/* GRÁFICA DE RECURSOS CONSULTADOS */
+
+#ranking {
+    padding: 10px 0;
+}
+
+#ranking p {
+    color: #12365b;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 22px 0 10px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.mod-progress {
+    height: 18px;
+    background: #e2e8f0;
+    border-radius: 7px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.mod-progress span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #12365b,
+        #24557e,
+        #c6a15b
+    );
+    border-radius: 7px;
+    transition: width .5s ease;
+}
+
+.estadisticas-grafica-nota {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+    padding-top: 18px;
+    border-top: 1px solid #dbe4ee;
+    margin-top: 25px;
+}
+
+/* DESCRIPCIÓN DE INDICADORES */
+
+.estadisticas-indicador {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.estadisticas-indicador:last-child {
+    border-bottom: none;
+}
+
+.estadisticas-indicador-icono {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    background: #eaf0f7;
+    color: #12365b;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.estadisticas-indicador strong {
+    display: block;
+    color: #12365b;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.estadisticas-indicador p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ACCESOS ADMINISTRATIVOS */
+
+.estadisticas-accesos {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.estadisticas-acceso {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+    padding: 20px;
+    color: #12365b;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.estadisticas-acceso:hover {
+    border-color: #c6a15b;
+    box-shadow: 0 5px 18px rgba(7,27,48,.08);
+    transform: translateY(-2px);
+}
+
+.estadisticas-acceso strong {
+    display: block;
+    font-size: 14px;
+}
+
+.estadisticas-acceso small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* INFORMACIÓN DEL REPORTE */
+
+.estadisticas-control {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(200px,1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.estadisticas-control-item {
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-radius: 10px;
+}
+
+.estadisticas-control-item small {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: .5px;
+    margin-bottom: 10px;
+}
+
+.estadisticas-control-item strong {
+    color: #12365b;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* CONFIDENCIALIDAD */
+
+.estadisticas-seguridad {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-left: 4px solid #c6a15b;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.estadisticas-seguridad h3 {
+    color: #12365b;
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.estadisticas-seguridad p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.estadisticas-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media(max-width:950px) {
+
+    .estadisticas-distribucion {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media(max-width:650px) {
+
+    #kpis {
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+    }
+
+    #kpis .uti-kpi {
+        padding: 18px;
+    }
+
+    #kpis .uti-kpi-valor {
+        font-size: 28px;
+    }
+
+    .estadisticas-seccion {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .estadisticas-acciones {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .estadisticas-seguridad {
+        flex-direction: column;
+    }
+
+}
+
+@media(max-width:400px) {
+
+    #kpis {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* IMPRESIÓN DEL REPORTE */
+
+@media print {
+
+    #uti-pie,
+    .uti-menu,
+    .uti-usuario-acciones,
+    .estadisticas-accesos,
+    .estadisticas-acciones,
+    #carga,
+    #mensaje {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+    }
+
+    .estadisticas-distribucion {
+        display: block;
+    }
+
+    .uti-panel {
+        box-shadow: none !important;
+        margin-bottom: 20px;
+    }
+
+    .uti-kpi,
+    .estadisticas-indicador {
+        break-inside: avoid;
+    }
+
+    .uti-portada,
+    .uti-encabezado,
+    .mod-progress,
+    .mod-progress span {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body
+    data-modulo="estadisticas.html"
+    data-roles="administrador,superadministrador">
+
+
+<!-- ==============================================
+     VALIDACIÓN DE SESIÓN Y PERMISOS
+     ============================================== -->
+
+<div id="carga" class="uti-carga">
+
+    <div class="logo-institucional">
+
+        <img
+            src="Imagen2.jpg"
+            alt="Universidad Tecnológica Internacional">
+
+    </div>
+
+    <div class="uti-spinner"></div>
+
+    <h2>Biblioteca Digital UTI</h2>
+
+    <p id="carga-texto">
+
+        Validando permisos para consultar estadísticas...
+
+    </p>
+
+    <a
+        href="acceso.html"
+        class="uti-boton uti-boton-secundario">
+
+        Volver al acceso
+
+    </a>
+
+</div>
+
+
+<!-- ==============================================
+     APLICACIÓN PROTEGIDA
+     ============================================== -->
+
+<div id="aplicacion" hidden>
+
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+
+    <div id="uti-encabezado"></div>
+
+
+    <main class="uti-contenedor">
+
+
+        <!-- PORTADA -->
+
+        <section class="uti-portada">
+
+            <div class="estadisticas-distintivo">
+
+                <span
+                    data-uti-icono="estadisticas"
+                    data-tamanio="17">
+
+                </span>
+
+                INTELIGENCIA Y SEGUIMIENTO INSTITUCIONAL
+
+            </div>
+
+            <div
+                data-uti-icono="tendencia"
+                data-tamanio="45">
+
+            </div>
+
+            <h1>
+
+                Estadísticas institucionales
+
+            </h1>
+
+            <div class="uti-linea-dorada"></div>
+
+            <p>
+
+                Monitoreo de la utilización de la
+                Biblioteca Digital UTI, seguimiento
+                de indicadores y análisis de los
+                recursos bibliográficos más consultados.
+
+            </p>
+
+        </section>
+
+
+        <!-- MENSAJES -->
+
+        <div
+            id="mensaje"
+            class="uti-mensaje"
+            role="status"
+            aria-live="polite"
+            hidden>
+
+        </div>
+
+
+        <!-- ======================================
+             ACCESOS ADMINISTRATIVOS
+             ====================================== -->
+
+        <div class="estadisticas-accesos">
+
+            <a
+                href="administrador.html"
+                class="estadisticas-acceso">
+
+                <div
+                    class="estadisticas-icono"
+                    data-uti-icono="administracion"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Panel administrativo</strong>
+
+                    <small>
+
+                        Administración bibliográfica
+
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <a
+                href="usuarios.html"
+                class="estadisticas-acceso">
+
+                <div
+                    class="estadisticas-icono"
+                    data-uti-icono="usuarios"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Gestión de usuarios</strong>
+
+                    <small>
+
+                        Autorizaciones y perfiles
+
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <a
+                href="auditoria.html"
+                class="estadisticas-acceso"
+                data-superadmin
+                hidden>
+
+                <div
+                    class="estadisticas-icono"
+                    data-uti-icono="auditoria"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Auditoría institucional</strong>
+
+                    <small>
+
+                        Control y seguridad del sistema
+
+                    </small>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- ======================================
+             CONTROL DEL REPORTE
+             ====================================== -->
+
+        <section class="uti-panel">
+
+            <div class="estadisticas-seccion">
+
+                <div class="estadisticas-identidad">
+
+                    <div
+                        class="estadisticas-icono"
+                        data-uti-icono="reporte"
+                        data-tamanio="28">
+
+                    </div>
+
+                    <div>
+
+                        <h2>Reporte de actividad</h2>
+
+                        <p>
+
+                            Indicadores disponibles para
+                            seguimiento institucional.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="estadisticas-acciones">
+
+                    <button
+                        type="button"
+                        id="actualizar"
+                        class="uti-boton">
+
+                        <span
+                            data-uti-icono="actualizar"
+                            data-tamanio="18">
+
+                        </span>
+
+                        Actualizar
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="imprimir"
+                        class="uti-boton uti-boton-dorado"
+                        disabled>
+
+                        <span
+                            data-uti-icono="imprimir"
+                            data-tamanio="18">
+
+                        </span>
+
+                        Imprimir / PDF
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="estadisticas-control">
+
+                <div class="estadisticas-control-item">
+
+                    <small>FECHA DE CONSULTA</small>
+
+                    <strong id="fecha-reporte">
+
+                        Consultando...
+
+                    </strong>
+
+                </div>
+
+
+                <div class="estadisticas-control-item">
+
+                    <small>ALCANCE DEL REPORTE</small>
+
+                    <strong id="alcance">
+
+                        Según permisos de acceso
+
+                    </strong>
+
+                </div>
+
+
+                <div class="estadisticas-control-item">
+
+                    <small>PERIODO</small>
+
+                    <strong>
+
+                        Acumulado disponible
+
+                    </strong>
+
+                </div>
+
+
+                <div class="estadisticas-control-item">
+
+                    <small>FUENTE DE INFORMACIÓN</small>
+
+                    <strong>
+
+                        Base de datos Supabase
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             INDICADORES PRINCIPALES
+             GENERADOS POR BIBLIOTECA.JS
+             ====================================== -->
+
+        <section>
+
+            <h2 class="uti-titulo-seccion">
+
+                Indicadores de utilización
+
+            </h2>
+
+            <p class="uti-subtitulo">
+
+                Información acumulada de los
+                registros disponibles.
+
+            </p>
+
+            <div
+                id="estado-indicadores"
+                class="uti-mensaje uti-mensaje-info">
+
+                Cargando indicadores institucionales...
+
+            </div>
+
+
+            <div
+                id="kpis"
+                class="uti-kpi-grid">
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             ANÁLISIS DE RECURSOS
+             ====================================== -->
+
+        <div class="estadisticas-distribucion">
+
+
+            <!-- RECURSOS MÁS CONSULTADOS -->
+
+            <section class="uti-panel">
+
+                <div class="estadisticas-seccion">
+
+                    <div class="estadisticas-identidad">
+
+                        <div
+                            class="estadisticas-icono"
+                            data-uti-icono="tendencia"
+                            data-tamanio="28">
+
+                        </div>
+
+                        <div>
+
+                            <h2>
+
+                                Recursos más consultados
+
+                            </h2>
+
+                            <p>
+
+                                Clasificación de hasta
+                                diez títulos por número
+                                de consultas registradas.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GRÁFICA GENERADA POR BIBLIOTECA.JS -->
+
+                <div id="ranking"></div>
+
+
+                <div class="estadisticas-grafica-nota">
+
+                    La longitud de cada barra representa
+                    el número de consultas en relación
+                    con el recurso más consultado.
+
+                    Los valores corresponden a registros
+                    de actividad, no a usuarios únicos
+                    ni a lecturas completas verificadas.
+
+                </div>
+
+            </section>
+
+
+            <!-- INTERPRETACIÓN DE INDICADORES -->
+
+            <aside class="uti-panel">
+
+                <div class="estadisticas-seccion">
+
+                    <div class="estadisticas-identidad">
+
+                        <div
+                            class="estadisticas-icono"
+                            data-uti-icono="informacion"
+                            data-tamanio="27">
+
+                        </div>
+
+                        <div>
+
+                            <h2>Indicadores</h2>
+
+                            <p>
+
+                                Interpretación de resultados
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- USUARIOS -->
+
+                <div class="estadisticas-indicador">
+
+                    <div
+                        class="estadisticas-indicador-icono"
+                        data-uti-icono="usuarios"
+                        data-tamanio="21">
+
+                    </div>
+
+                    <div>
+
+                        <strong>Usuarios registrados</strong>
+
+                        <p>
+
+                            Número de cuentas visibles
+                            conforme a los permisos
+                            del administrador.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CUENTAS ACTIVAS -->
+
+                <div class="estadisticas-indicador">
+
+                    <div
+                        class="estadisticas-indicador-icono"
+                        data-uti-icono="usuarioVerificado"
+                        data-tamanio="21">
+
+                    </div>
+
+                    <div>
+
+                        <strong>Cuentas activas</strong>
+
+                        <p>
+
+                            Usuarios registrados con
+                            autorización activa.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACCESOS -->
+
+                <div class="estadisticas-indicador">
+
+                    <div
+                        class="estadisticas-indicador-icono"
+                        data-uti-icono="entrar"
+                        data-tamanio="21">
+
+                    </div>
+
+                    <div>
+
+                        <strong>Accesos registrados</strong>
+
+                        <p>
+
+                            Registros de ingreso
+                            al sistema institucional.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONSULTAS -->
+
+                <div class="estadisticas-indicador">
+
+                    <div
+                        class="estadisticas-indicador-icono"
+                        data-uti-icono="libroAbierto"
+                        data-tamanio="21">
+
+                    </div>
+
+                    <div>
+
+                        <strong>Consultas bibliográficas</strong>
+
+                        <p>
+
+                            Solicitudes de apertura de
+                            libros y artículos desde
+                            el catálogo institucional.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DESCARGAS -->
+
+                <div class="estadisticas-indicador">
+
+                    <div
+                        class="estadisticas-indicador-icono"
+                        data-uti-icono="descarga"
+                        data-tamanio="21">
+
+                    </div>
+
+                    <div>
+
+                        <strong>Descargas iniciadas</strong>
+
+                        <p>
+
+                            Solicitudes de descarga
+                            registradas por el sistema.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+
+        <!-- ======================================
+             ALCANCE Y LIMITACIONES
+             ====================================== -->
+
+        <section
+            class="uti-panel"
+            style="margin-top:25px">
+
+
+            <div class="estadisticas-seccion">
+
+                <div class="estadisticas-identidad">
+
+                    <div
+                        class="estadisticas-icono"
+                        data-uti-icono="graficaCircular"
+                        data-tamanio="28">
+
+                    </div>
+
+                    <div>
+
+                        <h2>
+
+                            Seguimiento institucional
+
+                        </h2>
+
+                        <p>
+
+                            Uso de los indicadores para
+                            la mejora de los servicios.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="uti-mensaje uti-mensaje-info">
+
+                <strong>
+
+                    Interpretación de los resultados
+
+                </strong>
+
+                <p>
+
+                    Los indicadores permiten identificar
+                    tendencias de utilización y orientar
+                    la incorporación de nuevos recursos
+                    bibliográficos.
+
+                    No constituyen por sí mismos una
+                    evaluación del aprovechamiento
+                    académico de los estudiantes.
+
+                </p>
+
+            </div>
+
+
+            <div class="uti-mensaje uti-mensaje-alerta">
+
+                <strong>
+
+                    Alcance de la información
+
+                </strong>
+
+                <p>
+
+                    El presente reporte utiliza los
+                    registros disponibles para la cuenta
+                    autenticada.
+
+                    Las consultas efectuadas directamente
+                    en sitios externos no se registran
+                    automáticamente.
+
+                    Los filtros por fechas, carreras,
+                    modalidades y cuatrimestres se
+                    incorporarán en una etapa posterior.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             SEGURIDAD Y CONFIDENCIALIDAD
+             ====================================== -->
+
+        <section class="estadisticas-seguridad">
+
+            <div
+                class="estadisticas-icono"
+                data-uti-icono="seguridad"
+                data-tamanio="28">
+
+            </div>
+
+            <div>
+
+                <h3>
+
+                    Confidencialidad de la información
+
+                </h3>
+
+                <p>
+
+                    Las estadísticas de utilización
+                    son información de seguimiento
+                    institucional.
+
+                    Su consulta y distribución deberán
+                    realizarse conforme a los permisos
+                    administrativos y las disposiciones
+                    aplicables en materia de protección
+                    de datos personales.
+
+                    Los indicadores no deberán utilizarse
+                    para identificar indebidamente
+                    los hábitos de consulta de usuarios
+                    individuales.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <div
+            class="estadisticas-acciones"
+            style="margin-top:25px">
+
+            <a
+                href="administrador.html"
+                class="uti-boton">
+
+                <span
+                    data-uti-icono="administracion"
+                    data-tamanio="18">
+
+                </span>
+
+                Volver a administración
+
+            </a>
+
+
+            <a
+                href="index.html"
+                class="uti-boton uti-boton-secundario">
+
+                <span
+                    data-uti-icono="inicio"
+                    data-tamanio="18">
+
+                </span>
+
+                Volver al inicio
+
+            </a>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+
+    <div
+        id="uti-pie"
+        data-publico="false">
+
+    </div>
+
+</div>
+
+
+<!-- ==============================================
+     COMPONENTES DEL SISTEMA
+     ============================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="config.js"></script>
+
+<script src="supabase.js"></script>
+
+<script src="sesion.js"></script>
+
+<script src="iconos.js?v=4.0"></script>
+
+<script src="encabezado.js?v=4.0"></script>
+
+<script src="pie.js?v=4.0"></script>
+
+<script src="biblioteca.js?v=4.1"></script>
+
+
+<!-- ==============================================
+     HERRAMIENTAS DEL REPORTE
+     ============================================== -->
+
+<script>
+
+"use strict";
+
+(function () {
+
+    const $ = id => document.getElementById(id);
+
+    const kpis = $("kpis");
+
+    const ranking = $("ranking");
+
+
+    /* FECHA DEL REPORTE */
+
+    $("fecha-reporte").textContent =
+
+        new Intl.DateTimeFormat("es-MX", {
+
+            dateStyle: "long",
+
+            timeStyle: "short",
+
+            timeZone: "America/Mexico_City"
+
+        }).format(new Date());
+
+
+    /* ACTUALIZAR ESTADÍSTICAS */
+
+    $("actualizar").addEventListener(
+
+        "click",
+
+        function () {
+
+            this.disabled = true;
+
+            this.textContent =
+
+                "Actualizando estadísticas...";
+
+            window.location.reload();
+
+        }
+
+    );
+
+
+    /* IMPRIMIR REPORTE */
+
+    $("imprimir").addEventListener(
+
+        "click",
+
+        function () {
+
+            if (
+
+                !$("aplicacion").hidden &&
+
+                kpis.children.length >= 5 &&
+
+                ranking.textContent.trim()
+
+            ) {
+
+                window.print();
+
+            }
+
+        }
+
+    );
+
+
+    /* VERIFICAR CARGA DE INDICADORES */
+
+    function verificarIndicadores() {
+
+        const perfil =
+
+            window.UTI_ENCABEZADO
+                ?.obtenerPerfilActual?.();
+
+
+        if (perfil) {
+
+            $("alcance").textContent =
+
+                perfil.rol === "superadministrador"
+
+                    ? "Control general institucional"
+
+                    : "Registros autorizados de " +
+
+                      (perfil.campus || "campus asignado");
+
+        }
+
+
+        const listo =
+
+            !$("aplicacion").hidden &&
+
+            kpis.children.length >= 5 &&
+
+            ranking.textContent.trim().length > 0;
+
+
+        if (listo) {
+
+            $("estado-indicadores").hidden = true;
+
+            $("imprimir").disabled = false;
+
+        }
+
+    }
+
+
+    const observador = new MutationObserver(
+
+        verificarIndicadores
+
+    );
+
+
+    observador.observe(kpis, {
+
+        childList: true,
+
+        subtree: true
+
+    });
+
+
+    observador.observe(ranking, {
+
+        childList: true,
+
+        subtree: true,
+
+        characterData: true
+
+    });
+
+
+    verificarIndicadores();
+
+})();
+
+</script>
+
+</body>
+
+</html>
