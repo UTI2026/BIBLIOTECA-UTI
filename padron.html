@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+
+<title>Padrón institucional | Biblioteca Digital UTI</title>
+
+<link rel="stylesheet" href="estilos.css?v=4.0">
+
+<style>
+
+/* ==============================================
+   BIBLIOTECA UTI - ACCESO INTELIGENTE
+   PADRON INSTITUCIONAL
+   VERSION 5.0
+   ============================================== */
+
+.padron-distintivo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    color: #e8d3a5;
+    background: rgba(198,161,91,.15);
+    border: 1px solid #c6a15b;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.padron-seccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #dbe4ee;
+    margin-bottom: 25px;
+}
+
+.padron-identidad {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.padron-icono {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    background: #eaf0f7;
+    color: #12365b;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.padron-seccion h2 {
+    color: #12365b;
+    font-size: 21px;
+    margin: 0;
+}
+
+.padron-seccion p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+
+/* INDICADORES */
+
+.padron-kpis {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(180px,1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.padron-kpi {
+    background: white;
+    border: 1px solid #dbe4ee;
+    border-top: 4px solid #12365b;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.padron-kpi small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 650;
+    margin-bottom: 15px;
+}
+
+.padron-kpi strong {
+    display: block;
+    color: #12365b;
+    font-size: 32px;
+}
+
+.padron-kpi.activo {
+    border-top-color: #15803d;
+}
+
+.padron-kpi.inactivo {
+    border-top-color: #dc2626;
+}
+
+.padron-kpi.vinculado {
+    border-top-color: #c6a15b;
+}
+
+/* CARGA DE ARCHIVOS */
+
+.padron-carga {
+    border: 2px dashed #94a3b8;
+    border-radius: 15px;
+    background: #f8fafc;
+    padding: 40px 20px;
+    text-align: center;
+    transition: .2s ease;
+}
+
+.padron-carga.arrastrando {
+    border-color: #c6a15b;
+    background: #eaf0f7;
+}
+
+.padron-carga h3 {
+    color: #12365b;
+    font-size: 21px;
+}
+
+.padron-carga p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.padron-carga-icono {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    color: #12365b;
+    background: white;
+    border: 1px solid #dbe4ee;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.padron-archivo {
+    color: #12365b;
+    font-weight: 650;
+    font-size: 14px;
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+/* ACCIONES */
+
+.padron-acciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* TABLAS */
+
+.padron-tabla {
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+.padron-tabla table {
+    width: 100%;
+    min-width: 1150px;
+}
+
+.padron-tabla td {
+    font-size: 12px;
+    line-height: 1.7;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.padron-tabla th {
+    white-space: nowrap;
+}
+
+.padron-tabla tbody tr:hover {
+    background: #f8fafc;
+}
+
+.padron-tabla td:first-child {
+    color: #12365b;
+    font-weight: 700;
+}
+
+/* FILTROS */
+
+.padron-filtros {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(180px,1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+/* VALIDACION */
+
+.padron-validacion {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(150px,1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.padron-validacion-item {
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.padron-validacion-item small {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.padron-validacion-item strong {
+    color: #12365b;
+    font-size: 26px;
+}
+
+.padron-validacion-item.correctos strong {
+    color: #15803d;
+}
+
+.padron-validacion-item.errores strong {
+    color: #dc2626;
+}
+
+/* LISTA DE ERRORES */
+
+.padron-errores {
+    max-height: 280px;
+    overflow: auto;
+    padding: 20px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    border-radius: 12px;
+    color: #991b1b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* PAGINACION */
+
+.padron-paginacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.padron-paginacion span {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* SEGURIDAD */
+
+.padron-seguridad {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-left: 4px solid #c6a15b;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 30px;
+}
+
+.padron-seguridad h3 {
+    color: #12365b;
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.padron-seguridad p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+@media(max-width:750px) {
+
+    .padron-seccion {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .padron-filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .padron-acciones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .padron-seguridad {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<!-- VALIDACION DE SESION -->
+
+<div id="carga" class="uti-carga">
+
+    <div class="logo-institucional">
+
+        <img src="Imagen2.jpg" alt="Universidad Tecnológica Internacional">
+
+    </div>
+
+    <div class="uti-spinner"></div>
+
+    <h2>Biblioteca Digital UTI</h2>
+
+    <p id="carga-texto">
+
+        Validando permisos de superadministrador...
+
+    </p>
+
+    <a href="acceso.html"
+       class="uti-boton uti-boton-secundario">
+
+        Volver al acceso
+
+    </a>
+
+</div>
+
+
+<div id="aplicacion" hidden>
+
+    <div id="uti-encabezado"></div>
+
+    <main class="uti-contenedor">
+
+        <!-- PORTADA -->
+
+        <section class="uti-portada">
+
+            <div class="padron-distintivo">
+
+                <span data-uti-icono="seguridad"
+                      data-tamanio="17"></span>
+
+                ACCESO EXCLUSIVO DEL SUPERADMINISTRADOR
+
+            </div>
+
+            <div data-uti-icono="usuarios"
+                 data-tamanio="45"></div>
+
+            <h1>Padrón institucional de estudiantes</h1>
+
+            <div class="uti-linea-dorada"></div>
+
+            <p>
+
+                Biblioteca UTI – Acceso inteligente 5.0.
+                Administración centralizada de estudiantes
+                y validación institucional de cuentas.
+
+            </p>
+
+        </section>
+
+
+        <div id="mensaje"
+             class="uti-mensaje"
+             role="status"
+             aria-live="polite"
+             hidden></div>
+
+
+        <!-- INDICADORES -->
+
+        <div class="padron-kpis">
+
+            <article class="padron-kpi">
+
+                <small>TOTAL EN EL PADRÓN</small>
+
+                <strong id="total">—</strong>
+
+            </article>
+
+            <article class="padron-kpi activo">
+
+                <small>ESTUDIANTES ACTIVOS</small>
+
+                <strong id="activos">—</strong>
+
+            </article>
+
+            <article class="padron-kpi inactivo">
+
+                <small>ESTUDIANTES INACTIVOS</small>
+
+                <strong id="inactivos">—</strong>
+
+            </article>
+
+            <article class="padron-kpi vinculado">
+
+                <small>CUENTAS VINCULADAS</small>
+
+                <strong id="vinculados">—</strong>
+
+            </article>
+
+            <article class="padron-kpi">
+
+                <small>PENDIENTES DE VINCULAR</small>
+
+                <strong id="pendientes">—</strong>
+
+            </article>
+
+        </div>
+
+
+        <!-- IMPORTACION MASIVA -->
+
+        <section class="uti-panel">
+
+            <div class="padron-seccion">
+
+                <div class="padron-identidad">
+
+                    <div class="padron-icono"
+                         data-uti-icono="excel"
+                         data-tamanio="28"></div>
+
+                    <div>
+
+                        <h2>Importación masiva de estudiantes</h2>
+
+                        <p>
+
+                            Incorpora registros mediante
+                            un archivo Excel o CSV.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        id="plantilla"
+                        class="uti-boton uti-boton-dorado">
+
+                    <span data-uti-icono="descarga"
+                          data-tamanio="18"></span>
+
+                    Descargar plantilla Excel
+
+                </button>
+
+            </div>
+
+
+            <div id="zona-carga" class="padron-carga">
+
+                <div class="padron-carga-icono"
+                     data-uti-icono="subir"
+                     data-tamanio="38"></div>
+
+                <h3>Seleccionar archivo del padrón</h3>
+
+                <p>
+
+                    Arrastra tu archivo hasta esta sección
+                    o utiliza el botón de selección.
+
+                    <br>
+
+                    Formatos permitidos: XLSX y CSV.
+                    Máximo 2,000 registros por importación.
+
+                </p>
+
+                <input type="file"
+                       id="archivo"
+                       accept=".xlsx,.csv"
+                       hidden>
+
+                <button type="button"
+                        id="seleccionar"
+                        class="uti-boton">
+
+                    Seleccionar archivo
+
+                </button>
+
+                <div id="nombre-archivo"
+                     class="padron-archivo">
+
+                    Ningún archivo seleccionado
+
+                </div>
+
+            </div>
+
+
+            <!-- RESULTADO DE VALIDACION -->
+
+            <div id="validacion" hidden>
+
+                <div class="padron-validacion">
+
+                    <article class="padron-validacion-item">
+
+                        <small>REGISTROS DETECTADOS</small>
+
+                        <strong id="detectados">0</strong>
+
+                    </article>
+
+                    <article class="padron-validacion-item correctos">
+
+                        <small>REGISTROS CORRECTOS</small>
+
+                        <strong id="correctos">0</strong>
+
+                    </article>
+
+                    <article class="padron-validacion-item errores">
+
+                        <small>ERRORES DETECTADOS</small>
+
+                        <strong id="errores-total">0</strong>
+
+                    </article>
+
+                </div>
+
+
+                <div id="errores"
+                     class="padron-errores"
+                     hidden></div>
+
+
+                <h3>Vista previa de la importación</h3>
+
+                <p class="uti-subtitulo">
+
+                    Se muestran hasta los primeros 30
+                    registros válidos para revisión.
+
+                </p>
+
+
+                <div class="uti-tabla-contenedor padron-tabla">
+
+                    <table class="uti-tabla">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Matrícula</th>
+                                <th>Nombre completo</th>
+                                <th>Correo</th>
+                                <th>Campus</th>
+                                <th>Carrera</th>
+                                <th>Cuatrimestre</th>
+                                <th>Modalidad</th>
+                                <th>Estatus</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="vista-previa"></tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="padron-acciones">
+
+                    <button type="button"
+                            id="importar"
+                            class="uti-boton uti-boton-verde"
+                            disabled>
+
+                        <span data-uti-icono="verificar"
+                              data-tamanio="18"></span>
+
+                        Confirmar importación
+
+                    </button>
+
+                    <button type="button"
+                            id="cancelar"
+                            class="uti-boton uti-boton-secundario">
+
+                        Cancelar archivo
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PADRON REGISTRADO -->
+
+        <section class="uti-panel">
+
+            <div class="padron-seccion">
+
+                <div class="padron-identidad">
+
+                    <div class="padron-icono"
+                         data-uti-icono="credencial"
+                         data-tamanio="28"></div>
+
+                    <div>
+
+                        <h2>Padrón institucional registrado</h2>
+
+                        <p>
+
+                            Consulta de estudiantes de los tres campus.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="padron-acciones">
+
+                    <button type="button"
+                            id="actualizar"
+                            class="uti-boton">
+
+                        Actualizar registros
+
+                    </button>
+
+                    <button type="button"
+                            id="exportar"
+                            class="uti-boton uti-boton-dorado"
+                            disabled>
+
+                        Exportar padrón Excel
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- FILTROS -->
+
+            <div class="padron-filtros">
+
+                <div class="uti-campo">
+
+                    <label for="buscar">Buscar estudiante</label>
+
+                    <input id="buscar"
+                           type="search"
+                           class="uti-input"
+                           placeholder="Nombre, matrícula o correo">
+
+                </div>
+
+                <div class="uti-campo">
+
+                    <label for="campus">Campus</label>
+
+                    <select id="campus" class="uti-select">
+
+                        <option value="">Todos</option>
+
+                        <option value="APAXCO">Apaxco</option>
+
+                        <option value="TLAXCOAPAN">Tlaxcoapan</option>
+
+                        <option value="ATOTONILCO">Atotonilco</option>
+
+                    </select>
+
+                </div>
+
+                <div class="uti-campo">
+
+                    <label for="carrera">Carrera</label>
+
+                    <select id="carrera" class="uti-select">
+
+                        <option value="">Todas</option>
+
+                    </select>
+
+                </div>
+
+                <div class="uti-campo">
+
+                    <label for="cuatrimestre">Cuatrimestre</label>
+
+                    <select id="cuatrimestre" class="uti-select">
+
+                        <option value="">Todos</option>
+
+                        <option value="1">Primero</option>
+                        <option value="2">Segundo</option>
+                        <option value="3">Tercero</option>
+                        <option value="4">Cuarto</option>
+                        <option value="5">Quinto</option>
+                        <option value="6">Sexto</option>
+                        <option value="7">Séptimo</option>
+                        <option value="8">Octavo</option>
+                        <option value="9">Noveno</option>
+
+                    </select>
+
+                </div>
+
+                <div class="uti-campo">
+
+                    <label for="modalidad">Modalidad</label>
+
+                    <select id="modalidad" class="uti-select">
+
+                        <option value="">Todas</option>
+
+                        <option value="SEMANAL">Semanal</option>
+
+                        <option value="SABATINA">Sabatina</option>
+
+                    </select>
+
+                </div>
+
+                <div class="uti-campo">
+
+                    <label for="estatus">Estatus</label>
+
+                    <select id="estatus" class="uti-select">
+
+                        <option value="">Todos</option>
+
+                        <option value="ACTIVO">Activo</option>
+
+                        <option value="INACTIVO">Inactivo</option>
+
+                    </select>
+
+                </div>
+
+                <div class="uti-campo">
+
+                    <label for="vinculacion">Cuenta vinculada</label>
+
+                    <select id="vinculacion" class="uti-select">
+
+                        <option value="">Todas</option>
+
+                        <option value="SI">Vinculada</option>
+
+                        <option value="NO">Pendiente</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <p id="contador"
+               class="uti-subtitulo"
+               aria-live="polite">
+
+                Cargando padrón...
+
+            </p>
+
+
+            <div class="uti-tabla-contenedor padron-tabla">
+
+                <table class="uti-tabla">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Matrícula</th>
+                            <th>Nombre completo</th>
+                            <th>Correo electrónico</th>
+                            <th>Campus</th>
+                            <th>Carrera</th>
+                            <th>Cuatrimestre</th>
+                            <th>Modalidad</th>
+                            <th>Estatus</th>
+                            <th>Cuenta</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="filas"></tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- PAGINACION -->
+
+            <div class="padron-paginacion">
+
+                <button type="button"
+                        id="anterior"
+                        class="uti-boton uti-boton-secundario">
+
+                    Anterior
+
+                </button>
+
+                <span id="pagina">Página 1</span>
+
+                <button type="button"
+                        id="siguiente"
+                        class="uti-boton uti-boton-secundario">
+
+                    Siguiente
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- SEGURIDAD -->
+
+        <section class="padron-seguridad">
+
+            <div class="padron-icono"
+                 data-uti-icono="seguridad"
+                 data-tamanio="28"></div>
+
+            <div>
+
+                <h3>Protección del padrón institucional</h3>
+
+                <p>
+
+                    La información contenida en este módulo
+                    es de acceso restringido.
+
+                    La importación se realiza directamente
+                    hacia Supabase y no guarda el archivo
+                    Excel en el repositorio GitHub.
+
+                    Los registros con cuentas vinculadas
+                    requieren un procedimiento especial
+                    de actualización.
+
+                    La incorporación al padrón no activa
+                    automáticamente una cuenta de usuario.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <div class="padron-acciones">
+
+            <a href="usuarios.html"
+               class="uti-boton">
+
+                Volver a gestión de usuarios
+
+            </a>
+
+            <a href="administrador.html"
+               class="uti-boton uti-boton-secundario">
+
+                Panel administrativo
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <div id="uti-pie" data-publico="false"></div>
+
+</div>
+
+
+<!-- COMPONENTES -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="config.js"></script>
+
+<script src="supabase.js"></script>
+
+<script src="sesion.js"></script>
+
+<script src="iconos.js?v=4.0"></script>
+
+<script src="encabezado.js?v=4.0"></script>
+
+<script src="pie.js?v=4.0"></script>
+
+<!-- LIBRERIA PARA ARCHIVOS EXCEL -->
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+
+<script>
+
+"use strict";
+
+(function () {
+
+const $ = id => document.getElementById(id);
+
+let perfil = null;
+
+let padron = [];
+
+let registros = [];
+
+let pagina = 1;
+
+let ocupado = false;
+
+let lectura = 0;
+
+const POR_PAGINA = 25;
+
+const MAX_REGISTROS = 2000;
+
+const MAX_ARCHIVO = 5 * 1024 * 1024;
+
+
+/* CAMPOS DEL ARCHIVO */
+
+const CAMPOS = [
+
+    "matricula",
+    "nombre_completo",
+    "correo",
+    "campus",
+    "carrera",
+    "cuatrimestre",
+    "modalidad",
+    "estatus"
+
+];
+
+const ENCABEZADOS = [
+
+    "MATRÍCULA",
+    "NOMBRE COMPLETO",
+    "CORREO ELECTRÓNICO",
+    "CAMPUS",
+    "CARRERA",
+    "CUATRIMESTRE",
+    "MODALIDAD",
+    "ESTATUS"
+
+];
+
+const CAMPUS = [
+
+    "APAXCO",
+    "TLAXCOAPAN",
+    "ATOTONILCO"
+
+];
+
+const MODALIDADES = [
+
+    "SEMANAL",
+    "SABATINA"
+
+];
+
+
+/* FUNCIONES GENERALES */
+
+function texto(v) {
+
+    return String(v ?? "").trim();
+
+}
+
+function normalizar(v) {
+
+    return texto(v)
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toUpperCase();
+
+}
+
+function clave(v) {
+
+    return normalizar(v)
+        .replace(/[\s_]+/g, "_");
+
+}
+
+function mensaje(t, tipo = "info") {
+
+    $("mensaje").textContent = t;
+
+    $("mensaje").className =
+        "uti-mensaje uti-mensaje-" + tipo;
+
+    $("mensaje").hidden = false;
+
+}
+
+function agregarFila(tabla, valores) {
+
+    const fila = document.createElement("tr");
+
+    valores.forEach(valor => {
+
+        const celda = document.createElement("td");
+
+        if (valor instanceof Node) {
+
+            celda.append(valor);
+
+        } else {
+
+            celda.textContent = valor ?? "—";
+
+        }
+
+        fila.append(celda);
+
+    });
+
+    tabla.append(fila);
+
+}
+
+function estado(texto, tipo) {
+
+    const span = document.createElement("span");
+
+    span.className =
+        "uti-estado uti-estado-" + tipo;
+
+    span.textContent = texto;
+
+    return span;
+
+}
+
+
+/* VALIDAR SUPERADMINISTRADOR */
+
+async function verificarPermisos() {
+
+    const { data, error } =
+        await UTI_DB.auth.getUser();
+
+    if (error || !data.user) {
+
+        throw Error("Sesión no válida.");
+
+    }
+
+    const { data: autorizado, error: errorRol } =
+        await UTI_DB.rpc("es_superadministrador");
+
+    if (errorRol || autorizado !== true) {
+
+        throw Error("Permisos insuficientes.");
+
+    }
+
+    return data.user;
+
+}
+
+
+/* CARGAR PADRON DESDE SUPABASE */
+
+async function cargarPadron() {
+
+    await verificarPermisos();
+
+    let datos = [];
+
+    for (let inicio = 0; ; inicio += 500) {
+
+        const { data, error } =
+
+            await UTI_DB
+
+                .from("padron_institucional")
+
+                .select("*")
+
+                .order("id")
+
+                .range(inicio, inicio + 499);
+
+        if (error) throw error;
+
+        datos.push(...data);
+
+        if (data.length < 500) break;
+
+    }
+
+    padron = datos;
+
+    actualizarIndicadores();
+
+    cargarCarreras();
+
+    renderizar();
+
+}
+
+
+/* INDICADORES */
+
+function actualizarIndicadores() {
+
+    $("total").textContent = padron.length;
+
+    $("activos").textContent =
+        padron.filter(r => r.activo).length;
+
+    $("inactivos").textContent =
+        padron.filter(r => !r.activo).length;
+
+    $("vinculados").textContent =
+        padron.filter(r => r.usuario_id).length;
+
+    $("pendientes").textContent =
+        padron.filter(r => !r.usuario_id).length;
+
+}
+
+
+/* FILTRO DE CARRERAS */
+
+function cargarCarreras() {
+
+    const anterior = $("carrera").value;
+
+    const carreras = [
+
+        ...new Set(
+            padron.map(r => r.carrera).filter(Boolean)
+        )
+
+    ].sort();
+
+    $("carrera").replaceChildren(
+
+        new Option("Todas", ""),
+
+        ...carreras.map(c => new Option(c, c))
+
+    );
+
+    if (carreras.includes(anterior)) {
+
+        $("carrera").value = anterior;
+
+    }
+
+}
+
+
+/* FILTRAR PADRON */
+
+function filtrar() {
+
+    const buscar = normalizar($("buscar").value);
+
+    return padron.filter(r => {
+
+        const contenido = normalizar([
+
+            r.matricula,
+            r.nombre_completo,
+            r.correo
+
+        ].join(" "));
+
+        return (
+
+            contenido.includes(buscar)
+
+            && (!$("campus").value ||
+                r.campus === $("campus").value)
+
+            && (!$("carrera").value ||
+                r.carrera === $("carrera").value)
+
+            && (!$("cuatrimestre").value ||
+                String(r.cuatrimestre) ===
+                $("cuatrimestre").value)
+
+            && (!$("modalidad").value ||
+                r.modalidad === $("modalidad").value)
+
+            && (!$("estatus").value ||
+                (r.activo ? "ACTIVO" : "INACTIVO") ===
+                $("estatus").value)
+
+            && (!$("vinculacion").value ||
+                (r.usuario_id ? "SI" : "NO") ===
+                $("vinculacion").value)
+
+        );
+
+    });
+
+}
+
+
+/* MOSTRAR TABLA */
+
+function renderizar() {
+
+    const datos = filtrar();
+
+    const paginas = Math.max(
+
+        1,
+
+        Math.ceil(datos.length / POR_PAGINA)
+
+    );
+
+    pagina = Math.min(pagina, paginas);
+
+    const inicio = (pagina - 1) * POR_PAGINA;
+
+    $("filas").replaceChildren();
+
+    datos.slice(
+        inicio,
+        inicio + POR_PAGINA
+    ).forEach(r => {
+
+        agregarFila($("filas"), [
+
+            r.matricula,
+
+            r.nombre_completo,
+
+            r.correo,
+
+            r.campus,
+
+            r.carrera,
+
+            r.cuatrimestre,
+
+            r.modalidad,
+
+            estado(
+                r.activo ? "ACTIVO" : "INACTIVO",
+                r.activo ? "activo" : "inactivo"
+            ),
+
+            estado(
+                r.usuario_id ? "VINCULADA" : "PENDIENTE",
+                r.usuario_id ? "activo" : "pendiente"
+            )
+
+        ]);
+
+    });
+
+    if (!datos.length) {
+
+        const fila = document.createElement("tr");
+
+        const celda = document.createElement("td");
+
+        celda.colSpan = 9;
+
+        celda.textContent =
+            "No existen registros para mostrar.";
+
+        fila.append(celda);
+
+        $("filas").append(fila);
+
+    }
+
+    $("contador").textContent =
+        datos.length + " estudiantes encontrados";
+
+    $("pagina").textContent =
+        "Página " + pagina + " de " + paginas;
+
+    $("anterior").disabled = pagina <= 1;
+
+    $("siguiente").disabled = pagina >= paginas;
+
+    $("exportar").disabled =
+        ocupado || datos.length === 0;
+
+}
+
+
+/* CREAR PLANTILLA EXCEL */
+
+function descargarPlantilla() {
+
+    if (!window.XLSX) {
+
+        mensaje(
+            "No se encuentra disponible el lector de Excel.",
+            "error"
+        );
+
+        return;
+
+    }
+
+    const hoja = XLSX.utils.aoa_to_sheet([
+
+        ENCABEZADOS
+
+    ]);
+
+    hoja["!cols"] = [
+
+        { wch: 20 },
+        { wch: 45 },
+        { wch: 40 },
+        { wch: 20 },
+        { wch: 35 },
+        { wch: 16 },
+        { wch: 18 },
+        { wch: 15 }
+
+    ];
+
+    const instrucciones = XLSX.utils.aoa_to_sheet([
+
+        ["BIBLIOTECA UTI - PADRÓN INSTITUCIONAL"],
+
+        ["MATRÍCULA", "Capturar como texto"],
+
+        ["CAMPUS", CAMPUS.join(", ")],
+
+        ["CUATRIMESTRE", "Del 1 al 9"],
+
+        ["MODALIDAD", MODALIDADES.join(", ")],
+
+        ["ESTATUS", "ACTIVO o INACTIVO"],
+
+        ["CORREO", "Debe ser único y pertenecer al estudiante"],
+
+        ["IMPORTACIÓN", "Máximo 2000 registros por archivo"]
+
+    ]);
+
+    const libro = XLSX.utils.book_new();
+
+    XLSX.utils.book_append_sheet(
+        libro,
+        hoja,
+        "PADRON"
+    );
+
+    XLSX.utils.book_append_sheet(
+        libro,
+        instrucciones,
+        "INSTRUCCIONES"
+    );
+
+    XLSX.writeFile(
+
+        libro,
+
+        "PLANTILLA_PADRON_UTI.xlsx"
+
+    );
+
+}
+
+
+/* IDENTIFICAR COLUMNAS */
+
+function identificarCampo(encabezado) {
+
+    const k = clave(encabezado);
+
+    const alias = {
+
+        MATRICULA: "matricula",
+
+        NOMBRE_COMPLETO: "nombre_completo",
+
+        NOMBRE: "nombre_completo",
+
+        CORREO: "correo",
+
+        CORREO_ELECTRONICO: "correo",
+
+        EMAIL: "correo",
+
+        CAMPUS: "campus",
+
+        CARRERA: "carrera",
+
+        PROGRAMA_ACADEMICO: "carrera",
+
+        CUATRIMESTRE: "cuatrimestre",
+
+        MODALIDAD: "modalidad",
+
+        ESTATUS: "estatus",
+
+        ESTADO: "estatus"
+
+    };
+
+    return alias[k] || null;
+
+}
+
+
+/* LEER EXCEL */
+
+async function leerArchivo(archivo) {
+
+    if (!archivo || ocupado) return;
+
+    const turno = ++lectura;
+
+    registros = [];
+
+    $("importar").disabled = true;
+
+    $("validacion").hidden = true;
+
+    if (!window.XLSX) {
+
+        mensaje("Lector Excel no disponible.", "error");
+
+        return;
+
+    }
+
+    if (!/\.(xlsx|csv)$/i.test(archivo.name)) {
+
+        mensaje("Formato de archivo no permitido.", "error");
+
+        return;
+
+    }
+
+    if (archivo.size > MAX_ARCHIVO) {
+
+        mensaje("El archivo supera el límite de 5 MB.", "error");
+
+        return;
+
+    }
+
+    $("nombre-archivo").textContent = archivo.name;
+
+    try {
+
+        const buffer = await archivo.arrayBuffer();
+
+        if (turno !== lectura) return;
+
+        const libro = XLSX.read(buffer, {
+
+            type: "array",
+
+            cellText: true
+
+        });
+
+        const hojaNombre = libro.SheetNames.find(
+
+            nombre => normalizar(nombre) === "PADRON"
+
+        ) || libro.SheetNames[0];
+
+        const hoja = libro.Sheets[hojaNombre];
+
+        const matriz = XLSX.utils.sheet_to_json(hoja, {
+
+            header: 1,
+
+            raw: false,
+
+            defval: "",
+
+            blankrows: true
+
+        });
+
+        validarArchivo(matriz);
+
+    } catch (error) {
+
+        registros = [];
+
+        $("importar").disabled = true;
+
+        mensaje(
+
+            "No fue posible leer el archivo. " +
+            error.message,
+
+            "error"
+
+        );
+
+    }
+
+}
+
+
+/* VALIDAR REGISTROS */
+
+function validarArchivo(matriz) {
+
+    const filaEncabezado = matriz.findIndex(fila =>
+
+        CAMPOS.every(campo =>
+
+            fila.some(celda =>
+
+                identificarCampo(celda) === campo
+
+            )
+
+        )
+
+    );
+
+    if (filaEncabezado < 0) {
+
+        throw Error(
+
+            "No se encontraron las ocho columnas requeridas."
+
+        );
+
+    }
+
+    const columnas = matriz[filaEncabezado].map(
+
+        identificarCampo
+
+    );
+
+    const camposIdentificados = columnas.filter(Boolean);
+
+    if (
+
+        new Set(camposIdentificados).size !==
+        camposIdentificados.length
+
+    ) {
+
+        throw Error("Existen encabezados duplicados.");
+
+    }
+
+    const filas = matriz
+
+        .slice(filaEncabezado + 1)
+
+        .map((valores, i) => ({
+
+            valores,
+
+            numero: filaEncabezado + i + 2
+
+        }))
+
+        .filter(fila =>
+
+            columnas.some((campo, i) =>
+
+                campo && texto(fila.valores[i]) !== ""
+
+            )
+
+        );
+
+    if (!filas.length || filas.length > MAX_REGISTROS) {
+
+        throw Error(
+
+            "El archivo debe contener entre 1 y 2000 registros."
+
+        );
+
+    }
+
+    const errores = [];
+
+    const matriculas = new Set();
+
+    const correos = new Set();
+
+    const existentes = new Map(
+
+        padron.map(r => [r.matricula, r])
+
+    );
+
+    const correosExistentes = new Map(
+
+        padron.map(r => [r.correo, r.matricula])
+
+    );
+
+    registros = [];
+
+    for (const fila of filas) {
+
+        const r = {};
+
+        columnas.forEach((campo, i) => {
+
+            if (campo) {
+
+                r[campo] = texto(fila.valores[i]);
+
+            }
+
+        });
+
+        r.matricula = texto(r.matricula).toUpperCase();
+
+        r.nombre_completo =
+            texto(r.nombre_completo).toUpperCase();
+
+        r.correo = texto(r.correo).toLowerCase();
+
+        r.campus = normalizar(r.campus);
+
+        r.carrera = texto(r.carrera).toUpperCase();
+
+        r.modalidad = normalizar(r.modalidad);
+
+        r.estatus = normalizar(r.estatus);
+
+        let fallas = [];
+
+        if (CAMPOS.some(campo => !r[campo])) {
+
+            fallas.push("Registro incompleto");
+
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.correo)) {
+
+            fallas.push("Correo inválido");
+
+        }
+
+        if (!CAMPUS.includes(r.campus)) {
+
+            fallas.push("Campus inválido");
+
+        }
+
+        if (!MODALIDADES.includes(r.modalidad)) {
+
+            fallas.push("Modalidad inválida");
+
+        }
+
+        if (!/^[1-9]$/.test(r.cuatrimestre)) {
+
+            fallas.push("Cuatrimestre inválido");
+
+        }
+
+        if (!["ACTIVO", "INACTIVO"].includes(r.estatus)) {
+
+            fallas.push("Estatus inválido");
+
+        }
+
+        if (matriculas.has(r.matricula)) {
+
+            fallas.push("Matrícula duplicada en el archivo");
+
+        }
+
+        if (correos.has(r.correo)) {
+
+            fallas.push("Correo duplicado en el archivo");
+
+        }
+
+        if (
+
+            correosExistentes.has(r.correo)
+
+            && correosExistentes.get(r.correo) !== r.matricula
+
+        ) {
+
+            fallas.push("Correo asociado a otra matrícula");
+
+        }
+
+        if (existentes.get(r.matricula)?.usuario_id) {
+
+            fallas.push(
+
+                "La matrícula ya tiene una cuenta vinculada"
+
+            );
+
+        }
+
+        matriculas.add(r.matricula);
+
+        correos.add(r.correo);
+
+        if (fallas.length) {
+
+            errores.push(
+
+                "Fila " + fila.numero + ": " +
+
+                fallas.join("; ")
+
+            );
+
+        } else {
+
+            registros.push(r);
+
+        }
+
+    }
+
+    $("detectados").textContent = filas.length;
+
+    $("correctos").textContent = registros.length;
+
+    $("errores-total").textContent = errores.length;
+
+    $("errores").replaceChildren();
+
+    errores.forEach(t => {
+
+        const p = document.createElement("div");
+
+        p.textContent = t;
+
+        $("errores").append(p);
+
+    });
+
+    $("errores").hidden = errores.length === 0;
+
+    $("vista-previa").replaceChildren();
+
+    registros.slice(0, 30).forEach(r => {
+
+        agregarFila(
+
+            $("vista-previa"),
+
+            CAMPOS.map(campo => r[campo])
+
+        );
+
+    });
+
+    $("validacion").hidden = false;
+
+    $("importar").disabled =
+
+        errores.length > 0 ||
+
+        registros.length === 0;
+
+    if (errores.length) {
+
+        mensaje(
+
+            "Corrige todos los errores antes de importar.",
+
+            "error"
+
+        );
+
+    } else {
+
+        mensaje(
+
+            "Archivo validado. Revisa la vista previa.",
+
+            "correcto"
+
+        );
+
+    }
+
+}
+
+
+/* CANCELAR ARCHIVO */
+
+function cancelarArchivo() {
+
+    if (ocupado) return;
+
+    lectura++;
+
+    registros = [];
+
+    $("archivo").value = "";
+
+    $("nombre-archivo").textContent =
+        "Ningún archivo seleccionado";
+
+    $("validacion").hidden = true;
+
+    $("importar").disabled = true;
+
+    $("vista-previa").replaceChildren();
+
+    $("errores").replaceChildren();
+
+}
+
+
+/* CONFIRMAR IMPORTACION */
+
+async function importar() {
+
+    if (
+
+        ocupado ||
+
+        $("importar").disabled ||
+
+        !registros.length
+
+    ) return;
+
+    if (!confirm(
+
+        "¿Confirmas la importación de " +
+
+        registros.length +
+
+        " estudiantes al padrón institucional?"
+
+    )) return;
+
+    ocupado = true;
+
+    $("importar").disabled = true;
+
+    $("seleccionar").disabled = true;
+
+    $("cancelar").disabled = true;
+
+    $("actualizar").disabled = true;
+
+    $("exportar").disabled = true;
+
+    $("importar").textContent =
+        "Procesando importación...";
+
+    let importacionConfirmada = false;
+
+    try {
+
+        await verificarPermisos();
+
+        const { data, error } = await UTI_DB.rpc(
+
+            "importar_padron_uti",
+
+            {
+
+                p_registros: registros
+
+            }
+
+        );
+
+        if (error) throw error;
+
+        if (data?.exito !== true) {
+
+            throw Error("Respuesta de importación no confirmada.");
+
+        }
+
+        importacionConfirmada = true;
+
+        mensaje(
+
+            "Importación exitosa. Nuevos: " +
+
+            data.insertados +
+
+            " | Actualizados: " +
+
+            data.actualizados,
+
+            "correcto"
+
+        );
+
+        ocupado = false;
+
+        cancelarArchivo();
+
+        await cargarPadron();
+
+    } catch (error) {
+
+        mensaje(
+
+            importacionConfirmada
+
+                ? "La importación se realizó, pero no se pudo actualizar la vista."
+
+                : "Importación no confirmada: " + error.message +
+
+                  ". Actualiza el padrón antes de reintentar.",
+
+            "error"
+
+        );
+
+    } finally {
+
+        ocupado = false;
+
+        $("seleccionar").disabled = false;
+
+        $("cancelar").disabled = false;
+
+        $("actualizar").disabled = false;
+
+        $("importar").textContent =
+            "Confirmar importación";
+
+        $("importar").disabled = true;
+
+        renderizar();
+
+    }
+
+}
+
+
+/* EXPORTAR PADRON */
+
+async function exportarPadron() {
+
+    try {
+
+        await verificarPermisos();
+
+        if (!window.XLSX) {
+
+            throw Error("Lector Excel no disponible.");
+
+        }
+
+        if (!confirm(
+
+            "El archivo contiene datos personales. " +
+
+            "¿Confirmas su exportación?"
+
+        )) return;
+
+        const datos = filtrar();
+
+        const filas = datos.map(r => [
+
+            texto(r.matricula),
+
+            texto(r.nombre_completo),
+
+            texto(r.correo),
+
+            texto(r.campus),
+
+            texto(r.carrera),
+
+            texto(r.cuatrimestre),
+
+            texto(r.modalidad),
+
+            r.activo ? "ACTIVO" : "INACTIVO"
+
+        ]);
+
+        const hoja = XLSX.utils.aoa_to_sheet([
+
+            ENCABEZADOS,
+
+            ...filas
+
+        ]);
+
+        hoja["!cols"] = [
+
+            {wch:20},
+
+            {wch:45},
+
+            {wch:40},
+
+            {wch:20},
+
+            {wch:35},
+
+            {wch:16},
+
+            {wch:18},
+
+            {wch:15}
+
+        ];
+
+        const libro = XLSX.utils.book_new();
+
+        XLSX.utils.book_append_sheet(
+
+            libro,
+
+            hoja,
+
+            "PADRON"
+
+        );
+
+        XLSX.writeFile(
+
+            libro,
+
+            "PADRON_INSTITUCIONAL_UTI.xlsx"
+
+        );
+
+    } catch (error) {
+
+        mensaje(error.message, "error");
+
+    }
+
+}
+
+
+/* EVENTOS */
+
+$("plantilla").onclick = descargarPlantilla;
+
+$("seleccionar").onclick = () => {
+
+    if (!ocupado) $("archivo").click();
+
+};
+
+$("archivo").onchange = e =>
+
+    leerArchivo(e.target.files[0]);
+
+$("cancelar").onclick = cancelarArchivo;
+
+$("importar").onclick = importar;
+
+$("exportar").onclick = exportarPadron;
+
+$("actualizar").onclick = async () => {
+
+    if (ocupado) return;
+
+    $("actualizar").disabled = true;
+
+    cancelarArchivo();
+
+    try {
+
+        await cargarPadron();
+
+        mensaje("Padrón actualizado.", "correcto");
+
+    } catch (error) {
+
+        mensaje(error.message, "error");
+
+    } finally {
+
+        $("actualizar").disabled = false;
+
+    }
+
+};
+
+$("zona-carga").ondragover = e => {
+
+    e.preventDefault();
+
+    $("zona-carga").classList.add("arrastrando");
+
+};
+
+$("zona-carga").ondragleave = () => {
+
+    $("zona-carga").classList.remove("arrastrando");
+
+};
+
+$("zona-carga").ondrop = e => {
+
+    e.preventDefault();
+
+    $("zona-carga").classList.remove("arrastrando");
+
+    if (!ocupado) {
+
+        leerArchivo(e.dataTransfer.files[0]);
+
+    }
+
+};
+
+[
+
+    "buscar",
+
+    "campus",
+
+    "carrera",
+
+    "cuatrimestre",
+
+    "modalidad",
+
+    "estatus",
+
+    "vinculacion"
+
+].forEach(id => {
+
+    $(id).addEventListener(
+
+        id === "buscar" ? "input" : "change",
+
+        () => {
+
+            pagina = 1;
+
+            renderizar();
+
+        }
+
+    );
+
+});
+
+$("anterior").onclick = () => {
+
+    if (pagina > 1) {
+
+        pagina--;
+
+        renderizar();
+
+    }
+
+};
+
+$("siguiente").onclick = () => {
+
+    pagina++;
+
+    renderizar();
+
+};
+
+
+/* INICIAR SISTEMA */
+
+async function iniciar() {
+
+    try {
+
+        perfil = await UTI_ENCABEZADO.iniciar({
+
+            contenedor: "uti-encabezado",
+
+            roles: ["superadministrador"]
+
+        });
+
+        if (!perfil) return;
+
+        await verificarPermisos();
+
+        await cargarPadron();
+
+        $("carga").hidden = true;
+
+        $("aplicacion").hidden = false;
+
+        window.UTI_ICONOS?.cargar();
+
+        if (!window.XLSX) {
+
+            $("seleccionar").disabled = true;
+
+            $("plantilla").disabled = true;
+
+            mensaje(
+
+                "El padrón está disponible, pero no se pudo cargar el componente Excel.",
+
+                "alerta"
+
+            );
+
+        }
+
+    } catch (error) {
+
+        $("aplicacion").hidden = true;
+
+        $("carga-texto").textContent =
+
+            "No fue posible cargar el padrón: " +
+
+            error.message;
+
+        const spinner = $("carga").querySelector(
+
+            ".uti-spinner"
+
+        );
+
+        if (spinner) spinner.hidden = true;
+
+    }
+
+}
+
+iniciar();
+
+})();
+
+</script>
+
+</body>
+
+</html>
