@@ -1,7 +1,8 @@
 /* ======================================================
    BIBLIOTECA DIGITAL UTI
    ENCABEZADO INSTITUCIONAL COMPARTIDO
-   ACCESO INTELIGENTE - VERSION 5.0
+   VERSION 5.1 - IDENTIFICACION PERSONALIZADA
+   UNIVERSIDAD TECNOLOGICA INTERNACIONAL
    ====================================================== */
 
 (function () {
@@ -96,7 +97,7 @@
         campus: `
             <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
             <path d="M9 10h1M14 10h1M9 14h1M14 14h1"/>
-            <path d="M10 21v-4h4v4"/>
+            <path d="M10 21v-4h4"/>
         `,
 
         seguridad: `
@@ -224,7 +225,37 @@
 
 
     /* ==================================================
-       03. IDENTIFICAR PAGINA ACTUAL
+       03. IDENTIFICACION PERSONALIZADA
+       ================================================== */
+
+    function obtenerNombreCompleto(perfil) {
+
+        const nombre = String(
+            perfil.nombre_completo || ""
+        ).trim();
+
+        return nombre || "USUARIO UTI";
+
+    }
+
+
+    function obtenerNombreInstitucional(perfil) {
+
+        const nombre = obtenerNombreCompleto(perfil);
+
+        if (perfil.rol === "estudiante") {
+
+            return "ESTUDIANTE: " + nombre.toUpperCase();
+
+        }
+
+        return nombre.toUpperCase();
+
+    }
+
+
+    /* ==================================================
+       04. IDENTIFICAR PAGINA ACTUAL
        ================================================== */
 
     function paginaActual() {
@@ -237,7 +268,7 @@
 
 
     /* ==================================================
-       04. MENU INSTITUCIONAL
+       05. MENU INSTITUCIONAL
        ================================================== */
 
     function crearMenu(perfil) {
@@ -345,7 +376,6 @@
 
         const actual = paginaActual();
 
-
         return `
 
             <nav
@@ -377,7 +407,7 @@
 
 
     /* ==================================================
-       05. GENERAR ENCABEZADO
+       06. GENERAR ENCABEZADO INSTITUCIONAL
        ================================================== */
 
     function crearEncabezado(perfil) {
@@ -398,7 +428,6 @@
                             alt="Universidad Tecnológica Internacional">
 
                     </a>
-
 
                     <div class="uti-identidad-texto">
 
@@ -442,11 +471,12 @@
                             class="uti-avatar">
                         </div>
 
-                        <div>
+                        <div style="min-width:0;">
 
                             <div
                                 id="uti-nombre"
-                                class="uti-usuario-nombre">
+                                class="uti-usuario-nombre"
+                                style="overflow-wrap:anywhere;line-height:1.4;">
                             </div>
 
                             <div
@@ -478,13 +508,13 @@
                     </div>
 
                     <div
-                        id="uti-campus"
+                        id="uti-modalidad"
                         class="uti-usuario-dato"
                         hidden>
                     </div>
 
                     <div
-                        id="uti-modalidad"
+                        id="uti-campus"
                         class="uti-usuario-dato"
                         hidden>
                     </div>
@@ -545,7 +575,6 @@
 
             </header>
 
-
             ${crearMenu(perfil)}
 
         `;
@@ -554,25 +583,31 @@
 
 
     /* ==================================================
-       06. MOSTRAR INFORMACION DEL USUARIO
+       07. MOSTRAR INFORMACION PERSONALIZADA
        ================================================== */
 
     function mostrarPerfil(perfil) {
 
+        const nombre = obtenerNombreCompleto(perfil);
+
+
         asignarTexto(
             "uti-avatar",
-            iniciales(perfil.nombre_completo)
+            iniciales(nombre)
         );
+
 
         asignarTexto(
             "uti-nombre",
-            perfil.nombre_completo || "Usuario UTI"
+            obtenerNombreInstitucional(perfil)
         );
+
 
         asignarTexto(
             "uti-correo",
             perfil.correo || ""
         );
+
 
         asignarTexto(
             "uti-rol",
@@ -585,6 +620,7 @@
             "Campus",
             perfil.campus
         );
+
 
         asignarDato(
             "uti-modalidad",
@@ -603,11 +639,13 @@
                 perfil.matricula
             );
 
+
             asignarDato(
                 "uti-carrera",
                 "Carrera",
                 perfil.carrera
             );
+
 
             asignarDato(
                 "uti-cuatrimestre",
@@ -627,6 +665,7 @@
                 "Número de empleado",
                 perfil.numero_empleado
             );
+
 
             asignarDato(
                 "uti-area",
@@ -660,11 +699,45 @@
 
         }
 
+
+        /* ELEMENTOS PERSONALIZADOS OPCIONALES
+           PARA LAS PAGINAS DE LA BIBLIOTECA */
+
+        document.querySelectorAll(
+            "[data-uti-nombre]"
+        ).forEach(elemento => {
+
+            elemento.textContent = nombre;
+
+        });
+
+
+        document.querySelectorAll(
+            "[data-uti-bienvenida]"
+        ).forEach(elemento => {
+
+            elemento.textContent =
+
+                "Bienvenido, " + nombre.toUpperCase();
+
+        });
+
+
+        document.querySelectorAll(
+            "[data-uti-identificacion]"
+        ).forEach(elemento => {
+
+            elemento.textContent =
+
+                obtenerNombreInstitucional(perfil);
+
+        });
+
     }
 
 
     /* ==================================================
-       07. CONTROL DE PERMISOS VISUALES
+       08. CONTROL DE PERMISOS VISUALES
        ================================================== */
 
     function controlarPermisos(perfil) {
@@ -728,7 +801,7 @@
 
 
     /* ==================================================
-       08. CERRAR SESION
+       09. CERRAR SESION
        ================================================== */
 
     async function cerrarSesion() {
@@ -793,7 +866,7 @@
 
 
     /* ==================================================
-       09. DETECTAR CIERRE DE SESION
+       10. DETECTAR CIERRE DE SESION
        ================================================== */
 
     function observarSesion() {
@@ -835,7 +908,7 @@
 
 
     /* ==================================================
-       10. VALIDAR USUARIO Y SESION
+       11. VALIDAR USUARIO Y SESION
        ================================================== */
 
     async function validarAcceso(rolesPermitidos) {
@@ -922,7 +995,7 @@
 
 
     /* ==================================================
-       11. INICIALIZAR ENCABEZADO
+       12. INICIALIZAR ENCABEZADO
        ================================================== */
 
     async function iniciar(opciones = {}) {
@@ -1023,7 +1096,7 @@
 
 
     /* ==================================================
-       12. OBTENER PERFIL ACTUAL
+       13. OBTENER PERFIL ACTUAL
        ================================================== */
 
     function obtenerPerfilActual() {
@@ -1064,7 +1137,7 @@
 
 
     /* ==================================================
-       13. INTERFAZ PUBLICA DEL COMPONENTE
+       14. INTERFAZ PUBLICA DEL COMPONENTE
        ================================================== */
 
     window.UTI_ENCABEZADO = {
