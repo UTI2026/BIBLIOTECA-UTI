@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+
+<title>Auditoría institucional | Biblioteca Digital UTI</title>
+
+<link rel="stylesheet" href="estilos.css?v=4.0">
+
+<style>
+
+/* ==================================================
+   BIBLIOTECA DIGITAL UTI
+   AUDITORÍA INSTITUCIONAL
+   VERSIÓN 4.1
+   ================================================== */
+
+.auditoria-distintivo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: rgba(198,161,91,.15);
+    border: 1px solid #c6a15b;
+    color: #e8d3a5;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+/* ENCABEZADOS */
+
+.auditoria-seccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #dbe4ee;
+}
+
+.auditoria-identidad {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.auditoria-icono {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    background: #eaf0f7;
+    color: #12365b;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auditoria-seccion h2 {
+    color: #12365b;
+    font-size: 21px;
+    margin: 0;
+}
+
+.auditoria-seccion p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 6px 0 0;
+}
+
+/* ACCESOS ADMINISTRATIVOS */
+
+.auditoria-accesos {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.auditoria-acceso {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+    padding: 20px;
+    color: #12365b;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.auditoria-acceso:hover {
+    border-color: #c6a15b;
+    box-shadow: 0 5px 18px rgba(7,27,48,.08);
+    transform: translateY(-2px);
+}
+
+.auditoria-acceso strong {
+    display: block;
+    font-size: 14px;
+}
+
+.auditoria-acceso small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* INDICADORES DE CONTROL */
+
+.auditoria-control {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(200px,1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.auditoria-control-item {
+    background: white;
+    border: 1px solid #dbe4ee;
+    border-top: 3px solid #c6a15b;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.auditoria-control-item small {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: .5px;
+    margin-bottom: 12px;
+}
+
+.auditoria-control-item strong {
+    color: #12365b;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+/* BUSCADOR */
+
+.auditoria-buscador {
+    position: relative;
+    margin: 20px 0;
+}
+
+.auditoria-buscador input {
+    width: 100%;
+    min-height: 52px;
+    padding-left: 48px;
+    font-size: 14px;
+}
+
+.auditoria-buscador-icono {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    pointer-events: none;
+}
+
+.auditoria-herramientas {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.auditoria-herramientas small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* TABLA DE AUDITORÍA */
+
+.mod-table {
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+.mod-table table {
+    min-width: 1000px;
+    width: 100%;
+}
+
+.mod-table th {
+    white-space: nowrap;
+}
+
+.mod-table td {
+    font-size: 12px;
+    line-height: 1.8;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.mod-table td:first-child {
+    min-width: 150px;
+    color: #12365b;
+    font-weight: 650;
+}
+
+.mod-table td:nth-child(2) {
+    max-width: 230px;
+    font-family: monospace;
+    color: #64748b;
+}
+
+.mod-table td:nth-child(3) {
+    color: #12365b;
+    font-weight: 650;
+    min-width: 160px;
+}
+
+.mod-table td:last-child {
+    min-width: 280px;
+    white-space: pre-wrap;
+}
+
+.mod-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* TIPOS DE MOVIMIENTOS */
+
+.auditoria-eventos {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.auditoria-evento {
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.auditoria-evento h3 {
+    color: #12365b;
+    font-size: 16px;
+    margin: 15px 0 10px;
+}
+
+.auditoria-evento p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* SEGURIDAD */
+
+.auditoria-seguridad {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-left: 4px solid #c6a15b;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+.auditoria-seguridad h3 {
+    color: #12365b;
+    font-size: 16px;
+    margin: 0 0 10px;
+}
+
+.auditoria-seguridad p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* BOTONES */
+
+.auditoria-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.auditoria-restringido {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media(max-width:750px) {
+
+    .auditoria-seccion {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .auditoria-seccion h2 {
+        font-size: 18px;
+    }
+
+    .auditoria-accesos {
+        grid-template-columns: 1fr;
+    }
+
+    .auditoria-herramientas {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .auditoria-acciones {
+        flex-direction: column;
+    }
+
+    .auditoria-seguridad {
+        flex-direction: column;
+    }
+
+}
+
+/* IMPRESIÓN */
+
+@media print {
+
+    #uti-pie,
+    .uti-menu,
+    .uti-usuario-acciones,
+    .auditoria-accesos,
+    .auditoria-acciones,
+    .auditoria-buscador,
+    .auditoria-herramientas,
+    #carga,
+    #mensaje {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+    }
+
+    .uti-panel {
+        box-shadow: none !important;
+    }
+
+    .mod-table {
+        overflow: visible;
+    }
+
+    .mod-table table {
+        min-width: 0;
+        table-layout: fixed;
+    }
+
+    .mod-table td,
+    .mod-table th {
+        min-width: 0 !important;
+        max-width: none !important;
+        font-size: 9px;
+        overflow-wrap: anywhere;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+    .uti-portada,
+    .uti-encabezado {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body
+    data-modulo="auditoria.html"
+    data-roles="superadministrador">
+
+
+<!-- ==============================================
+     VALIDACIÓN DE SEGURIDAD
+     ============================================== -->
+
+<div id="carga" class="uti-carga">
+
+    <div class="logo-institucional">
+
+        <img
+            src="Imagen2.jpg"
+            alt="Universidad Tecnológica Internacional">
+
+    </div>
+
+    <div class="uti-spinner"></div>
+
+    <h2>Biblioteca Digital UTI</h2>
+
+    <p id="carga-texto">
+
+        Validando permisos de superadministrador...
+
+    </p>
+
+    <a
+        href="acceso.html"
+        class="uti-boton uti-boton-secundario">
+
+        Volver al acceso
+
+    </a>
+
+</div>
+
+
+<!-- ==============================================
+     APLICACIÓN PROTEGIDA
+     ============================================== -->
+
+<div id="aplicacion" hidden>
+
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+
+    <div id="uti-encabezado"></div>
+
+
+    <main class="uti-contenedor">
+
+
+        <!-- PORTADA -->
+
+        <section class="uti-portada">
+
+            <div class="auditoria-distintivo">
+
+                <span
+                    data-uti-icono="seguridad"
+                    data-tamanio="17">
+
+                </span>
+
+                CONTROL SUPERIOR INSTITUCIONAL
+
+            </div>
+
+
+            <div
+                data-uti-icono="auditoria"
+                data-tamanio="45">
+
+            </div>
+
+
+            <h1>
+
+                Auditoría y seguridad institucional
+
+            </h1>
+
+
+            <div class="uti-linea-dorada"></div>
+
+
+            <p>
+
+                Supervisión de movimientos administrativos,
+                seguimiento de autorizaciones y consulta
+                de los registros de seguridad de la
+                Biblioteca Digital UTI.
+
+            </p>
+
+        </section>
+
+
+        <!-- MENSAJES DEL SISTEMA -->
+
+        <div
+            id="mensaje"
+            class="uti-mensaje"
+            role="status"
+            aria-live="polite"
+            hidden>
+
+        </div>
+
+
+        <!-- ======================================
+             ACCESOS ADMINISTRATIVOS
+             ====================================== -->
+
+        <div class="auditoria-accesos">
+
+
+            <a
+                href="administrador.html"
+                class="auditoria-acceso">
+
+                <div
+                    class="auditoria-icono"
+                    data-uti-icono="administracion"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Panel administrativo</strong>
+
+                    <small>
+
+                        Administración bibliográfica
+
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <a
+                href="usuarios.html"
+                class="auditoria-acceso">
+
+                <div
+                    class="auditoria-icono"
+                    data-uti-icono="usuarios"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Gestión de usuarios</strong>
+
+                    <small>
+
+                        Autorizaciones y perfiles
+
+                    </small>
+
+                </div>
+
+            </a>
+
+
+            <a
+                href="estadisticas.html"
+                class="auditoria-acceso">
+
+                <div
+                    class="auditoria-icono"
+                    data-uti-icono="estadisticas"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Estadísticas</strong>
+
+                    <small>
+
+                        Indicadores institucionales
+
+                    </small>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <!-- ======================================
+             INFORMACIÓN DE CONTROL
+             ====================================== -->
+
+        <div class="auditoria-control">
+
+
+            <article class="auditoria-control-item">
+
+                <small>NIVEL DE ACCESO</small>
+
+                <span class="auditoria-restringido">
+
+                    <span
+                        data-uti-icono="seguridad"
+                        data-tamanio="16">
+
+                    </span>
+
+                    SUPERADMINISTRADOR
+
+                </span>
+
+            </article>
+
+
+            <article class="auditoria-control-item">
+
+                <small>ALCANCE INSTITUCIONAL</small>
+
+                <strong>
+
+                    Apaxco · Tlaxcoapan · Atotonilco
+
+                </strong>
+
+            </article>
+
+
+            <article class="auditoria-control-item">
+
+                <small>FECHA DE CONSULTA</small>
+
+                <strong id="fecha-reporte">
+
+                    Consultando...
+
+                </strong>
+
+            </article>
+
+
+            <article class="auditoria-control-item">
+
+                <small>REGISTROS VISIBLES</small>
+
+                <strong id="contador">
+
+                    Cargando...
+
+                </strong>
+
+            </article>
+
+        </div>
+
+
+        <!-- ======================================
+             BITÁCORA DE AUDITORÍA
+             ====================================== -->
+
+        <section class="uti-panel">
+
+
+            <div class="auditoria-seccion">
+
+
+                <div class="auditoria-identidad">
+
+                    <div
+                        class="auditoria-icono"
+                        data-uti-icono="auditoria"
+                        data-tamanio="28">
+
+                    </div>
+
+                    <div>
+
+                        <h2>
+
+                            Bitácora de movimientos
+
+                        </h2>
+
+                        <p>
+
+                            Consulta de los eventos administrativos
+                            registrados en la base de datos.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="auditoria-acciones">
+
+
+                    <button
+                        type="button"
+                        id="actualizar"
+                        class="uti-boton">
+
+                        <span
+                            data-uti-icono="actualizar"
+                            data-tamanio="18">
+
+                        </span>
+
+                        Actualizar registros
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="exportar"
+                        class="uti-boton uti-boton-dorado"
+                        disabled>
+
+                        <span
+                            data-uti-icono="excel"
+                            data-tamanio="18">
+
+                        </span>
+
+                        Exportar CSV
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="imprimir"
+                        class="uti-boton uti-boton-secundario"
+                        disabled>
+
+                        <span
+                            data-uti-icono="imprimir"
+                            data-tamanio="18">
+
+                        </span>
+
+                        Imprimir / PDF
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUSCADOR -->
+
+            <label for="buscar">
+
+                Buscar movimiento administrativo
+
+            </label>
+
+
+            <div class="auditoria-buscador">
+
+                <span
+                    class="auditoria-buscador-icono"
+                    data-uti-icono="buscar"
+                    data-tamanio="22">
+
+                </span>
+
+                <input
+                    id="buscar"
+                    type="search"
+                    class="uti-input"
+                    autocomplete="off"
+                    placeholder="Buscar por usuario, acción o descripción...">
+
+            </div>
+
+
+            <div class="auditoria-herramientas">
+
+                <small>
+
+                    Los movimientos se presentan del
+                    más reciente al más antiguo.
+
+                </small>
+
+
+                <button
+                    type="button"
+                    id="limpiar"
+                    class="uti-boton uti-boton-secundario">
+
+                    <span
+                        data-uti-icono="cerrar"
+                        data-tamanio="17">
+
+                    </span>
+
+                    Limpiar búsqueda
+
+                </button>
+
+            </div>
+
+
+            <!-- TABLA GENERADA POR BIBLIOTECA.JS -->
+
+            <div class="uti-tabla-contenedor mod-table">
+
+                <table
+                    id="tabla-auditoria"
+                    class="uti-tabla">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Fecha y hora</th>
+
+                            <th>Identificador del usuario</th>
+
+                            <th>Acción realizada</th>
+
+                            <th>Descripción del movimiento</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="filas">
+
+                        <tr>
+
+                            <td colspan="4">
+
+                                Cargando registros de auditoría...
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <div
+                class="uti-mensaje uti-mensaje-info"
+                style="margin-top:25px">
+
+                La bitácora se encuentra disponible
+                únicamente para consulta.
+
+                No se contempla la modificación
+                ni eliminación de registros desde
+                este módulo.
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             EVENTOS ADMINISTRATIVOS
+             ====================================== -->
+
+        <section class="uti-panel">
+
+
+            <div class="auditoria-seccion">
+
+                <div class="auditoria-identidad">
+
+                    <div
+                        class="auditoria-icono"
+                        data-uti-icono="seguridad"
+                        data-tamanio="28">
+
+                    </div>
+
+                    <div>
+
+                        <h2>
+
+                            Movimientos sujetos a seguimiento
+
+                        </h2>
+
+                        <p>
+
+                            Eventos administrativos contemplados
+                            en el sistema de control institucional.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="auditoria-eventos">
+
+
+                <!-- AUTORIZACIONES -->
+
+                <article class="auditoria-evento">
+
+                    <div
+                        class="auditoria-icono"
+                        data-uti-icono="usuarioVerificado"
+                        data-tamanio="27">
+
+                    </div>
+
+                    <h3>Autorización de cuentas</h3>
+
+                    <p>
+
+                        Seguimiento de las autorizaciones
+                        de acceso otorgadas a estudiantes
+                        y docentes.
+
+                    </p>
+
+                </article>
+
+
+                <!-- PERFILES -->
+
+                <article class="auditoria-evento">
+
+                    <div
+                        class="auditoria-icono"
+                        data-uti-icono="usuarios"
+                        data-tamanio="27">
+
+                    </div>
+
+                    <h3>Cambios de perfil</h3>
+
+                    <p>
+
+                        Consulta de las modificaciones
+                        de roles y permisos efectuadas
+                        mediante las funciones autorizadas.
+
+                    </p>
+
+                </article>
+
+
+                <!-- ESTADOS -->
+
+                <article class="auditoria-evento">
+
+                    <div
+                        class="auditoria-icono"
+                        data-uti-icono="configuracion"
+                        data-tamanio="27">
+
+                    </div>
+
+                    <h3>Estado de las cuentas</h3>
+
+                    <p>
+
+                        Seguimiento de movimientos de
+                        activación, desactivación y
+                        reactivación de usuarios.
+
+                    </p>
+
+                </article>
+
+
+                <!-- TRAZABILIDAD -->
+
+                <article class="auditoria-evento">
+
+                    <div
+                        class="auditoria-icono"
+                        data-uti-icono="historial"
+                        data-tamanio="27">
+
+                    </div>
+
+                    <h3>Trazabilidad administrativa</h3>
+
+                    <p>
+
+                        Identificación de los usuarios,
+                        fechas y acciones disponibles
+                        en los registros de auditoría.
+
+                    </p>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             ALCANCE DE LA AUDITORÍA
+             ====================================== -->
+
+        <section class="uti-panel">
+
+            <div class="auditoria-seccion">
+
+                <div class="auditoria-identidad">
+
+                    <div
+                        class="auditoria-icono"
+                        data-uti-icono="informacion"
+                        data-tamanio="28">
+
+                    </div>
+
+                    <div>
+
+                        <h2>Alcance de los registros</h2>
+
+                        <p>
+
+                            Consideraciones para el seguimiento
+                            de movimientos institucionales.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="uti-mensaje uti-mensaje-info">
+
+                Los movimientos visibles corresponden
+                a los eventos registrados en la tabla
+                auditoria de Supabase.
+
+                La ausencia de un registro no demuestra
+                necesariamente que una acción no haya
+                ocurrido.
+
+            </div>
+
+
+            <div class="uti-mensaje uti-mensaje-alerta">
+
+                Los intentos fallidos de autenticación,
+                cambios directos en la base de datos,
+                modificaciones del repositorio GitHub
+                y eventos de servicios externos requieren
+                mecanismos adicionales de auditoría.
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             SEGURIDAD Y CONFIDENCIALIDAD
+             ====================================== -->
+
+        <section class="auditoria-seguridad">
+
+
+            <div
+                class="auditoria-icono"
+                data-uti-icono="seguridad"
+                data-tamanio="28">
+
+            </div>
+
+
+            <div>
+
+                <h3>
+
+                    Información de acceso restringido
+
+                </h3>
+
+                <p>
+
+                    Los registros de auditoría contienen
+                    información administrativa de carácter
+                    institucional.
+
+                    Su consulta, impresión y exportación
+                    deberán realizarse exclusivamente
+                    para finalidades autorizadas.
+
+                    Los reportes exportados deberán
+                    conservarse de manera segura y
+                    no distribuirse sin autorización.
+
+                    La protección efectiva de estos
+                    registros depende de las políticas
+                    de seguridad configuradas en Supabase.
+
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <div
+            class="auditoria-acciones"
+            style="margin-top:25px">
+
+
+            <a
+                href="administrador.html"
+                class="uti-boton">
+
+                <span
+                    data-uti-icono="administracion"
+                    data-tamanio="18">
+
+                </span>
+
+                Volver a administración
+
+            </a>
+
+
+            <a
+                href="index.html"
+                class="uti-boton uti-boton-secundario">
+
+                <span
+                    data-uti-icono="inicio"
+                    data-tamanio="18">
+
+                </span>
+
+                Volver al inicio
+
+            </a>
+
+        </div>
+
+
+    </main>
+
+
+    <!-- PIE INSTITUCIONAL COMPARTIDO -->
+
+    <div
+        id="uti-pie"
+        data-publico="false">
+
+    </div>
+
+</div>
+
+
+<!-- ==============================================
+     COMPONENTES DEL SISTEMA
+     ============================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="config.js"></script>
+
+<script src="supabase.js"></script>
+
+<script src="sesion.js"></script>
+
+<script src="iconos.js?v=4.0"></script>
+
+<script src="encabezado.js?v=4.0"></script>
+
+<script src="pie.js?v=4.0"></script>
+
+<script src="biblioteca.js?v=4.1"></script>
+
+
+<!-- ==============================================
+     HERRAMIENTAS DE AUDITORÍA
+     ============================================== -->
+
+<script>
+
+"use strict";
+
+(function () {
+
+    const $ = id => document.getElementById(id);
+
+    const filas = $("filas");
+
+    const buscar = $("buscar");
+
+    const contador = $("contador");
+
+    const exportar = $("exportar");
+
+    const imprimir = $("imprimir");
+
+
+    /* FECHA INSTITUCIONAL */
+
+    $("fecha-reporte").textContent =
+
+        new Intl.DateTimeFormat("es-MX", {
+
+            dateStyle: "long",
+
+            timeStyle: "short",
+
+            timeZone: "America/Mexico_City"
+
+        }).format(new Date());
+
+
+    /* VALIDAR PERFIL */
+
+    function autorizado() {
+
+        const perfil =
+
+            window.UTI_ENCABEZADO
+                ?.obtenerPerfilActual?.();
+
+        return Boolean(
+
+            perfil &&
+
+            perfil.activo === true &&
+
+            perfil.rol === "superadministrador" &&
+
+            !$("aplicacion").hidden
+
+        );
+
+    }
+
+
+    /* OBTENER FILAS VISIBLES */
+
+    function obtenerFilas() {
+
+        return Array.from(
+
+            filas.querySelectorAll("tr")
+
+        ).filter(fila =>
+
+            fila.cells.length === 4 &&
+
+            !fila.hidden
+
+        );
+
+    }
+
+
+    /* ACTUALIZAR CONTADOR */
+
+    function actualizarContador() {
+
+        if (!autorizado()) {
+
+            exportar.disabled = true;
+
+            imprimir.disabled = true;
+
+            return;
+
+        }
+
+
+        const registros = obtenerFilas();
+
+        const cargando =
+
+            filas.textContent.includes(
+                "Cargando registros"
+            );
+
+
+        if (cargando) {
+
+            contador.textContent = "Cargando...";
+
+            exportar.disabled = true;
+
+            imprimir.disabled = true;
+
+            return;
+
+        }
+
+
+        contador.textContent =
+
+            registros.length === 1
+
+                ? "1 movimiento"
+
+                : registros.length +
+                  " movimientos";
+
+
+        exportar.disabled =
+
+            registros.length === 0;
+
+
+        imprimir.disabled =
+
+            registros.length === 0;
+
+    }
+
+
+    /* ACTUALIZAR REGISTROS */
+
+    $("actualizar").addEventListener(
+
+        "click",
+
+        function () {
+
+            this.disabled = true;
+
+            this.textContent =
+                "Actualizando registros...";
+
+            location.reload();
+
+        }
+
+    );
+
+
+    /* LIMPIAR BUSCADOR */
+
+    $("limpiar").addEventListener(
+
+        "click",
+
+        function () {
+
+            buscar.value = "";
+
+            buscar.dispatchEvent(
+
+                new Event("input")
+
+            );
+
+            buscar.focus();
+
+        }
+
+    );
+
+
+    /* PROTEGER CONTENIDO CSV */
+
+    function celdaCSV(valor) {
+
+        let texto = String(valor ?? "");
+
+
+        if (/^\s*[=+\-@\t\r\n]/.test(texto)) {
+
+            texto = "'" + texto;
+
+        }
+
+
+        return '"' +
+
+            texto.replaceAll('"', '""') +
+
+            '"';
+
+    }
+
+
+    /* EXPORTAR REGISTROS VISIBLES */
+
+    exportar.addEventListener(
+
+        "click",
+
+        async function () {
+
+            if (!autorizado()) return;
+
+
+            if (!confirm(
+
+                "¿Deseas exportar los registros visibles de auditoría? " +
+
+                "El archivo contiene información administrativa restringida."
+
+            )) {
+
+                return;
+
+            }
+
+
+            try {
+
+                const { data, error } =
+
+                    await UTI_DB.auth.getUser();
+
+
+                if (error || !data.user) {
+
+                    throw new Error(
+                        "Sesión no válida."
+                    );
+
+                }
+
+
+                const perfil =
+
+                    await UTI_SESION.obtenerPerfil();
+
+
+                if (
+
+                    !perfil ||
+
+                    perfil.id !== data.user.id ||
+
+                    perfil.rol !== "superadministrador" ||
+
+                    perfil.activo !== true
+
+                ) {
+
+                    throw new Error(
+                        "Permisos insuficientes."
+                    );
+
+                }
+
+
+                const registros = obtenerFilas();
+
+
+                if (!registros.length) return;
+
+
+                const contenido = [
+
+                    [
+
+                        "FECHA Y HORA",
+
+                        "IDENTIFICADOR DEL USUARIO",
+
+                        "ACCION",
+
+                        "DESCRIPCION"
+
+                    ],
+
+
+                    ...registros.map(fila =>
+
+                        Array.from(fila.cells)
+
+                            .map(celda =>
+
+                                celda.textContent.trim()
+
+                            )
+
+                    )
+
+                ];
+
+
+                const csv =
+
+                    "\uFEFF" +
+
+                    contenido.map(fila =>
+
+                        fila.map(celdaCSV).join(",")
+
+                    ).join("\r\n");
+
+
+                const blob = new Blob(
+
+                    [csv],
+
+                    {
+
+                        type:
+
+                            "text/csv;charset=utf-8;"
+
+                    }
+
+                );
+
+
+                const url =
+
+                    URL.createObjectURL(blob);
+
+
+                const enlace =
+
+                    document.createElement("a");
+
+
+                const fecha =
+
+                    new Intl.DateTimeFormat(
+
+                        "sv-SE",
+
+                        {
+
+                            timeZone:
+
+                                "America/Mexico_City"
+
+                        }
+
+                    ).format(new Date());
+
+
+                enlace.href = url;
+
+                enlace.download =
+
+                    "AUDITORIA_UTI_" +
+
+                    fecha +
+
+                    ".csv";
+
+
+                document.body.appendChild(enlace);
+
+                enlace.click();
+
+                enlace.remove();
+
+
+                setTimeout(
+
+                    () => URL.revokeObjectURL(url),
+
+                    1000
+
+                );
+
+
+            } catch (error) {
+
+                const mensaje = $("mensaje");
+
+                mensaje.textContent =
+
+                    "No fue posible exportar los registros. " +
+
+                    "Verifica tu sesión y permisos.";
+
+                mensaje.className =
+
+                    "uti-mensaje uti-mensaje-error";
+
+                mensaje.hidden = false;
+
+            }
+
+        }
+
+    );
+
+
+    /* IMPRIMIR REGISTROS */
+
+    imprimir.addEventListener(
+
+        "click",
+
+        function () {
+
+            if (
+
+                autorizado() &&
+
+                obtenerFilas().length > 0
+
+            ) {
+
+                window.print();
+
+            }
+
+        }
+
+    );
+
+
+    /* OBSERVAR CAMBIOS EN LA TABLA */
+
+    const observador = new MutationObserver(
+
+        actualizarContador
+
+    );
+
+
+    observador.observe(filas, {
+
+        childList: true,
+
+        subtree: true,
+
+        characterData: true
+
+    });
+
+
+    actualizarContador();
+
+})();
+
+</script>
+
+</body>
+
+</html>
