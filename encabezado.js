@@ -1,7 +1,7 @@
 /* ======================================================
    BIBLIOTECA DIGITAL UTI
    ENCABEZADO INSTITUCIONAL COMPARTIDO
-   VERSION 5.1 - IDENTIFICACION PERSONALIZADA
+   VERSION 5.2 - INTERFAZ INSTITUCIONAL COMPACTA
    UNIVERSIDAD TECNOLOGICA INTERNACIONAL
    ====================================================== */
 
@@ -18,6 +18,7 @@
         "administrador",
         "superadministrador"
     ];
+
 
     /* ==================================================
        01. ICONOS VECTORIALES
@@ -55,7 +56,7 @@
         administracion: `
             <circle cx="12" cy="12" r="3"/>
             <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
-            <path d="M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
+            <path d="M5 5l2 2M17 17l2 2M19 5l-2 2M5 19l2-2"/>
             <circle cx="12" cy="12" r="7"/>
         `,
 
@@ -161,14 +162,29 @@
        02. FUNCIONES AUXILIARES
        ================================================== */
 
+    function obtenerNombreCompleto(perfil) {
+
+        return String(
+            perfil.nombre_completo || ""
+        ).trim() || "USUARIO UTI";
+
+    }
+
+
     function iniciales(nombre) {
 
         return String(nombre || "Usuario UTI")
+
             .trim()
+
             .split(/\s+/)
+
             .slice(0, 2)
+
             .map(palabra => palabra.charAt(0))
+
             .join("")
+
             .toUpperCase();
 
     }
@@ -176,34 +192,14 @@
 
     function asignarTexto(id, valor) {
 
-        const elemento = document.getElementById(id);
+        const elemento =
+            document.getElementById(id);
 
         if (elemento) {
+
             elemento.textContent = valor;
-        }
-
-    }
-
-
-    function asignarDato(id, etiqueta, valor) {
-
-        const elemento = document.getElementById(id);
-
-        if (!elemento) return;
-
-        if (
-            valor === null ||
-            valor === undefined ||
-            String(valor).trim() === ""
-        ) {
-
-            elemento.hidden = true;
-            return;
 
         }
-
-        elemento.textContent = etiqueta + ": " + valor;
-        elemento.hidden = false;
 
     }
 
@@ -213,8 +209,11 @@
         const nombres = {
 
             estudiante: "ESTUDIANTE",
+
             docente: "DOCENTE",
+
             administrador: "ADMINISTRADOR",
+
             superadministrador: "SUPERADMINISTRADOR"
 
         };
@@ -225,50 +224,22 @@
 
 
     /* ==================================================
-       03. IDENTIFICACION PERSONALIZADA
-       ================================================== */
-
-    function obtenerNombreCompleto(perfil) {
-
-        const nombre = String(
-            perfil.nombre_completo || ""
-        ).trim();
-
-        return nombre || "USUARIO UTI";
-
-    }
-
-
-    function obtenerNombreInstitucional(perfil) {
-
-        const nombre = obtenerNombreCompleto(perfil);
-
-        if (perfil.rol === "estudiante") {
-
-            return "ESTUDIANTE: " + nombre.toUpperCase();
-
-        }
-
-        return nombre.toUpperCase();
-
-    }
-
-
-    /* ==================================================
-       04. IDENTIFICAR PAGINA ACTUAL
+       03. IDENTIFICAR PAGINA ACTUAL
        ================================================== */
 
     function paginaActual() {
 
         return window.location.pathname
+
             .split("/")
+
             .pop() || "index.html";
 
     }
 
 
     /* ==================================================
-       05. MENU INSTITUCIONAL
+       04. MENU INSTITUCIONAL SEGUN PERFIL
        ================================================== */
 
     function crearMenu(perfil) {
@@ -278,6 +249,7 @@
         const administrador = activo && (
 
             perfil.rol === "administrador" ||
+
             perfil.rol === "superadministrador"
 
         );
@@ -290,33 +262,53 @@
         const opciones = [
 
             {
+
                 nombre: "Inicio",
+
                 archivo: "index.html",
+
                 icono: "inicio"
+
             },
 
             {
+
                 nombre: "Libros digitales",
+
                 archivo: "libros.html",
+
                 icono: "libros"
+
             },
 
             {
+
                 nombre: "Artículos",
+
                 archivo: "articulos.html",
+
                 icono: "articulos"
+
             },
 
             {
+
                 nombre: "Mi historial",
+
                 archivo: "historial.html",
+
                 icono: "historial"
+
             },
 
             {
+
                 nombre: "Mis favoritos",
+
                 archivo: "favoritos.html",
+
                 icono: "favoritos"
+
             }
 
         ];
@@ -329,21 +321,33 @@
             opciones.push(
 
                 {
+
                     nombre: "Administración",
+
                     archivo: "administrador.html",
+
                     icono: "administracion"
+
                 },
 
                 {
+
                     nombre: "Usuarios",
+
                     archivo: "usuarios.html",
+
                     icono: "usuarios"
+
                 },
 
                 {
+
                     nombre: "Estadísticas",
+
                     archivo: "estadisticas.html",
+
                     icono: "estadisticas"
+
                 }
 
             );
@@ -358,15 +362,23 @@
             opciones.push(
 
                 {
+
                     nombre: "Padrón institucional",
+
                     archivo: "padron.html",
+
                     icono: "padron"
+
                 },
 
                 {
+
                     nombre: "Auditoría",
+
                     archivo: "auditoria.html",
+
                     icono: "auditoria"
+
                 }
 
             );
@@ -375,6 +387,7 @@
 
 
         const actual = paginaActual();
+
 
         return `
 
@@ -386,8 +399,14 @@
 
                     <a
                         href="${opcion.archivo}"
-                        class="${actual === opcion.archivo ? "activo" : ""}"
-                        ${actual === opcion.archivo ? 'aria-current="page"' : ''}>
+
+                        class="${actual === opcion.archivo
+                            ? "activo"
+                            : ""}"
+
+                        ${actual === opcion.archivo
+                            ? 'aria-current="page"'
+                            : ''}>
 
                         ${icono(opcion.icono)}
 
@@ -407,7 +426,7 @@
 
 
     /* ==================================================
-       06. GENERAR ENCABEZADO INSTITUCIONAL
+       05. ENCABEZADO INSTITUCIONAL COMPACTO
        ================================================== */
 
     function crearEncabezado(perfil) {
@@ -415,6 +434,8 @@
         return `
 
             <header class="uti-encabezado">
+
+                <!-- IDENTIDAD INSTITUCIONAL -->
 
                 <div class="uti-identidad">
 
@@ -429,6 +450,7 @@
 
                     </a>
 
+
                     <div class="uti-identidad-texto">
 
                         <span class="uti-distintivo">
@@ -437,21 +459,17 @@
 
                         </span>
 
+
                         <h1 class="uti-titulo">
 
                             BIBLIOTECA DIGITAL UTI
 
                         </h1>
 
+
                         <div class="uti-universidad">
 
                             Universidad Tecnológica Internacional
-
-                        </div>
-
-                        <div class="uti-descripcion">
-
-                            Recursos académicos, investigación y conocimiento.
 
                         </div>
 
@@ -460,92 +478,52 @@
                 </div>
 
 
+                <!-- IDENTIFICACION COMPACTA -->
+
                 <aside
                     class="uti-usuario"
                     aria-label="Información de la cuenta">
 
+
                     <div class="uti-usuario-superior">
+
 
                         <div
                             id="uti-avatar"
-                            class="uti-avatar">
+                            class="uti-avatar"
+                            aria-hidden="true">
+
                         </div>
 
-                        <div style="min-width:0;">
+
+                        <div style="min-width:0;flex:1;">
+
 
                             <div
                                 id="uti-nombre"
-                                class="uti-usuario-nombre"
-                                style="overflow-wrap:anywhere;line-height:1.4;">
+                                class="uti-usuario-nombre">
+
                             </div>
 
-                            <div
-                                id="uti-correo"
-                                class="uti-usuario-correo">
+
+                            <div class="uti-sesion">
+
+                                Sesión activa
+
                             </div>
+
 
                         </div>
 
-                    </div>
-
-
-                    <div
-                        id="uti-matricula"
-                        class="uti-usuario-dato"
-                        hidden>
-                    </div>
-
-                    <div
-                        id="uti-carrera"
-                        class="uti-usuario-dato"
-                        hidden>
-                    </div>
-
-                    <div
-                        id="uti-cuatrimestre"
-                        class="uti-usuario-dato"
-                        hidden>
-                    </div>
-
-                    <div
-                        id="uti-modalidad"
-                        class="uti-usuario-dato"
-                        hidden>
-                    </div>
-
-                    <div
-                        id="uti-campus"
-                        class="uti-usuario-dato"
-                        hidden>
-                    </div>
-
-                    <div
-                        id="uti-empleado"
-                        class="uti-usuario-dato"
-                        hidden>
-                    </div>
-
-                    <div
-                        id="uti-area"
-                        class="uti-usuario-dato"
-                        hidden>
-                    </div>
-
-
-                    <span
-                        id="uti-rol"
-                        class="uti-rol">
-                    </span>
-
-
-                    <div class="uti-sesion">
-
-                        Sesión activa
 
                     </div>
 
 
-                    <div class="uti-usuario-acciones">
+                    <!-- ACCIONES DE LA CUENTA -->
+
+                    <div class="uti-usuario-acciones"
+                         style="justify-content:flex-end;">
+
 
                         <a
                             href="perfil.html"
@@ -569,11 +547,15 @@
 
                         </button>
 
+
                     </div>
+
 
                 </aside>
 
+
             </header>
+
 
             ${crearMenu(perfil)}
 
@@ -583,128 +565,39 @@
 
 
     /* ==================================================
-       07. MOSTRAR INFORMACION PERSONALIZADA
+       06. IDENTIFICACION PERSONALIZADA
        ================================================== */
 
     function mostrarPerfil(perfil) {
 
-        const nombre = obtenerNombreCompleto(perfil);
+        const nombre =
+            obtenerNombreCompleto(perfil);
 
 
         asignarTexto(
+
             "uti-avatar",
+
             iniciales(nombre)
+
         );
 
 
         asignarTexto(
+
             "uti-nombre",
-            obtenerNombreInstitucional(perfil)
+
+            nombre.toUpperCase()
+
         );
 
 
-        asignarTexto(
-            "uti-correo",
-            perfil.correo || ""
-        );
-
-
-        asignarTexto(
-            "uti-rol",
-            nombreRol(perfil.rol)
-        );
-
-
-        asignarDato(
-            "uti-campus",
-            "Campus",
-            perfil.campus
-        );
-
-
-        asignarDato(
-            "uti-modalidad",
-            "Modalidad",
-            perfil.modalidad
-        );
-
-
-        /* INFORMACION DEL ESTUDIANTE */
-
-        if (perfil.rol === "estudiante") {
-
-            asignarDato(
-                "uti-matricula",
-                "Matrícula",
-                perfil.matricula
-            );
-
-
-            asignarDato(
-                "uti-carrera",
-                "Carrera",
-                perfil.carrera
-            );
-
-
-            asignarDato(
-                "uti-cuatrimestre",
-                "Cuatrimestre",
-                perfil.cuatrimestre
-            );
-
-        }
-
-
-        /* INFORMACION DEL DOCENTE */
-
-        if (perfil.rol === "docente") {
-
-            asignarDato(
-                "uti-empleado",
-                "Número de empleado",
-                perfil.numero_empleado
-            );
-
-
-            asignarDato(
-                "uti-area",
-                "Área académica",
-                perfil.area_academica
-            );
-
-        }
-
-
-        /* INFORMACION DEL SUPERADMINISTRADOR */
-
-        if (perfil.rol === "superadministrador") {
-
-            document.getElementById(
-                "uti-rol"
-            )?.classList.add(
-                "uti-rol-superior"
-            );
-
-
-            if (!perfil.campus) {
-
-                asignarDato(
-                    "uti-campus",
-                    "Ámbito",
-                    "Administración general"
-                );
-
-            }
-
-        }
-
-
-        /* ELEMENTOS PERSONALIZADOS OPCIONALES
-           PARA LAS PAGINAS DE LA BIBLIOTECA */
+        /* IDENTIFICACION OPCIONAL EN OTRAS PAGINAS */
 
         document.querySelectorAll(
+
             "[data-uti-nombre]"
+
         ).forEach(elemento => {
 
             elemento.textContent = nombre;
@@ -713,23 +606,42 @@
 
 
         document.querySelectorAll(
+
             "[data-uti-bienvenida]"
+
         ).forEach(elemento => {
 
             elemento.textContent =
 
-                "Bienvenido, " + nombre.toUpperCase();
+                "Bienvenido, " +
+
+                nombre.toUpperCase();
 
         });
 
 
         document.querySelectorAll(
+
             "[data-uti-identificacion]"
+
         ).forEach(elemento => {
 
             elemento.textContent =
 
-                obtenerNombreInstitucional(perfil);
+                nombre.toUpperCase();
+
+        });
+
+
+        document.querySelectorAll(
+
+            "[data-uti-rol]"
+
+        ).forEach(elemento => {
+
+            elemento.textContent =
+
+                nombreRol(perfil.rol);
 
         });
 
@@ -737,19 +649,22 @@
 
 
     /* ==================================================
-       08. CONTROL DE PERMISOS VISUALES
+       07. CONTROL DE PERMISOS VISUALES
        ================================================== */
 
     function controlarPermisos(perfil) {
 
         const activo = perfil.activo === true;
 
+
         const administrador = activo && (
 
             perfil.rol === "administrador" ||
+
             perfil.rol === "superadministrador"
 
         );
+
 
         const superior = activo &&
 
@@ -757,7 +672,9 @@
 
 
         document.querySelectorAll(
+
             "[data-admin]"
+
         ).forEach(elemento => {
 
             elemento.hidden = !administrador;
@@ -766,7 +683,9 @@
 
 
         document.querySelectorAll(
+
             "[data-superadmin]"
+
         ).forEach(elemento => {
 
             elemento.hidden = !superior;
@@ -775,24 +694,30 @@
 
 
         document.querySelectorAll(
+
             "[data-estudiante]"
+
         ).forEach(elemento => {
 
             elemento.hidden =
 
                 !activo ||
+
                 perfil.rol !== "estudiante";
 
         });
 
 
         document.querySelectorAll(
+
             "[data-docente]"
+
         ).forEach(elemento => {
 
             elemento.hidden =
 
                 !activo ||
+
                 perfil.rol !== "docente";
 
         });
@@ -801,7 +726,7 @@
 
 
     /* ==================================================
-       09. CERRAR SESION
+       08. CERRAR SESION
        ================================================== */
 
     async function cerrarSesion() {
@@ -818,7 +743,9 @@
 
 
         const boton = document.getElementById(
+
             "uti-cerrar-sesion"
+
         );
 
 
@@ -835,15 +762,21 @@
 
             await window.UTI_SESION.cerrarSesion();
 
+
             perfilActual = null;
 
+
             window.location.replace(
+
                 "acceso.html"
+
             );
+
 
         } catch (error) {
 
             console.error(error);
+
 
             alert(
 
@@ -866,7 +799,7 @@
 
 
     /* ==================================================
-       10. DETECTAR CIERRE DE SESION
+       09. OBSERVAR ESTADO DE SESION
        ================================================== */
 
     function observarSesion() {
@@ -891,8 +824,11 @@
 
                         perfilActual = null;
 
+
                         window.location.replace(
+
                             "acceso.html"
+
                         );
 
                     }
@@ -902,13 +838,15 @@
             );
 
 
-        suscripcionAuth = resultado.data.subscription;
+        suscripcionAuth =
+
+            resultado.data.subscription;
 
     }
 
 
     /* ==================================================
-       11. VALIDAR USUARIO Y SESION
+       10. VALIDAR USUARIO Y PERMISOS
        ================================================== */
 
     async function validarAcceso(rolesPermitidos) {
@@ -916,6 +854,7 @@
         if (
 
             !window.UTI_DB ||
+
             !window.UTI_SESION
 
         ) {
@@ -937,7 +876,9 @@
         if (error || !data?.user) {
 
             window.location.replace(
+
                 "acceso.html"
+
             );
 
             return null;
@@ -958,8 +899,11 @@
 
             });
 
+
             window.location.replace(
+
                 "acceso.html"
+
             );
 
             return null;
@@ -981,7 +925,9 @@
         if (!rolesPermitidos.includes(perfil.rol)) {
 
             window.location.replace(
+
                 "index.html"
+
             );
 
             return null;
@@ -995,7 +941,7 @@
 
 
     /* ==================================================
-       12. INICIALIZAR ENCABEZADO
+       11. INICIALIZAR ENCABEZADO
        ================================================== */
 
     async function iniciar(opciones = {}) {
@@ -1016,11 +962,14 @@
             contenedor:
 
                 opciones.contenedor ||
+
                 "uti-encabezado",
+
 
             roles:
 
                 opciones.roles ||
+
                 ROLES_VALIDOS
 
         };
@@ -1064,6 +1013,7 @@
 
         mostrarPerfil(perfil);
 
+
         controlarPermisos(perfil);
 
 
@@ -1096,7 +1046,7 @@
 
 
     /* ==================================================
-       13. OBTENER PERFIL ACTUAL
+       12. CONSULTAR PERFIL ACTUAL
        ================================================== */
 
     function obtenerPerfilActual() {
@@ -1137,7 +1087,7 @@
 
 
     /* ==================================================
-       14. INTERFAZ PUBLICA DEL COMPONENTE
+       13. INTERFAZ PUBLICA DEL COMPONENTE
        ================================================== */
 
     window.UTI_ENCABEZADO = {
@@ -1160,3 +1110,9 @@
 
 
 })();
+
+/* ======================================================
+   BIBLIOTECA DIGITAL UTI
+   FIN DEL COMPONENTE
+   VERSION 5.2
+   ====================================================== */
