@@ -15,6 +15,8 @@
 
 <style>
 
+[hidden] { display: none !important; }
+
 /* ==========================================
    BIBLIOTECA DIGITAL UTI
    RESTABLECIMIENTO DE CONTRASEÑA
@@ -367,6 +369,7 @@
                             class="uti-input"
                             autocomplete="new-password"
                             minlength="8"
+                            maxlength="72"
                             required>
 
                         <button
@@ -424,7 +427,8 @@
                             id="confirmar"
                             class="uti-input"
                             autocomplete="new-password"
-                            minlength="10"
+                            minlength="8"
+                            maxlength="72"
                             required>
 
                     </div>
@@ -442,7 +446,7 @@
                         id="longitud"
                         class="nueva-requisito">
 
-                        ○ Mínimo 10 caracteres
+                        ○ Mínimo 8 caracteres (máximo 72 bytes)
 
                     </div>
 
@@ -726,7 +730,8 @@ const existeCodigo =
 
         const valor = campo("contrasena").value;
 
-        const longitud = valor.length >= 8;
+        const longitud = valor.length >= 8 &&
+            new TextEncoder().encode(valor).length <= 72;
 
         const mayuscula = /[A-Z]/.test(valor);
 
@@ -744,7 +749,7 @@ const existeCodigo =
         requisito(
             "longitud",
             longitud,
-            "Mínimo 8 caracteres"
+            "Mínimo 8 caracteres (máximo 72 bytes)"
         );
 
         requisito(
