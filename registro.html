@@ -1,3 +1,8 @@
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="es" translate="no">
 
@@ -625,8 +630,7 @@ body {
 
                 <p class="registro-subtitulo">
 
-                    Utiliza tu matrícula y el correo electrónico
-                    que registraste en la universidad.
+                    Utiliza tu matrícula y el código de activación entregado por la universidad. Registra un correo electrónico al que tengas acceso.
 
                     Tus datos académicos serán recuperados
                     automáticamente del padrón institucional.
@@ -677,13 +681,23 @@ body {
                     </div>
 
 
+                    <!-- CODIGO DE ACTIVACION -->
+                    <div class="registro-campo">
+                        <label for="codigo-activacion">Código de activación *</label>
+                        <input type="text" id="codigo-activacion" name="codigo-activacion"
+                            minlength="12" maxlength="12" pattern="[A-Fa-f0-9]{12}"
+                            autocomplete="off" autocapitalize="characters" spellcheck="false"
+                            placeholder="Código de 12 caracteres" required>
+                        <small class="registro-ayuda">Utiliza el código individual entregado por servicios escolares.</small>
+                    </div>
+
                     <!-- CORREO -->
 
                     <div class="registro-campo">
 
                         <label for="correo">
 
-                            Correo electrónico registrado *
+                            Correo electrónico personal *
 
                         </label>
 
@@ -698,8 +712,7 @@ body {
 
                         <small class="registro-ayuda">
 
-                            Debe coincidir con el correo
-                            registrado en el padrón institucional.
+                            Utiliza un correo al que tengas acceso para confirmar tu cuenta.
 
                         </small>
 
@@ -874,7 +887,7 @@ body {
                         class="registro-boton"
                         disabled>
 
-                        Solicitar registro institucional
+                        Activar cuenta institucional
 
                     </button>
 
@@ -925,8 +938,7 @@ body {
 
                     <p>
 
-                        La confirmación de correo no sustituye
-                        la autorización institucional de acceso.
+                        El acceso requiere un código institucional válido y la confirmación de tu correo electrónico.
 
                     </p>
 
@@ -972,8 +984,7 @@ body {
 
                     <p>
 
-                        Introduce tu matrícula y correo
-                        registrados en la universidad.
+                        Introduce tu matrícula, código de activación y correo personal.
 
                     </p>
 
@@ -1053,8 +1064,7 @@ body {
 
                     <p>
 
-                        Una vez cumplidos los requisitos,
-                        tu cuenta podrá ser autorizada.
+                        Una vez validados los requisitos y confirmado tu correo, podrás ingresar si tu cuenta está habilitada.
 
                     </p>
 
@@ -1255,7 +1265,7 @@ body {
         return {
 
             longitud:
-                password.length >= 8 &&
+                password.length >= 10 &&
                 new TextEncoder().encode(password).length <= 72,
 
             mayuscula:
@@ -1415,9 +1425,11 @@ body {
             $("matricula").value.trim().toUpperCase();
 
 
-        const correo =
-
-            $("correo").value.trim().toLowerCase();
+        const correo = $("correo").value.trim().toLowerCase();
+        const codigoActivacion = $("codigo-activacion").value.trim().toUpperCase();
+        if (!/^[0-9A-F]{12}$/.test(codigoActivacion)) {
+            throw Error("Captura un código de activación válido de 12 caracteres.");
+        }
 
 
         const password = $("password").value;
@@ -1497,15 +1509,7 @@ body {
         }
 
 
-        return {
-
-            matricula,
-
-            correo,
-
-            password
-
-        };
+        return { matricula, correo, password, codigoActivacion };
 
     }
 
@@ -1605,7 +1609,7 @@ body {
                             matricula:
 
                                 datos.matricula,
-
+                            codigo_activacion: datos.codigoActivacion,
                             aviso_privacidad:
 
                                 true
@@ -1708,7 +1712,7 @@ body {
 
             $("registrar").textContent =
 
-                "Solicitar registro institucional";
+                "Activar cuenta institucional";
 
         }
 
@@ -1788,3 +1792,7 @@ body {
 </body>
 
 </html>
+
+
+
+
