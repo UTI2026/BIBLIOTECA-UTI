@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google" content="notranslate">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+
+<title>Activación institucional | Biblioteca Digital UTI</title>
+
+<link rel="stylesheet" href="estilos.css">
+
+<style>
+
+/* =====================================================
+   UNIVERSIDAD TECNOLOGICA INTERNACIONAL
+   BIBLIOTECA DIGITAL UTI
+   ACTIVACION INSTITUCIONAL
+   VERSION 1.0
+   ===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #071b30,
+        #12365b,
+        #24557e
+    );
+    color: #24364b;
+    min-height: 100vh;
+}
+
+.activacion-principal {
+    min-height: 94vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+.activacion-contenedor {
+    width: 100%;
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: 40% 60%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.activacion-institucional {
+    background: linear-gradient(
+        145deg,
+        #0b2540,
+        #19496f
+    );
+    color: #ffffff;
+    padding: 45px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.activacion-logo {
+    background: white;
+    padding: 14px;
+    border-radius: 12px;
+    width: 165px;
+    margin-bottom: 28px;
+}
+
+.activacion-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.activacion-distintivo {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #e4c783;
+    font-weight: bold;
+}
+
+.activacion-institucional h1 {
+    font-size: 35px;
+    line-height: 1.15;
+    margin: 18px 0;
+    color: #ffffff;
+}
+
+.activacion-linea {
+    height: 4px;
+    width: 65px;
+    background: #c8a35d;
+    border-radius: 3px;
+    margin: 10px 0 20px;
+}
+
+.activacion-institucional h2 {
+    font-size: 19px;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+.activacion-institucional p {
+    color: #dae5ef;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.activacion-campus {
+    border-top: 1px solid rgba(255,255,255,.25);
+    padding-top: 22px;
+    margin-top: 25px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #e4c783;
+}
+
+.activacion-panel {
+    padding: 35px 40px;
+    background: #ffffff;
+}
+
+.activacion-panel h2 {
+    font-size: 25px;
+    color: #12365b;
+    margin: 10px 0;
+}
+
+.activacion-descripcion {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.activacion-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    background: #edf3fa;
+    border-radius: 14px;
+    font-size: 27px;
+}
+
+.mensaje {
+    padding: 15px;
+    margin: 18px 0;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.mensaje-info {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.mensaje-error {
+    background: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+
+.mensaje-exito {
+    background: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.datos-usuario {
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+.datos-usuario h3 {
+    color: #12365b;
+    font-size: 14px;
+    margin: 0 0 15px;
+}
+
+.datos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.dato-completo {
+    grid-column: 1 / -1;
+}
+
+.dato-etiqueta {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.dato-valor {
+    font-size: 13px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.campo {
+    margin-bottom: 18px;
+}
+
+.campo label {
+    display: block;
+    color: #24364b;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.password-contenedor {
+    position: relative;
+}
+
+.password-contenedor input {
+    width: 100%;
+    min-height: 47px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px 82px 12px 13px;
+    font-size: 14px;
+    background: white;
+}
+
+.password-contenedor input:focus {
+    outline: 2px solid #24557e;
+    outline-offset: 1px;
+}
+
+.mostrar-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #12365b;
+    border: none;
+    background: transparent;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.requisitos {
+    background: #f8fafc;
+    border-radius: 9px;
+    padding: 15px;
+    margin: 15px 0;
+    border: 1px solid #e2e8f0;
+}
+
+.requisitos h3 {
+    margin: 0 0 12px;
+    font-size: 13px;
+}
+
+.requisito {
+    font-size: 12px;
+    color: #64748b;
+    margin: 7px 0;
+}
+
+.requisito.cumplido {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.privacidad {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 22px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.privacidad input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: #12365b;
+}
+
+.privacidad a {
+    color: #1d4ed8;
+    font-weight: bold;
+}
+
+.boton-principal {
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 9px;
+    background: #12365b;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boton-principal:hover:not(:disabled) {
+    background: #19496f;
+}
+
+.boton-principal:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.boton-secundario {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid #cbd5e1;
+    padding: 13px;
+    border-radius: 9px;
+    color: #12365b;
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.confirmacion {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+}
+
+.confirmacion-icono {
+    font-size: 45px;
+    color: #15803d;
+}
+
+.confirmacion h3 {
+    color: #166534;
+    font-size: 21px;
+}
+
+.confirmacion p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.seguridad {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 18px;
+    margin-top: 24px;
+    font-size: 11px;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.pie-activacion {
+    text-align: center;
+    padding: 18px;
+    color: #dbe7f4;
+    font-size: 11px;
+}
+
+@media(max-width: 800px) {
+
+    .activacion-contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .activacion-institucional {
+        padding: 26px;
+    }
+
+    .activacion-institucional h1 {
+        font-size: 26px;
+    }
+
+    .activacion-logo {
+        width: 120px;
+        margin-bottom: 18px;
+    }
+
+    .activacion-panel {
+        padding: 25px 20px;
+    }
+
+}
+
+@media(max-width: 420px) {
+
+    .datos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activacion-principal {
+        padding: 12px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main class="activacion-principal">
+
+    <div class="activacion-contenedor">
+
+        <!-- IDENTIDAD INSTITUCIONAL -->
+
+        <section class="activacion-institucional">
+
+            <div class="activacion-logo">
+
+                <img
+                    src="Imagen2.jpg"
+                    alt="Universidad Tecnológica Internacional">
+
+            </div>
+
+            <span class="activacion-distintivo">
+
+                SEGURIDAD Y ACCESO INSTITUCIONAL
+
+            </span>
+
+            <h1>
+                BIBLIOTECA<br>
+                DIGITAL UTI
+            </h1>
+
+            <div class="activacion-linea"></div>
+
+            <h2>
+                Universidad Tecnológica Internacional
+            </h2>
+
+            <p>
+                Plataforma institucional de recursos
+                bibliográficos, académicos,
+                investigación y conocimiento.
+            </p>
+
+            <p>
+                Completa la activación de tu cuenta
+                para acceder a los servicios digitales
+                correspondientes a tu perfil institucional.
+            </p>
+
+            <div class="activacion-campus">
+
+                APAXCO · TLAXCOAPAN · ATOTONILCO
+
+            </div>
+
+        </section>
+
+        <!-- PANEL PRINCIPAL -->
+
+        <section class="activacion-panel">
+
+            <div class="activacion-icono">
+                🔐
+            </div>
+
+            <h2>Activación de cuenta institucional</h2>
+
+            <p class="activacion-descripcion">
+
+                Establece tu contraseña personal y
+                completa los requisitos de seguridad
+                para habilitar tu acceso.
+
+            </p>
+
+            <div
+                id="mensaje"
+                class="mensaje mensaje-info"
+                role="status"
+                aria-live="polite">
+
+                Verificando enlace de activación...
+
+            </div>
+
+            <!-- DATOS DEL USUARIO -->
+
+            <div
+                id="datosUsuario"
+                class="datos-usuario"
+                hidden>
+
+                <h3>Información institucional</h3>
+
+                <div class="datos-grid">
+
+                    <div class="dato-completo">
+
+                        <span class="dato-etiqueta">
+                            Nombre completo
+                        </span>
+
+                        <span
+                            id="nombreUsuario"
+                            class="dato-valor">
+                        </span>
+
+                    </div>
+
+                    <div class="dato-completo">
+
+                        <span class="dato-etiqueta">
+                            Correo electrónico
+                        </span>
+
+                        <span
+                            id="correoUsuario"
+                            class="dato-valor">
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <span class="dato-etiqueta">
+                            Perfil institucional
+                        </span>
+
+                        <span
+                            id="perfilUsuario"
+                            class="dato-valor">
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <span class="dato-etiqueta">
+                            Campus
+                        </span>
+
+                        <span
+                            id="campusUsuario"
+                            class="dato-valor">
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FORMULARIO DE ACTIVACION -->
+
+            <form id="formulario" hidden>
+
+                <div class="campo">
+
+                    <label for="contrasena">
+
+                        Nueva contraseña
+
+                    </label>
+
+                    <div class="password-contenedor">
+
+                        <input
+                            type="password"
+                            id="contrasena"
+                            minlength="8"
+                            maxlength="72"
+                            autocomplete="new-password"
+                            required>
+
+                        <button
+                            type="button"
+                            id="mostrarContrasena"
+                            class="mostrar-password">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="confirmar">
+
+                        Confirmar contraseña
+
+                    </label>
+
+                    <div class="password-contenedor">
+
+                        <input
+                            type="password"
+                            id="confirmar"
+                            minlength="8"
+                            maxlength="72"
+                            autocomplete="new-password"
+                            required>
+
+                        <button
+                            type="button"
+                            id="mostrarConfirmar"
+                            class="mostrar-password">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="requisitos">
+
+                    <h3>Requisitos de contraseña</h3>
+
+                    <div
+                        id="reqLongitud"
+                        class="requisito">
+
+                        ○ Mínimo 8 caracteres
+
+                    </div>
+
+                    <div
+                        id="reqMayuscula"
+                        class="requisito">
+
+                        ○ Una letra mayúscula
+
+                    </div>
+
+                    <div
+                        id="reqMinuscula"
+                        class="requisito">
+
+                        ○ Una letra minúscula
+
+                    </div>
+
+                    <div
+                        id="reqNumero"
+                        class="requisito">
+
+                        ○ Un número
+
+                    </div>
+
+                    <div
+                        id="reqEspecial"
+                        class="requisito">
+
+                        ○ Un carácter especial
+
+                    </div>
+
+                    <div
+                        id="reqCoincidencia"
+                        class="requisito">
+
+                        ○ Ambas contraseñas coinciden
+
+                    </div>
+
+                </div>
+
+                <!-- AVISO DE PRIVACIDAD -->
+
+                <div class="privacidad">
+
+                    <input
+                        type="checkbox"
+                        id="aceptarPrivacidad"
+                        required>
+
+                    <label for="aceptarPrivacidad">
+
+                        He leído y acepto el
+
+                        <a
+                            href="privacidad.html"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Aviso de Privacidad Institucional.
+
+                        </a>
+
+                    </label>
+
+                </div>
+
+                <button
+                    type="submit"
+                    id="btnActivar"
+                    class="boton-principal"
+                    disabled>
+
+                    Activar mi cuenta
+
+                </button>
+
+            </form>
+
+            <!-- CONFIRMACION -->
+
+            <div
+                id="confirmacion"
+                class="confirmacion"
+                hidden>
+
+                <div class="confirmacion-icono">
+
+                    ✓
+
+                </div>
+
+                <h3>¡Cuenta activada correctamente!</h3>
+
+                <p>
+
+                    Tu cuenta institucional ha sido
+                    habilitada satisfactoriamente.
+
+                </p>
+
+                <p>
+
+                    Ya puedes iniciar sesión utilizando
+                    tu correo electrónico y la contraseña
+                    personal que acabas de establecer.
+
+                </p>
+
+                <a
+                    href="acceso.html"
+                    class="boton-secundario">
+
+                    Iniciar sesión en la biblioteca
+
+                </a>
+
+            </div>
+
+            <a
+                id="volverAcceso"
+                href="acceso.html"
+                class="boton-secundario">
+
+                Regresar al acceso
+
+            </a>
+
+            <div class="seguridad">
+
+                <strong>Protección institucional</strong>
+
+                <p>
+
+                    Tu contraseña es personal e intransferible.
+                    La activación está sujeta a la validación
+                    de tu identidad, perfil y adscripción
+                    institucional.
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="pie-activacion">
+
+    Universidad Tecnológica Internacional |
+    Biblioteca Digital UTI |
+    Sistema de acceso institucional
+
+</footer>
+
+<!-- CONFIGURACION EXISTENTE -->
+
+<script src="config.js"></script>
+
+<!-- SUPABASE -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+</script>
+
+<script>
+
+"use strict";
+
+// =====================================================
+// 01. VARIABLES GENERALES
+// =====================================================
+
+const $ = id => document.getElementById(id);
+
+let cliente = null;
+
+let usuarioValidado = false;
+
+let procesando = false;
+
+let usuarioActivacionId = null;
+
+let contrasenaGuardada = false;
+
+
+// =====================================================
+// 02. MENSAJES INSTITUCIONALES
+// =====================================================
+
+function mostrarMensaje(texto, tipo = "info") {
+
+    $("mensaje").textContent = texto;
+
+    $("mensaje").className =
+        "mensaje mensaje-" + tipo;
+
+    $("mensaje").hidden = false;
+
+}
+
+
+// =====================================================
+// 03. LIMPIAR INFORMACION SENSIBLE DE LA URL
+// =====================================================
+
+function limpiarURL() {
+
+    window.history.replaceState(
+        null,
+        document.title,
+        window.location.pathname
+    );
+
+}
+
+
+// =====================================================
+// 04. PRESENTACION DE PERFILES
+// =====================================================
+
+function nombrePerfil(perfil) {
+
+    const perfiles = {
+
+        administrador: "Administrador",
+
+        superadministrador: "Superadministrador",
+
+        docente: "Docente",
+
+        bibliotecario: "Bibliotecario",
+
+        estudiante: "Estudiante"
+
+    };
+
+    return perfiles[perfil] || perfil || "No disponible";
+
+}
+
+
+// =====================================================
+// 05. REQUISITOS DE CONTRASEÑA
+// =====================================================
+
+function actualizarRequisito(id, cumple, texto) {
+
+    const elemento = $(id);
+
+    elemento.classList.toggle(
+        "cumplido",
+        cumple
+    );
+
+    elemento.textContent =
+        (cumple ? "✓ " : "○ ") + texto;
+
+}
+
+
+function validarContrasena() {
+
+    const password = $("contrasena").value;
+
+    const confirmacion = $("confirmar").value;
+
+    const longitud =
+        password.length >= 8 &&
+        new TextEncoder().encode(password).length <= 72;
+
+    const mayuscula = /[A-Z]/.test(password);
+
+    const minuscula = /[a-z]/.test(password);
+
+    const numero = /[0-9]/.test(password);
+
+    const especial =
+        /[^A-Za-z0-9\s]/.test(password);
+
+    const coincidencia =
+        password.length > 0 &&
+        password === confirmacion;
+
+    actualizarRequisito(
+        "reqLongitud",
+        longitud,
+        "Mínimo 8 caracteres y máximo 72 bytes"
+    );
+
+    actualizarRequisito(
+        "reqMayuscula",
+        mayuscula,
+        "Una letra mayúscula"
+    );
+
+    actualizarRequisito(
+        "reqMinuscula",
+        minuscula,
+        "Una letra minúscula"
+    );
+
+    actualizarRequisito(
+        "reqNumero",
+        numero,
+        "Un número"
+    );
+
+    actualizarRequisito(
+        "reqEspecial",
+        especial,
+        "Un carácter especial"
+    );
+
+    actualizarRequisito(
+        "reqCoincidencia",
+        coincidencia,
+        "Ambas contraseñas coinciden"
+    );
+
+    return (
+        longitud &&
+        mayuscula &&
+        minuscula &&
+        numero &&
+        especial &&
+        coincidencia
+    );
+
+}
+
+
+// =====================================================
+// 06. CONTROL DEL BOTON DE ACTIVACION
+// =====================================================
+
+function actualizarBoton() {
+
+    const passwordValido =
+        validarContrasena();
+
+    const privacidadAceptada =
+        $("aceptarPrivacidad").checked;
+
+    $("btnActivar").disabled = !(
+        usuarioValidado &&
+        (passwordValido || contrasenaGuardada) &&
+        privacidadAceptada &&
+        !procesando
+    );
+
+}
+
+
+// =====================================================
+// 07. MOSTRAR U OCULTAR CONTRASEÑA
+// =====================================================
+
+function configurarVisibilidad(
+    campoId,
+    botonId
+) {
+
+    $(botonId).addEventListener(
+        "click",
+        () => {
+
+            const campo = $(campoId);
+
+            const visible =
+                campo.type === "password";
+
+            campo.type =
+                visible ? "text" : "password";
+
+            $(botonId).textContent =
+                visible ? "Ocultar" : "Mostrar";
+
+        }
+    );
+
+}
+
+configurarVisibilidad(
+    "contrasena",
+    "mostrarContrasena"
+);
+
+configurarVisibilidad(
+    "confirmar",
+    "mostrarConfirmar"
+);
+
+$("contrasena").addEventListener(
+    "input",
+    actualizarBoton
+);
+
+$("confirmar").addEventListener(
+    "input",
+    actualizarBoton
+);
+
+$("aceptarPrivacidad").addEventListener(
+    "change",
+    actualizarBoton
+);
+
+
+// =====================================================
+// 08. VALIDAR EL ENLACE DE ACTIVACION
+// =====================================================
+
+async function iniciarActivacion() {
+
+    try {
+
+        const parametros = new URLSearchParams(
+            window.location.search
+        );
+
+        const fragmento = new URLSearchParams(
+            window.location.hash.substring(1)
+        );
+
+        const errorEnlace =
+            parametros.get("error") ||
+            fragmento.get("error") ||
+            parametros.get("error_code") ||
+            fragmento.get("error_code");
+
+        const accessToken =
+            fragmento.get("access_token");
+
+        const refreshToken =
+            fragmento.get("refresh_token");
+
+        const tipoEnlace =
+            fragmento.get("type");
+
+        limpiarURL();
+
+        if (errorEnlace) {
+
+            throw new Error(
+                "El enlace de activación es inválido " +
+                "o ha expirado. Solicita uno nuevo " +
+                "al administrador institucional."
+            );
+
+        }
+
+        if (
+            !accessToken ||
+            !refreshToken ||
+            tipoEnlace !== "recovery"
+        ) {
+
+            throw new Error(
+                "Debes ingresar desde el enlace " +
+                "de activación recibido en tu correo."
+            );
+
+        }
+
+        if (
+            !window.UTI_CONFIG ||
+            !window.supabase
+        ) {
+
+            throw new Error(
+                "No fue posible cargar la " +
+                "configuración institucional."
+            );
+
+        }
+
+        // SESION AISLADA DE ACTIVACION.
+        // NO UTILIZA SESIONES EXISTENTES.
+
+        cliente = window.supabase.createClient(
+
+            window.UTI_CONFIG.SUPABASE_URL,
+
+            window.UTI_CONFIG.SUPABASE_KEY,
+
+            {
+
+                auth: {
+
+                    persistSession: false,
+
+                    autoRefreshToken: false,
+
+                    detectSessionInUrl: false,
+
+                    flowType: "implicit"
+
+                }
+
+            }
+
+        );
+
+        const {
+            data: sesion,
+            error: errorSesion
+        } = await cliente.auth.setSession({
+
+            access_token: accessToken,
+
+            refresh_token: refreshToken
+
+        });
+
+        if (
+            errorSesion ||
+            !sesion.session
+        ) {
+
+            throw new Error(
+                "No fue posible validar el enlace. " +
+                "Solicita una nueva activación."
+            );
+
+        }
+
+        // VALIDACION DE IDENTIDAD EN EL SERVIDOR.
+
+        const {
+            data: identidad,
+            error: errorIdentidad
+        } = await cliente.auth.getUser();
+
+        if (
+            errorIdentidad ||
+            !identidad.user
+        ) {
+
+            throw new Error(
+                "No fue posible confirmar tu identidad."
+            );
+
+        }
+
+        usuarioActivacionId =
+            identidad.user.id;
+
+        // CONSULTAR LOS REQUISITOS INSTITUCIONALES.
+
+        const {
+            data: perfil,
+            error: errorPerfil
+        } = await cliente.rpc(
+            "consultar_activacion_uti"
+        );
+
+        if (
+            errorPerfil ||
+            !perfil
+        ) {
+
+            throw new Error(
+                "No se encontró un registro " +
+                "institucional válido."
+            );
+
+        }
+
+        if (
+            perfil.registro_administrativo !== true
+        ) {
+
+            throw new Error(
+                "Esta cuenta no corresponde a " +
+                "un registro administrativo válido."
+            );
+
+        }
+
+        if (
+            perfil.correo_confirmado !== true
+        ) {
+
+            throw new Error(
+                "Tu correo electrónico todavía " +
+                "no está confirmado. Contacta al " +
+                "administrador institucional."
+            );
+
+        }
+
+        if (
+            perfil.puede_iniciar_activacion !== true
+        ) {
+
+            throw new Error(
+                "La cuenta no está disponible para " +
+                "una primera activación. Si ya fue " +
+                "activada, utiliza el acceso normal."
+            );
+
+        }
+
+        // MOSTRAR INFORMACION DEL USUARIO.
+
+        $("nombreUsuario").textContent =
+            perfil.nombre_completo ||
+            "No disponible";
+
+        $("correoUsuario").textContent =
+            perfil.correo ||
+            identidad.user.email ||
+            "No disponible";
+
+        $("perfilUsuario").textContent =
+            nombrePerfil(perfil.perfil);
+
+        $("campusUsuario").textContent =
+            perfil.campus ||
+            "No disponible";
+
+        $("datosUsuario").hidden = false;
+
+        $("formulario").hidden = false;
+
+        usuarioValidado = true;
+
+        mostrarMensaje(
+
+            "Identidad institucional verificada. " +
+            "Establece tu contraseña personal " +
+            "para continuar.",
+
+            "exito"
+
+        );
+
+        actualizarBoton();
+
+    } catch (error) {
+
+        usuarioValidado = false;
+
+        $("formulario").hidden = true;
+
+        $("datosUsuario").hidden = true;
+
+        mostrarMensaje(
+
+            error instanceof Error
+                ? error.message
+                : "No fue posible validar la activación.",
+
+            "error"
+
+        );
+
+        if (cliente) {
+
+            try {
+
+                await cliente.auth.signOut({
+                    scope: "local"
+                });
+
+            } catch {
+
+                // No exponer errores internos.
+
+            }
+
+        }
+
+    }
+
+}
+
+
+// =====================================================
+// 09. ACTIVACION INSTITUCIONAL
+// =====================================================
+
+$("formulario").addEventListener(
+
+    "submit",
+
+    async evento => {
+
+        evento.preventDefault();
+
+        if (
+            procesando ||
+            !usuarioValidado ||
+            !cliente
+        ) {
+
+            return;
+
+        }
+
+        if (
+            !contrasenaGuardada &&
+            !validarContrasena()
+        ) {
+
+            mostrarMensaje(
+
+                "Verifica los requisitos " +
+                "de la contraseña.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+        if (
+            !$("aceptarPrivacidad").checked
+        ) {
+
+            mostrarMensaje(
+
+                "Debes aceptar el aviso de privacidad.",
+
+                "error"
+
+            );
+
+            return;
+
+        }
+
+        procesando = true;
+
+        actualizarBoton();
+
+        $("btnActivar").textContent =
+            "Activando cuenta...";
+
+        try {
+
+            // =========================================
+            // REVALIDAR IDENTIDAD
+            // =========================================
+
+            const {
+                data: identidad,
+                error: errorIdentidad
+            } = await cliente.auth.getUser();
+
+            if (
+                errorIdentidad ||
+                !identidad.user ||
+                identidad.user.id !== usuarioActivacionId
+            ) {
+
+                usuarioValidado = false;
+
+                throw new Error(
+                    "Tu sesión ha expirado. " +
+                    "Solicita un nuevo enlace."
+                );
+
+            }
+
+            // =========================================
+            // REVALIDAR ESTADO INSTITUCIONAL
+            // =========================================
+
+            const {
+                data: estadoPrevio,
+                error: errorPrevio
+            } = await cliente.rpc(
+                "consultar_activacion_uti"
+            );
+
+            if (
+                errorPrevio ||
+                estadoPrevio?.puede_iniciar_activacion !== true
+            ) {
+
+                usuarioValidado = false;
+
+                throw new Error(
+                    "La cuenta ya no está disponible " +
+                    "para activación."
+                );
+
+            }
+
+            // =========================================
+            // ESTABLECER CONTRASEÑA PERSONAL
+            // =========================================
+
+            if (!contrasenaGuardada) {
+
+                const {
+                    error: errorPassword
+                } = await cliente.auth.updateUser({
+
+                    password: $("contrasena").value
+
+                });
+
+                if (errorPassword) {
+
+                    throw new Error(
+                        "No fue posible guardar la contraseña. " +
+                        "Verifica los requisitos de seguridad " +
+                        "o solicita un nuevo enlace."
+                    );
+
+                }
+
+                contrasenaGuardada = true;
+
+                $("contrasena").value = "";
+
+                $("confirmar").value = "";
+
+                $("contrasena").disabled = true;
+
+                $("confirmar").disabled = true;
+
+                $("contrasena").required = false;
+
+                $("confirmar").required = false;
+
+                $("mostrarContrasena").disabled = true;
+
+                $("mostrarConfirmar").disabled = true;
+
+            }
+
+            // =========================================
+            // EJECUTAR FUNCION SQL EXISTENTE
+            // =========================================
+
+            const {
+                data: activacion,
+                error: errorActivacion
+            } = await cliente.rpc(
+
+                "activar_cuenta_institucional_uti",
+
+                {
+
+                    p_acepta_privacidad: true
+
+                }
+
+            );
+
+            if (
+                errorActivacion ||
+                activacion?.correcto !== true
+            ) {
+
+                throw new Error(
+                    "La contraseña fue guardada, pero " +
+                    "la activación institucional no se " +
+                    "ha completado. Puedes volver a " +
+                    "intentar finalizar la activación."
+                );
+
+            }
+
+            // =========================================
+            // CONFIRMAR ACCESO INSTITUCIONAL
+            // =========================================
+
+            const {
+                data: acceso,
+                error: errorAcceso
+            } = await cliente.rpc(
+                "usuario_activo"
+            );
+
+            if (
+                errorAcceso ||
+                acceso !== true
+            ) {
+
+                usuarioValidado = false;
+
+                throw new Error(
+                    "La activación fue procesada, pero " +
+                    "no fue posible confirmar el acceso. " +
+                    "Contacta al administrador antes " +
+                    "de repetir la operación."
+                );
+
+            }
+
+            // =========================================
+            // CERRAR SESION TEMPORAL
+            // =========================================
+
+            usuarioValidado = false;
+
+            $("formulario").hidden = true;
+
+            $("datosUsuario").hidden = true;
+
+            $("volverAcceso").hidden = true;
+
+            $("confirmacion").hidden = false;
+
+            mostrarMensaje(
+
+                "Activación institucional completada.",
+
+                "exito"
+
+            );
+
+            try {
+
+                await cliente.auth.signOut({
+
+                    scope: "local"
+
+                });
+
+            } catch {
+
+                // La activación institucional ya concluyó.
+                // La sesión no se guarda en el navegador.
+
+            }
+
+        } catch (error) {
+
+            mostrarMensaje(
+
+                error instanceof Error
+                    ? error.message
+                    : "No fue posible completar la activación.",
+
+                "error"
+
+            );
+
+        } finally {
+
+            procesando = false;
+
+            $("btnActivar").textContent =
+                contrasenaGuardada
+                    ? "Finalizar activación"
+                    : "Activar mi cuenta";
+
+            actualizarBoton();
+
+        }
+
+    }
+
+);
+
+
+// =====================================================
+// 10. INICIAR SISTEMA
+// =====================================================
+
+iniciarActivacion();
+
+</script>
+
+</body>
+
+</html>
