@@ -30,7 +30,48 @@ window.UTI_SESION = {
 
         try {
 
-            const perfil = await this.obtenerPerfil();
+           // CONTROL DE RESTABLECIMIENTO DE CONTRASEÑA UTI
+
+const estadoReset = await UTI_DB.rpc(
+    "consultar_estado_restablecimiento_uti"
+);
+
+if (estadoReset.error) {
+    throw new Error(
+        "No fue posible verificar el estado de seguridad de tu cuenta."
+    );
+}
+
+if (estadoReset.data === "pendiente") {
+
+    const cierre = await UTI_DB.auth.signOut({
+        scope: "local"
+    });
+
+    if (cierre.error) {
+        throw new Error(
+            "No fue posible cerrar la sesión temporal."
+        );
+    }
+
+    window.location.replace(
+        "cambio-obligatorio-contrasena.html"
+    );
+
+    return null;
+}
+
+if (!["sin_solicitud", "completado"].includes(estadoReset.data)) {
+
+    throw new Error(
+        "El restablecimiento de tu cuenta requiere atención administrativa."
+    );
+
+}
+
+// CONTINUAR CON LA VALIDACION HABITUAL
+
+const perfil = await this.obtenerPerfil();
 
             if (!perfil) {
 
