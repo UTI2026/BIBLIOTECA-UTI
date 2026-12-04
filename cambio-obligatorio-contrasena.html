@@ -1,1 +1,93 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Cambio obligatorio de contraseña | Biblioteca Digital UTI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#163454;font:16px system-ui,sans-serif}main{max-width:580px;margin:40px auto;padding:28px;background:#fff;border-radius:14px;border-top:5px solid #c6a15b;box-shadow:0 10px 32px #17365019}header{display:flex;align-items:center;gap:16px}header img{width:80px;height:auto;object-fit:contain}h1{font-size:25px;margin:24px 0 8px}p{line-height:1.5}label{display:block;font-weight:600;margin:16px 0 6px}input{width:100%;padding:12px;border:1px solid #b5c4d2;border-radius:7px;font:inherit}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #c6a15b;outline-offset:2px}button,.enlace-boton{background:#12365b;color:#fff;border:0;padding:12px 18px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}button:disabled{opacity:.5;cursor:default}.secundario{background:#fff;color:#12365b;border:1px solid #12365b}a{color:#174a7c}#estado{padding:13px;background:#eff5fb;border-radius:8px;overflow-wrap:anywhere}#estado.error{background:#fff0f0;color:#9b1c1c}#estado.ok{background:#e6f7ec;color:#14652e}[hidden]{display:none!important}.acciones{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}.nota{font-size:14px;color:#45586c}@media(max-width:620px){main{margin:16px;padding:20px}}
+</style>
+</head>
+<body><main>
+<header><img src="Imagen2.jpg" alt="UTI"><div><strong>UNIVERSIDAD TECNOLÓGICA INTERNACIONAL</strong><br><span class="nota">Biblioteca Digital UTI · Acceso inteligente</span></div></header>
+<h1>Cambio obligatorio de contraseña</h1>
+<p>Utiliza esta página únicamente si un responsable institucional restableció tu contraseña. No es el formulario de primer acceso del personal.</p>
+<p id="estado" role="status" aria-live="polite">Introduce tu correo y la contraseña temporal entregada por tu responsable.</p>
+<form id="identidad">
+<label for="correo">Correo electrónico</label><input id="correo" type="email" autocomplete="username" maxlength="254" required>
+<label for="actual">Contraseña actual o temporal</label><input id="actual" type="password" autocomplete="current-password" required>
+<div class="acciones"><button id="validar" type="submit" disabled>Validar credenciales</button><a href="acceso.html">Volver al acceso habitual</a></div>
+</form>
+<form id="cambio" hidden>
+<p class="nota">Utiliza al menos 8 caracteres, con mayúscula, minúscula, número y símbolo. Elige una contraseña diferente de la temporal y no la compartas.</p>
+<label for="nueva">Nueva contraseña</label><input id="nueva" type="password" autocomplete="new-password" minlength="8" required>
+<label for="confirmacion">Confirmar nueva contraseña</label><input id="confirmacion" type="password" autocomplete="new-password" minlength="8" required>
+<div class="acciones"><button id="guardar" type="submit">Guardar nueva contraseña</button><button id="cancelar" type="button" class="secundario">Cancelar</button></div>
+</form>
+<section id="final" hidden><p>Vuelve al acceso habitual e inicia una sesión nueva con tu contraseña personal.</p><a class="enlace-boton" href="acceso.html">Ir al inicio de sesión</a></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+let db,ocupado=false,claveAnterior='';
+function mensaje(t,clase=''){ $('estado').textContent=t; $('estado').className=clase; }
+function bloqueo(v){ocupado=v;for(const id of ['validar','guardar','cancelar'])$(id).disabled=v;}
+function limpiar(){claveAnterior='';for(const id of ['actual','nueva','confirmacion'])$(id).value='';}
+async function salir(){limpiar();try{await db.auth.signOut({scope:'local'});}catch{/* No guardar credenciales. */}}
+function mostrarIdentidad(){ $('cambio').hidden=true; $('final').hidden=true; $('identidad').hidden=false; }
+async function estadoCambio(){
+ const r=await db.rpc('consultar_cambio_personal_restablecimiento_uti');
+ if(r.error||!r.data||typeof r.data.estado!=='string')throw Error('No se pudo consultar el estado del restablecimiento. Intenta nuevamente.');
+ return r.data;
+}
+try{
+ const cfg=window.UTI_CONFIG;
+ if(!cfg?.SUPABASE_URL||!cfg?.SUPABASE_KEY)throw Error('Configuración incompleta');
+ db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'uti-cambio-obligatorio-aislado'}});
+ $('validar').disabled=false;
+}catch{mensaje('No se pudo iniciar la conexión institucional.','error');return;}
+$('identidad').addEventListener('submit',async e=>{
+ e.preventDefault();if(ocupado)return;bloqueo(true);mensaje('Validando credenciales…');
+ try{
+  const clave=$('actual').value; $('actual').value='';
+  const r=await db.auth.signInWithPassword({email:$('correo').value.trim(),password:clave});
+  if(r.error||!r.data?.session)throw Error('No fue posible validar las credenciales. Verifica el correo y la contraseña.');
+  const estado=await estadoCambio();
+  if(estado.estado!=='pendiente')throw Error('No hay un restablecimiento pendiente disponible para esta sesión. Usa el acceso habitual o consulta a tu responsable.');
+  if(estado.puede_finalizar===true&&estado.cambio_registrado===true){
+   const fin=await db.rpc('finalizar_restablecimiento_personal_uti');
+   if(fin.error||fin.data!==true)throw Error('No se confirmó la finalización. Intenta de nuevo con tu contraseña personal.');
+   await salir();$('identidad').hidden=true;$('cambio').hidden=true;$('final').hidden=false;
+   mensaje('Restablecimiento finalizado. Inicia una sesión nueva desde el acceso habitual.','ok');return;
+  }
+  if(estado.cambio_registrado===true)throw Error('El cambio ya está registrado. Vuelve a iniciar sesión con tu nueva contraseña para finalizar.');
+  if(estado.cambio_registrado!==false)throw Error('No se pudo confirmar que el cambio de contraseña esté pendiente.');
+  claveAnterior=clave;$('identidad').hidden=true;$('cambio').hidden=false;
+  mensaje('Credenciales validadas. Establece una nueva contraseña.','ok');$('nueva').focus();
+ }catch(e){await salir();mostrarIdentidad();mensaje(e.message||'No fue posible validar la cuenta.','error');}
+ finally{bloqueo(false);}
+});
+$('cambio').addEventListener('submit',async e=>{
+ e.preventDefault();if(ocupado)return;
+ const clave=$('nueva').value;
+ if(clave!==$('confirmacion').value||clave===claveAnterior||clave.length<8||new TextEncoder().encode(clave).length>72||!(/\p{Lu}/u.test(clave))||!(/\p{Ll}/u.test(clave))||!(/[0-9]/.test(clave))||!(/[^\p{L}\p{N}\s]/u.test(clave))){mensaje('La contraseña debe ser distinta de la temporal, coincidir en ambos campos y cumplir los requisitos (máximo 72 bytes).','error');return;}
+ bloqueo(true);mensaje('Guardando nueva contraseña…');
+ try{
+  const estado=await estadoCambio();
+  if(estado.estado!=='pendiente'||estado.cambio_registrado!==false)throw Error('El estado cambió. Vuelve a validar tus credenciales.');
+  const r=await db.auth.updateUser({password:clave,current_password:claveAnterior});
+  if(r.error)throw Error('No se confirmó el cambio. Comprueba los requisitos de seguridad o vuelve a validar tus credenciales.');
+  await salir();mostrarIdentidad();
+  mensaje('Contraseña guardada. Introduce ahora tu nueva contraseña y presiona Validar credenciales para finalizar.','ok');$('actual').focus();
+ }catch(e){await salir();mostrarIdentidad();mensaje(e.message||'No se confirmó el cambio.','error');}
+ finally{bloqueo(false);}
+});
+$('cancelar').addEventListener('click',async()=>{if(ocupado)return;bloqueo(true);await salir();mostrarIdentidad();mensaje('Operación cancelada.');bloqueo(false);});
+})();
+</script>
+</body></html>
 
