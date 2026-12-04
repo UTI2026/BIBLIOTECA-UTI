@@ -207,22 +207,17 @@
 
     function nombreRol(rol) {
 
-        const nombres = {
+    const nombres = {
+        estudiante: "ESTUDIANTE",
+        docente: "DOCENTE",
+        bibliotecario: "BIBLIOTECARIO",
+        administrador: "ADMINISTRADOR",
+        superadministrador: "SUPERADMINISTRADOR"
+    };
 
-            estudiante: "ESTUDIANTE",
+    return nombres[rol] || "USUARIO";
 
-            docente: "DOCENTE",
-
-            administrador: "ADMINISTRADOR",
-
-            superadministrador: "SUPERADMINISTRADOR"
-
-        };
-
-        return nombres[rol] || "USUARIO";
-
-    }
-
+}
 
     /* ==================================================
        03. IDENTIFICAR PAGINA ACTUAL
