@@ -882,9 +882,22 @@
         }
 
 
-        const perfil =
+        // OPTIMIZACION DE CONSULTA DEL PERFIL UTI
+// Reutiliza la identidad previamente autenticada.
 
-            await window.UTI_SESION.obtenerPerfil();
+const consultaPerfil = await window.UTI_DB
+    .from("usuarios")
+    .select("*")
+    .eq("id", data.user.id)
+    .single();
+
+if (consultaPerfil.error || !consultaPerfil.data) {
+    throw new Error(
+        "No se pudo recuperar el perfil del usuario."
+    );
+}
+
+const perfil = consultaPerfil.data;;
 
 
         if (!perfil || perfil.activo !== true) {
