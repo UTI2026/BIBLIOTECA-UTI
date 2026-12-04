@@ -13,11 +13,12 @@
     let suscripcionAuth = null;
 
     const ROLES_VALIDOS = [
-        "estudiante",
-        "docente",
-        "administrador",
-        "superadministrador"
-    ];
+    "estudiante",
+    "docente",
+    "bibliotecario",
+    "administrador",
+    "superadministrador"
+];
 
 
     /* ==================================================
