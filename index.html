@@ -21,7 +21,7 @@
 /* ==================================================
    BIBLIOTECA DIGITAL UTI
    PAGINA PRINCIPAL
-   VERSION 5.2 - INTERFAZ COMPACTA
+   VERSION 5.3 - INICIO POR PERFIL
    ================================================== */
 
 [hidden] {
@@ -617,6 +617,25 @@
 }
 
 
+/* Distribución de tarjetas para el perfil operativo. */
+#aplicacion[data-inicio-perfil="bibliotecario"] > main > .inicio-modulos {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+}
+#aplicacion[data-inicio-perfil="bibliotecario"] .inicio-admin .inicio-modulos {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+}
+@media (max-width:800px) {
+    #aplicacion[data-inicio-perfil="bibliotecario"] .inicio-admin .inicio-modulos {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+@media (max-width:480px) {
+    #aplicacion[data-inicio-perfil="bibliotecario"] > main > .inicio-modulos,
+    #aplicacion[data-inicio-perfil="bibliotecario"] .inicio-admin .inicio-modulos {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* ==================================================
    08. DISEÑO RESPONSIVO
    ================================================== */
@@ -810,7 +829,7 @@
                             data-tamanio="15">
                         </span>
 
-                        ESPACIO ACADÉMICO PERSONAL
+                        <span id="etiqueta-inicio">ESPACIO ACADÉMICO PERSONAL</span>
 
                     </span>
 
@@ -949,12 +968,11 @@
 
             <div>
 
-                <h2>Recursos académicos</h2>
+                <h2 id="titulo-recursos">Recursos académicos</h2>
 
                 <p>
 
-                    Consulta y organiza tus materiales
-                    bibliográficos.
+                    <span id="descripcion-recursos">Consulta y organiza tus materiales bibliográficos.</span>
 
                 </p>
 
@@ -1011,12 +1029,11 @@
                     data-tamanio="23">
                 </div>
 
-                <h3>Artículos académicos</h3>
+                <h3>Trabajos de investigación</h3>
 
                 <p>
 
-                    Explora publicaciones científicas
-                    y recursos de investigación.
+                    Consulta publicaciones y trabajos de investigación de la comunidad académica.
 
                 </p>
 
@@ -1024,7 +1041,7 @@
                     href="articulos.html"
                     class="uti-boton">
 
-                    Consultar artículos
+                    Consultar investigaciones
 
                     <span
                         data-uti-icono="avanzar"
@@ -1038,7 +1055,7 @@
 
             <!-- HISTORIAL -->
 
-            <article class="inicio-tarjeta inicio-tarjeta-dorada">
+            <article class="inicio-tarjeta inicio-tarjeta-dorada" data-inicio-roles="estudiante,docente,administrador,superadministrador" hidden>
 
                 <div
                     class="inicio-tarjeta-icono"
@@ -1073,7 +1090,7 @@
 
             <!-- FAVORITOS -->
 
-            <article class="inicio-tarjeta inicio-tarjeta-dorada">
+            <article class="inicio-tarjeta inicio-tarjeta-dorada" data-inicio-roles="estudiante,docente,administrador,superadministrador" hidden>
 
                 <div
                     class="inicio-tarjeta-icono"
@@ -1085,7 +1102,7 @@
 
                 <p>
 
-                    Organiza tus libros y artículos
+                    Organiza tus libros y trabajos de investigación
                     favoritos en una colección personal.
 
                 </p>
@@ -1114,7 +1131,7 @@
 
         <section
             class="inicio-admin"
-            data-admin
+            data-inicio-roles="bibliotecario,administrador,superadministrador,docente"
             hidden>
 
             <div class="inicio-admin-cabecera">
@@ -1127,11 +1144,11 @@
 
                 <div>
 
-                    <h2>Panel de administración</h2>
+                    <h2 id="titulo-panel-inicio">Panel de administración</h2>
 
                     <p>
 
-                        Gestión y supervisión institucional.
+                        <span id="descripcion-panel-inicio">Gestión y supervisión institucional.</span>
 
                     </p>
 
@@ -1145,7 +1162,7 @@
 
                 <!-- GESTION BIBLIOGRAFICA -->
 
-                <article class="inicio-tarjeta">
+                <article class="inicio-tarjeta" data-inicio-roles="administrador,superadministrador" hidden>
 
                     <div
                         class="inicio-tarjeta-icono"
@@ -1175,7 +1192,7 @@
 
                 <!-- USUARIOS -->
 
-                <article class="inicio-tarjeta">
+                <article class="inicio-tarjeta" data-inicio-roles="bibliotecario,administrador,superadministrador" hidden>
 
                     <div
                         class="inicio-tarjeta-icono"
@@ -1183,12 +1200,11 @@
                         data-tamanio="23">
                     </div>
 
-                    <h3>Gestión de usuarios</h3>
+                    <h3>Usuarios</h3>
 
                     <p>
 
-                        Autoriza cuentas y administra
-                        los perfiles institucionales.
+                        <span id="descripcion-usuarios-inicio">Autoriza cuentas y administra los perfiles institucionales.</span>
 
                     </p>
 
@@ -1203,9 +1219,25 @@
                 </article>
 
 
+                <!-- ADMINISTRACION DEL ACERVO -->
+                <article class="inicio-tarjeta" data-inicio-roles="bibliotecario,administrador,superadministrador" hidden>
+                    <div class="inicio-tarjeta-icono" data-uti-icono="libros" data-tamanio="23"></div>
+                    <h3>Administrar libros</h3>
+                    <p>Registra, clasifica y administra el acervo bibliográfico institucional.</p>
+                    <a href="administrar-libros.html" class="uti-boton">Administrar libros</a>
+                </article>
+
+                <!-- APORTACIONES DEL DOCENTE -->
+                <article class="inicio-tarjeta" data-inicio-roles="docente" hidden>
+                    <div class="inicio-tarjeta-icono" data-uti-icono="libros" data-tamanio="23"></div>
+                    <h3>Mis aportaciones</h3>
+                    <p>Registra y consulta tus aportaciones bibliográficas.</p>
+                    <a href="administrar-libros.html" class="uti-boton">Mis aportaciones</a>
+                </article>
+
                 <!-- ESTADISTICAS -->
 
-                <article class="inicio-tarjeta">
+                <article class="inicio-tarjeta" data-inicio-roles="administrador,superadministrador" hidden>
 
                     <div
                         class="inicio-tarjeta-icono"
@@ -1237,7 +1269,7 @@
 
                 <article
                     class="inicio-tarjeta"
-                    data-superadmin
+                    data-inicio-roles="bibliotecario,administrador,superadministrador"
                     hidden>
 
                     <div
@@ -1270,7 +1302,7 @@
 
                 <article
                     class="inicio-tarjeta"
-                    data-superadmin
+                    data-inicio-roles="superadministrador"
                     hidden>
 
                     <div
@@ -1656,6 +1688,27 @@
     }
 
 
+    /* Tarjetas de inicio: visibilidad por perfil, no autorización de datos. */
+    function configurarInicioPorPerfil(perfil) {
+        const rol = perfil.rol;
+        campo("aplicacion").dataset.inicioPerfil = rol;
+        document.querySelectorAll("[data-inicio-roles]").forEach(elemento => {
+            const roles = elemento.dataset.inicioRoles.split(",");
+            elemento.hidden = perfil.activo !== true || !roles.includes(rol);
+        });
+        if (rol === "bibliotecario") {
+            texto("etiqueta-inicio", "ESPACIO DE GESTIÓN BIBLIOTECARIA");
+            texto("titulo-recursos", "Recursos académicos");
+            texto("descripcion-recursos", "Consulta el acervo bibliográfico y los trabajos de investigación institucionales.");
+            texto("titulo-panel-inicio", "Gestión bibliotecaria");
+            texto("descripcion-panel-inicio", "Administración de estudiantes, padrón institucional y acervo bibliográfico.");
+            texto("descripcion-usuarios-inicio", "Administra las cuentas de estudiantes de tus campus autorizados. La consulta de docentes está pendiente de integrar.");
+        } else if (rol === "docente") {
+            texto("titulo-panel-inicio", "Aportaciones académicas");
+            texto("descripcion-panel-inicio", "Registro y consulta de tus aportaciones bibliográficas.");
+        }
+    }
+
     /* ==================================================
        04. INICIALIZAR BIBLIOTECA
        ================================================== */
@@ -1748,6 +1801,8 @@
 
             );
 
+
+            configurarInicioPorPerfil(perfil);
 
             /* ICONOS */
 
