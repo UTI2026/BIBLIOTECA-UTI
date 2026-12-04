@@ -382,7 +382,37 @@
         }
 
 
-        const actual = paginaActual();
+        // MENU DE GESTION BIBLIOGRAFICA UTI
+
+if (activo && perfil.rol === "bibliotecario") {
+
+    opciones.push({
+        nombre: "Gestión de estudiantes",
+        archivo: "usuarios.html",
+        icono: "usuarios"
+    });
+
+}
+
+if (activo && [
+    "superadministrador",
+    "administrador",
+    "bibliotecario",
+    "docente"
+].includes(perfil.rol)) {
+
+    opciones.push({
+        nombre: perfil.rol === "docente"
+            ? "Mis aportaciones"
+            : "Administrar libros",
+
+        archivo: "administrar-libros.html",
+        icono: "libros"
+    });
+
+}
+
+const actual = paginaActual();
 
 
         return `
