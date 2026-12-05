@@ -17,7 +17,7 @@
 /* ==================================================
    BIBLIOTECA DIGITAL UTI
    CATALOGO DE LIBROS DIGITALES
-   VERSION 4.3
+   VERSION 4.4
    ================================================== */
 
 .libros-distintivo {
@@ -138,6 +138,9 @@
 
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-top: 20px;
 
 }
@@ -384,6 +387,12 @@
 
 }
 
+[hidden] { display:none !important; }
+.libros-paginacion { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px; margin:25px 0 0; }
+.libros-paginacion span { color:#12365b; font-size:13px; font-weight:600; }
+.libros-spinner { display:inline-block; width:16px; height:16px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:libros-girar .8s linear infinite; }
+@keyframes libros-girar { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .libros-spinner { animation:none; } }
 </style>
 
 </head>
@@ -732,6 +741,12 @@
 
             <div class="libros-limpiar">
 
+                <button type="button" id="buscar-libros" class="uti-boton" disabled>
+                    <span id="spinner-buscar-libros" class="libros-spinner" hidden aria-hidden="true"></span>
+                    <span data-uti-icono="buscar" data-tamanio="18" aria-hidden="true"></span>
+                    <span id="texto-buscar-libros">Buscar libros</span>
+                </button>
+
                 <button
                     type="button"
                     id="limpiar"
@@ -795,7 +810,7 @@
                     class="libros-contador"
                     aria-live="polite">
 
-                    Cargando recursos...
+                    Sin búsqueda
 
                 </div>
 
@@ -807,16 +822,21 @@
 
             <div
                 id="resultados"
-                class="libros-grid">
+                class="libros-grid" aria-live="polite" aria-busy="false">
 
                 <div class="uti-vacio">
 
-                    Cargando catálogo bibliográfico...
+                    Escribe un término o selecciona un filtro y presiona Buscar libros.
 
                 </div>
 
             </div>
 
+            <div id="paginacion-libros" class="libros-paginacion" hidden>
+                <button type="button" id="pagina-anterior" class="uti-boton uti-boton-secundario" disabled>Anterior</button>
+                <span id="pagina-libros" aria-live="polite"></span>
+                <button type="button" id="pagina-siguiente" class="uti-boton uti-boton-secundario" disabled>Siguiente</button>
+            </div>
 
         </section>
 
@@ -897,59 +917,678 @@
 
 <script src="pie.js?v=4.0"></script>
 
-<script src="biblioteca.js?v=4.3"></script>
-
-
-<!-- LIMPIAR FILTROS -->
-
+<!-- Motor de búsqueda específico de libros, v4.4. Los otros módulos conservan biblioteca.js. -->
 <script>
-
-"use strict";
-
-document.getElementById("limpiar")
-    .addEventListener("click", function () {
-
-        document.getElementById("buscar").value = "";
-
-        document.getElementById("carrera").value = "";
-
-        document.getElementById("periodo").value = "";
-
-        document.getElementById("materia").value = "";
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+let perfil, carreras = [], materias = [];
+const TAMANO_PAGINA = 12;
+const norm = v => String(v ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
 
 
-        document.getElementById("carrera")
-            .dispatchEvent(
+const node = (tag, text = '', cls = '') => {
 
-                new Event("change")
+    const n = document.createElement(tag);
 
+    n.textContent = text;
+    n.className = cls;
+
+    return n;
+
+};
+
+
+const val = id => $(id)?.value || '';
+
+
+const match = (r, q) => norm(q)
+    .split(/\s+/)
+    .every(x => norm(r).includes(x));
+
+
+function msg(t, kind = 'info') {
+
+    const n = $('mensaje');
+
+    n.textContent = t;
+
+    n.className =
+        'uti-mensaje uti-mensaje-' + kind;
+
+    n.hidden = false;
+
+}
+
+
+function btn(t, fn, cls = '') {
+
+    const b = node(
+        'button',
+        t,
+        'uti-boton ' + cls
+    );
+
+    b.type = 'button';
+
+    b.onclick = async () => {
+
+        b.disabled = true;
+
+        try {
+
+            await fn();
+
+        } catch (e) {
+
+            msg(
+                e.message || 'Operación no disponible',
+                'error'
             );
 
+        } finally {
 
-        document.getElementById("buscar")
-            .dispatchEvent(
+            b.disabled = false;
 
-                new Event("input")
+        }
 
-            );
+    };
 
+    return b;
 
-        const url = new URL(window.location.href);
+}
 
-        url.searchParams.delete("q");
+function safe(v) {
 
-        window.history.replaceState(
+    try {
 
-            null,
+        const u = new URL(v);
 
-            "",
+        return u.protocol === 'https:'
+            ? u.href
+            : null;
 
-            url
+    } catch {
 
-        );
+        return null;
+
+    }
+
+}
+
+async function json(n) {
+
+    const r = await fetch(n, {
+
+        cache: 'no-store'
 
     });
 
+    if (!r.ok) {
+
+        throw Error('No se pudo cargar ' + n);
+
+    }
+
+    const d = await r.json();
+
+    if (!Array.isArray(d)) {
+
+        throw Error('Formato inválido: ' + n);
+
+    }
+
+    return d;
+
+}
+
+async function write(table, values) {
+
+    const { error } = await UTI_DB
+        .from(table)
+        .insert(values);
+
+    if (error) {
+
+        throw Error(error.message);
+
+    }
+
+}
+
+function options(id, items) {
+
+    const s = $(id);
+
+    const old = s.value;
+
+    s.replaceChildren(
+
+        new Option('Todos', ''),
+
+        ...items.map(
+            x => new Option(x[1], x[0])
+        )
+
+    );
+
+    s.value = old;
+
+    if (s.selectedIndex < 0) {
+
+        s.selectedIndex = 0;
+
+    }
+
+}
+
+
+function related(r) {
+
+    return materias.filter(
+
+        m => Array.isArray(r.asignaturas) &&
+             r.asignaturas.includes(m.id)
+
+    );
+
+}
+
+
+function selectFilters() {
+
+    options(
+
+        'carrera',
+
+        carreras.map(c => [c.id, c.nombre])
+
+    );
+
+
+    const update = () => {
+
+        let a = materias.filter(
+
+            m => !val('carrera') ||
+                 m.carrera === val('carrera')
+
+        );
+
+
+        options(
+
+            'periodo',
+
+            [...new Set(
+
+                a.map(m => String(m.cuatrimestre))
+
+            )]
+
+            .sort((a, b) => Number(a) - Number(b))
+
+            .map(x => [x, x])
+
+        );
+
+
+        options(
+
+            'materia',
+
+            a.filter(
+
+                m => !val('periodo') ||
+                     String(m.cuatrimestre) === val('periodo')
+
+            )
+
+            .map(m => [m.id, m.nombre])
+
+        );
+
+    };
+
+
+    update();
+
+    return update;
+
+}
+
+function openResource(r, download = false) {
+
+    const u = safe(
+
+        download
+            ? r.urlDescarga
+            : r.urlLectura
+
+    );
+
+    if (!u) return;
+
+
+    window.open(
+
+        u,
+
+        '_blank',
+
+        'noopener,noreferrer'
+
+    );
+
+
+    const data = {
+
+        usuario_id: perfil.id,
+
+        libro_id: String(r.id),
+
+        titulo_libro: r.titulo || 'Sin título'
+
+    };
+
+
+    if (!download) {
+
+        data.autor = r.autor || null;
+
+        data.categoria = r.tipo || null;
+
+    }
+
+
+    write(
+
+        download
+            ? 'descargas'
+            : 'consultas',
+
+        data
+
+    ).catch(() =>
+
+        msg(
+
+            'Se solicitó abrir el recurso, pero no se pudo registrar la actividad.',
+
+            'alerta'
+
+        )
+
+    );
+
+}
+
+
+/* ==================================================
+   TARJETAS BIBLIOGRÁFICAS
+   ================================================== */
+
+function card(r) {
+
+    const a = node(
+
+        'article',
+
+        '',
+
+        'uti-tarjeta mod-card'
+
+    );
+
+
+    const u = safe(r.portada);
+
+
+    if (u) {
+
+        const img = node(
+
+            'img',
+
+            '',
+
+            'mod-cover'
+
+        );
+
+        img.src = u;
+
+        img.alt = 'Portada';
+
+        img.loading = 'lazy';
+
+        img.onerror = () => img.remove();
+
+        a.append(img);
+
+    }
+
+
+    a.append(
+
+        node('h3', r.titulo || 'Sin título'),
+
+        node(
+
+            'p',
+
+            [
+                r.autor,
+                r.anio,
+                r.editorial || r.revista
+
+            ].filter(Boolean).join(' · ')
+
+        ),
+
+        node('p', r.descripcion || '')
+
+    );
+
+
+    const actions = node(
+
+        'div',
+
+        '',
+
+        'mod-actions'
+
+    );
+
+
+    if (safe(r.urlLectura)) {
+
+        actions.append(
+
+            btn(
+
+                'Consultar',
+
+                () => openResource(r)
+
+            )
+
+        );
+
+    }
+
+
+    if (
+
+        r.descargaAutorizada === true &&
+
+        safe(r.urlDescarga)
+
+    ) {
+
+        actions.append(
+
+            btn(
+
+                'Descargar',
+
+                () => openResource(r, true),
+
+                'uti-boton-secundario'
+
+            )
+
+        );
+
+    }
+
+
+    if (r.id != null) {
+
+        actions.append(
+
+            btn(
+
+                'Guardar favorito',
+
+                async () => {
+
+                    try {
+
+                        await write('favoritos', {
+
+                            usuario_id: perfil.id,
+
+                            libro_id: String(r.id),
+
+                            titulo_libro:
+                                r.titulo || 'Sin título'
+
+                        });
+
+                        msg(
+
+                            'Favorito guardado',
+
+                            'correcto'
+
+                        );
+
+                    } catch (e) {
+
+                        msg(
+
+                            'No se pudo guardar. Comprueba si ya existe.',
+
+                            'alerta'
+
+                        );
+
+                    }
+
+                },
+
+                'uti-boton-secundario'
+
+            )
+
+        );
+
+    }
+
+
+    actions.append(
+
+        btn(
+
+            'Copiar referencia',
+
+            async () => {
+
+                await navigator.clipboard.writeText(
+
+                    r.referenciaAPA ||
+
+                    `${r.autor || ''} (${r.anio || 's. f.'}). ${r.titulo || ''}. ${r.editorial || r.revista || ''}`
+
+                );
+
+                msg(
+
+                    'Referencia copiada',
+
+                    'correcto'
+
+                );
+
+            },
+
+            'uti-boton-secundario'
+
+        )
+
+    );
+
+
+    a.append(actions);
+
+    return a;
+
+}
+
+// BUSCADOR EXCLUSIVO DE LIBROS. No precarga el acervo completo.
+let ocupado = false;
+let consultaActiva = null;
+let pagina = 0;
+let total = 0;
+let actualizarFiltros = () => {};
+const CAMPOS = ['titulo','autor','isbn','doi','tema','descripcion','palabrasClave','codigo_institucional','editorial'];
+const COLUMNAS = 'id,tipo,titulo,autor,anio,editorial,revista,descripcion,portada,urlLectura,urlDescarga,descargaAutorizada,referenciaAPA';
+const idsSeguros = items => [...new Set(items.map(m => String(m.id)))].filter(id => /^[A-Za-z0-9_-]+$/.test(id));
+
+function estadoVacio(texto, contador = 'Sin búsqueda') {
+    $('resultados').replaceChildren(node('p', texto, 'uti-vacio'));
+    $('contador').textContent = contador;
+    $('paginacion-libros').hidden = true;
+}
+function leerCriterios() {
+    return { texto: val('buscar').trim(), carrera: val('carrera'), periodo: val('periodo'), materia: val('materia') };
+}
+function hayCriterio(c) { return Boolean(c.texto || c.carrera || c.periodo || c.materia); }
+function resetearResultados() {
+    consultaActiva = null; pagina = 0; total = 0;
+    estadoVacio('Escribe un título, autor, ISBN o tema, o selecciona un filtro académico. Después pulsa Buscar libros.');
+}
+function pendiente() {
+    if (ocupado) return;
+    resetearResultados();
+}
+function trabajando(activo) {
+    ocupado = activo;
+    for (const id of ['buscar','carrera','periodo','materia','buscar-libros','limpiar']) $(id).disabled = activo;
+    $('texto-buscar-libros').textContent = activo ? 'Buscando…' : 'Buscar libros';
+    $('spinner-buscar-libros').hidden = !activo;
+    $('resultados').setAttribute('aria-busy', String(activo));
+    $('pagina-anterior').disabled = activo || pagina === 0;
+    $('pagina-siguiente').disabled = activo || (pagina + 1) * TAMANO_PAGINA >= total;
+}
+function coincidenciasAcademicas(c) {
+    return materias.filter(m => (!c.carrera || String(m.carrera) === c.carrera) &&
+        (!c.periodo || String(m.cuatrimestre) === c.periodo) &&
+        (!c.materia || String(m.id) === c.materia));
+}
+function crearConsulta(c, numero) {
+    const palabras = c.texto.match(/[\p{L}\p{N}]+/gu) || [];
+    if (c.texto && !palabras.length) throw Error('Escribe al menos una letra o número para buscar.');
+    if (palabras.length > 8) throw Error('Utiliza hasta ocho palabras clave para la búsqueda.');
+    let q = window.UTI_DB.from('recursos_bibliograficos_uti')
+        .select(COLUMNAS, { count: 'exact' })
+        .eq('tipo', 'libro').eq('estatus', 'publicado');
+    if (c.carrera || c.periodo || c.materia) {
+        const ids = idsSeguros(coincidenciasAcademicas(c));
+        if (!ids.length) return null;
+        q = q.overlaps('asignaturas', ids);
+    }
+    // Solo letras y números entran a los patrones de PostgREST.
+    // Una palabra puede estar en cualquier campo o en una asignatura asociada.
+    // Las palabras se combinan con AND, los campos con OR.
+    const grupos = palabras.map(palabra => {
+        const condiciones = CAMPOS.map(campo => `${campo}.ilike.%${palabra}%`);
+        const ids = idsSeguros(materias.filter(m => norm(m.nombre).includes(norm(palabra))));
+        if (ids.length) condiciones.push(`asignaturas.ov.{${ids.join(',')}}`);
+        return condiciones.join(',');
+    });
+    if (grupos.length === 1) q = q.or(grupos[0]);
+    if (grupos.length > 1) q = q.or(`and(${grupos.map(g => `or(${g})`).join(',')})`);
+    const inicio = numero * TAMANO_PAGINA;
+    return q.order('titulo', {ascending:true}).order('id', {ascending:true})
+        .range(inicio, inicio + TAMANO_PAGINA - 1);
+}
+function mostrarResultados(lista, cantidad, numero) {
+    pagina = numero; total = cantidad;
+    $('resultados').replaceChildren(...lista.map(card));
+    if (!lista.length) {
+        estadoVacio('No encontramos libros con estos criterios. Prueba otras palabras o filtros.', '0 recursos encontrados');
+        return;
+    }
+    $('contador').textContent = total === 1 ? '1 recurso encontrado' : `${total} recursos encontrados`;
+    const paginas = Math.ceil(total / TAMANO_PAGINA);
+    $('pagina-libros').textContent = `Página ${pagina + 1} de ${paginas} · ${pagina * TAMANO_PAGINA + 1}–${pagina * TAMANO_PAGINA + lista.length} de ${total}`;
+    $('paginacion-libros').hidden = paginas <= 1;
+}
+async function buscar(c, numero = 0) {
+    if (ocupado) return;
+    if (!hayCriterio(c)) { resetearResultados(); return; }
+    consultaActiva = c;
+    $('mensaje').hidden = true;
+    trabajando(true);
+    estadoVacio('Buscando libros en el catálogo institucional…', 'Buscando…');
+    const control = new AbortController();
+    const limite = setTimeout(() => control.abort(), 30000);
+    try {
+        const q = crearConsulta(c, numero);
+        if (!q) { mostrarResultados([], 0, 0); return; }
+        const {data, error, count} = await q.abortSignal(control.signal);
+        if (error) throw Error(error.message);
+        if (!Array.isArray(data) || typeof count !== 'number') throw Error('Respuesta incompleta del catálogo.');
+        if (!data.length && count > 0 && numero > 0) {
+            pagina = 0; total = 0;
+            estadoVacio('El catálogo cambió. Presiona Buscar libros para actualizar los resultados.', 'Actualizar búsqueda');
+            return;
+        }
+        mostrarResultados(data, count, numero);
+    } catch (e) {
+        pagina = 0; total = 0;
+        estadoVacio('No fue posible completar la búsqueda. Intenta nuevamente.', 'Búsqueda no completada');
+        msg(control.signal.aborted ? 'La búsqueda excedió el tiempo de respuesta. Intenta de nuevo.' : (e.message || 'Error al buscar libros.'), 'error');
+    } finally { clearTimeout(limite); trabajando(false); }
+}
+async function init() {
+    try {
+        perfil = await UTI_ENCABEZADO.iniciar({contenedor:'uti-encabezado', roles:document.body.dataset.roles.split(',')});
+        if (!perfil) return;
+        $('aplicacion').hidden = false; $('carga').hidden = true;
+        trabajando(true);
+        $('texto-buscar-libros').textContent = 'Preparando filtros…';
+        estadoVacio('Preparando los filtros académicos…', 'Preparando filtros…');
+        [carreras, materias] = await Promise.all([json('carreras.json'), json('asignaturas.json')]);
+        actualizarFiltros = selectFilters();
+        for (const id of ['carrera','periodo','materia']) $(id).addEventListener('change', () => { actualizarFiltros(); pendiente(); });
+        $('buscar').addEventListener('input', pendiente);
+        $('buscar').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); void buscar(leerCriterios()); } });
+        $('buscar-libros').addEventListener('click', () => void buscar(leerCriterios()));
+        $('pagina-anterior').addEventListener('click', () => { if (consultaActiva && pagina > 0) void buscar(consultaActiva, pagina - 1); });
+        $('pagina-siguiente').addEventListener('click', () => { if (consultaActiva && (pagina + 1) * TAMANO_PAGINA < total) void buscar(consultaActiva, pagina + 1); });
+        $('limpiar').addEventListener('click', () => {
+            $('buscar').value = ''; $('carrera').value = ''; $('periodo').value = ''; $('materia').value = '';
+            actualizarFiltros(); $('mensaje').hidden = true; resetearResultados();
+            const url = new URL(location.href); url.searchParams.delete('q'); history.replaceState(null, '', url);
+            $('buscar').focus();
+        });
+        resetearResultados(); trabajando(false);
+        // Si se llega desde el buscador de Inicio, respetar la búsqueda ya solicitada.
+        const q = new URLSearchParams(location.search).get('q')?.trim();
+        if (q) { $('buscar').value = q; await buscar(leerCriterios()); }
+    } catch (e) {
+        if ($('aplicacion').hidden) {
+            $('carga-texto').textContent = 'No fue posible validar el acceso: ' + e.message;
+            const s = $('carga').querySelector('.uti-spinner'); if (s) s.hidden = true;
+        } else {
+            trabajando(false);
+            estadoVacio('No se pudieron preparar los filtros académicos. Recarga la página.', 'Error de preparación');
+            $('buscar-libros').disabled = true;
+            msg(e.message || 'Error al cargar el módulo', 'error');
+        }
+    }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+else init();
+})();
 </script>
 
 </body>
