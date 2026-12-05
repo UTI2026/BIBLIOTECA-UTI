@@ -17,7 +17,7 @@
 /* ==================================================
    BIBLIOTECA DIGITAL UTI
    CATALOGO DE LIBROS DIGITALES
-   VERSION 4.4
+   VERSION 4.5
    ================================================== */
 
 .libros-distintivo {
@@ -388,6 +388,7 @@
 }
 
 [hidden] { display:none !important; }
+.libros-accesos.libros-accesos-operativos { grid-template-columns: minmax(0, 1fr); }
 .libros-paginacion { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px; margin:25px 0 0; }
 .libros-paginacion span { color:#12365b; font-size:13px; font-weight:600; }
 .libros-spinner { display:inline-block; width:16px; height:16px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:libros-girar .8s linear infinite; }
@@ -513,12 +514,13 @@
 
         <!-- ACCESOS RAPIDOS -->
 
-        <div class="libros-accesos">
+        <div id="libros-accesos" class="libros-accesos">
 
 
             <a
                 href="favoritos.html"
-                class="libros-acceso">
+                class="libros-acceso"
+                data-acceso-personal hidden>
 
                 <div
                     class="libros-seccion-icono"
@@ -544,7 +546,8 @@
 
             <a
                 href="historial.html"
-                class="libros-acceso">
+                class="libros-acceso"
+                data-acceso-personal hidden>
 
                 <div
                     class="libros-seccion-icono"
@@ -581,7 +584,7 @@
 
                 <div>
 
-                    <strong>Artículos científicos</strong>
+                    <strong>Trabajos de investigación</strong>
 
                     <small>
 
@@ -873,9 +876,9 @@
                     no implica autorización para su
                     reproducción o distribución.
 
-                    Las consultas y solicitudes de
+                    <span id="aviso-actividad">Las consultas y solicitudes de
                     descarga podrán registrarse en
-                    tu historial personal.
+                    tu historial personal.</span>
 
                 </p>
 
@@ -917,7 +920,7 @@
 
 <script src="pie.js?v=4.0"></script>
 
-<!-- Motor de búsqueda específico de libros, v4.4. Los otros módulos conservan biblioteca.js. -->
+<!-- Motor de búsqueda específico de libros, v4.5. Los otros módulos conservan biblioteca.js. -->
 <script>
 (() => {
 'use strict';
@@ -1348,7 +1351,7 @@ function card(r) {
     }
 
 
-    if (r.id != null) {
+    if (r.id != null && perfil?.rol !== 'bibliotecario') {
 
         actions.append(
 
@@ -1552,6 +1555,10 @@ async function init() {
     try {
         perfil = await UTI_ENCABEZADO.iniciar({contenedor:'uti-encabezado', roles:document.body.dataset.roles.split(',')});
         if (!perfil) return;
+        const esBibliotecario = perfil.rol === 'bibliotecario';
+        document.querySelectorAll('[data-acceso-personal]').forEach(el => { el.hidden = esBibliotecario; });
+        $('libros-accesos').classList.toggle('libros-accesos-operativos', esBibliotecario);
+        if (esBibliotecario) $('aviso-actividad').textContent = 'Las consultas y solicitudes de descarga podrán registrarse para fines de control institucional.';
         $('aplicacion').hidden = false; $('carga').hidden = true;
         trabajando(true);
         $('texto-buscar-libros').textContent = 'Preparando filtros…';
