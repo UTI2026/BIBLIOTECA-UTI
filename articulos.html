@@ -8,7 +8,7 @@
 <meta name="google" content="notranslate">
 <meta name="robots" content="noindex,nofollow">
 
-<title>Artículos científicos | Biblioteca Digital UTI</title>
+<title>Trabajos de investigación | Biblioteca Digital UTI</title>
 
 <link rel="stylesheet" href="estilos.css?v=4.0">
 
@@ -16,11 +16,12 @@
 
 /* ==================================================
    BIBLIOTECA DIGITAL UTI
-   ARTÍCULOS CIENTÍFICOS
-   VERSIÓN 4.1
+   CATÁLOGO DE TRABAJOS DE INVESTIGACIÓN
+   VERSIÓN 1.1
    ================================================== */
 
-.articulos-distintivo {
+.libros-distintivo {
+
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -33,26 +34,61 @@
     font-weight: 700;
     letter-spacing: 1px;
     margin-bottom: 18px;
+
+}
+
+/* BUSCADOR */
+
+.libros-buscador {
+
+    position: relative;
+    margin: 20px 0;
+
+}
+
+.libros-buscador input {
+
+    width: 100%;
+    min-height: 55px;
+    padding-left: 50px;
+    font-size: 15px;
+
+}
+
+.libros-buscador-icono {
+
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #64748b;
+    pointer-events: none;
+
 }
 
 /* ENCABEZADOS */
 
-.articulos-seccion {
+.libros-seccion {
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 18px;
     margin-bottom: 25px;
+
 }
 
-.articulos-identidad {
+.libros-seccion-identidad {
+
     display: flex;
     align-items: center;
     gap: 15px;
+
 }
 
-.articulos-icono {
+.libros-seccion-icono {
+
     width: 52px;
     height: 52px;
     min-width: 52px;
@@ -62,72 +98,178 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
 }
 
-.articulos-seccion h2 {
+.libros-seccion h2 {
+
     margin: 0;
     color: #12365b;
     font-size: 21px;
+
 }
 
-.articulos-seccion p {
+.libros-seccion p {
+
+    margin: 6px 0 0;
     color: #64748b;
     font-size: 13px;
-    margin: 6px 0 0;
-}
 
-/* BUSCADOR */
-
-.articulos-buscador {
-    position: relative;
-    margin: 20px 0;
-}
-
-.articulos-buscador input {
-    width: 100%;
-    min-height: 55px;
-    padding-left: 50px;
-    font-size: 15px;
-}
-
-.articulos-buscador-icono {
-    position: absolute;
-    left: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #64748b;
-    pointer-events: none;
 }
 
 /* FILTROS */
 
-.articulos-filtros {
+.libros-filtros {
+
     display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
     margin-top: 20px;
+
 }
 
-.articulos-filtros select {
+.libros-filtros select {
+
     min-height: 48px;
+
 }
 
-.articulos-limpiar {
+.libros-limpiar {
+
     display: flex;
     justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
     margin-top: 20px;
+
 }
 
-/* ACCESOS RÁPIDOS */
+/* RESULTADOS */
 
-.articulos-accesos {
+.libros-resultados-superior {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0 20px;
+
+}
+
+.libros-contador {
+
+    background: #eaf0f7;
+    color: #12365b;
+    border: 1px solid #dbe4ee;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+
+}
+
+/* TARJETAS BIBLIOGRAFICAS */
+
+.libros-grid {
+
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(260px, 1fr));
+
+    gap: 22px;
+
+}
+
+.mod-card {
+
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+    border-top: 3px solid #c6a15b;
+    transition: .2s ease;
+
+}
+
+.mod-card:hover {
+
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(7,27,48,.12);
+
+}
+
+.mod-card h3 {
+
+    font-size: 18px;
+    color: #12365b;
+    line-height: 1.5;
+    margin: 15px 0 10px;
+
+}
+
+.mod-card p {
+
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.8;
+
+}
+
+.mod-cover {
+
+    width: 100%;
+    height: 235px;
+    object-fit: contain;
+    padding: 15px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    border: 1px solid #dbe4ee;
+
+}
+
+.mod-actions {
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 18px;
+
+}
+
+.mod-actions button {
+
+    width: 100%;
+    min-height: 40px;
+    font-size: 12px;
+
+}
+
+.libros-grid .uti-vacio {
+
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 45px;
+    background: white;
+    border: 1px solid #dbe4ee;
+    border-radius: 12px;
+
+}
+
+/* ACCESOS RAPIDOS */
+
+.libros-accesos {
+
     display: grid;
     grid-template-columns: repeat(3,1fr);
     gap: 18px;
     margin: 25px 0;
+
 }
 
-.articulos-acceso {
+.libros-acceso {
+
     display: flex;
     align-items: center;
     gap: 15px;
@@ -138,154 +280,36 @@
     color: #12365b;
     text-decoration: none;
     transition: .2s ease;
+
 }
 
-.articulos-acceso:hover {
+.libros-acceso:hover {
+
     border-color: #c6a15b;
     box-shadow: 0 5px 18px rgba(7,27,48,.08);
-    transform: translateY(-2px);
+
 }
 
-.articulos-acceso strong {
+.libros-acceso strong {
+
     display: block;
     font-size: 14px;
+
 }
 
-.articulos-acceso small {
+.libros-acceso small {
+
     display: block;
     color: #64748b;
     font-size: 12px;
     margin-top: 5px;
+
 }
 
-/* RESULTADOS */
+/* USO RESPONSABLE */
 
-.articulos-resultados {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin: 30px 0 20px;
-}
+.libros-aviso {
 
-.articulos-contador {
-    background: #eaf0f7;
-    color: #12365b;
-    border: 1px solid #dbe4ee;
-    border-radius: 8px;
-    padding: 10px 16px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.articulos-grid {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fill,minmax(300px,1fr));
-    gap: 22px;
-}
-
-/* TARJETAS GENERADAS POR BIBLIOTECA.JS */
-
-.mod-card {
-    display: flex;
-    flex-direction: column;
-    overflow-wrap: anywhere;
-    border-top: 3px solid #c6a15b;
-    transition: .2s ease;
-}
-
-.mod-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(7,27,48,.12);
-}
-
-.mod-card h3 {
-    font-size: 18px;
-    color: #12365b;
-    line-height: 1.6;
-    margin: 15px 0 10px;
-}
-
-.mod-card p {
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.mod-cover {
-    width: 100%;
-    height: 190px;
-    object-fit: contain;
-    padding: 15px;
-    background: #f1f5f9;
-    border-radius: 10px;
-    border: 1px solid #dbe4ee;
-}
-
-.mod-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 18px;
-}
-
-.mod-actions button {
-    width: 100%;
-    min-height: 42px;
-    font-size: 12px;
-}
-
-.articulos-grid .uti-vacio {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 45px;
-    background: white;
-    border: 1px solid #dbe4ee;
-    border-radius: 12px;
-}
-
-/* FUENTES DE INVESTIGACIÓN */
-
-.articulos-fuentes {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit,minmax(220px,1fr));
-    gap: 18px;
-    margin-top: 25px;
-}
-
-.articulos-fuente {
-    background: #f8fafc;
-    border: 1px solid #dbe4ee;
-    border-radius: 12px;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-}
-
-.articulos-fuente h3 {
-    color: #12365b;
-    font-size: 18px;
-    margin: 12px 0;
-}
-
-.articulos-fuente p {
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.8;
-    margin-bottom: 20px;
-}
-
-.articulos-fuente a {
-    margin-top: auto;
-}
-
-/* INTEGRIDAD ACADÉMICA */
-
-.articulos-aviso {
     display: flex;
     align-items: flex-start;
     gap: 15px;
@@ -295,54 +319,83 @@
     border-left: 4px solid #c6a15b;
     border-radius: 10px;
     margin-top: 35px;
+
 }
 
-.articulos-aviso h3 {
+.libros-aviso h3 {
+
     color: #12365b;
     font-size: 15px;
     margin: 0 0 10px;
+
 }
 
-.articulos-aviso p {
+.libros-aviso p {
+
     font-size: 13px;
     color: #64748b;
     line-height: 1.8;
     margin: 0;
+
 }
 
 /* DISEÑO RESPONSIVO */
 
-@media(max-width:800px) {
+@media(max-width: 800px) {
 
-    .articulos-filtros,
-    .articulos-accesos {
+    .libros-filtros {
+
         grid-template-columns: 1fr;
+
     }
 
-    .articulos-grid {
+    .libros-accesos {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .libros-grid {
+
         grid-template-columns:
-            repeat(auto-fill,minmax(240px,1fr));
+            repeat(auto-fill, minmax(220px, 1fr));
+
     }
 
 }
 
-@media(max-width:480px) {
+@media(max-width: 480px) {
 
-    .articulos-grid {
+    .libros-grid {
+
         grid-template-columns: 1fr;
+
     }
 
-    .articulos-seccion h2 {
+    .libros-seccion h2 {
+
         font-size: 18px;
+
     }
 
-    .articulos-resultados {
+    .libros-resultados-superior {
+
         align-items: flex-start;
         flex-direction: column;
+
     }
 
 }
 
+[hidden] { display:none !important; }
+.investigacion-tipo { align-self:flex-start; padding:5px 10px; border-radius:6px; background:#eaf0f7; color:#12365b!important; font-weight:700; margin:0; }
+#gestion-investigacion { margin-bottom:20px; }
+.libros-accesos.libros-accesos-operativos { grid-template-columns: minmax(0, 1fr); }
+.libros-paginacion { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px; margin:25px 0 0; }
+.libros-paginacion span { color:#12365b; font-size:13px; font-weight:600; }
+.libros-spinner { display:inline-block; width:16px; height:16px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:libros-girar .8s linear infinite; }
+@keyframes libros-girar { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .libros-spinner { animation:none; } }
 </style>
 
 </head>
@@ -350,11 +403,11 @@
 
 <body
     data-modulo="articulos.html"
-    data-roles="estudiante,docente,administrador,superadministrador">
+    data-roles="estudiante,docente,bibliotecario,administrador,superadministrador">
 
 
 <!-- ==============================================
-     VALIDACIÓN DE SESIÓN
+     VALIDACION DE SESION
      ============================================== -->
 
 <div id="carga" class="uti-carga">
@@ -373,7 +426,7 @@
 
     <p id="carga-texto">
 
-        Validando acceso a los recursos de investigación...
+        Validando tu acceso a la biblioteca...
 
     </p>
 
@@ -389,7 +442,7 @@
 
 
 <!-- ==============================================
-     APLICACIÓN PROTEGIDA
+     APLICACION PROTEGIDA
      ============================================== -->
 
 <div id="aplicacion" hidden>
@@ -407,43 +460,56 @@
 
         <section class="uti-portada">
 
-            <div class="articulos-distintivo">
+            <div class="libros-distintivo">
 
                 <span
-                    data-uti-icono="articulos"
+                    data-uti-icono="biblioteca"
                     data-tamanio="17">
 
                 </span>
 
-                INVESTIGACIÓN Y CONOCIMIENTO
+                RECURSOS BIBLIOGRÁFICOS
 
             </div>
 
+
             <div
-                data-uti-icono="documento"
+                data-uti-icono="articulos"
                 data-tamanio="45">
 
             </div>
 
+
             <h1>
 
-                Artículos científicos y académicos
+                Trabajos de investigación
 
             </h1>
 
+
             <div class="uti-linea-dorada"></div>
+
 
             <p>
 
-                Consulta publicaciones académicas,
-                investigaciones y recursos científicos
-                para fortalecer tu formación profesional
-                y el desarrollo de proyectos de investigación.
+                Consulta tesis, artículos académicos, ponencias y otros trabajos de investigación del acervo institucional.
 
             </p>
 
         </section>
 
+
+        <!-- ACCESO OPERATIVO: visible solo después de validar el perfil. -->
+        <section id="gestion-investigacion" class="uti-panel" hidden>
+            <div class="libros-seccion" style="margin-bottom:0">
+                <div class="libros-seccion-identidad">
+                    <div class="libros-seccion-icono" data-uti-icono="articulos" data-tamanio="27"></div>
+                    <div><h2 id="gestion-titulo">Administración de trabajos de investigación</h2>
+                    <p id="gestion-descripcion">Registra, edita y administra los trabajos del acervo institucional.</p></div>
+                </div>
+                <a id="gestion-enlace" href="administrar-investigaciones.html" class="uti-boton uti-boton-dorado">Administrar trabajos de investigación</a>
+            </div>
+        </section>
 
         <!-- MENSAJES DEL SISTEMA -->
 
@@ -457,44 +523,18 @@
         </div>
 
 
-        <!-- ======================================
-             ACCESOS RÁPIDOS
-             ====================================== -->
+        <!-- ACCESOS RAPIDOS -->
 
-        <div class="articulos-accesos">
-
-            <a
-                href="libros.html"
-                class="articulos-acceso">
-
-                <div
-                    class="articulos-icono"
-                    data-uti-icono="libros"
-                    data-tamanio="27">
-
-                </div>
-
-                <div>
-
-                    <strong>Libros digitales</strong>
-
-                    <small>
-
-                        Explora el catálogo bibliográfico
-
-                    </small>
-
-                </div>
-
-            </a>
+        <div id="libros-accesos" class="libros-accesos">
 
 
             <a
                 href="favoritos.html"
-                class="articulos-acceso">
+                class="libros-acceso"
+                data-acceso-personal hidden>
 
                 <div
-                    class="articulos-icono"
+                    class="libros-seccion-icono"
                     data-uti-icono="favoritos"
                     data-tamanio="27">
 
@@ -517,10 +557,11 @@
 
             <a
                 href="historial.html"
-                class="articulos-acceso">
+                class="libros-acceso"
+                data-acceso-personal hidden>
 
                 <div
-                    class="articulos-icono"
+                    class="libros-seccion-icono"
                     data-uti-icono="historial"
                     data-tamanio="27">
 
@@ -532,7 +573,7 @@
 
                     <small>
 
-                        Revisa tus consultas académicas
+                        Revisa tus consultas anteriores
 
                     </small>
 
@@ -540,21 +581,49 @@
 
             </a>
 
+
+            <a
+                href="libros.html"
+                class="libros-acceso">
+
+                <div
+                    class="libros-seccion-icono"
+                    data-uti-icono="libros"
+                    data-tamanio="27">
+
+                </div>
+
+                <div>
+
+                    <strong>Libros digitales</strong>
+
+                    <small>
+
+                        Consulta el catálogo de libros
+
+                    </small>
+
+                </div>
+
+            </a>
+
+
         </div>
 
 
         <!-- ======================================
-             BUSCADOR DE ARTÍCULOS
+             BUSCADOR BIBLIOGRAFICO
              ====================================== -->
 
         <section class="uti-panel">
 
-            <div class="articulos-seccion">
 
-                <div class="articulos-identidad">
+            <div class="libros-seccion">
+
+                <div class="libros-seccion-identidad">
 
                     <div
-                        class="articulos-icono"
+                        class="libros-seccion-icono"
                         data-uti-icono="buscar"
                         data-tamanio="28">
 
@@ -562,12 +631,11 @@
 
                     <div>
 
-                        <h2>Buscador científico</h2>
+                        <h2>Buscador bibliográfico</h2>
 
                         <p>
 
-                            Localiza publicaciones por título,
-                            autor, DOI o temática.
+                            Encuentra trabajos por título, autor, DOI, tipo o temática.
 
                         </p>
 
@@ -578,17 +646,18 @@
             </div>
 
 
+            <!-- BUSQUEDA GENERAL -->
+
             <label for="buscar">
 
-                Buscar artículo científico
+                Buscar en la biblioteca
 
             </label>
 
-
-            <div class="articulos-buscador">
+            <div class="libros-buscador">
 
                 <span
-                    class="articulos-buscador-icono"
+                    class="libros-buscador-icono"
                     data-uti-icono="buscar"
                     data-tamanio="24">
 
@@ -599,14 +668,31 @@
                     type="search"
                     class="uti-input"
                     autocomplete="off"
-                    placeholder="Escribe el título, autor, DOI o tema de investigación...">
+                    placeholder="Escribe el título, autor, DOI o tema del trabajo...">
 
             </div>
 
 
-            <!-- FILTROS ACADÉMICOS -->
+            <!-- FILTROS ACADEMICOS -->
 
-            <div class="articulos-filtros">
+            <div class="libros-filtros">
+                <div class="uti-campo">
+                    <label for="tipo-investigacion">Tipo de trabajo</label>
+                    <select id="tipo-investigacion" class="uti-select">
+                        <option value="">Todos los tipos</option>
+                        <option value="Artículo científico">Artículo científico</option>
+                        <option value="Artículo académico">Artículo académico</option>
+                        <option value="Tesis">Tesis</option>
+                        <option value="Tesina">Tesina</option>
+                        <option value="Proyecto de investigación">Proyecto de investigación</option>
+                        <option value="Trabajo de investigación">Trabajo de investigación</option>
+                        <option value="Ponencia">Ponencia</option>
+                        <option value="Publicación institucional">Publicación institucional</option>
+                        <option value="Informe de investigación">Informe de investigación</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+
 
                 <div class="uti-campo">
 
@@ -676,10 +762,19 @@
 
                 </div>
 
+
             </div>
 
 
-            <div class="articulos-limpiar">
+            <!-- LIMPIAR FILTROS -->
+
+            <div class="libros-limpiar">
+
+                <button type="button" id="buscar-libros" class="uti-boton" disabled>
+                    <span id="spinner-buscar-libros" class="libros-spinner" hidden aria-hidden="true"></span>
+                    <span data-uti-icono="buscar" data-tamanio="18" aria-hidden="true"></span>
+                    <span id="texto-buscar-libros">Buscar trabajos</span>
+                </button>
 
                 <button
                     type="button"
@@ -698,21 +793,23 @@
 
             </div>
 
+
         </section>
 
 
         <!-- ======================================
-             RESULTADOS
+             RESULTADOS DEL CATALOGO
              ====================================== -->
 
         <section>
 
-            <div class="articulos-resultados">
 
-                <div class="articulos-identidad">
+            <div class="libros-resultados-superior">
+
+                <div class="libros-seccion-identidad">
 
                     <div
-                        class="articulos-icono"
+                        class="libros-seccion-icono"
                         data-uti-icono="articulos"
                         data-tamanio="27">
 
@@ -722,13 +819,13 @@
 
                         <h2 class="uti-titulo-seccion">
 
-                            Artículos disponibles
+                            Trabajos disponibles
 
                         </h2>
 
                         <p class="uti-subtitulo">
 
-                            Catálogo institucional de investigación
+                            Catálogo institucional de trabajos de investigación
 
                         </p>
 
@@ -739,303 +836,48 @@
 
                 <div
                     id="contador"
-                    class="articulos-contador"
+                    class="libros-contador"
                     aria-live="polite">
 
-                    Cargando publicaciones...
+                    Sin búsqueda
 
                 </div>
+
 
             </div>
 
 
-            <!-- RESULTADOS GENERADOS POR BIBLIOTECA.JS -->
+            <!-- TARJETAS GENERADAS POR BIBLIOTECA.JS -->
 
             <div
                 id="resultados"
-                class="articulos-grid">
+                class="libros-grid" aria-live="polite" aria-busy="false">
 
                 <div class="uti-vacio">
 
-                    Cargando catálogo científico...
+                    Escribe un término o selecciona un filtro y presiona Buscar trabajos.
 
                 </div>
 
+            </div>
+
+            <div id="paginacion-libros" class="libros-paginacion" hidden>
+                <button type="button" id="pagina-anterior" class="uti-boton uti-boton-secundario" disabled>Anterior</button>
+                <span id="pagina-libros" aria-live="polite"></span>
+                <button type="button" id="pagina-siguiente" class="uti-boton uti-boton-secundario" disabled>Siguiente</button>
             </div>
 
         </section>
 
 
         <!-- ======================================
-             FUENTES EXTERNAS DE INVESTIGACIÓN
+             USO RESPONSABLE DE LOS RECURSOS
              ====================================== -->
 
-        <section class="uti-panel" style="margin-top:35px">
-
-            <div class="articulos-seccion">
-
-                <div class="articulos-identidad">
-
-                    <div
-                        class="articulos-icono"
-                        data-uti-icono="biblioteca"
-                        data-tamanio="28">
-
-                    </div>
-
-                    <div>
-
-                        <h2>
-
-                            Fuentes externas de investigación
-
-                        </h2>
-
-                        <p>
-
-                            Explora plataformas y repositorios
-                            académicos complementarios.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="articulos-fuentes">
-
-
-                <!-- GOOGLE ACADÉMICO -->
-
-                <article class="articulos-fuente">
-
-                    <div
-                        class="articulos-icono"
-                        data-uti-icono="buscar"
-                        data-tamanio="27">
-
-                    </div>
-
-                    <h3>Google Académico</h3>
-
-                    <p>
-
-                        Buscador especializado en literatura
-                        académica, publicaciones científicas,
-                        tesis y referencias bibliográficas.
-
-                    </p>
-
-                    <a
-                        href="https://scholar.google.com/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="uti-boton uti-boton-secundario">
-
-                        Consultar plataforma
-
-                    </a>
-
-                </article>
-
-
-                <!-- SCIELO -->
-
-                <article class="articulos-fuente">
-
-                    <div
-                        class="articulos-icono"
-                        data-uti-icono="articulos"
-                        data-tamanio="27">
-
-                    </div>
-
-                    <h3>SciELO</h3>
-
-                    <p>
-
-                        Biblioteca electrónica de revistas
-                        científicas y publicaciones académicas
-                        de acceso abierto.
-
-                    </p>
-
-                    <a
-                        href="https://scielo.org/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="uti-boton uti-boton-secundario">
-
-                        Consultar plataforma
-
-                    </a>
-
-                </article>
-
-
-                <!-- REDALYC -->
-
-                <article class="articulos-fuente">
-
-                    <div
-                        class="articulos-icono"
-                        data-uti-icono="documento"
-                        data-tamanio="27">
-
-                    </div>
-
-                    <h3>Redalyc</h3>
-
-                    <p>
-
-                        Sistema de información científica
-                        con publicaciones académicas de
-                        acceso abierto.
-
-                    </p>
-
-                    <a
-                        href="https://www.redalyc.org/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="uti-boton uti-boton-secundario">
-
-                        Consultar plataforma
-
-                    </a>
-
-                </article>
-
-
-                <!-- DOAJ -->
-
-                <article class="articulos-fuente">
-
-                    <div
-                        class="articulos-icono"
-                        data-uti-icono="libroAbierto"
-                        data-tamanio="27">
-
-                    </div>
-
-                    <h3>DOAJ</h3>
-
-                    <p>
-
-                        Directorio internacional de revistas
-                        científicas de acceso abierto en
-                        diferentes disciplinas académicas.
-
-                    </p>
-
-                    <a
-                        href="https://doaj.org/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="uti-boton uti-boton-secundario">
-
-                        Consultar plataforma
-
-                    </a>
-
-                </article>
-
-
-                <!-- DIALNET -->
-
-                <article class="articulos-fuente">
-
-                    <div
-                        class="articulos-icono"
-                        data-uti-icono="biblioteca"
-                        data-tamanio="27">
-
-                    </div>
-
-                    <h3>Dialnet</h3>
-
-                    <p>
-
-                        Portal bibliográfico especializado
-                        en literatura científica, especialmente
-                        en ciencias sociales y humanidades.
-
-                    </p>
-
-                    <a
-                        href="https://dialnet.unirioja.es/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="uti-boton uti-boton-secundario">
-
-                        Consultar plataforma
-
-                    </a>
-
-                </article>
-
-
-                <!-- CROSSREF -->
-
-                <article class="articulos-fuente">
-
-                    <div
-                        class="articulos-icono"
-                        data-uti-icono="enlace"
-                        data-tamanio="27">
-
-                    </div>
-
-                    <h3>Crossref</h3>
-
-                    <p>
-
-                        Herramienta para localizar metadatos
-                        bibliográficos e identificadores DOI
-                        de publicaciones académicas.
-
-                    </p>
-
-                    <a
-                        href="https://search.crossref.org/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="uti-boton uti-boton-secundario">
-
-                        Consultar plataforma
-
-                    </a>
-
-                </article>
-
-            </div>
-
+        <section class="libros-aviso">
 
             <div
-                class="uti-mensaje uti-mensaje-info"
-                style="margin-top:25px">
-
-                Las plataformas externas cuentan con sus
-                propias condiciones de acceso. No todas
-                las publicaciones ofrecen texto completo
-                gratuito.
-
-            </div>
-
-        </section>
-
-
-        <!-- ======================================
-             INTEGRIDAD ACADÉMICA
-             ====================================== -->
-
-        <section class="articulos-aviso">
-
-            <div
-                class="articulos-icono"
+                class="libros-seccion-icono"
                 data-uti-icono="seguridad"
                 data-tamanio="27">
 
@@ -1045,27 +887,24 @@
 
                 <h3>
 
-                    Integridad académica y uso responsable
+                    Uso responsable de los recursos digitales
 
                 </h3>
 
                 <p>
 
-                    Las publicaciones científicas deberán
-                    utilizarse respetando los derechos
-                    de autor y las condiciones de sus
-                    respectivas licencias.
+                    Los recursos bibliográficos deberán
+                    utilizarse conforme a sus licencias,
+                    derechos de autor y condiciones
+                    de acceso.
 
-                    Toda información incorporada en trabajos
-                    académicos deberá contar con la cita
-                    y referencia bibliográfica correspondiente.
+                    La disponibilidad de un documento
+                    no implica autorización para su
+                    reproducción o distribución.
 
-                    Verifica los datos de las referencias
-                    antes de incorporarlas a tus investigaciones.
-
-                    Las consultas realizadas desde el catálogo
-                    institucional podrán registrarse en tu
-                    historial personal.
+                    <span id="aviso-actividad">Las consultas y solicitudes de
+                    descarga podrán registrarse en
+                    tu historial personal.</span>
 
                 </p>
 
@@ -1073,16 +912,18 @@
 
         </section>
 
+
     </main>
 
 
-    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+    <!-- PIE INSTITUCIONAL COMPARTIDO -->
 
     <div
         id="uti-pie"
         data-publico="false">
 
     </div>
+
 
 </div>
 
@@ -1101,63 +942,701 @@
 
 <script src="iconos.js?v=4.0"></script>
 
-<script src="encabezado.js?v=4.0"></script>
+<script src="encabezado.js?v=5.9"></script>
 
 <script src="pie.js?v=4.0"></script>
 
-<script src="biblioteca.js?v=4.1"></script>
-
-
-<!-- LIMPIAR FILTROS -->
-
+<!-- Motor de búsqueda específico de investigaciones, v1.1. No modifica biblioteca.js. -->
 <script>
-
-"use strict";
-
-document.getElementById("limpiar")
-    .addEventListener("click", function () {
-
-        document.getElementById("buscar").value = "";
-
-        document.getElementById("carrera").value = "";
-
-        document.getElementById("periodo").value = "";
-
-        document.getElementById("materia").value = "";
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+let perfil, carreras = [], materias = [];
+const TAMANO_PAGINA = 12;
+const norm = v => String(v ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
 
 
-        document.getElementById("carrera")
-            .dispatchEvent(
+const node = (tag, text = '', cls = '') => {
 
-                new Event("change")
+    const n = document.createElement(tag);
 
+    n.textContent = text;
+    n.className = cls;
+
+    return n;
+
+};
+
+
+const val = id => $(id)?.value || '';
+
+
+const match = (r, q) => norm(q)
+    .split(/\s+/)
+    .every(x => norm(r).includes(x));
+
+
+function msg(t, kind = 'info') {
+
+    const n = $('mensaje');
+
+    n.textContent = t;
+
+    n.className =
+        'uti-mensaje uti-mensaje-' + kind;
+
+    n.hidden = false;
+
+}
+
+
+function btn(t, fn, cls = '') {
+
+    const b = node(
+        'button',
+        t,
+        'uti-boton ' + cls
+    );
+
+    b.type = 'button';
+
+    b.onclick = async () => {
+
+        b.disabled = true;
+
+        try {
+
+            await fn();
+
+        } catch (e) {
+
+            msg(
+                e.message || 'Operación no disponible',
+                'error'
             );
 
+        } finally {
 
-        document.getElementById("buscar")
-            .dispatchEvent(
+            b.disabled = false;
 
-                new Event("input")
+        }
 
-            );
+    };
 
+    return b;
 
-        const url = new URL(window.location.href);
+}
 
-        url.searchParams.delete("q");
+function safe(v) {
 
-        window.history.replaceState(
+    try {
 
-            null,
+        const u = new URL(v);
 
-            "",
+        return u.protocol === 'https:'
+            ? u.href
+            : null;
 
-            url
+    } catch {
 
-        );
+        return null;
+
+    }
+
+}
+
+async function json(n) {
+
+    const r = await fetch(n, {
+
+        cache: 'no-store'
 
     });
 
+    if (!r.ok) {
+
+        throw Error('No se pudo cargar ' + n);
+
+    }
+
+    const d = await r.json();
+
+    if (!Array.isArray(d)) {
+
+        throw Error('Formato inválido: ' + n);
+
+    }
+
+    return d;
+
+}
+
+async function write(table, values) {
+
+    const { error } = await UTI_DB
+        .from(table)
+        .insert(values);
+
+    if (error) {
+
+        throw Error(error.message);
+
+    }
+
+}
+
+function options(id, items) {
+
+    const s = $(id);
+
+    const old = s.value;
+
+    s.replaceChildren(
+
+        new Option('Todos', ''),
+
+        ...items.map(
+            x => new Option(x[1], x[0])
+        )
+
+    );
+
+    s.value = old;
+
+    if (s.selectedIndex < 0) {
+
+        s.selectedIndex = 0;
+
+    }
+
+}
+
+
+function related(r) {
+
+    return materias.filter(
+
+        m => Array.isArray(r.asignaturas) &&
+             r.asignaturas.includes(m.id)
+
+    );
+
+}
+
+
+function selectFilters() {
+
+    options(
+
+        'carrera',
+
+        carreras.map(c => [c.id, c.nombre])
+
+    );
+
+
+    const update = () => {
+
+        let a = materias.filter(
+
+            m => !val('carrera') ||
+                 m.carrera === val('carrera')
+
+        );
+
+
+        options(
+
+            'periodo',
+
+            [...new Set(
+
+                a.map(m => String(m.cuatrimestre))
+
+            )]
+
+            .sort((a, b) => Number(a) - Number(b))
+
+            .map(x => [x, x])
+
+        );
+
+
+        options(
+
+            'materia',
+
+            a.filter(
+
+                m => !val('periodo') ||
+                     String(m.cuatrimestre) === val('periodo')
+
+            )
+
+            .map(m => [m.id, m.nombre])
+
+        );
+
+    };
+
+
+    update();
+
+    return update;
+
+}
+
+function openResource(r, download = false) {
+
+    const u = safe(
+
+        download
+            ? r.urlDescarga
+            : r.urlLectura
+
+    );
+
+    if (!u) return;
+
+
+    window.open(
+
+        u,
+
+        '_blank',
+
+        'noopener,noreferrer'
+
+    );
+
+
+    const data = {
+
+        usuario_id: perfil.id,
+
+        libro_id: String(r.id),
+
+        titulo_libro: r.titulo || 'Sin título'
+
+    };
+
+
+    if (!download) {
+
+        data.autor = r.autor || null;
+
+        data.categoria = r.tipo || null;
+
+    }
+
+
+    write(
+
+        download
+            ? 'descargas'
+            : 'consultas',
+
+        data
+
+    ).catch(() =>
+
+        msg(
+
+            'Se solicitó abrir el recurso, pero no se pudo registrar la actividad.',
+
+            'alerta'
+
+        )
+
+    );
+
+}
+
+
+/* ==================================================
+   TARJETAS BIBLIOGRÁFICAS
+   ================================================== */
+
+function card(r) {
+
+    const a = node(
+
+        'article',
+
+        '',
+
+        'uti-tarjeta mod-card'
+
+    );
+
+
+    const u = safe(r.portada);
+
+
+    if (u) {
+
+        const img = node(
+
+            'img',
+
+            '',
+
+            'mod-cover'
+
+        );
+
+        img.src = u;
+
+        img.alt = 'Portada';
+
+        img.loading = 'lazy';
+
+        img.onerror = () => img.remove();
+
+        a.append(img);
+
+    }
+
+
+    a.append(
+
+        node('p', r.tipo_investigacion === 'Otros' ? (r.tipo_investigacion_otro || 'Otros') : (r.tipo_investigacion || 'Trabajo de investigación'), 'investigacion-tipo'),
+        node('h3', r.titulo || 'Sin título'),
+
+        node(
+
+            'p',
+
+            [
+                r.autor,
+                r.anio,
+                r.editorial || r.revista
+
+            ].filter(Boolean).join(' · ')
+
+        ),
+
+        node('p', r.descripcion || ''),
+        ...(r.doi ? [node('p', 'DOI: ' + r.doi)] : [])
+
+    );
+
+
+    const actions = node(
+
+        'div',
+
+        '',
+
+        'mod-actions'
+
+    );
+
+
+    if (safe(r.urlLectura)) {
+
+        actions.append(
+
+            btn(
+
+                'Consultar',
+
+                () => openResource(r)
+
+            )
+
+        );
+
+    }
+
+
+    if (
+
+        r.descargaAutorizada === true &&
+
+        safe(r.urlDescarga)
+
+    ) {
+
+        actions.append(
+
+            btn(
+
+                'Descargar',
+
+                () => openResource(r, true),
+
+                'uti-boton-secundario'
+
+            )
+
+        );
+
+    }
+
+
+    if (r.id != null && perfil?.rol !== 'bibliotecario') {
+
+        actions.append(
+
+            btn(
+
+                'Guardar favorito',
+
+                async () => {
+
+                    try {
+
+                        const existente = await window.UTI_DB.from('favoritos').select('id')
+                            .eq('usuario_id',perfil.id).eq('libro_id',String(r.id)).limit(1);
+                        if (existente.error) throw existente.error;
+                        if (existente.data?.length) { msg('Este trabajo ya está en tus favoritos.','correcto'); return; }
+                        await write('favoritos', {
+
+                            usuario_id: perfil.id,
+
+                            libro_id: String(r.id),
+
+                            titulo_libro:
+                                r.titulo || 'Sin título'
+
+                        });
+
+                        msg(
+
+                            'Favorito guardado',
+
+                            'correcto'
+
+                        );
+
+                    } catch (e) {
+
+                        msg(
+
+                            'No se pudo guardar el favorito. Intenta nuevamente.',
+
+                            'alerta'
+
+                        );
+
+                    }
+
+                },
+
+                'uti-boton-secundario'
+
+            )
+
+        );
+
+    }
+
+
+    actions.append(
+
+        btn(
+
+            'Copiar referencia',
+
+            async () => {
+
+                await navigator.clipboard.writeText(
+
+                    r.referenciaAPA ||
+
+                    `${r.autor || ''} (${r.anio || 's. f.'}). ${r.titulo || ''}. ${r.editorial || r.revista || ''}`
+
+                );
+
+                msg(
+
+                    'Referencia copiada',
+
+                    'correcto'
+
+                );
+
+            },
+
+            'uti-boton-secundario'
+
+        )
+
+    );
+
+
+    a.append(actions);
+
+    return a;
+
+}
+
+// BUSCADOR EXCLUSIVO DE INVESTIGACIONES. No precarga el acervo completo.
+let ocupado = false;
+let consultaActiva = null;
+let pagina = 0;
+let total = 0;
+let actualizarFiltros = () => {};
+const CAMPOS = ['titulo','autor','doi','tema','descripcion','palabrasClave','codigo_institucional','editorial','revista','tipo_investigacion','tipo_investigacion_otro'];
+const COLUMNAS = 'id,tipo,titulo,autor,anio,editorial,revista,descripcion,portada,urlLectura,urlDescarga,descargaAutorizada,referenciaAPA,tipo_investigacion,tipo_investigacion_otro,doi';
+const idsSeguros = items => [...new Set(items.map(m => String(m.id)))].filter(id => /^[A-Za-z0-9_-]+$/.test(id));
+
+function estadoVacio(texto, contador = 'Sin búsqueda') {
+    $('resultados').replaceChildren(node('p', texto, 'uti-vacio'));
+    $('contador').textContent = contador;
+    $('paginacion-libros').hidden = true;
+}
+function leerCriterios() {
+    return { texto: val('buscar').trim(), carrera: val('carrera'), periodo: val('periodo'), materia: val('materia'), tipo: val('tipo-investigacion') };
+}
+function hayCriterio(c) { return Boolean(c.texto || c.carrera || c.periodo || c.materia || c.tipo); }
+function resetearResultados() {
+    consultaActiva = null; pagina = 0; total = 0;
+    estadoVacio('Escribe un título, autor, DOI o tema, o selecciona un tipo de trabajo o filtro académico. Después pulsa Buscar trabajos.');
+}
+function pendiente() {
+    if (ocupado) return;
+    resetearResultados();
+}
+function trabajando(activo) {
+    ocupado = activo;
+    for (const id of ['buscar','carrera','periodo','materia','tipo-investigacion','buscar-libros','limpiar']) $(id).disabled = activo;
+    $('texto-buscar-libros').textContent = activo ? 'Buscando…' : 'Buscar trabajos';
+    $('spinner-buscar-libros').hidden = !activo;
+    $('resultados').setAttribute('aria-busy', String(activo));
+    $('pagina-anterior').disabled = activo || pagina === 0;
+    $('pagina-siguiente').disabled = activo || (pagina + 1) * TAMANO_PAGINA >= total;
+}
+function coincidenciasAcademicas(c) {
+    return materias.filter(m => (!c.carrera || String(m.carrera) === c.carrera) &&
+        (!c.periodo || String(m.cuatrimestre) === c.periodo) &&
+        (!c.materia || String(m.id) === c.materia));
+}
+function crearConsulta(c, numero) {
+    const palabras = c.texto.match(/[\p{L}\p{N}]+/gu) || [];
+    if (c.texto && !palabras.length) throw Error('Escribe al menos una letra o número para buscar.');
+    if (palabras.length > 8) throw Error('Utiliza hasta ocho palabras clave para la búsqueda.');
+    let q = window.UTI_DB.from('recursos_bibliograficos_uti')
+        .select(COLUMNAS, { count: 'exact' })
+        .eq('tipo', 'articulo').eq('estatus', 'publicado');
+    if (c.tipo) q = q.eq('tipo_investigacion', c.tipo);
+    if (c.carrera || c.periodo || c.materia) {
+        const ids = idsSeguros(coincidenciasAcademicas(c));
+        if (!ids.length) return null;
+        q = q.overlaps('asignaturas', ids);
+    }
+    // Solo letras y números entran a los patrones de PostgREST.
+    // Una palabra puede estar en cualquier campo o en una asignatura asociada.
+    // Las palabras se combinan con AND, los campos con OR.
+    const grupos = palabras.map(palabra => {
+        const condiciones = CAMPOS.map(campo => `${campo}.ilike.%${palabra}%`);
+        const ids = idsSeguros(materias.filter(m => norm(m.nombre).includes(norm(palabra))));
+        if (ids.length) condiciones.push(`asignaturas.ov.{${ids.join(',')}}`);
+        return condiciones.join(',');
+    });
+    if (grupos.length === 1) q = q.or(grupos[0]);
+    if (grupos.length > 1) q = q.or(`and(${grupos.map(g => `or(${g})`).join(',')})`);
+    const inicio = numero * TAMANO_PAGINA;
+    return q.order('titulo', {ascending:true}).order('id', {ascending:true})
+        .range(inicio, inicio + TAMANO_PAGINA - 1);
+}
+function mostrarResultados(lista, cantidad, numero) {
+    pagina = numero; total = cantidad;
+    $('resultados').replaceChildren(...lista.map(card));
+    if (!lista.length) {
+        estadoVacio('No encontramos trabajos con estos criterios. Prueba otras palabras o filtros.', '0 recursos encontrados');
+        return;
+    }
+    $('contador').textContent = total === 1 ? '1 recurso encontrado' : `${total} recursos encontrados`;
+    const paginas = Math.ceil(total / TAMANO_PAGINA);
+    $('pagina-libros').textContent = `Página ${pagina + 1} de ${paginas} · ${pagina * TAMANO_PAGINA + 1}–${pagina * TAMANO_PAGINA + lista.length} de ${total}`;
+    $('paginacion-libros').hidden = paginas <= 1;
+}
+async function buscar(c, numero = 0) {
+    if (ocupado) return;
+    if (!hayCriterio(c)) { resetearResultados(); return; }
+    consultaActiva = c;
+    $('mensaje').hidden = true;
+    trabajando(true);
+    estadoVacio('Buscando trabajos en el catálogo institucional…', 'Buscando…');
+    const control = new AbortController();
+    const limite = setTimeout(() => control.abort(), 30000);
+    try {
+        const q = crearConsulta(c, numero);
+        if (!q) { mostrarResultados([], 0, 0); return; }
+        const {data, error, count} = await q.abortSignal(control.signal);
+        if (error) throw Error(error.message);
+        if (!Array.isArray(data) || typeof count !== 'number') throw Error('Respuesta incompleta del catálogo.');
+        if (!data.length && count > 0 && numero > 0) {
+            pagina = 0; total = 0;
+            estadoVacio('El catálogo cambió. Presiona Buscar trabajos para actualizar los resultados.', 'Actualizar búsqueda');
+            return;
+        }
+        mostrarResultados(data, count, numero);
+    } catch (e) {
+        pagina = 0; total = 0;
+        estadoVacio('No fue posible completar la búsqueda. Intenta nuevamente.', 'Búsqueda no completada');
+        msg(control.signal.aborted ? 'La búsqueda excedió el tiempo de respuesta. Intenta de nuevo.' : (e.message || 'Error al buscar trabajos.'), 'error');
+    } finally { clearTimeout(limite); trabajando(false); }
+}
+async function init() {
+    try {
+        perfil = await UTI_ENCABEZADO.iniciar({contenedor:'uti-encabezado', roles:document.body.dataset.roles.split(',')});
+        if (!perfil) return;
+        const esBibliotecario = perfil.rol === 'bibliotecario';
+        const puedeGestionar = ['bibliotecario','administrador','superadministrador','docente'].includes(perfil.rol);
+        $('gestion-investigacion').hidden = !puedeGestionar;
+        if (perfil.rol === 'docente') {
+            $('gestion-titulo').textContent = 'Mis aportaciones de investigación';
+            $('gestion-descripcion').textContent = 'Registra y consulta tus propios trabajos publicados.';
+            $('gestion-enlace').textContent = 'Registrar y ver mis aportaciones';
+        }
+        document.querySelectorAll('[data-acceso-personal]').forEach(el => { el.hidden = esBibliotecario; });
+        $('libros-accesos').classList.toggle('libros-accesos-operativos', esBibliotecario);
+        if (esBibliotecario) $('aviso-actividad').textContent = 'Las consultas y solicitudes de descarga podrán registrarse para fines de control institucional.';
+        $('aplicacion').hidden = false; $('carga').hidden = true;
+        trabajando(true);
+        $('texto-buscar-libros').textContent = 'Preparando filtros…';
+        estadoVacio('Preparando los filtros académicos…', 'Preparando filtros…');
+        [carreras, materias] = await Promise.all([json('carreras.json'), json('asignaturas.json')]);
+        actualizarFiltros = selectFilters();
+        for (const id of ['carrera','periodo','materia']) $(id).addEventListener('change', () => { actualizarFiltros(); pendiente(); });
+        $('tipo-investigacion').addEventListener('change', pendiente);
+        $('buscar').addEventListener('input', pendiente);
+        $('buscar').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); void buscar(leerCriterios()); } });
+        $('buscar-libros').addEventListener('click', () => void buscar(leerCriterios()));
+        $('pagina-anterior').addEventListener('click', () => { if (consultaActiva && pagina > 0) void buscar(consultaActiva, pagina - 1); });
+        $('pagina-siguiente').addEventListener('click', () => { if (consultaActiva && (pagina + 1) * TAMANO_PAGINA < total) void buscar(consultaActiva, pagina + 1); });
+        $('limpiar').addEventListener('click', () => {
+            $('buscar').value = ''; $('carrera').value = ''; $('periodo').value = ''; $('materia').value = ''; $('tipo-investigacion').value = '';
+            actualizarFiltros(); $('mensaje').hidden = true; resetearResultados();
+            const url = new URL(location.href); url.searchParams.delete('q'); history.replaceState(null, '', url);
+            $('buscar').focus();
+        });
+        resetearResultados(); trabajando(false);
+        // Si se llega desde el buscador de Inicio, respetar la búsqueda ya solicitada.
+        const q = new URLSearchParams(location.search).get('q')?.trim();
+        if (q) { $('buscar').value = q; await buscar(leerCriterios()); }
+    } catch (e) {
+        if ($('aplicacion').hidden) {
+            $('carga-texto').textContent = 'No fue posible validar el acceso: ' + e.message;
+            const s = $('carga').querySelector('.uti-spinner'); if (s) s.hidden = true;
+        } else {
+            trabajando(false);
+            estadoVacio('No se pudieron preparar los filtros académicos. Recarga la página.', 'Error de preparación');
+            $('buscar-libros').disabled = true;
+            msg(e.message || 'Error al cargar el módulo', 'error');
+        }
+    }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+else init();
+})();
 </script>
 
 </body>
