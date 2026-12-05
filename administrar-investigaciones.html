@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="google" content="notranslate">
+<title>Administrar investigaciones | Biblioteca Digital UTI</title>
+<!-- Trabajos de investigación UTI v1.0: formulario y administración independientes del módulo de libros. -->
+<link rel="stylesheet" href="estilos.css?v=4.0">
+<style>
+[hidden]{display:none!important} *{box-sizing:border-box}
+.ac-panel{background:#fff;border:1px solid #dbe4ee;border-radius:14px;padding:24px;margin:24px 0}
+.ac-panel h2{color:#12365b;margin:0 0 10px}.ac-muted{color:#64748b;font-size:13px;line-height:1.6}
+.ac-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin:18px 0}.ac-full{grid-column:1/-1}
+.ac-grid label{display:block;color:#12365b;font-weight:700;font-size:13px;margin-bottom:6px}
+.ac-grid input:not([type=checkbox]),.ac-grid select,.ac-grid textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;background:white;font:inherit;color:#24364b;min-height:43px}
+.ac-flex{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.ac-flex>*{max-width:100%}
+.ac-msg{padding:14px;border-radius:8px;background:#eff6ff;color:#164a82;margin:12px 0;overflow-wrap:anywhere}.ac-msg.error{background:#fef2f2;color:#991b1b}.ac-msg.ok{background:#f0fdf4;color:#166534}
+.ac-chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.ac-chip{border:1px solid #cbd5e1;background:#f1f5f9;border-radius:8px;padding:8px;cursor:pointer;color:#12365b;text-align:left}
+.ac-scroll{overflow:auto}.ac-scroll table{min-width:780px;width:100%}.ac-scroll td{overflow-wrap:anywhere;vertical-align:middle}
+.ac-state{display:inline-block;padding:5px 9px;border-radius:6px;background:#fef3c7;color:#854d0e;font-size:12px;font-weight:700}.ac-state.publicado{background:#dcfce7;color:#166534}.ac-state.inactivo{background:#fee2e2;color:#991b1b}
+.ac-count{font-size:12px;color:#64748b}.ac-note{border-left:4px solid #c6a15b;padding:10px 14px;background:#f8fafc;font-size:13px;line-height:1.6}
+.ac-drop{border:2px dashed #b8c8db;border-radius:12px;background:#f8fafc;text-align:center;padding:24px;color:#12365b}.ac-drop.activo{border-color:#b38b43;background:#fff9eb}.ac-drop input[type=file]{max-width:100%;margin-top:12px}.ac-documento{overflow-wrap:anywhere;margin-top:12px}.ac-check{display:flex;align-items:flex-start;gap:10px;color:#12365b;font-size:14px}.ac-check input{margin-top:4px;flex-shrink:0}.ac-drop p{margin:8px 0}
+
+.ac-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:230px}
+.ac-accion{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:7px 11px!important;border:1px solid #c9d9e8!important;border-radius:8px!important;background:#edf4fb!important;color:#12365b!important;font-size:12px!important;font-weight:700;white-space:nowrap;cursor:pointer}
+.ac-accion svg,.ac-icono svg{flex-shrink:0;vertical-align:middle}.ac-icono{display:inline-flex!important;align-items:center;gap:7px}
+.ac-accion:hover:not(:disabled){background:#dcebf9!important}.ac-accion.peligro{background:#fff1f2!important;color:#a11e2c!important;border-color:#fecdd3!important}.ac-accion.peligro:hover:not(:disabled){background:#ffe0e5!important}.ac-accion.restaurar{background:#ecfdf3!important;color:#166534!important;border-color:#bbf7d0!important}.ac-accion.restaurar:hover:not(:disabled){background:#d1fae5!important}
+.ac-accion:disabled{opacity:.5;cursor:not-allowed}.ac-accion:focus-visible,.ac-icono:focus-visible{outline:3px solid #c6a15b;outline-offset:2px}
+
+@media(max-width:700px){.ac-grid{grid-template-columns:1fr}.ac-panel{padding:16px}}
+</style>
+</head>
+<body data-modulo="administrar-investigaciones.html" data-roles="superadministrador,administrador,bibliotecario,docente">
+<div id="carga" class="uti-carga"><div class="logo-institucional"><img src="Imagen2.jpg" alt="Universidad Tecnológica Internacional"></div><h2>Biblioteca Digital UTI</h2><p id="carga-texto" role="status">Verificando permisos de administración bibliográfica…</p><a href="acceso.html" class="uti-boton">Volver al acceso</a></div>
+<div id="aplicacion" hidden>
+<div id="uti-encabezado"></div>
+<main class="uti-contenedor">
+<section class="uti-portada"><div class="ac-flex"><span id="distintivo">ACERVO INSTITUCIONAL</span></div><h1 id="titulo-pagina">Administración de trabajos de investigación</h1><div class="uti-linea-dorada"></div><p>Registro, clasificación y gestión de trabajos de investigación de los tres campus.</p></section>
+<div id="mensaje" class="ac-msg" role="status" aria-live="polite" hidden></div>
+<section class="ac-panel">
+<div class="ac-flex" style="justify-content:space-between"><div><h2 id="titulo-lista">Trabajos de investigación registrados</h2><p class="ac-muted">Registra cada trabajo una sola vez y vincúlalo con las asignaturas correspondientes. Retirar un trabajo conserva su ficha, PDF e historial.</p></div><button id="nuevo" class="uti-boton uti-boton-dorado" type="button" disabled>+ Nuevo trabajo</button></div>
+<p class="ac-note">Publica únicamente recursos autorizados para uso institucional. Los trabajos nuevos se almacenan en TRABAJOS-DE-INVESTIGACION, en el repositorio privado de SharePoint mediante una conexión segura. La ficha se registra después de confirmar el archivo. El visualizador de investigaciones se habilitará en una etapa posterior.</p>
+<div id="lista-msg" class="ac-count" role="status">Cargando catálogo…</div>
+<div class="ac-scroll"><table class="uti-tabla"><thead><tr><th>Título</th><th>Tipo de trabajo</th><th>Autor</th><th>Año</th><th>Asignaturas</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="filas"></tbody></table></div>
+<div class="ac-flex" style="margin-top:16px"><button type="button" id="prev" class="uti-boton uti-boton-secundario" disabled>Anterior</button><button type="button" id="next" class="uti-boton uti-boton-secundario" disabled>Siguiente</button><button type="button" id="actualizar" class="uti-boton uti-boton-secundario">Actualizar</button></div>
+</section>
+<section id="editor" class="ac-panel" hidden>
+<h2 id="editor-titulo">Nuevo trabajo</h2><p id="nota-editor" class="ac-muted">Los campos con * son obligatorios. Puedes guardar un borrador antes de publicar.</p>
+<form id="form">
+<div class="ac-grid">
+<div class="ac-full"><label for="tipo_investigacion">Tipo de trabajo *</label><select id="tipo_investigacion" required><option value="">Seleccionar tipo</option><option value="Artículo científico">Artículo científico</option><option value="Artículo académico">Artículo académico</option><option value="Tesis">Tesis</option><option value="Tesina">Tesina</option><option value="Proyecto de investigación">Proyecto de investigación</option><option value="Trabajo de investigación">Trabajo de investigación</option><option value="Ponencia">Ponencia</option><option value="Publicación institucional">Publicación institucional</option><option value="Informe de investigación">Informe de investigación</option><option value="Otros">Otros</option></select></div>
+<div id="otro-tipo-campo" class="ac-full" hidden><label for="tipo_investigacion_otro">Especificar tipo de trabajo *</label><input id="tipo_investigacion_otro" maxlength="250" disabled></div>
+<div class="ac-full"><label for="titulo">Título *</label><input id="titulo" required maxlength="500"></div>
+<div class="ac-full"><label for="autor">Autor(es) *</label><input id="autor" required maxlength="500"></div>
+<div><label for="codigo_institucional">Código institucional (opcional)</label><input id="codigo_institucional" maxlength="100" placeholder="INV-UTI-000001"></div>
+<div><label for="editorial">Editorial</label><input id="editorial" maxlength="250"></div>
+<div><label for="anio">Año de publicación</label><input id="anio" type="number" step="1" min="1" max="9999"></div>
+<div><label for="revista">Revista o publicación (opcional)</label><input id="revista" maxlength="250"></div>
+<div><label for="doi">DOI (opcional)</label><input id="doi" maxlength="250"></div>
+<div><label for="paginas">Número de páginas</label><input id="paginas" type="number" min="1" step="1" max="2147483647"></div>
+<div><label for="idioma">Idioma</label><input id="idioma" value="Español" maxlength="100"></div>
+<div><label for="tema">Tema / categoría</label><input id="tema" maxlength="250"></div>
+<div class="ac-full"><label for="descripcion">Descripción</label><textarea id="descripcion" rows="3" maxlength="30000"></textarea></div>
+<div class="ac-full"><label for="palabrasClave">Palabras clave (opcional)</label><input id="palabrasClave" maxlength="3000" placeholder="Ej. educación, aprendizaje, estrategias"></div>
+
+</div>
+<h2>Clasificación académica</h2><p class="ac-muted">Selecciona carrera, cuatrimestre y materia. Agrega cada materia al mismo trabajo.</p>
+<div class="ac-grid">
+<div><label for="carrera">Carrera</label><select id="carrera"></select></div>
+<div><label for="cuatrimestre">Cuatrimestre</label><select id="cuatrimestre"></select></div>
+<div class="ac-full"><label for="materia">Asignatura</label><select id="materia"></select></div>
+</div>
+<button id="agregar" type="button" class="uti-boton uti-boton-secundario">+ Agregar asignatura</button>
+<div id="asignadas" class="ac-chips"></div><p id="asig-info" class="ac-muted"></p>
+<h2>Documento digital</h2>
+<p class="ac-muted">Selecciona el trabajo de investigación en formato PDF desde tu equipo. No se aplica compresión automática; la transferencia está sujeta a los límites técnicos de los servicios.</p>
+<div id="zona-pdf" class="ac-drop">
+<p><strong>Adjuntar trabajo de investigación (PDF)</strong></p>
+<p>Arrastra el archivo aquí o selecciónalo desde tu equipo.</p>
+<input id="archivo-pdf" type="file" accept=".pdf,application/pdf" aria-label="Seleccionar archivo PDF">
+</div>
+<div id="archivo-info" class="ac-documento ac-muted" role="status" hidden></div>
+<button id="quitar-pdf" type="button" class="uti-boton uti-boton-secundario" style="margin-top:10px" hidden>Quitar archivo seleccionado</button>
+<p id="estado-documento" class="ac-note" role="status" aria-live="polite"></p>
+<div id="opciones-descarga" class="ac-grid" hidden><div class="ac-full"><label for="permiso-descarga">Disponibilidad del PDF</label><select id="permiso-descarga"><option value="solo_consulta">Solo consulta</option><option value="descarga">Consulta y descarga autorizada</option></select><p class="ac-muted">Autoriza la descarga únicamente cuando los derechos de uso institucional permitan entregar una copia del documento.</p></div></div>
+<div class="ac-grid"><div><label for="estatus">Estado del recurso *</label><select id="estatus"><option value="borrador">Borrador</option><option value="publicado">Publicado</option><option value="inactivo">Inactivo</option></select></div></div>
+<div id="form-msg" class="ac-msg" role="status" hidden></div>
+<div class="ac-flex"><button id="guardar" class="uti-boton" type="submit">Guardar trabajo</button><button id="cancelar" class="uti-boton uti-boton-secundario" type="button">Cancelar</button></div>
+</form>
+</section>
+<div class="ac-flex" style="margin:20px 0"><a href="index.html" class="uti-boton uti-boton-secundario">Volver al inicio</a></div>
+</main><div id="uti-pie" data-publico="false"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="supabase.js"></script><script src="sesion.js"></script><script src="iconos.js?v=4.0"></script><script src="encabezado.js?v=5.9"></script><script src="pie.js?v=4.0"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), tabla='recursos_bibliograficos_uti', tam=25;
+const textos=['titulo','autor','codigo_institucional','editorial','revista','doi','idioma','tema','descripcion','palabrasClave','tipo_investigacion','tipo_investigacion_otro'];
+const ROLES=['superadministrador','administrador','bibliotecario','docente'];
+let carreras=[],materias=[],asignadas=new Set(),editando=null,pagina=0,total=0,ocupado=false,listando=false,listadoOK=false,catalogosOK=false,autorizado=false;
+let perfil=null, permisos=null, originalDocumento=null, archivoPDF=null, cargaIncierta=false;
+const esDocente=()=>perfil?.rol==='docente';
+const puedeEditar=()=>!esDocente() && permisos?.puede_editar===true;
+const puedeRetirar=()=>puedeEditar() && permisos?.puede_desactivar===true;
+function msg(id,text,tipo=''){const el=$(id);el.textContent=text;el.className='ac-msg'+(tipo?' '+tipo:'');el.hidden=!text;}
+function detalle(e){return e?.code ? ` (código ${e.code})`:'';}
+async function validar(){
+    const db=window.UTI_DB;
+    if(!db||!perfil?.id||!ROLES.includes(perfil.rol))throw Error('Sesión no válida.');
+    const {data,error}=await db.rpc('permisos_acervo_uti');
+    if(error||!data||data.rol!==perfil.rol||data.puede_registrar!==true||data.puede_publicar!==true||data.puede_consultar!==true){
+        throw Error('No se pudo validar el permiso bibliográfico.');
+    }
+    permisos=data;
+}
+function configurarPerfil(){
+    const docente=esDocente();
+    $('distintivo').textContent='ACERVO INSTITUCIONAL · '+perfil.rol.toUpperCase();
+    if(docente){
+        $('titulo-pagina').textContent='Mis aportaciones de investigación';
+        $('titulo-lista').textContent='Mis trabajos publicados';
+        $('nota-editor').textContent='Al publicar no podrás modificar ni retirar el trabajo. El PDF se almacenará en el repositorio privado antes de registrar la ficha.';
+        $('estatus').replaceChildren(new Option('Publicado','publicado'));
+        $('estatus').disabled=true;
+        $('guardar').textContent='Publicar trabajo';
+    }
+}
+async function json(ruta){const r=await fetch(ruta,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('No se pudo cargar '+ruta);const d=await r.json();if(!Array.isArray(d))throw Error('Formato de catálogo incorrecto.');return d;}
+function opciones(el,items,placeholder){el.replaceChildren(new Option(placeholder,''));for(const [valor,nombre] of items)el.add(new Option(nombre,valor));}
+function actualizarCuatrimestres(){const c=$('carrera').value;const nums=[...new Set(materias.filter(m=>m.carrera===c).map(m=>String(m.cuatrimestre)))].sort((a,b)=>Number(a)-Number(b));opciones($('cuatrimestre'),nums.map(n=>[n,n]),'Seleccionar cuatrimestre');actualizarMaterias();}
+function actualizarMaterias(){const c=$('carrera').value,q=$('cuatrimestre').value;opciones($('materia'),materias.filter(m=>m.carrera===c&&String(m.cuatrimestre)===q).map(m=>[m.id,`${m.nombre} (${m.id})`]),'Seleccionar asignatura');}
+function pintarAsignadas(){const cont=$('asignadas');cont.replaceChildren();for(const id of asignadas){const m=materias.find(m=>m.id===id);const b=document.createElement('button');b.type='button';b.className='ac-chip';b.textContent=`${m?.nombre||id} · ${id} ×`;b.title='Quitar asignatura';b.onclick=()=>{if(!ocupado){asignadas.delete(id);pintarAsignadas();}};cont.append(b);} $('asig-info').textContent=`${asignadas.size} asignatura(s) vinculada(s).`;} 
+
+function mostrarDocumento(){
+    const seleccionado=archivoPDF!==null;
+    const existente=Boolean(originalDocumento?.urlLectura);
+    const publicado=esDocente()||$('estatus').value==='publicado';
+    const info=$('archivo-info');
+    info.hidden=!seleccionado;
+    info.textContent=seleccionado?`${archivoPDF.name} · ${new Intl.NumberFormat('es-MX',{maximumFractionDigits:2}).format(archivoPDF.size/1048576)} MB · ${ocupado?'Procesando':'Listo para transferir'}`:'';
+    $('quitar-pdf').hidden=!seleccionado;
+    $('zona-pdf').hidden=Boolean(editando);
+    $('estado-documento').textContent=cargaIncierta?'Resultado no confirmado. Revisa el catálogo y el repositorio antes de repetir.':ocupado?'Procesando el registro. No cierres ni recargues la página.':editando?(existente?'Se conserva el documento asociado. La sustitución del PDF no está habilitada en esta versión.':'Esta ficha no tiene PDF asociado. No puede publicarse como trabajo nuevo desde esta edición.'):seleccionado?'PDF listo. Al guardar, se transferirá a SharePoint y se registrará la ficha.':'Adjunta un PDF para guardar el trabajo.';
+    $('guardar').disabled=ocupado||cargaIncierta||(!editando&&!seleccionado)||(Boolean(editando)&&publicado&&!existente);
+    $('archivo-pdf').disabled=ocupado||cargaIncierta||Boolean(editando);
+    $('quitar-pdf').disabled=ocupado||cargaIncierta;
+}
+function seleccionarPDF(f){
+    if(ocupado||cargaIncierta||editando||!f)return;
+    if(!/\.pdf$/i.test(f.name)||f.size===0){$('archivo-pdf').value='';archivoPDF=null;mostrarDocumento();msg('form-msg','Selecciona un archivo PDF no vacío.','error');return;}
+    archivoPDF=f;msg('form-msg','');mostrarDocumento();
+}
+$('archivo-pdf').addEventListener('change',e=>{if(e.target.files?.length)seleccionarPDF(e.target.files[0]);});
+$('quitar-pdf').onclick=()=>{if(!ocupado&&!cargaIncierta){archivoPDF=null;$('archivo-pdf').value='';msg('form-msg','');mostrarDocumento();}};
+$('estatus').addEventListener('change',mostrarDocumento);
+for(const evento of ['dragenter','dragover'])$('zona-pdf').addEventListener(evento,e=>{e.preventDefault();if(!ocupado)$('zona-pdf').classList.add('activo');});
+for(const evento of ['dragleave','drop'])$('zona-pdf').addEventListener(evento,e=>{e.preventDefault();$('zona-pdf').classList.remove('activo');});
+$('zona-pdf').addEventListener('drop',e=>{if(ocupado)return;const fs=e.dataTransfer?.files;if(fs?.length!==1){msg('form-msg','Selecciona un solo PDF por trabajo.','error');return;}$('archivo-pdf').value='';seleccionarPDF(fs[0]);});
+function actualizarOtroTipo(){const otro=$('tipo_investigacion').value==='Otros';$('otro-tipo-campo').hidden=!otro;$('tipo_investigacion_otro').disabled=!otro;$('tipo_investigacion_otro').required=otro;if(!otro)$('tipo_investigacion_otro').value='';}
+$('tipo_investigacion').addEventListener('change',actualizarOtroTipo);
+function abrir(r=null){if(!autorizado||!catalogosOK||!listadoOK||ocupado||(r&&!puedeEditar()))return;editando=r?.id||null;originalDocumento=r?{urlLectura:r.urlLectura??null,licencia:r.licencia??null,origen:r.origen_recurso??null}:null;$('form').reset();$('opciones-descarga').hidden=!(r&&r.origen_recurso==='sharepoint_investigacion_uti'&&puedeEditar());$('permiso-descarga').value=r?.descargaAutorizada===true?'descarga':'solo_consulta';archivoPDF=null;cargaIncierta=false;if(!esDocente()){$('estatus').replaceChildren(new Option('Borrador','borrador'),new Option('Publicado','publicado'));if(r)$('estatus').add(new Option('Inactivo','inactivo'));}for(const k of textos)if(r)$(k).value=r[k]??'';actualizarOtroTipo();if(r){$('anio').value=r.anio??'';$('paginas').value=r.paginas??'';$('estatus').value=r.estatus;}else{$('idioma').value='Español';$('estatus').value=esDocente()?'publicado':'borrador';}$('carrera').value='';actualizarCuatrimestres();asignadas=new Set(r?.asignaturas||[]);pintarAsignadas();msg('form-msg','');$('editor-titulo').textContent=r?'Editar trabajo':'Nuevo trabajo';$('editor').hidden=false;mostrarDocumento();$('editor').scrollIntoView({block:'start',behavior:'smooth'});$('titulo').focus({preventScroll:true});}
+function ponerIcono(b, icono, texto){
+    b.replaceChildren();
+    b.classList.add('ac-icono');
+    const i=document.createElement('span');
+    i.setAttribute('aria-hidden','true');
+    if(window.UTI_ICONOS?.existe(icono)) window.UTI_ICONOS.insertar(i,icono,{tamanio:17});
+    else i.textContent=({editar:'✎',eliminar:'−',actualizar:'↻',agregar:'+',guardar:'✓',cerrar:'×',regresar:'←',avanzar:'→',subir:'↑'}[icono]||'');
+    b.append(i,document.createTextNode(texto));
+}
+function botonAccion(icono,texto,tipo,fn){
+    const b=document.createElement('button');b.type='button';b.className='ac-accion '+tipo;
+    ponerIcono(b,icono,texto);b.title=texto;b.onclick=fn;return b;
+}
+async function cambiarEstadoTrabajo(r,restaurar){
+    if(ocupado||listando||!autorizado||!puedeRetirar())return;
+    const anterior=r.estatus, siguiente=restaurar?'borrador':'inactivo';
+    if(restaurar?anterior!=='inactivo':anterior==='inactivo')return;
+    if(!$('editor').hidden){msg('mensaje','Guarda o cancela la edición abierta antes de cambiar el estado de otro trabajo.','error');return;}
+    const aviso=restaurar?`¿Restaurar «${r.titulo}» como borrador? No se publicará automáticamente.`:`¿Eliminar «${r.titulo}» del catálogo? Se dará de baja sin borrar su ficha, documento ni historial. Podrá restaurarse como borrador.`;
+    if(!confirm(aviso))return;
+    ocupado=true;
+    const botones=[...$('filas').querySelectorAll('button'),$('nuevo'),$('prev'),$('next'),$('actualizar')];
+    const estados=botones.map(b=>b.disabled);botones.forEach(b=>b.disabled=true);
+    msg('mensaje',restaurar?'Restaurando trabajo…':'Retirando trabajo del catálogo…');
+    let ok=false;
+    try{
+        await validar();
+        if(!puedeRetirar())throw Error('Operación no autorizada.');
+        const {data,error}=await window.UTI_DB.from(tabla).update({estatus:siguiente}).eq('id',r.id).eq('tipo','articulo').eq('origen_recurso','sharepoint_investigacion_uti').eq('estatus',anterior).select('id,estatus').single();
+        if(error||!data||data.estatus!==siguiente)throw error||Error('No se confirmó el cambio.');
+        ok=true;
+    }catch(e){msg('mensaje','No se confirmó el cambio de estado'+detalle(e)+'. Actualiza el catálogo y verifica el resultado antes de repetir.','error');}
+    finally{ocupado=false;botones.forEach((b,i)=>b.disabled=estados[i]);}
+    if(ok){await listar();if(listadoOK)msg('mensaje',restaurar?'Trabajo restaurado como borrador.':'Trabajo retirado del catálogo mediante baja lógica. Se conservó su registro.','ok');}
+}
+function iconosFormulario(){
+    for(const [id,icono,texto] of [['nuevo','agregar','Nuevo trabajo'],['prev','regresar','Anterior'],['next','avanzar','Siguiente'],['actualizar','actualizar','Actualizar'],['agregar','agregar','Agregar asignatura'],['quitar-pdf','cerrar','Quitar archivo seleccionado'],['guardar','guardar',esDocente()?'Publicar trabajo':'Guardar trabajo'],['cancelar','cerrar','Cancelar']])ponerIcono($(id),icono,texto);
+}
+function celda(tr,t){const td=document.createElement('td');td.textContent=t??'—';tr.append(td);return td;}
+async function listar(){if(listando)return;listando=true;listadoOK=false;$('nuevo').disabled=true;$('prev').disabled=true;$('next').disabled=true;$('actualizar').disabled=true;$('lista-msg').textContent='Cargando catálogo…';try{let consulta=UTI_DB.from(tabla).select('*',{count:'exact'}).eq('tipo','articulo').eq('origen_recurso','sharepoint_investigacion_uti');if(esDocente())consulta=consulta.eq('creado_por',perfil.id).eq('estatus','publicado');const {data,error,count}=await consulta.order('fecha_registro',{ascending:false}).order('id').range(pagina*tam,pagina*tam+tam-1);if(error)throw error;total=count??0;const filas=$('filas');filas.replaceChildren();for(const r of data||[]){const tr=document.createElement('tr');celda(tr,r.titulo);celda(tr,r.tipo_investigacion==='Otros'?(r.tipo_investigacion_otro||'Otros'):r.tipo_investigacion);celda(tr,r.autor);celda(tr,r.anio);celda(tr,r.asignaturas?.length??0);const estado=celda(tr,'');const span=document.createElement('span');span.className='ac-state '+r.estatus;span.textContent=({publicado:'Publicado',borrador:'Borrador',inactivo:'Retirado'})[r.estatus]||r.estatus;estado.append(span);const td=celda(tr,'');if(puedeEditar()){const acciones=document.createElement('div');acciones.className='ac-acciones';acciones.append(botonAccion('editar','Editar trabajo','',()=>{if(!$('editor').hidden){msg('mensaje','Guarda o cancela la edición abierta antes de abrir otra ficha.','error');return;}abrir(r);}));if(puedeRetirar()){acciones.append(r.estatus==='inactivo'?botonAccion('actualizar','Restaurar trabajo','restaurar',()=>cambiarEstadoTrabajo(r,true)):botonAccion('eliminar','Retirar trabajo','peligro',()=>cambiarEstadoTrabajo(r,false)));}td.append(acciones);}else{td.textContent='Solo consulta';}filas.append(tr);} $('lista-msg').textContent=total?`${pagina*tam+1}–${pagina*tam+(data?.length||0)} de ${total} trabajos`:'No hay trabajos registrados. Selecciona + Nuevo trabajo.';listadoOK=true;msg('mensaje','');}catch(e){$('filas').replaceChildren();$('lista-msg').textContent='No fue posible consultar el acervo.';msg('mensaje','Error al consultar el catálogo'+detalle(e)+'. Comprueba la conexión y los permisos.','error');}finally{listando=false;$('nuevo').disabled=!(listadoOK&&catalogosOK);$('prev').disabled=!listadoOK||pagina===0;$('next').disabled=!listadoOK||(pagina+1)*tam>=total;$('actualizar').disabled=false;}}
+function datos(){
+    const d={};
+    for(const k of textos)d[k]=$(k).value.trim()||null;
+    for(const k of ['anio','paginas'])d[k]=$(k).value===''?null:Number($(k).value);
+    d.asignaturas=[...asignadas];d.estatus=esDocente()?'publicado':$('estatus').value;
+    if(!d.titulo||!d.autor)throw Error('Completa el título y el autor.');
+    if(!d.tipo_investigacion)throw Error('Selecciona el tipo de trabajo.');
+    if(d.tipo_investigacion==='Otros'&&!d.tipo_investigacion_otro)throw Error('Especifica el tipo de trabajo.');
+    if(d.tipo_investigacion!=='Otros')d.tipo_investigacion_otro=null;
+    if(!editando&&!archivoPDF)throw Error('Adjunta el documento PDF.');
+    if(d.estatus==='publicado'&&!d.asignaturas.length)throw Error('Selecciona y agrega al menos una asignatura.');
+    if(editando&&d.estatus==='publicado'&&(!originalDocumento?.urlLectura||(originalDocumento.origen!=='sharepoint_investigacion_uti'&&!originalDocumento.licencia)))throw Error('La ficha anterior no cumple los requisitos de publicación.');
+    if(d.asignaturas.some(id=>!materias.some(m=>m.id===id)))throw Error('Hay asignaturas que ya no están en el catálogo. Corrige la clasificación.');
+    if(editando&&originalDocumento?.origen==='sharepoint_investigacion_uti'&&puedeEditar()){
+        d.descargaAutorizada=$('permiso-descarga').value==='descarga';
+        d.urlDescarga=d.descargaAutorizada?'https://uti2026.github.io/BIBLIOTECA-UTI/leer-investigacion.html?id='+encodeURIComponent(editando)+'&accion=descargar':null;
+    }
+    return d;
+}
+async function registrar(d,archivo){
+    const meta=JSON.stringify({bytes:archivo.size,datos:d})+'\n';
+    const paquete=new Blob([meta,archivo],{type:'application/octet-stream'});
+    let respuesta;
+    try { respuesta=await window.UTI_DB.functions.invoke('registrar-investigacion-uti',{body:paquete}); }
+    catch(e){cargaIncierta=true;throw Error('No se recibió respuesta del servidor.');}
+    const {data,error}=respuesta;
+    if(error||data?.correcto!==true||!data?.id||data.bytes_confirmados!==archivo.size||data.estatus!==d.estatus){
+        let r=data;
+        if(error?.context instanceof Response){try{r=await error.context.json();}catch{}}
+        cargaIncierta=r?.carga_iniciada!==false;
+        const mensaje=typeof r?.mensaje==='string'?r.mensaje:'El servidor no confirmó el registro.';
+        const etapa=typeof r?.etapa==='string'?' Etapa: '+r.etapa+'.':'';
+        const id=typeof r?.id==='string'?' Referencia: '+r.id+'.':'';
+        throw Error(mensaje+etapa+id);
+    }
+    return data;
+}
+$('form').addEventListener('submit',async ev=>{
+    ev.preventDefault();if(ocupado||cargaIncierta||!autorizado||(editando&&!puedeEditar()))return;
+    let d;try{d=datos();}catch(e){msg('form-msg',e.message,'error');return;}
+    if(esDocente()&&!confirm('¿Publicar este trabajo? Después de guardar no podrás editarlo.'))return;
+    const archivo=archivoPDF;
+    ocupado=true;
+    const controles=[...$('form').querySelectorAll('input,textarea,select,button'),...$('filas').querySelectorAll('button'),$('nuevo'),$('prev'),$('next'),$('actualizar')];
+    const estados=controles.map(c=>c.disabled);controles.forEach(c=>c.disabled=true);
+    mostrarDocumento();msg('form-msg',editando?'Guardando cambios…':'Transfiriendo PDF y registrando ficha. No cierres esta página.');
+    let ok=false;
+    const salir=e=>{e.preventDefault();e.returnValue='';};
+    window.addEventListener('beforeunload',salir);
+    try{
+        await validar();
+        if(editando){
+            if(!puedeEditar())throw Error('Edición no autorizada.');
+            if(d.estatus==='inactivo'&&!puedeRetirar())throw Error('Desactivación no autorizada.');
+            const {data,error}=await window.UTI_DB.from(tabla).update(d).eq('id',editando).eq('tipo','articulo').eq('origen_recurso','sharepoint_investigacion_uti').select('id,estatus').single();
+            if(error||!data?.id||data.estatus!==d.estatus)throw Error(error?.message||'No se confirmó la edición.');
+        }else{await registrar(d,archivo);}
+        ok=true;
+    }catch(e){msg('form-msg',(e.message||'No se confirmó la operación.')+(cargaIncierta?' No reenvíes el PDF. Verifica primero el catálogo y el repositorio.':' Corrige la causa antes de reintentar.'),'error');}
+    finally{window.removeEventListener('beforeunload',salir);ocupado=false;controles.forEach((c,i)=>c.disabled=estados[i]);mostrarDocumento();}
+    if(ok){$('editor').hidden=true;editando=null;archivoPDF=null;pagina=0;await listar();if(listadoOK)msg('mensaje',d.estatus==='publicado'?'Trabajo guardado y publicado en el catálogo.':'Cambios guardados correctamente.','ok');window.scrollTo({top:0,behavior:'smooth'});}
+});
+$('carrera').onchange=actualizarCuatrimestres;$('cuatrimestre').onchange=actualizarMaterias;$('agregar').onclick=()=>{const id=$('materia').value;if(id&&!ocupado){asignadas.add(id);pintarAsignadas();}};$('nuevo').onclick=()=>{if(!$('editor').hidden){msg('form-msg','Guarda o cancela la edición abierta antes de registrar otro trabajo.','error');return;}abrir();};$('cancelar').onclick=()=>{if(!ocupado){if(cargaIncierta){msg('form-msg','Verifica el catálogo y SharePoint antes de cerrar o repetir esta operación.','error');return;}$('editor').hidden=true;}};$('prev').onclick=()=>{if(!listando&&pagina>0){pagina--;listar();}};$('next').onclick=()=>{if(!listando&&(pagina+1)*tam<total){pagina++;listar();}};$('actualizar').onclick=async()=>{try{await validar();await listar();}catch(e){autorizado=false;$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent=e.message;}};
+async function iniciar(){try{perfil=await window.UTI_ENCABEZADO.iniciar({contenedor:'uti-encabezado',roles:ROLES});if(!perfil)return;await validar();configurarPerfil();iconosFormulario();autorizado=true;$('carga').hidden=true;$('aplicacion').hidden=false;[carreras,materias]=await Promise.all([json('carreras.json'),json('asignaturas.json')]);if(!carreras.length||!materias.length||materias.some(m=>!m.id||!m.carrera||m.cuatrimestre==null||!m.nombre))throw Error('Catálogo académico incompleto.');opciones($('carrera'),carreras.map(c=>[c.id,c.nombre]),'Seleccionar carrera');actualizarCuatrimestres();catalogosOK=true;await listar();}catch(e){if(!autorizado){$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent=e.message||'Acceso no autorizado.';}else{msg('mensaje','No se pudo iniciar el módulo: '+e.message,'error');$('lista-msg').textContent='Actualiza la página para volver a cargar los catálogos.';}}}
+iniciar();
+})();
+</script>
+</body>
+</html>
