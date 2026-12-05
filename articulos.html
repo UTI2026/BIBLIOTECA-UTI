@@ -17,7 +17,7 @@
 /* ==================================================
    BIBLIOTECA DIGITAL UTI
    CATÁLOGO DE TRABAJOS DE INVESTIGACIÓN
-   VERSIÓN 1.1
+   VERSIÓN 1.2
    ================================================== */
 
 .libros-distintivo {
@@ -388,14 +388,20 @@
 }
 
 [hidden] { display:none !important; }
-.investigacion-tipo { align-self:flex-start; padding:5px 10px; border-radius:6px; background:#eaf0f7; color:#12365b!important; font-weight:700; margin:0; }
-#gestion-investigacion { margin-bottom:20px; }
 .libros-accesos.libros-accesos-operativos { grid-template-columns: minmax(0, 1fr); }
 .libros-paginacion { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px; margin:25px 0 0; }
 .libros-paginacion span { color:#12365b; font-size:13px; font-weight:600; }
 .libros-spinner { display:inline-block; width:16px; height:16px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:libros-girar .8s linear infinite; }
 @keyframes libros-girar { to { transform:rotate(360deg); } }
 @media (prefers-reduced-motion:reduce) { .libros-spinner { animation:none; } }
+/* Portadas de recursos privados, versión 4.6 */
+.uti-portada-recurso { width:100%; height:235px; position:relative; overflow:hidden; border-radius:10px; }
+.uti-portada-recurso .mod-cover { box-sizing:border-box; display:block; width:100%; height:100%; }
+.uti-portada-defecto { box-sizing:border-box; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:18px; text-align:center; background:#12365b; color:#fff; border:1px solid #c6a15b; border-radius:10px; }
+.uti-portada-marca { font-size:38px; font-weight:800; color:#e8d3a5; letter-spacing:3px; }
+.uti-portada-defecto small { font-size:10px; color:#e8d3a5; letter-spacing:1px; }
+.investigacion-tipo { align-self:flex-start; padding:5px 10px; border-radius:6px; background:#eaf0f7; color:#12365b!important; font-weight:700; margin:0; }
+#gestion-investigacion { margin-bottom:20px; }
 </style>
 
 </head>
@@ -499,7 +505,6 @@
         </section>
 
 
-        <!-- ACCESO OPERATIVO: visible solo después de validar el perfil. -->
         <section id="gestion-investigacion" class="uti-panel" hidden>
             <div class="libros-seccion" style="margin-bottom:0">
                 <div class="libros-seccion-identidad">
@@ -510,7 +515,6 @@
                 <a id="gestion-enlace" href="administrar-investigaciones.html" class="uti-boton uti-boton-dorado">Administrar trabajos de investigación</a>
             </div>
         </section>
-
         <!-- MENSAJES DEL SISTEMA -->
 
         <div
@@ -676,22 +680,7 @@
             <!-- FILTROS ACADEMICOS -->
 
             <div class="libros-filtros">
-                <div class="uti-campo">
-                    <label for="tipo-investigacion">Tipo de trabajo</label>
-                    <select id="tipo-investigacion" class="uti-select">
-                        <option value="">Todos los tipos</option>
-                        <option value="Artículo científico">Artículo científico</option>
-                        <option value="Artículo académico">Artículo académico</option>
-                        <option value="Tesis">Tesis</option>
-                        <option value="Tesina">Tesina</option>
-                        <option value="Proyecto de investigación">Proyecto de investigación</option>
-                        <option value="Trabajo de investigación">Trabajo de investigación</option>
-                        <option value="Ponencia">Ponencia</option>
-                        <option value="Publicación institucional">Publicación institucional</option>
-                        <option value="Informe de investigación">Informe de investigación</option>
-                        <option value="Otros">Otros</option>
-                    </select>
-                </div>
+<div class="uti-campo"><label for="tipo-investigacion">Tipo de trabajo</label><select id="tipo-investigacion" class="uti-select"><option value="">Todos los tipos</option><option value="Artículo científico">Artículo científico</option><option value="Artículo académico">Artículo académico</option><option value="Tesis">Tesis</option><option value="Tesina">Tesina</option><option value="Proyecto de investigación">Proyecto de investigación</option><option value="Trabajo de investigación">Trabajo de investigación</option><option value="Ponencia">Ponencia</option><option value="Publicación institucional">Publicación institucional</option><option value="Informe de investigación">Informe de investigación</option><option value="Otros">Otros</option></select></div>
 
 
                 <div class="uti-campo">
@@ -946,7 +935,7 @@
 
 <script src="pie.js?v=4.0"></script>
 
-<!-- Motor de búsqueda específico de investigaciones, v1.1. No modifica biblioteca.js. -->
+<!-- Motor de búsqueda específico de investigaciones, v1.2. No modifica biblioteca.js. -->
 <script>
 (() => {
 'use strict';
@@ -1261,6 +1250,40 @@ function openResource(r, download = false) {
    TARJETAS BIBLIOGRÁFICAS
    ================================================== */
 
+// Portadas privadas: la base guarda la ruta, nunca el enlace firmado.
+function crearPortada(r) {
+    const marco = node('div', '', 'uti-portada-recurso');
+    const defecto = node('div', '', 'uti-portada-defecto');
+    defecto.append(node('span', 'UTI', 'uti-portada-marca'),
+        node('strong', 'Biblioteca Digital'),
+        node('small', 'INVESTIGACIÓN · PORTADA NO DISPONIBLE'));
+    marco.append(defecto);
+    const ruta = String(r.portada || '').trim();
+    if (!ruta) return marco;
+    const img = node('img', '', 'mod-cover');
+    img.alt = 'Portada de ' + (r.titulo || 'investigación');
+    img.loading = 'eager';
+    img.referrerPolicy = 'no-referrer';
+    // Mantener la imagen fuera del DOM hasta que termine de cargar.
+    img.onload = () => { marco.replaceChildren(img); };
+    img.onerror = () => { img.remove(); defecto.hidden = false; };
+    const anterior = safe(ruta);
+    if (anterior) { img.src = anterior; return marco; }
+    // Solo rutas internas con carpeta UUID y extensión de imagen permitida.
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[A-Za-z0-9_-]+\.(?:jpe?g|png|webp)$/i.test(ruta)) {
+        img.remove(); return marco;
+    }
+    void (async () => {
+        try {
+            const {data, error} = await UTI_DB.storage
+                .from('portadas-biblioteca').createSignedUrl(ruta, 300);
+            if (error || !data?.signedUrl) throw Error(error?.message || 'Portada no disponible');
+            img.src = data.signedUrl;
+        } catch (error) { console.warn('No se pudo obtener la portada del recurso:', r.id, error.message); img.remove(); }
+    })();
+    return marco;
+}
+
 function card(r) {
 
     const a = node(
@@ -1274,32 +1297,7 @@ function card(r) {
     );
 
 
-    const u = safe(r.portada);
-
-
-    if (u) {
-
-        const img = node(
-
-            'img',
-
-            '',
-
-            'mod-cover'
-
-        );
-
-        img.src = u;
-
-        img.alt = 'Portada';
-
-        img.loading = 'lazy';
-
-        img.onerror = () => img.remove();
-
-        a.append(img);
-
-    }
+    a.append(crearPortada(r));
 
 
     a.append(
@@ -1391,8 +1389,7 @@ function card(r) {
 
                     try {
 
-                        const existente = await window.UTI_DB.from('favoritos').select('id')
-                            .eq('usuario_id',perfil.id).eq('libro_id',String(r.id)).limit(1);
+                        const existente = await UTI_DB.from('favoritos').select('id').eq('usuario_id',perfil.id).eq('libro_id',String(r.id)).limit(1);
                         if (existente.error) throw existente.error;
                         if (existente.data?.length) { msg('Este trabajo ya está en tus favoritos.','correcto'); return; }
                         await write('favoritos', {
@@ -1418,7 +1415,7 @@ function card(r) {
 
                         msg(
 
-                            'No se pudo guardar el favorito. Intenta nuevamente.',
+                            'No se pudo guardar. Comprueba si ya existe.',
 
                             'alerta'
 
