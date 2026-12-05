@@ -471,6 +471,15 @@
 #aplicacion .libros-resultados-superior .uti-subtitulo { display:none !important; }
 @media(max-width:700px) { #aplicacion .uti-buscador-compacto { grid-template-columns:minmax(0,1fr); grid-template-areas:'search' 'filters' 'actions'; } #aplicacion .uti-buscador-compacto .libros-limpiar { flex-wrap:wrap; justify-content:flex-start; } }
 
+
+/* Fuentes externas: accesos compactos, después de los resultados internos. */
+#fuentes-externas { margin:16px 0; padding:12px 16px; }
+#fuentes-externas h2 { font-size:16px; color:#12365b; margin:0 0 8px; }
+#fuentes-externas p { font-size:12px; color:#64748b; margin:0 0 10px; }
+.uti-fuentes-enlaces { display:flex; flex-wrap:wrap; gap:8px; }
+.uti-fuentes-enlaces a { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border:1px solid #dbe4ee; border-radius:8px; color:#12365b; background:#f8fafc; font-size:13px; font-weight:600; text-decoration:none; }
+.uti-fuentes-enlaces a:hover,.uti-fuentes-enlaces a:focus-visible { border-color:#c6a15b; background:#fff8e8; }
+
 </style>
 
 </head>
@@ -931,6 +940,19 @@
         <!-- ======================================
              USO RESPONSABLE DE LOS RECURSOS
              ====================================== -->
+
+<section id="fuentes-externas" class="uti-panel" aria-labelledby="titulo-fuentes">
+<h2 id="titulo-fuentes">Fuentes externas de investigación</h2>
+<p>Consulta buscadores y bases académicas externas. Se abren en otra pestaña.</p>
+<div class="uti-fuentes-enlaces">
+<a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Académico <span aria-hidden="true">↗</span></a>
+<a href="https://scielo.org/" target="_blank" rel="noopener noreferrer">SciELO <span aria-hidden="true">↗</span></a>
+<a href="https://www.redalyc.org/" target="_blank" rel="noopener noreferrer">Redalyc <span aria-hidden="true">↗</span></a>
+<a href="https://dialnet.unirioja.es/" target="_blank" rel="noopener noreferrer">Dialnet <span aria-hidden="true">↗</span></a>
+<a href="https://doaj.org/" target="_blank" rel="noopener noreferrer">DOAJ <span aria-hidden="true">↗</span></a>
+<a href="https://search.crossref.org/" target="_blank" rel="noopener noreferrer">Crossref <span aria-hidden="true">↗</span></a>
+</div>
+</section>
 
         <section class="libros-aviso">
 
