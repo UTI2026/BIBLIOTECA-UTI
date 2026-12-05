@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="google" content="notranslate">
 <title>Administrar libros | Biblioteca Digital UTI</title>
-<!-- Versión 2.6: autorización de descarga por libro; registro documental privado mediante registrar-libro-uti; conserva acciones de administración. -->
+<!-- Versión 2.7: reconocimiento anónimo de donaciones en edición de libros existentes. Base 2.6: autorización de descarga por libro; registro documental privado mediante registrar-libro-uti; conserva acciones de administración. -->
 <link rel="stylesheet" href="estilos.css?v=4.0">
 <style>
 [hidden]{display:none!important} *{box-sizing:border-box}
@@ -30,6 +30,10 @@
 .ac-accion:hover:not(:disabled){background:#dcebf9!important}.ac-accion.peligro{background:#fff1f2!important;color:#a11e2c!important;border-color:#fecdd3!important}.ac-accion.peligro:hover:not(:disabled){background:#ffe0e5!important}.ac-accion.restaurar{background:#ecfdf3!important;color:#166534!important;border-color:#bbf7d0!important}.ac-accion.restaurar:hover:not(:disabled){background:#d1fae5!important}
 .ac-accion:disabled{opacity:.5;cursor:not-allowed}.ac-accion:focus-visible,.ac-icono:focus-visible{outline:3px solid #c6a15b;outline-offset:2px}
 
+.ac-legado{border:1px solid #e3d4b4;border-left:4px solid #c6a15b;border-radius:10px;background:#fffdf7;padding:16px;margin:18px 0;min-width:0}
+.ac-legado h2{font-family:Georgia,serif;font-style:italic;color:#89631f;font-size:21px;margin:0 0 6px}
+.ac-legado .ac-grid{margin:12px 0}.ac-legado .ac-check label{margin:0;color:#12365b;font-weight:600}.ac-legado .ac-check input{width:18px;height:18px;accent-color:#12365b}
+.ac-legado-preview{color:#89631f;font:italic 16px/1.45 Georgia,serif;text-align:center;border-top:1px solid #e3d4b4;padding-top:10px;margin:12px 0 0}
 @media(max-width:700px){.ac-grid{grid-template-columns:1fr}.ac-panel{padding:16px}}
 </style>
 </head>
@@ -72,6 +76,20 @@
 </div>
 <button id="agregar" type="button" class="uti-boton uti-boton-secundario">+ Agregar asignatura</button>
 <div id="asignadas" class="ac-chips"></div><p id="asig-info" class="ac-muted"></p>
+<section id="legado-editor" class="ac-legado" aria-labelledby="legado-editor-titulo" hidden>
+<h2 id="legado-editor-titulo">Legado bibliográfico UTI</h2>
+<p class="ac-muted">Registra una donación real y autoriza su reconocimiento colectivo. No incluyas nombres de personas. Carrera y generación solo se mostrarán cuando su publicación esté autorizada y no identifique al donante.</p>
+<div class="ac-check"><input type="checkbox" id="material_donado"><label for="material_donado">Material recibido en donación</label></div>
+<div id="legado-datos" hidden>
+<div class="ac-grid">
+<div><label for="donacion_carrera">Carrera de la donación</label><input id="donacion_carrera" type="text" maxlength="200" list="legado-carreras" placeholder="Ej. Licenciatura en Administración"><datalist id="legado-carreras"></datalist></div>
+<div><label for="donacion_generacion">Generación de la donación</label><input id="donacion_generacion" type="text" maxlength="60" placeholder="Ej. 2023–2026"></div>
+</div>
+<div class="ac-check"><input type="checkbox" id="mostrar_reconocimiento"><label for="mostrar_reconocimiento">Mostrar reconocimiento anónimo en el visor</label></div>
+<p class="ac-muted">Los campos de carrera y generación son opcionales. Si se omiten, se mostrará únicamente el agradecimiento general.</p>
+<div id="legado-previa" class="ac-legado-preview" hidden><strong>En agradecimiento a quienes comparten el conocimiento</strong><br>La Universidad Tecnológica Internacional agradece la generosa donación de este material bibliográfico, como legado académico para las presentes y futuras generaciones.<br><strong id="legado-previa-identidad"></strong><br>Donación anónima</div>
+</div>
+</section>
 <h2>Documento digital</h2>
 <p class="ac-muted">Selecciona el libro digital en formato PDF desde tu equipo. No se aplica compresión automática; la transferencia está sujeta a los límites técnicos de los servicios.</p>
 <div id="zona-pdf" class="ac-drop">
@@ -158,7 +176,25 @@ $('estatus').addEventListener('change',mostrarDocumento);
 for(const evento of ['dragenter','dragover'])$('zona-pdf').addEventListener(evento,e=>{e.preventDefault();if(!ocupado)$('zona-pdf').classList.add('activo');});
 for(const evento of ['dragleave','drop'])$('zona-pdf').addEventListener(evento,e=>{e.preventDefault();$('zona-pdf').classList.remove('activo');});
 $('zona-pdf').addEventListener('drop',e=>{if(ocupado)return;const fs=e.dataTransfer?.files;if(fs?.length!==1){msg('form-msg','Selecciona un solo PDF por libro.','error');return;}$('archivo-pdf').value='';seleccionarPDF(fs[0]);});
-function abrir(r=null){if(!autorizado||!catalogosOK||!listadoOK||ocupado||(r&&!puedeEditar()))return;editando=r?.id||null;originalDocumento=r?{urlLectura:r.urlLectura??null,licencia:r.licencia??null,origen:r.origen_recurso??null}:null;$('form').reset();$('opciones-descarga').hidden=!(r&&r.origen_recurso==='sharepoint_uti'&&puedeEditar());$('permiso-descarga').value=r?.descargaAutorizada===true?'descarga':'solo_consulta';archivoPDF=null;cargaIncierta=false;if(!esDocente()){$('estatus').replaceChildren(new Option('Borrador','borrador'),new Option('Publicado','publicado'));if(r)$('estatus').add(new Option('Inactivo','inactivo'));}for(const k of textos)if(r)$(k).value=r[k]??'';if(r){$('anio').value=r.anio??'';$('paginas').value=r.paginas??'';$('estatus').value=r.estatus;}else{$('idioma').value='Español';$('estatus').value='publicado';}$('carrera').value='';actualizarCuatrimestres();asignadas=new Set(r?.asignaturas||[]);pintarAsignadas();msg('form-msg','');$('editor-titulo').textContent=r?'Editar libro':'Nuevo libro';$('editor').hidden=false;mostrarDocumento();$('editor').scrollIntoView({block:'start',behavior:'smooth'});$('titulo').focus({preventScroll:true});}
+function actualizarLegado(){
+    const donado=$('material_donado').checked;
+    $('legado-datos').hidden=!donado;
+    if(!donado)$('mostrar_reconocimiento').checked=false;
+    $('legado-previa').hidden=!(donado&&$('mostrar_reconocimiento').checked);
+    const carrera=$('donacion_carrera').value.trim(), generacion=$('donacion_generacion').value.trim();
+    $('legado-previa-identidad').textContent=[carrera,generacion?'Generación '+generacion:''].filter(Boolean).join(' · ');
+}
+function cargarLegado(r){
+    $('legado-editor').hidden=!(r&&puedeEditar());
+    $('material_donado').checked=r?.material_donado===true;
+    $('donacion_carrera').value=r?.donacion_carrera??'';
+    $('donacion_generacion').value=r?.donacion_generacion??'';
+    $('mostrar_reconocimiento').checked=r?.mostrar_reconocimiento===true;
+    actualizarLegado();
+}
+for(const k of ['material_donado','mostrar_reconocimiento'])$(k).addEventListener('change',actualizarLegado);
+for(const k of ['donacion_carrera','donacion_generacion'])$(k).addEventListener('input',actualizarLegado);
+function abrir(r=null){if(!autorizado||!catalogosOK||!listadoOK||ocupado||(r&&!puedeEditar()))return;editando=r?.id||null;originalDocumento=r?{urlLectura:r.urlLectura??null,licencia:r.licencia??null,origen:r.origen_recurso??null}:null;$('form').reset();cargarLegado(r);$('opciones-descarga').hidden=!(r&&r.origen_recurso==='sharepoint_uti'&&puedeEditar());$('permiso-descarga').value=r?.descargaAutorizada===true?'descarga':'solo_consulta';archivoPDF=null;cargaIncierta=false;if(!esDocente()){$('estatus').replaceChildren(new Option('Borrador','borrador'),new Option('Publicado','publicado'));if(r)$('estatus').add(new Option('Inactivo','inactivo'));}for(const k of textos)if(r)$(k).value=r[k]??'';if(r){$('anio').value=r.anio??'';$('paginas').value=r.paginas??'';$('estatus').value=r.estatus;}else{$('idioma').value='Español';$('estatus').value='publicado';}$('carrera').value='';actualizarCuatrimestres();asignadas=new Set(r?.asignaturas||[]);pintarAsignadas();msg('form-msg','');$('editor-titulo').textContent=r?'Editar libro':'Nuevo libro';$('editor').hidden=false;mostrarDocumento();$('editor').scrollIntoView({block:'start',behavior:'smooth'});$('titulo').focus({preventScroll:true});}
 function ponerIcono(b, icono, texto){
     b.replaceChildren();
     b.classList.add('ac-icono');
@@ -213,6 +249,12 @@ function datos(){
         d.descargaAutorizada=$('permiso-descarga').value==='descarga';
         d.urlDescarga=d.descargaAutorizada?'https://uti2026.github.io/BIBLIOTECA-UTI/leer-libro.html?id='+encodeURIComponent(editando)+'&accion=descargar':null;
     }
+    if(editando&&puedeEditar()){
+        d.material_donado=$('material_donado').checked;
+        d.donacion_carrera=d.material_donado?($('donacion_carrera').value.trim()||null):null;
+        d.donacion_generacion=d.material_donado?($('donacion_generacion').value.trim()||null):null;
+        d.mostrar_reconocimiento=d.material_donado&&$('mostrar_reconocimiento').checked;
+    }
     return d;
 }
 async function registrar(d,archivo){
@@ -259,7 +301,7 @@ $('form').addEventListener('submit',async ev=>{
     if(ok){$('editor').hidden=true;editando=null;archivoPDF=null;pagina=0;await listar();if(listadoOK)msg('mensaje',d.estatus==='publicado'?'Libro guardado y publicado en el catálogo.':'Cambios guardados correctamente.','ok');window.scrollTo({top:0,behavior:'smooth'});}
 });
 $('carrera').onchange=actualizarCuatrimestres;$('cuatrimestre').onchange=actualizarMaterias;$('agregar').onclick=()=>{const id=$('materia').value;if(id&&!ocupado){asignadas.add(id);pintarAsignadas();}};$('nuevo').onclick=()=>{if(!$('editor').hidden){msg('form-msg','Guarda o cancela la edición abierta antes de registrar otro libro.','error');return;}abrir();};$('cancelar').onclick=()=>{if(!ocupado){if(cargaIncierta){msg('form-msg','Verifica el catálogo y SharePoint antes de cerrar o repetir esta operación.','error');return;}$('editor').hidden=true;}};$('prev').onclick=()=>{if(!listando&&pagina>0){pagina--;listar();}};$('next').onclick=()=>{if(!listando&&(pagina+1)*tam<total){pagina++;listar();}};$('actualizar').onclick=async()=>{try{await validar();await listar();}catch(e){autorizado=false;$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent=e.message;}};
-async function iniciar(){try{perfil=await window.UTI_ENCABEZADO.iniciar({contenedor:'uti-encabezado',roles:ROLES});if(!perfil)return;await validar();configurarPerfil();iconosFormulario();autorizado=true;$('carga').hidden=true;$('aplicacion').hidden=false;[carreras,materias]=await Promise.all([json('carreras.json'),json('asignaturas.json')]);if(!carreras.length||!materias.length||materias.some(m=>!m.id||!m.carrera||m.cuatrimestre==null||!m.nombre))throw Error('Catálogo académico incompleto.');opciones($('carrera'),carreras.map(c=>[c.id,c.nombre]),'Seleccionar carrera');actualizarCuatrimestres();catalogosOK=true;await listar();}catch(e){if(!autorizado){$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent=e.message||'Acceso no autorizado.';}else{msg('mensaje','No se pudo iniciar el módulo: '+e.message,'error');$('lista-msg').textContent='Actualiza la página para volver a cargar los catálogos.';}}}
+async function iniciar(){try{perfil=await window.UTI_ENCABEZADO.iniciar({contenedor:'uti-encabezado',roles:ROLES});if(!perfil)return;await validar();configurarPerfil();iconosFormulario();autorizado=true;$('carga').hidden=true;$('aplicacion').hidden=false;[carreras,materias]=await Promise.all([json('carreras.json'),json('asignaturas.json')]);if(!carreras.length||!materias.length||materias.some(m=>!m.id||!m.carrera||m.cuatrimestre==null||!m.nombre))throw Error('Catálogo académico incompleto.');opciones($('carrera'),carreras.map(c=>[c.id,c.nombre]),'Seleccionar carrera');$('legado-carreras').replaceChildren(...carreras.map(c=>{const o=document.createElement('option');o.value=c.nombre;return o;}));actualizarCuatrimestres();catalogosOK=true;await listar();}catch(e){if(!autorizado){$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent=e.message||'Acceso no autorizado.';}else{msg('mensaje','No se pudo iniciar el módulo: '+e.message,'error');$('lista-msg').textContent='Actualiza la página para volver a cargar los catálogos.';}}}
 iniciar();
 })();
 </script>
