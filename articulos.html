@@ -850,7 +850,7 @@
                 <button type="button" id="buscar-libros" class="uti-boton" disabled>
                     <span id="spinner-buscar-libros" class="libros-spinner" hidden aria-hidden="true"></span>
                     <span data-uti-icono="buscar" data-tamanio="18" aria-hidden="true"></span>
-                    <span id="texto-buscar-libros">Buscar trabajos</span>
+                    <span id="texto-buscar-libros">Buscar material</span>
                 </button>
 
                 <button
@@ -932,7 +932,7 @@
 
                 <div class="uti-vacio">
 
-                    Escribe un término o selecciona un filtro y presiona Buscar trabajos.
+                    Escribe un término o selecciona un filtro y presiona Buscar material.
 
                 </div>
 
@@ -1602,7 +1602,7 @@ function leerCriterios() {
 function hayCriterio(c) { return Boolean(c.texto || c.carrera || c.periodo || c.materia || c.tipo); }
 function resetearResultados() {
     consultaActiva = null; pagina = 0; total = 0;
-    estadoVacio('Escribe un título, autor, DOI o tema, o selecciona un tipo de trabajo o filtro académico. Después pulsa Buscar trabajos.');
+    estadoVacio('Escribe un título, autor, DOI o tema, o selecciona un tipo de trabajo o filtro académico. Después pulsa Buscar material.');
 }
 function pendiente() {
     if (ocupado) return;
@@ -1611,7 +1611,7 @@ function pendiente() {
 function trabajando(activo) {
     ocupado = activo;
     for (const id of ['buscar','carrera','periodo','materia','tipo-investigacion','buscar-libros','limpiar']) $(id).disabled = activo;
-    $('texto-buscar-libros').textContent = activo ? 'Buscando…' : 'Buscar trabajos';
+    $('texto-buscar-libros').textContent = activo ? 'Buscando…' : 'Buscar material';
     $('spinner-buscar-libros').hidden = !activo;
     $('resultados').setAttribute('aria-busy', String(activo));
     $('pagina-anterior').disabled = activo || pagina === 0;
@@ -1679,7 +1679,7 @@ async function buscar(c, numero = 0) {
         if (!Array.isArray(data) || typeof count !== 'number') throw Error('Respuesta incompleta del catálogo.');
         if (!data.length && count > 0 && numero > 0) {
             pagina = 0; total = 0;
-            estadoVacio('El catálogo cambió. Presiona Buscar trabajos para actualizar los resultados.', 'Actualizar búsqueda');
+            estadoVacio('El catálogo cambió. Presiona Buscar material para actualizar los resultados.', 'Actualizar búsqueda');
             return;
         }
         mostrarResultados(data, count, numero);
