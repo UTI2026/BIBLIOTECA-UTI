@@ -1,4 +1,4 @@
-/* Biblioteca Digital UTI | Encabezado institucional v5.9
+/* Biblioteca Digital UTI | Encabezado institucional v6.0
  * Componente completo: navegación por perfil, identidad y sesión.
  * Los permisos efectivos de datos permanecen en Supabase.
  */
@@ -55,8 +55,12 @@
             agregar('Usuarios','usuarios.html','usuarios');
             agregar('Padrón institucional','padron.html','padron');
             agregar('Administrar libros','administrar-libros.html','libros');
+            agregar('Administrar investigaciones','administrar-investigaciones.html','articulos');
         }
-        if(activo&&rol==='docente') agregar('Mis aportaciones','administrar-libros.html','libros');
+        if(activo&&rol==='docente') {
+            agregar('Mis aportaciones','administrar-libros.html','libros');
+            agregar('Mis investigaciones','administrar-investigaciones.html','articulos');
+        }
         if(admin) agregar('Estadísticas','estadisticas.html','estadisticas');
         // Auditoría: conservar acceso actual hasta actualizar auditoria.html para otros perfiles.
         if(superior) agregar('Auditoría','auditoria.html','auditoria');
@@ -151,5 +155,5 @@
         return perfil;
     }
     window.UTI_ENCABEZADO={iniciar,obtenerPerfilActual:()=>perfilActual,esAdministrador:()=>esAdmin(perfilActual),esSuperadministrador:()=>esSuperior(perfilActual),controlarPermisos,cerrarSesion,icono};
-    console.info('Biblioteca Digital UTI | Encabezado 5.9');
+    console.info('Biblioteca Digital UTI | Encabezado 6.0');
 })();
