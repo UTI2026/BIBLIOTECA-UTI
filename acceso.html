@@ -32,6 +32,63 @@ label{display:block;color:#334155;font-size:13px;font-weight:700;margin-bottom:6
 @media(max-width:800px){body{padding:12px;align-items:flex-start}.contenedor{grid-template-columns:minmax(0,1fr);max-width:540px;border-radius:17px}.institucional{min-height:210px;padding:22px 24px;justify-content:flex-start}.institucional:before{background-position:center 54%}.institucional:after{background:linear-gradient(90deg,#071b30eb,#071b3088 70%,#071b3044)}.institucional h1{font-size:32px;letter-spacing:-.5px}.institucional h2{font-size:13px}.distintivo{font-size:10px;margin-bottom:8px}.distintivo svg{width:24px;height:24px}.institucional .linea{margin:10px 0}.descripcion,.beneficios{display:none}.acceso{padding:20px 23px 24px}.logo{width:92px;height:92px}.marca-acceso strong{font-size:17px}}
 @media(max-width:360px){body{padding:6px}.acceso{padding:17px}.institucional{padding:18px}.institucional h1{font-size:28px}}
 
+    
+/* PASO 38 — Fondo completo y formulario real centrado. */
+body {
+    background: #102b40 url('fondo-biblioteca-uti.webp?v=3') center center / cover no-repeat fixed;
+    padding: 22px 16px;
+    align-items: center;
+    justify-content: center;
+}
+.contenedor {
+    display: block;
+    width: min(100%, 440px);
+    max-width: 440px;
+    background: rgba(255,255,255,.94);
+    border: 2px solid rgba(41,153,162,.9);
+    border-radius: 74px 74px 28px 28px / 38px 38px 28px 28px;
+    box-shadow: 0 0 0 4px rgba(255,255,255,.23), 0 24px 70px rgba(7,27,48,.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    overflow: hidden;
+}
+.institucional { display: none; }
+.acceso { padding: 23px 30px 19px; }
+.marca-acceso { margin: 0 0 13px; }
+.logo { width: 136px; height: 136px; margin: 0 auto 9px; object-fit: contain; mix-blend-mode: multiply; }
+.marca-acceso strong { font-size: 24px; line-height: 1.15; color: #0b3047; }
+.marca-acceso .linea { width: 92px; margin: 10px auto 0; height: 2px; background: #b79553; }
+.acceso h2 { font-size: 20px; margin-bottom: 4px; }
+.subtitulo { font-size: 12px; margin-bottom: 13px; color: #43586b; }
+.campo { margin-bottom: 11px; }
+input { background: rgba(255,255,255,.96); min-height: 44px; }
+.boton-acceso { background: linear-gradient(110deg,#092b43,#075563); border-radius: 22px; }
+.boton-acceso:hover { background: #092b43; }
+.enlaces-acceso { margin-top: 12px; }
+.alta-institucional { margin-top: 10px; padding-top: 10px; }
+.alta-institucional a { padding: 9px; }
+.estado-sistema { margin-top: 10px; }
+.seguridad { margin-top: 9px; padding-top: 8px; }
+.pie { margin-top: 9px; }
+@media(max-width:800px) {
+    body { padding: 16px 12px; background-attachment: scroll; }
+    .contenedor { max-width: 440px; }
+    .acceso { padding: 20px 24px 17px; }
+    .logo { width: 116px; height: 116px; }
+    .marca-acceso strong { font-size: 22px; }
+}
+@media(max-width:360px) {
+    body { padding: 10px 8px; }
+    .acceso { padding: 18px 17px 15px; }
+    .logo { width: 100px; height: 100px; }
+}
+@media(max-height:780px) and (min-width:801px) {
+    body { padding: 12px 16px; }
+    .acceso { padding-top: 16px; padding-bottom: 14px; }
+    .logo { width: 108px; height: 108px; }
+    .subtitulo { margin-bottom: 10px; }
+}
+
     </style>
 
 </head>
@@ -220,7 +277,7 @@ label{display:block;color:#334155;font-size:13px;font-weight:700;margin-bottom:6
 
                 <br><br>
 
-                Versión 2.3
+                Versión 2.4
 
             </div>
 
