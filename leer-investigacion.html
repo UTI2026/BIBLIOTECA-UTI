@@ -15,6 +15,19 @@
 .lectura-visor{display:block;width:100%;height:78vh;min-height:350px;border:1px solid #dbe4ee;border-radius:8px;background:#f1f5f9}
 .lectura-estado{color:#52677c;line-height:1.6;overflow-wrap:anywhere}
 .lectura-titulo{overflow-wrap:anywhere}
+
+/* Legado Bibliográfico UTI: reconocimiento en la misma franja blanca. */
+.lectura-superior{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:8px 0 12px}
+.lectura-superior .lectura-acciones{flex:0 1 auto;margin:0;align-items:center}
+.legado{flex:1 1 380px;min-width:0;display:flex;align-items:center;gap:12px;border-left:1px solid #d9b976;padding:2px 0 2px 18px;color:#8a621e;text-align:center}
+.legado-emblema{width:62px;height:62px;flex:0 0 62px;color:#b18432}
+.legado-texto{flex:1;min-width:0;overflow-wrap:anywhere;font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-style:italic;line-height:1.25}
+.legado-titulo{font-family:"Segoe Script","Palatino Linotype",Georgia,serif;font-weight:600;font-style:italic;font-size:clamp(16px,1.35vw,21px);margin:0 0 4px;color:#8a621e}
+.legado-agradecimiento{font-size:14px;margin:0 0 5px;color:#8a621e}
+.legado-identidad{display:flex;align-items:center;justify-content:center;gap:9px;font-size:15px;font-weight:700;color:#7d591b;margin:0}
+.legado-identidad::before,.legado-identidad::after{content:"";height:1px;max-width:48px;flex:1;background:#c6a15b}
+.legado-anonimo{font-size:13px;margin:3px 0 0;color:#8a621e}
+@media(max-width:760px){.lectura-superior{gap:12px}.legado{flex-basis:100%;border-left:0;border-top:1px solid #d9b976;padding:9px 0 0}.legado-emblema{width:48px;height:48px;flex-basis:48px}}
 </style>
 </head>
 <body>
@@ -29,11 +42,33 @@
   <main class="uti-contenedor">
     <section class="uti-portada"><p>ACERVO BIBLIOGRÁFICO INSTITUCIONAL</p><h1 id="titulo" class="lectura-titulo">Lectura digital</h1><div class="uti-linea-dorada"></div><p id="autor"></p></section>
     <section class="lectura-panel">
+      <div class="lectura-superior">
       <div class="lectura-acciones">
         <a href="articulos.html" class="uti-boton uti-boton-secundario">Volver al catálogo</a>
         <button id="reintentar" type="button" class="uti-boton" hidden>Reintentar</button>
         <button id="descargar" class="uti-boton" type="button" hidden>Descargar PDF</button>
         <a id="abrir" class="uti-boton" target="_blank" rel="noopener noreferrer" hidden>Abrir PDF en otra pestaña</a>
+      </div>
+
+      <aside id="legado" class="legado" aria-labelledby="legado-titulo" hidden>
+        <svg class="legado-emblema" viewBox="0 0 72 72" fill="none" aria-hidden="true" focusable="false">
+          <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M36 65C14 60 5 43 10 19M36 65c22-5 31-22 26-46"/>
+            <path d="M36 49V23c-7-5-14-5-22-2v25c8-3 15-3 22 3Zm0 0V23c7-5 14-5 22-2v25c-8-3-15-3-22 3Z"/>
+            <path d="M20 26c4-1 7-1 11 1m-11 5c4-1 7-1 11 1m10-6c4-2 7-2 11-1m-11 7c4-2 7-2 11-1"/>
+          </g>
+          <g fill="currentColor">
+            <path d="M9 27Q0 20 6 13Q13 19 9 27M9 34Q0 32 2 24Q10 26 9 34M12 43Q2 42 2 34Q11 35 12 43M17 51Q7 52 5 44Q14 44 17 51M25 59Q15 63 11 54Q20 52 25 59M10 31Q18 25 16 17Q9 21 10 31M13 42Q21 35 19 28Q12 33 13 42M20 53Q27 45 23 38Q17 43 20 53M30 62Q34 53 28 48Q24 55 30 62"/>
+            <path transform="translate(72 0) scale(-1 1)" d="M9 27Q0 20 6 13Q13 19 9 27M9 34Q0 32 2 24Q10 26 9 34M12 43Q2 42 2 34Q11 35 12 43M17 51Q7 52 5 44Q14 44 17 51M25 59Q15 63 11 54Q20 52 25 59M10 31Q18 25 16 17Q9 21 10 31M13 42Q21 35 19 28Q12 33 13 42M20 53Q27 45 23 38Q17 43 20 53M30 62Q34 53 28 48Q24 55 30 62"/>
+          </g>
+        </svg>
+        <div class="legado-texto">
+          <h2 id="legado-titulo" class="legado-titulo">En agradecimiento a quienes comparten el conocimiento</h2>
+          <p class="legado-agradecimiento">La Universidad Tecnológica Internacional agradece la generosa donación de este material bibliográfico, como legado académico para las presentes y futuras generaciones.</p>
+          <p id="legado-identidad" class="legado-identidad" hidden></p>
+          <p class="legado-anonimo">Donación anónima</p>
+        </div>
+      </aside>
       </div>
       <p id="estado" class="lectura-estado" role="status" aria-live="polite">Recuperando documento privado...</p>
       <iframe id="visor" class="lectura-visor" title="Visor del trabajo de investigación PDF" hidden></iframe>
@@ -58,13 +93,24 @@
  let url=null, ocupado=false, generacion=0, ficha=null, descargando=false;
  const solicitudDescarga=new URLSearchParams(location.search).get('accion')==='descargar';
  let inicioDescarga=solicitudDescarga;
- function limpiar(){generacion++;ficha=null;$('descargar').hidden=true;$('visor').hidden=true;$('visor').removeAttribute('src');$('abrir').hidden=true;$('abrir').removeAttribute('href');if(url)URL.revokeObjectURL(url);url=null;}
+
+ function mostrarLegado(r){
+  const panel=$('legado'), identidad=$('legado-identidad');
+  panel.hidden=true; identidad.textContent=''; identidad.hidden=true;
+  if(r?.material_donado!==true || r?.mostrar_reconocimiento!==true)return;
+  const carrera=String(r.donacion_carrera??'').trim();
+  const cohorte=String(r.donacion_generacion??'').trim();
+  const datos=[carrera,cohorte ? 'Generación '+cohorte : ''].filter(Boolean);
+  identidad.textContent=datos.join(' · '); identidad.hidden=!datos.length;
+  panel.hidden=false;
+ }
+ function limpiar(){generacion++;ficha=null;mostrarLegado(null);$('descargar').hidden=true;$('visor').hidden=true;$('visor').removeAttribute('src');$('abrir').hidden=true;$('abrir').removeAttribute('href');if(url)URL.revokeObjectURL(url);url=null;}
  async function cargar(){
   if(ocupado)return; ocupado=true;limpiar();const intento=generacion;
   $('reintentar').hidden=true;$('estado').textContent='Recuperando documento privado...';
   try{
    if(!guid.test(id))throw Error('Identificador bibliográfico inválido.');
-   const {data:r,error:e}=await window.UTI_DB.from('recursos_bibliograficos_uti').select('id,titulo,autor,anio,descargaAutorizada').eq('id',id.toLowerCase()).eq('tipo','articulo').eq('estatus','publicado').eq('origen_recurso','sharepoint_investigacion_uti').maybeSingle();
+   const {data:r,error:e}=await window.UTI_DB.from('recursos_bibliograficos_uti').select('id,titulo,autor,anio,descargaAutorizada,material_donado,donacion_carrera,donacion_generacion,mostrar_reconocimiento').eq('id',id.toLowerCase()).eq('tipo','articulo').eq('estatus','publicado').eq('origen_recurso','sharepoint_investigacion_uti').maybeSingle();
    if(e||!r)throw Error('Trabajo de investigación no disponible para tu cuenta.');
    ficha=r;
    $('titulo').textContent=r.titulo||'Lectura digital';$('autor').textContent=[r.autor,r.anio].filter(Boolean).join(' · ');
@@ -75,6 +121,7 @@
    url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
    $('visor').src=url;$('visor').hidden=false;$('abrir').href=url;$('abrir').hidden=false;
    $('descargar').hidden=r.descargaAutorizada!==true;
+   mostrarLegado(r);
    $('estado').textContent='Documento disponible. Si tu navegador no muestra el visor, utiliza Abrir PDF en otra pestaña.';
    if(inicioDescarga){inicioDescarga=false; if(r.descargaAutorizada===true) await descargar(); else $('estado').textContent='La descarga no está autorizada para este trabajo.';}
   }catch(e){if(intento===generacion){$('estado').textContent=e.message||'No fue posible abrir el trabajo de investigación.';$('reintentar').hidden=false;}}
