@@ -1,7 +1,7 @@
 /* ==================================================
    BIBLIOTECA DIGITAL UTI
    MOTOR BIBLIOGRÁFICO Y MÓDULOS COMPARTIDOS
-   VERSIÓN 4.1
+   VERSIÓN 4.3
    ================================================== */
 
 (() => {
@@ -231,27 +231,6 @@ async function loadCatalog() {
 
     recursos = registros;
 }
-
-    [recursos, carreras, materias] =
-
-        await Promise.all(
-
-            [
-                'catalogo.json',
-                'carreras.json',
-                'asignaturas.json'
-            ].map(json)
-
-        );
-
-    recursos = recursos.filter(
-
-        r => norm(r.estatus) === 'publicado'
-
-    );
-
-}
-
 
 /* ==================================================
    CONEXIÓN CON SUPABASE
