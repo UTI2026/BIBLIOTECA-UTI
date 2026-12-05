@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="google" content="notranslate">
+<meta name="referrer" content="no-referrer">
+<title>Lectura digital | Biblioteca Digital UTI</title>
+<link rel="stylesheet" href="estilos.css?v=5.2">
+<style>
+[hidden]{display:none!important}
+.lectura-panel{margin-top:20px;background:#fff;border:1px solid #dbe4ee;border-radius:12px;padding:18px}
+.lectura-acciones{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+.lectura-visor{display:block;width:100%;height:78vh;min-height:350px;border:1px solid #dbe4ee;border-radius:8px;background:#f1f5f9}
+.lectura-estado{color:#52677c;line-height:1.6;overflow-wrap:anywhere}
+.lectura-titulo{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div id="carga" class="uti-carga">
+  <div class="logo-institucional"><img src="Imagen2.jpg" alt="Universidad Tecnológica Internacional"></div>
+  <div id="spinner" class="uti-spinner"></div><h2>Biblioteca Digital UTI</h2>
+  <p id="carga-texto" role="status">Validando tu sesión...</p>
+  <a class="uti-boton uti-boton-secundario" href="acceso.html">Volver al acceso</a>
+</div>
+<div id="aplicacion" hidden>
+  <div id="uti-encabezado"></div>
+  <main class="uti-contenedor">
+    <section class="uti-portada"><p>ACERVO BIBLIOGRÁFICO INSTITUCIONAL</p><h1 id="titulo" class="lectura-titulo">Lectura digital</h1><div class="uti-linea-dorada"></div><p id="autor"></p></section>
+    <section class="lectura-panel">
+      <div class="lectura-acciones">
+        <a href="libros.html" class="uti-boton uti-boton-secundario">Volver al catálogo</a>
+        <button id="reintentar" type="button" class="uti-boton" hidden>Reintentar</button>
+        <button id="descargar" class="uti-boton" type="button" hidden>Descargar PDF</button>
+        <a id="abrir" class="uti-boton" target="_blank" rel="noopener noreferrer" hidden>Abrir PDF en otra pestaña</a>
+      </div>
+      <p id="estado" class="lectura-estado" role="status" aria-live="polite">Recuperando documento privado...</p>
+      <iframe id="visor" class="lectura-visor" title="Visor del libro PDF" hidden></iframe>
+      <p class="lectura-estado">Recurso para uso académico autorizado. Respeta los derechos de autor y las condiciones de acceso institucional.</p>
+    </section>
+  </main>
+  <div id="uti-pie"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script src="sesion.js"></script>
+<script src="iconos.js?v=4.0"></script>
+<script src="encabezado.js?v=5.9"></script>
+<script src="pie.js?v=4.0"></script>
+<script>
+'use strict';
+(() => {
+ const $=id=>document.getElementById(id);
+ const id=new URLSearchParams(location.search).get('id')||'';
+ const guid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+ let url=null, ocupado=false, generacion=0, ficha=null, descargando=false;
+ const solicitudDescarga=new URLSearchParams(location.search).get('accion')==='descargar';
+ let inicioDescarga=solicitudDescarga;
+ function limpiar(){generacion++;ficha=null;$('descargar').hidden=true;$('visor').hidden=true;$('visor').removeAttribute('src');$('abrir').hidden=true;$('abrir').removeAttribute('href');if(url)URL.revokeObjectURL(url);url=null;}
+ async function cargar(){
+  if(ocupado)return; ocupado=true;limpiar();const intento=generacion;
+  $('reintentar').hidden=true;$('estado').textContent='Recuperando documento privado...';
+  try{
+   if(!guid.test(id))throw Error('Identificador bibliográfico inválido.');
+   const {data:r,error:e}=await window.UTI_DB.from('recursos_bibliograficos_uti').select('id,titulo,autor,anio,descargaAutorizada').eq('id',id.toLowerCase()).eq('tipo','libro').eq('estatus','publicado').eq('origen_recurso','sharepoint_uti').maybeSingle();
+   if(e||!r)throw Error('Libro no disponible para tu cuenta.');
+   ficha=r;
+   $('titulo').textContent=r.titulo||'Lectura digital';$('autor').textContent=[r.autor,r.anio].filter(Boolean).join(' · ');
+   const {data,error}=await window.UTI_DB.functions.invoke('leer-libro-uti',{body:{id:r.id,accion:'consultar'}});
+   if(error){let mensaje='No fue posible recuperar el PDF.';try{if(error.context instanceof Response){const d=await error.context.json();if(typeof d.mensaje==='string')mensaje=d.mensaje;}}catch{}throw Error(mensaje);}
+   if(!(data instanceof Blob)||data.size<5||await data.slice(0,5).text()!=='%PDF-')throw Error('El servidor no devolvió un PDF válido.');
+   if(intento!==generacion)return;
+   url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
+   $('visor').src=url;$('visor').hidden=false;$('abrir').href=url;$('abrir').hidden=false;
+   $('descargar').hidden=r.descargaAutorizada!==true;
+   $('estado').textContent='Documento disponible. Si tu navegador no muestra el visor, utiliza Abrir PDF en otra pestaña.';
+   if(inicioDescarga){inicioDescarga=false; if(r.descargaAutorizada===true) await descargar(); else $('estado').textContent='La descarga no está autorizada para este libro.';}
+  }catch(e){if(intento===generacion){$('estado').textContent=e.message||'No fue posible abrir el libro.';$('reintentar').hidden=false;}}
+  finally{ocupado=false;}
+ }
+ async function descargar(){
+  if(descargando||!ficha||ficha.descargaAutorizada!==true)return;
+  descargando=true; const intento=generacion, r=ficha;
+  $('descargar').disabled=true;$('estado').textContent='Preparando descarga autorizada...';
+  try{
+   const {data,error}=await window.UTI_DB.functions.invoke('leer-libro-uti',{body:{id:r.id,accion:'descargar'}});
+   if(error){let mensaje='No fue posible descargar el PDF.';try{if(error.context instanceof Response){const d=await error.context.json();if(typeof d.mensaje==='string')mensaje=d.mensaje;}}catch{}throw Error(mensaje);}
+   if(!(data instanceof Blob)||data.size<5||await data.slice(0,5).text()!=='%PDF-')throw Error('El servidor no devolvió un PDF válido.');
+   if(intento!==generacion)return;
+   const u=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
+   const a=document.createElement('a');a.href=u;a.download=(r.titulo||'Libro UTI').replace(/[\\/:*?"<>|]/g,'_').slice(0,150)+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+   $('estado').textContent='Descarga iniciada.';
+  }catch(e){if(intento===generacion)$('estado').textContent=e.message||'No se pudo descargar.';}
+  finally{descargando=false;$('descargar').disabled=false;}
+ }
+ $('descargar').addEventListener('click',descargar);
+ async function iniciar(){
+  try{
+   const perfil=await window.UTI_ENCABEZADO.iniciar({contenedor:'uti-encabezado',roles:['estudiante','docente','bibliotecario','administrador','superadministrador']});
+   if(!perfil)return;
+   const {data,error}=await window.UTI_DB.rpc('usuario_activo');
+   if(error||data!==true)throw Error('Tu cuenta no está autorizada para consultar documentos.');
+   window.UTI_PIE.iniciar({contenedor:'uti-pie',publico:false});
+   window.UTI_ICONOS.cargar();
+   window.UTI_DB.auth.onAuthStateChange(evento=>{if(evento==='SIGNED_OUT')limpiar();});
+   $('carga').hidden=true;$('aplicacion').hidden=false;await cargar();
+  }catch(e){$('spinner').hidden=true;$('carga-texto').textContent=e.message||'No se pudo validar la sesión.';}
+ }
+ $('reintentar').addEventListener('click',cargar);
+ window.addEventListener('pagehide',limpiar);
+ window.addEventListener('pageshow',e=>{if(e.persisted&&!$('aplicacion').hidden)cargar();});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();
+})();
+</script>
+</body>
+</html>
