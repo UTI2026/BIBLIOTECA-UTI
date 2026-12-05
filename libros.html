@@ -17,7 +17,7 @@
 /* ==================================================
    BIBLIOTECA DIGITAL UTI
    CATALOGO DE LIBROS DIGITALES
-   VERSION 4.5
+   VERSION 4.6
    ================================================== */
 
 .libros-distintivo {
@@ -394,6 +394,12 @@
 .libros-spinner { display:inline-block; width:16px; height:16px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:libros-girar .8s linear infinite; }
 @keyframes libros-girar { to { transform:rotate(360deg); } }
 @media (prefers-reduced-motion:reduce) { .libros-spinner { animation:none; } }
+/* Portadas de recursos privados, versión 4.6 */
+.uti-portada-recurso { width:100%; height:235px; position:relative; overflow:hidden; border-radius:10px; }
+.uti-portada-recurso .mod-cover { box-sizing:border-box; display:block; width:100%; height:100%; }
+.uti-portada-defecto { box-sizing:border-box; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:18px; text-align:center; background:#12365b; color:#fff; border:1px solid #c6a15b; border-radius:10px; }
+.uti-portada-marca { font-size:38px; font-weight:800; color:#e8d3a5; letter-spacing:3px; }
+.uti-portada-defecto small { font-size:10px; color:#e8d3a5; letter-spacing:1px; }
 </style>
 
 </head>
@@ -1235,6 +1241,41 @@ function openResource(r, download = false) {
    TARJETAS BIBLIOGRÁFICAS
    ================================================== */
 
+// Portadas privadas: la base guarda la ruta, nunca el enlace firmado.
+function crearPortada(r) {
+    const marco = node('div', '', 'uti-portada-recurso');
+    const defecto = node('div', '', 'uti-portada-defecto');
+    defecto.append(node('span', 'UTI', 'uti-portada-marca'),
+        node('strong', 'Biblioteca Digital'),
+        node('small', 'LIBRO DIGITAL · PORTADA NO DISPONIBLE'));
+    marco.append(defecto);
+    const ruta = String(r.portada || '').trim();
+    if (!ruta) return marco;
+    const img = node('img', '', 'mod-cover');
+    img.alt = 'Portada de ' + (r.titulo || 'libro digital');
+    img.loading = 'lazy';
+    img.referrerPolicy = 'no-referrer';
+    img.hidden = true;
+    img.onload = () => { img.hidden = false; defecto.hidden = true; };
+    img.onerror = () => { img.remove(); defecto.hidden = false; };
+    marco.append(img);
+    const anterior = safe(ruta);
+    if (anterior) { img.src = anterior; return marco; }
+    // Solo rutas internas con carpeta UUID y extensión de imagen permitida.
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[A-Za-z0-9_-]+\.(?:jpe?g|png|webp)$/i.test(ruta)) {
+        img.remove(); return marco;
+    }
+    void (async () => {
+        try {
+            const {data, error} = await UTI_DB.storage
+                .from('portadas-biblioteca').createSignedUrl(ruta, 300);
+            if (error || !data?.signedUrl) throw Error('Portada no disponible');
+            if (marco.isConnected) img.src = data.signedUrl;
+        } catch { img.remove(); }
+    })();
+    return marco;
+}
+
 function card(r) {
 
     const a = node(
@@ -1248,32 +1289,7 @@ function card(r) {
     );
 
 
-    const u = safe(r.portada);
-
-
-    if (u) {
-
-        const img = node(
-
-            'img',
-
-            '',
-
-            'mod-cover'
-
-        );
-
-        img.src = u;
-
-        img.alt = 'Portada';
-
-        img.loading = 'lazy';
-
-        img.onerror = () => img.remove();
-
-        a.append(img);
-
-    }
+    a.append(crearPortada(r));
 
 
     a.append(
