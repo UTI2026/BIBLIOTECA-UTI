@@ -418,6 +418,57 @@
 .libros-grid .mod-actions button { display:inline-flex; align-items:center; justify-content:center; width:42px; min-width:42px; min-height:42px; padding:8px; }
 .libros-grid .mod-actions svg { width:22px; height:22px; flex-shrink:0; }
 
+
+/* UTI: buscador de altura reducida y accesos redundantes ocultos */
+#libros-accesos { display:none !important; }
+.uti-contenedor > .uti-portada.uti-portada-compacta { padding:10px 16px !important; gap:3px; margin-bottom:12px !important; }
+.uti-portada-compacta .libros-distintivo { padding:2px 8px; }
+.uti-portada-compacta .uti-titulo-compacto { gap:7px; }
+.uti-portada-compacta h1 { font-size:clamp(19px,2vw,25px); }
+.uti-portada-compacta .uti-linea-dorada { margin:1px auto !important; }
+.uti-contenedor > .uti-buscador-compacto { padding:12px 16px !important; margin:12px 0 !important; }
+.uti-buscador-compacto .libros-seccion { margin:0 0 8px; gap:6px; }
+.uti-buscador-compacto .libros-seccion-identidad { gap:8px; }
+.uti-buscador-compacto .libros-seccion-icono { width:30px; height:30px; min-width:30px; border-radius:7px; }
+.uti-buscador-compacto .libros-seccion-icono svg { width:18px; height:18px; }
+.uti-buscador-compacto .libros-seccion h2 { font-size:16px; }
+.uti-buscador-compacto .libros-seccion p { display:none; }
+.uti-buscador-compacto > label[for="buscar"] { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.uti-buscador-compacto .libros-buscador { margin:0; }
+.uti-buscador-compacto .libros-buscador input { min-height:38px !important; height:38px; padding:6px 12px 6px 38px; font-size:13px; }
+.uti-buscador-compacto .libros-buscador-icono { left:10px; }
+.uti-buscador-compacto .libros-buscador-icono svg { width:18px; height:18px; }
+.uti-buscador-compacto .libros-filtros { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:8px 0 0; }
+.uti-buscador-compacto .uti-campo { min-width:0; margin:0 !important; padding:0; }
+.uti-buscador-compacto .uti-campo label { display:block; font-size:11px; margin:0 0 3px !important; }
+.uti-buscador-compacto .libros-filtros select { width:100%; height:36px; min-height:36px !important; padding:4px 8px; font-size:12px; margin:0 !important; }
+.uti-buscador-compacto .libros-limpiar { margin:8px 0 0; gap:8px; }
+.uti-buscador-compacto .libros-limpiar button { min-height:34px !important; padding:5px 12px !important; font-size:12px; }
+.libros-resultados-superior { margin:12px 0 10px; }
+.libros-resultados-superior .libros-seccion-icono { width:34px; height:34px; min-width:34px; }
+.libros-resultados-superior .uti-titulo-seccion { font-size:18px; margin:0; }
+.libros-resultados-superior .uti-subtitulo { margin:2px 0; font-size:12px; }
+@media(max-width:760px) { .uti-buscador-compacto .libros-filtros { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:420px) { .uti-buscador-compacto .libros-filtros { grid-template-columns:1fr; } }
+
+
+/* UTI 36.7: prioridad al material bibliografico */
+#aplicacion #libros-accesos { display:none !important; margin:0 !important; padding:0 !important; }
+#aplicacion main.uti-contenedor { padding-top:8px !important; }
+#aplicacion .uti-portada.uti-portada-compacta { min-height:0 !important; padding:7px 12px !important; margin:0 0 8px !important; gap:0 !important; }
+#aplicacion .uti-portada-compacta .libros-distintivo, #aplicacion .uti-portada-compacta .uti-linea-dorada, #aplicacion .uti-portada-compacta p { display:none !important; }
+#aplicacion .uti-portada-compacta h1 { font-size:20px !important; margin:0 !important; }
+#aplicacion .uti-titulo-compacto svg { width:23px; height:23px; }
+#aplicacion .uti-buscador-compacto { display:grid !important; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:'search actions' 'filters filters'; align-items:center; gap:7px 10px !important; padding:9px 12px !important; margin:0 0 8px !important; }
+#aplicacion .uti-buscador-compacto .libros-seccion { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); margin:0 !important; }
+#aplicacion .uti-buscador-compacto .libros-buscador { grid-area:search; margin:0 !important; min-width:0; }
+#aplicacion .uti-buscador-compacto .libros-filtros { grid-area:filters; margin:0 !important; gap:8px !important; }
+#aplicacion .uti-buscador-compacto .libros-limpiar { grid-area:actions; margin:0 !important; flex-wrap:nowrap; }
+#aplicacion .uti-buscador-compacto .libros-limpiar button { white-space:nowrap; }
+#aplicacion .libros-resultados-superior { margin:8px 0 !important; gap:8px; }
+#aplicacion .libros-resultados-superior .uti-subtitulo { display:none !important; }
+@media(max-width:700px) { #aplicacion .uti-buscador-compacto { grid-template-columns:minmax(0,1fr); grid-template-areas:'search' 'filters' 'actions'; } #aplicacion .uti-buscador-compacto .libros-limpiar { flex-wrap:wrap; justify-content:flex-start; } }
+
 </style>
 
 </head>
@@ -538,7 +589,7 @@
 
         <!-- ACCESOS RAPIDOS -->
 
-        <div id="libros-accesos" class="libros-accesos">
+        <div id="libros-accesos" class="libros-accesos" hidden>
 
 
             <a
@@ -628,7 +679,7 @@
              BUSCADOR BIBLIOGRAFICO
              ====================================== -->
 
-        <section class="uti-panel">
+        <section class="uti-panel uti-buscador-compacto">
 
 
             <div class="libros-seccion">
