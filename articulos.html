@@ -480,6 +480,16 @@
 .uti-fuentes-enlaces a { display:inline-flex; align-items:center; gap:6px; padding:8px 12px; border:1px solid #dbe4ee; border-radius:8px; color:#12365b; background:#f8fafc; font-size:13px; font-weight:600; text-decoration:none; }
 .uti-fuentes-enlaces a:hover,.uti-fuentes-enlaces a:focus-visible { border-color:#c6a15b; background:#fff8e8; }
 
+
+/* 36.9: iconos y accesos de dimensiones uniformes */
+.uti-fuentes-enlaces { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+.uti-fuentes-enlaces a { display:flex; justify-content:center; align-items:center; gap:7px; min-height:48px; padding:6px 8px; box-sizing:border-box; text-align:center; }
+.uti-fuente-icono { display:grid; place-items:center; width:32px; height:32px; flex:0 0 32px; background:#fff; border-radius:6px; }
+.uti-fuente-icono img { width:28px; height:28px; object-fit:contain; display:block; }
+.uti-fuente-nombre { min-width:0; overflow-wrap:anywhere; }
+@media(max-width:1050px){.uti-fuentes-enlaces{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:520px){.uti-fuentes-enlaces{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
 </style>
 
 </head>
@@ -945,12 +955,12 @@
 <h2 id="titulo-fuentes">Fuentes externas de investigación</h2>
 <p>Consulta buscadores y bases académicas externas. Se abren en otra pestaña.</p>
 <div class="uti-fuentes-enlaces">
-<a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Académico <span aria-hidden="true">↗</span></a>
-<a href="https://scielo.org/" target="_blank" rel="noopener noreferrer">SciELO <span aria-hidden="true">↗</span></a>
-<a href="https://www.redalyc.org/" target="_blank" rel="noopener noreferrer">Redalyc <span aria-hidden="true">↗</span></a>
-<a href="https://dialnet.unirioja.es/" target="_blank" rel="noopener noreferrer">Dialnet <span aria-hidden="true">↗</span></a>
-<a href="https://doaj.org/" target="_blank" rel="noopener noreferrer">DOAJ <span aria-hidden="true">↗</span></a>
-<a href="https://search.crossref.org/" target="_blank" rel="noopener noreferrer">Crossref <span aria-hidden="true">↗</span></a>
+<a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer"><span class="uti-fuente-icono" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=scholar.google.com&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"></span><span class="uti-fuente-nombre">Google Académico</span><span aria-hidden="true">↗</span></a>
+<a href="https://scielo.org/" target="_blank" rel="noopener noreferrer"><span class="uti-fuente-icono" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=scielo.org&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"></span><span class="uti-fuente-nombre">SciELO</span><span aria-hidden="true">↗</span></a>
+<a href="https://www.redalyc.org/" target="_blank" rel="noopener noreferrer"><span class="uti-fuente-icono" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=www.redalyc.org&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"></span><span class="uti-fuente-nombre">Redalyc</span><span aria-hidden="true">↗</span></a>
+<a href="https://dialnet.unirioja.es/" target="_blank" rel="noopener noreferrer"><span class="uti-fuente-icono" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=dialnet.unirioja.es&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"></span><span class="uti-fuente-nombre">Dialnet</span><span aria-hidden="true">↗</span></a>
+<a href="https://doaj.org/" target="_blank" rel="noopener noreferrer"><span class="uti-fuente-icono" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=doaj.org&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"></span><span class="uti-fuente-nombre">DOAJ</span><span aria-hidden="true">↗</span></a>
+<a href="https://search.crossref.org/" target="_blank" rel="noopener noreferrer"><span class="uti-fuente-icono" aria-hidden="true"><img src="https://www.google.com/s2/favicons?domain=search.crossref.org&amp;sz=64" alt="" width="28" height="28" loading="lazy" referrerpolicy="no-referrer"></span><span class="uti-fuente-nombre">Crossref</span><span aria-hidden="true">↗</span></a>
 </div>
 </section>
 
