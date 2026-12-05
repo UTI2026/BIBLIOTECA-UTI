@@ -17,7 +17,7 @@
 /* ==================================================
    BIBLIOTECA DIGITAL UTI
    CATALOGO DE LIBROS DIGITALES
-   VERSION 4.6
+   VERSION 4.7
    ================================================== */
 
 .libros-distintivo {
@@ -1253,12 +1253,11 @@ function crearPortada(r) {
     if (!ruta) return marco;
     const img = node('img', '', 'mod-cover');
     img.alt = 'Portada de ' + (r.titulo || 'libro digital');
-    img.loading = 'lazy';
+    img.loading = 'eager';
     img.referrerPolicy = 'no-referrer';
-    img.hidden = true;
-    img.onload = () => { img.hidden = false; defecto.hidden = true; };
+    // Mantener la imagen fuera del DOM hasta que termine de cargar.
+    img.onload = () => { marco.replaceChildren(img); };
     img.onerror = () => { img.remove(); defecto.hidden = false; };
-    marco.append(img);
     const anterior = safe(ruta);
     if (anterior) { img.src = anterior; return marco; }
     // Solo rutas internas con carpeta UUID y extensión de imagen permitida.
@@ -1269,9 +1268,9 @@ function crearPortada(r) {
         try {
             const {data, error} = await UTI_DB.storage
                 .from('portadas-biblioteca').createSignedUrl(ruta, 300);
-            if (error || !data?.signedUrl) throw Error('Portada no disponible');
-            if (marco.isConnected) img.src = data.signedUrl;
-        } catch { img.remove(); }
+            if (error || !data?.signedUrl) throw Error(error?.message || 'Portada no disponible');
+            img.src = data.signedUrl;
+        } catch (error) { console.warn('No se pudo obtener la portada del recurso:', r.id, error.message); img.remove(); }
     })();
     return marco;
 }
