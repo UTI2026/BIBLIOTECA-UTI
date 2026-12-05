@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="google" content="notranslate">
 <title>Administrar libros | Biblioteca Digital UTI</title>
-<!-- Versión 2.5: registro documental privado mediante registrar-libro-uti; conserva acciones de administración. -->
+<!-- Versión 2.6: autorización de descarga por libro; registro documental privado mediante registrar-libro-uti; conserva acciones de administración. -->
 <link rel="stylesheet" href="estilos.css?v=4.0">
 <style>
 [hidden]{display:none!important} *{box-sizing:border-box}
@@ -82,6 +82,7 @@
 <div id="archivo-info" class="ac-documento ac-muted" role="status" hidden></div>
 <button id="quitar-pdf" type="button" class="uti-boton uti-boton-secundario" style="margin-top:10px" hidden>Quitar archivo seleccionado</button>
 <p id="estado-documento" class="ac-note" role="status" aria-live="polite"></p>
+<div id="opciones-descarga" class="ac-grid" hidden><div class="ac-full"><label for="permiso-descarga">Disponibilidad del PDF</label><select id="permiso-descarga"><option value="solo_consulta">Solo consulta</option><option value="descarga">Consulta y descarga autorizada</option></select><p class="ac-muted">Autoriza la descarga únicamente cuando los derechos de uso institucional permitan entregar una copia del documento.</p></div></div>
 <div class="ac-grid"><div><label for="estatus">Estado del recurso *</label><select id="estatus"><option value="borrador">Borrador</option><option value="publicado">Publicado</option><option value="inactivo">Inactivo</option></select></div></div>
 <div id="form-msg" class="ac-msg" role="status" hidden></div>
 <div class="ac-flex"><button id="guardar" class="uti-boton" type="submit">Guardar libro</button><button id="cancelar" class="uti-boton uti-boton-secundario" type="button">Cancelar</button></div>
@@ -157,7 +158,7 @@ $('estatus').addEventListener('change',mostrarDocumento);
 for(const evento of ['dragenter','dragover'])$('zona-pdf').addEventListener(evento,e=>{e.preventDefault();if(!ocupado)$('zona-pdf').classList.add('activo');});
 for(const evento of ['dragleave','drop'])$('zona-pdf').addEventListener(evento,e=>{e.preventDefault();$('zona-pdf').classList.remove('activo');});
 $('zona-pdf').addEventListener('drop',e=>{if(ocupado)return;const fs=e.dataTransfer?.files;if(fs?.length!==1){msg('form-msg','Selecciona un solo PDF por libro.','error');return;}$('archivo-pdf').value='';seleccionarPDF(fs[0]);});
-function abrir(r=null){if(!autorizado||!catalogosOK||!listadoOK||ocupado||(r&&!puedeEditar()))return;editando=r?.id||null;originalDocumento=r?{urlLectura:r.urlLectura??null,licencia:r.licencia??null,origen:r.origen_recurso??null}:null;$('form').reset();archivoPDF=null;cargaIncierta=false;if(!esDocente()){$('estatus').replaceChildren(new Option('Borrador','borrador'),new Option('Publicado','publicado'));if(r)$('estatus').add(new Option('Inactivo','inactivo'));}for(const k of textos)if(r)$(k).value=r[k]??'';if(r){$('anio').value=r.anio??'';$('paginas').value=r.paginas??'';$('estatus').value=r.estatus;}else{$('idioma').value='Español';$('estatus').value='publicado';}$('carrera').value='';actualizarCuatrimestres();asignadas=new Set(r?.asignaturas||[]);pintarAsignadas();msg('form-msg','');$('editor-titulo').textContent=r?'Editar libro':'Nuevo libro';$('editor').hidden=false;mostrarDocumento();$('editor').scrollIntoView({block:'start',behavior:'smooth'});$('titulo').focus({preventScroll:true});}
+function abrir(r=null){if(!autorizado||!catalogosOK||!listadoOK||ocupado||(r&&!puedeEditar()))return;editando=r?.id||null;originalDocumento=r?{urlLectura:r.urlLectura??null,licencia:r.licencia??null,origen:r.origen_recurso??null}:null;$('form').reset();$('opciones-descarga').hidden=!(r&&r.origen_recurso==='sharepoint_uti'&&puedeEditar());$('permiso-descarga').value=r?.descargaAutorizada===true?'descarga':'solo_consulta';archivoPDF=null;cargaIncierta=false;if(!esDocente()){$('estatus').replaceChildren(new Option('Borrador','borrador'),new Option('Publicado','publicado'));if(r)$('estatus').add(new Option('Inactivo','inactivo'));}for(const k of textos)if(r)$(k).value=r[k]??'';if(r){$('anio').value=r.anio??'';$('paginas').value=r.paginas??'';$('estatus').value=r.estatus;}else{$('idioma').value='Español';$('estatus').value='publicado';}$('carrera').value='';actualizarCuatrimestres();asignadas=new Set(r?.asignaturas||[]);pintarAsignadas();msg('form-msg','');$('editor-titulo').textContent=r?'Editar libro':'Nuevo libro';$('editor').hidden=false;mostrarDocumento();$('editor').scrollIntoView({block:'start',behavior:'smooth'});$('titulo').focus({preventScroll:true});}
 function ponerIcono(b, icono, texto){
     b.replaceChildren();
     b.classList.add('ac-icono');
@@ -208,6 +209,10 @@ function datos(){
     if(d.estatus==='publicado'&&!d.asignaturas.length)throw Error('Selecciona y agrega al menos una asignatura.');
     if(editando&&d.estatus==='publicado'&&(!originalDocumento?.urlLectura||(originalDocumento.origen!=='sharepoint_uti'&&!originalDocumento.licencia)))throw Error('La ficha anterior no cumple los requisitos de publicación.');
     if(d.asignaturas.some(id=>!materias.some(m=>m.id===id)))throw Error('Hay asignaturas que ya no están en el catálogo. Corrige la clasificación.');
+    if(editando&&originalDocumento?.origen==='sharepoint_uti'&&puedeEditar()){
+        d.descargaAutorizada=$('permiso-descarga').value==='descarga';
+        d.urlDescarga=d.descargaAutorizada?'https://uti2026.github.io/BIBLIOTECA-UTI/leer-libro.html?id='+encodeURIComponent(editando)+'&accion=descargar':null;
+    }
     return d;
 }
 async function registrar(d,archivo){
