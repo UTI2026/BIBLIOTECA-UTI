@@ -204,6 +204,34 @@ async function json(n) {
 
 async function loadCatalog() {
 
+    [carreras, materias] = await Promise.all([
+        json('carreras.json'),
+        json('asignaturas.json')
+    ]);
+
+    const registros = [];
+
+    for (let inicio = 0; ; inicio += 500) {
+
+        const { data, error } = await UTI_DB
+            .from('recursos_bibliograficos_uti')
+            .select('*')
+            .eq('estatus', 'publicado')
+            .order('id')
+            .range(inicio, inicio + 499);
+
+        if (error) {
+            throw new Error(error.message);
+        }
+
+        registros.push(...data);
+
+        if (data.length < 500) break;
+    }
+
+    recursos = registros;
+}
+
     [recursos, carreras, materias] =
 
         await Promise.all(
