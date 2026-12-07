@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="google" content="notranslate">
+<!-- Actualización UTI: integración de clasificación académica múltiple v1.0. -->
 <title>Administrar libros | Biblioteca Digital UTI</title>
 <!-- Versión 2.7: reconocimiento anónimo de donaciones en edición de libros existentes. Base 2.6: autorización de descarga por libro; registro documental privado mediante registrar-libro-uti; conserva acciones de administración. -->
 <link rel="stylesheet" href="estilos.css?v=4.0">
@@ -68,7 +69,7 @@
 <div class="ac-full"><label for="descripcion">Descripción</label><textarea id="descripcion" rows="3"></textarea></div>
 
 </div>
-<h2>Clasificación académica</h2><p class="ac-muted">Selecciona carrera, cuatrimestre y materia. Agrega cada materia al mismo libro.</p>
+<h2>Clasificación académica</h2><p class="ac-muted">Agrega cada asignatura pertinente al mismo libro. Puedes combinar carreras y cuatrimestres, cambiar o quitar cada vinculación y guardar todas juntas.</p>
 <div class="ac-grid">
 <div><label for="carrera">Carrera</label><select id="carrera"></select></div>
 <div><label for="cuatrimestre">Cuatrimestre</label><select id="cuatrimestre"></select></div>
@@ -111,6 +112,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script><script src="supabase.js"></script><script src="sesion.js"></script><script src="iconos.js?v=4.0"></script><script src="encabezado.js?v=5.9"></script><script src="pie.js?v=4.0"></script>
+<script src="clasificacion-academica-uti.js?v=1.0"></script>
 <script>
 (function(){
 'use strict';
@@ -149,8 +151,13 @@ async function json(ruta){const r=await fetch(ruta,{signal:AbortSignal.timeout(1
 function opciones(el,items,placeholder){el.replaceChildren(new Option(placeholder,''));for(const [valor,nombre] of items)el.add(new Option(nombre,valor));}
 function actualizarCuatrimestres(){const c=$('carrera').value;const nums=[...new Set(materias.filter(m=>m.carrera===c).map(m=>String(m.cuatrimestre)))].sort((a,b)=>Number(a)-Number(b));opciones($('cuatrimestre'),nums.map(n=>[n,n]),'Seleccionar cuatrimestre');actualizarMaterias();}
 function actualizarMaterias(){const c=$('carrera').value,q=$('cuatrimestre').value;opciones($('materia'),materias.filter(m=>m.carrera===c&&String(m.cuatrimestre)===q).map(m=>[m.id,`${m.nombre} (${m.id})`]),'Seleccionar asignatura');}
-function pintarAsignadas(){const cont=$('asignadas');cont.replaceChildren();for(const id of asignadas){const m=materias.find(m=>m.id===id);const b=document.createElement('button');b.type='button';b.className='ac-chip';b.textContent=`${m?.nombre||id} · ${id} ×`;b.title='Quitar asignatura';b.onclick=()=>{if(!ocupado){asignadas.delete(id);pintarAsignadas();}};cont.append(b);} $('asig-info').textContent=`${asignadas.size} asignatura(s) vinculada(s).`;} 
-
+function pintarAsignadas(){
+    window.UTI_CLASIFICACION.pintar({
+        asignadas, materias, carreras,
+        ocupado:()=>ocupado,
+        reiniciar:actualizarCuatrimestres
+    });
+}
 function mostrarDocumento(){
     const seleccionado=archivoPDF!==null;
     const existente=Boolean(originalDocumento?.urlLectura);
@@ -236,6 +243,8 @@ function iconosFormulario(){
 function celda(tr,t){const td=document.createElement('td');td.textContent=t??'—';tr.append(td);return td;}
 async function listar(){if(listando)return;listando=true;listadoOK=false;$('nuevo').disabled=true;$('prev').disabled=true;$('next').disabled=true;$('actualizar').disabled=true;$('lista-msg').textContent='Cargando catálogo…';try{let consulta=UTI_DB.from(tabla).select('*',{count:'exact'}).eq('tipo','libro');if(esDocente())consulta=consulta.eq('creado_por',perfil.id).eq('estatus','publicado');const {data,error,count}=await consulta.order('fecha_registro',{ascending:false}).order('id').range(pagina*tam,pagina*tam+tam-1);if(error)throw error;total=count??0;const filas=$('filas');filas.replaceChildren();for(const r of data||[]){const tr=document.createElement('tr');celda(tr,r.titulo);celda(tr,r.autor);celda(tr,r.anio);celda(tr,r.asignaturas?.length??0);const estado=celda(tr,'');const span=document.createElement('span');span.className='ac-state '+r.estatus;span.textContent=({publicado:'Publicado',borrador:'Borrador',inactivo:'Retirado'})[r.estatus]||r.estatus;estado.append(span);const td=celda(tr,'');if(puedeEditar()){const acciones=document.createElement('div');acciones.className='ac-acciones';acciones.append(botonAccion('editar','Editar libro','',()=>{if(!$('editor').hidden){msg('mensaje','Guarda o cancela la edición abierta antes de abrir otra ficha.','error');return;}abrir(r);}));if(puedeRetirar()){acciones.append(r.estatus==='inactivo'?botonAccion('actualizar','Restaurar libro','restaurar',()=>cambiarEstadoLibro(r,true)):botonAccion('eliminar','Eliminar libro','peligro',()=>cambiarEstadoLibro(r,false)));}td.append(acciones);}else{td.textContent='Solo consulta';}filas.append(tr);} $('lista-msg').textContent=total?`${pagina*tam+1}–${pagina*tam+(data?.length||0)} de ${total} libros`:'No hay libros registrados. Selecciona + Nuevo libro.';listadoOK=true;msg('mensaje','');}catch(e){$('filas').replaceChildren();$('lista-msg').textContent='No fue posible consultar el acervo.';msg('mensaje','Error al consultar el catálogo'+detalle(e)+'. Comprueba la conexión y los permisos.','error');}finally{listando=false;$('nuevo').disabled=!(listadoOK&&catalogosOK);$('prev').disabled=!listadoOK||pagina===0;$('next').disabled=!listadoOK||(pagina+1)*tam>=total;$('actualizar').disabled=false;}}
 function datos(){
+    if($('asignadas').querySelector('[data-uti-editando]'))throw Error('Aplica o cancela el cambio de asignatura antes de guardar.');
+    if($('materia').value&&!asignadas.has($('materia').value))throw Error('Presiona Agregar asignatura para incluir la selección pendiente antes de guardar.');
     const d={};
     for(const k of textos)d[k]=$(k).value.trim()||null;
     for(const k of ['anio','paginas'])d[k]=$(k).value===''?null:Number($(k).value);
@@ -300,8 +309,8 @@ $('form').addEventListener('submit',async ev=>{
     finally{window.removeEventListener('beforeunload',salir);ocupado=false;controles.forEach((c,i)=>c.disabled=estados[i]);mostrarDocumento();}
     if(ok){$('editor').hidden=true;editando=null;archivoPDF=null;pagina=0;await listar();if(listadoOK)msg('mensaje',d.estatus==='publicado'?'Libro guardado y publicado en el catálogo.':'Cambios guardados correctamente.','ok');window.scrollTo({top:0,behavior:'smooth'});}
 });
-$('carrera').onchange=actualizarCuatrimestres;$('cuatrimestre').onchange=actualizarMaterias;$('agregar').onclick=()=>{const id=$('materia').value;if(id&&!ocupado){asignadas.add(id);pintarAsignadas();}};$('nuevo').onclick=()=>{if(!$('editor').hidden){msg('form-msg','Guarda o cancela la edición abierta antes de registrar otro libro.','error');return;}abrir();};$('cancelar').onclick=()=>{if(!ocupado){if(cargaIncierta){msg('form-msg','Verifica el catálogo y SharePoint antes de cerrar o repetir esta operación.','error');return;}$('editor').hidden=true;}};$('prev').onclick=()=>{if(!listando&&pagina>0){pagina--;listar();}};$('next').onclick=()=>{if(!listando&&(pagina+1)*tam<total){pagina++;listar();}};$('actualizar').onclick=async()=>{try{await validar();await listar();}catch(e){autorizado=false;$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent=e.message;}};
-async function iniciar(){try{perfil=await window.UTI_ENCABEZADO.iniciar({contenedor:'uti-encabezado',roles:ROLES});if(!perfil)return;await validar();configurarPerfil();iconosFormulario();autorizado=true;$('carga').hidden=true;$('aplicacion').hidden=false;[carreras,materias]=await Promise.all([json('carreras.json'),json('asignaturas.json')]);if(!carreras.length||!materias.length||materias.some(m=>!m.id||!m.carrera||m.cuatrimestre==null||!m.nombre))throw Error('Catálogo académico incompleto.');opciones($('carrera'),carreras.map(c=>[c.id,c.nombre]),'Seleccionar carrera');$('legado-carreras').replaceChildren(...carreras.map(c=>{const o=document.createElement('option');o.value=c.nombre;return o;}));actualizarCuatrimestres();catalogosOK=true;await listar();}catch(e){if(!autorizado){$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent=e.message||'Acceso no autorizado.';}else{msg('mensaje','No se pudo iniciar el módulo: '+e.message,'error');$('lista-msg').textContent='Actualiza la página para volver a cargar los catálogos.';}}}
+$('carrera').onchange=actualizarCuatrimestres;$('cuatrimestre').onchange=actualizarMaterias;$('nuevo').onclick=()=>{if(!$('editor').hidden){msg('form-msg','Guarda o cancela la edición abierta antes de registrar otro libro.','error');return;}abrir();};$('cancelar').onclick=()=>{if(!ocupado){if(cargaIncierta){msg('form-msg','Verifica el catálogo y SharePoint antes de cerrar o repetir esta operación.','error');return;}$('editor').hidden=true;}};$('prev').onclick=()=>{if(!listando&&pagina>0){pagina--;listar();}};$('next').onclick=()=>{if(!listando&&(pagina+1)*tam<total){pagina++;listar();}};$('actualizar').onclick=async()=>{try{await validar();await listar();}catch(e){autorizado=false;$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent=e.message;}};
+async function iniciar(){try{perfil=await window.UTI_ENCABEZADO.iniciar({contenedor:'uti-encabezado',roles:ROLES});if(!perfil)return;await validar();if(typeof window.UTI_CLASIFICACION?.pintar!=='function')throw Error('No se cargó el componente de clasificación académica. Verifica clasificacion-academica-uti.js.');configurarPerfil();iconosFormulario();autorizado=true;$('carga').hidden=true;$('aplicacion').hidden=false;[carreras,materias]=await Promise.all([json('carreras.json'),json('asignaturas.json')]);if(!carreras.length||!materias.length||materias.some(m=>!m.id||!m.carrera||m.cuatrimestre==null||!m.nombre))throw Error('Catálogo académico incompleto.');opciones($('carrera'),carreras.map(c=>[c.id,c.nombre]),'Seleccionar carrera');$('legado-carreras').replaceChildren(...carreras.map(c=>{const o=document.createElement('option');o.value=c.nombre;return o;}));actualizarCuatrimestres();catalogosOK=true;await listar();}catch(e){if(!autorizado){$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent=e.message||'Acceso no autorizado.';}else{msg('mensaje','No se pudo iniciar el módulo: '+e.message,'error');$('lista-msg').textContent='Actualiza la página para volver a cargar los catálogos.';}}}
 iniciar();
 })();
 </script>
