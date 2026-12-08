@@ -21,7 +21,7 @@
 /* ==================================================
    BIBLIOTECA DIGITAL UTI
    PAGINA PRINCIPAL
-   VERSION 5.3 - INICIO POR PERFIL
+   VERSION 6.0 - ESCRITORIO LATERAL POR PERFIL
    ================================================== */
 
 [hidden] {
@@ -739,6 +739,54 @@
 
 }
 
+
+/* Escritorio institucional: navegación lateral y área de trabajo. */
+#aplicacion.uti-escritorio-activo > main.uti-contenedor {
+    width: min(98%, 1920px) !important; max-width: none !important;
+    margin: 16px auto !important; padding: 0 !important; box-sizing: border-box;
+}
+#aplicacion.uti-escritorio-activo #uti-encabezado .uti-menu { display: none !important; }
+#aplicacion.uti-escritorio-activo > main > .inicio-seccion-cabecera,
+#aplicacion.uti-escritorio-activo > main > .inicio-modulos,
+#aplicacion.uti-escritorio-activo > main > .inicio-admin,
+#aplicacion.uti-escritorio-activo > main > .inicio-comunidad { display:none !important; }
+#uti-escritorio { display:grid; grid-template-columns: 246px minmax(0,1fr); gap:18px; align-items:start; }
+#uti-escritorio.uti-menu-plegado { grid-template-columns: 68px minmax(0,1fr); }
+#uti-lateral { background:#102d4d; color:#fff; border:1px solid #143c61; border-radius:14px; overflow:hidden; position:sticky; top:12px; box-shadow:0 5px 18px #102d4d16; }
+.uti-lateral-cab { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:15px 12px; border-bottom:1px solid #ffffff26; }
+.uti-lateral-cab strong { font-size:12px; color:#e8d3a5; letter-spacing:.08em; }
+#uti-plegar { display:grid; place-items:center; width:34px; height:34px; flex:0 0 34px; border:1px solid #ffffff45; color:#fff; border-radius:7px; background:#ffffff12; cursor:pointer; font-size:21px; }
+#uti-lateral .uti-menu { position:static!important; width:auto!important; max-width:none!important; display:flex!important; flex-direction:column!important; align-items:stretch!important; gap:5px!important; padding:10px!important; margin:0!important; background:transparent!important; border:0!important; box-shadow:none!important; overflow:visible!important; }
+#uti-lateral .uti-menu a { display:flex!important; align-items:center!important; justify-content:flex-start!important; gap:10px!important; padding:11px 9px!important; border:0!important; border-radius:8px!important; font-size:13px!important; font-weight:600!important; color:#e9f1f8!important; background:transparent!important; text-decoration:none!important; white-space:normal!important; min-height:42px; box-sizing:border-box; }
+#uti-lateral .uti-menu a svg { flex:0 0 20px; width:20px!important; height:20px!important; }
+#uti-lateral .uti-menu a:hover, #uti-lateral .uti-menu a:focus-visible { background:#ffffff16!important; }
+#uti-lateral .uti-menu a.activo { background:#244a70!important; color:#fff!important; box-shadow:inset 3px 0 #c6a15b; }
+.uti-menu-plegado #uti-lateral .uti-menu a { justify-content:center!important; padding:10px 4px!important; }
+.uti-menu-plegado #uti-lateral .uti-menu a > span, .uti-menu-plegado .uti-lateral-cab strong { display:none!important; }
+.uti-menu-plegado .uti-lateral-cab { justify-content:center; padding:12px 6px; }
+.uti-menu-plegado #uti-lateral .uti-menu { padding:8px!important; }
+#uti-area { min-width:0; }
+#uti-area .inicio-portada { margin:0 0 16px; }
+#uti-area #bienvenida-cuatrimestre { display:none!important; }
+.uti-imagen-inicio { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:clamp(320px, 48vh, 520px); box-sizing:border-box; padding:30px 18px; background:linear-gradient(140deg,#fff,#edf3f9); border:1px solid #dbe4ee; border-top:3px solid #c6a15b; border-radius:14px; color:#12365b; }
+.uti-imagen-inicio img { width:min(380px,80%); max-height:240px; object-fit:contain; margin:0 auto 24px; display:block; }
+.uti-imagen-inicio h2 { margin:0 0 10px; font-size:clamp(22px,3vw,34px); line-height:1.2; }
+.uti-imagen-inicio p { color:#52667a; font-size:14px; margin:0; line-height:1.65; }
+#uti-modulo-cab { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border:1px solid #dbe4ee; background:#fff; border-radius:10px 10px 0 0; color:#12365b; }
+#uti-modulo-titulo { font-weight:700; font-size:15px; }
+#uti-modulo-enlace { color:#12365b; font-size:12px; text-decoration:underline; }
+#uti-marco { display:block; width:100%; height:max(72vh, 480px); border:1px solid #dbe4ee; border-top:0; border-radius:0 0 10px 10px; box-sizing:border-box; background:#f0f4f8; }
+@media(max-width:800px) {
+ #uti-escritorio {grid-template-columns:1fr!important; gap:12px;}
+ #uti-lateral {position:static;}
+ #uti-lateral .uti-menu { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); }
+ #uti-escritorio.uti-menu-plegado #uti-lateral .uti-menu {display:none!important;}
+ #uti-escritorio.uti-menu-plegado .uti-lateral-cab strong {display:block!important;}
+ #uti-escritorio.uti-menu-plegado .uti-lateral-cab {justify-content:space-between; padding:12px;}
+ #uti-marco {height:max(70vh, 420px);}
+}
+@media(max-width:420px) { #uti-lateral .uti-menu {grid-template-columns:1fr;} }
+
 </style>
 
 </head>
@@ -812,6 +860,34 @@
     <div id="uti-encabezado"></div>
 
     <main class="uti-contenedor">
+
+        <div id="uti-escritorio" hidden>
+            <aside id="uti-lateral" aria-label="Menú lateral">
+                <div class="uti-lateral-cab">
+                    <strong>MENÚ PRINCIPAL</strong>
+                    <button id="uti-plegar" type="button" aria-label="Contraer menú" aria-expanded="true" aria-controls="uti-lateral-menu" title="Contraer menú">☰</button>
+                </div>
+                <div id="uti-lateral-menu"></div>
+            </aside>
+            <div id="uti-area">
+                <div id="uti-inicio-central">
+                    <section class="uti-imagen-inicio" aria-label="Bienvenida institucional">
+                        <!-- Recurso institucional existente; puede sustituirse por una fotografía oficial. -->
+                        <img src="Imagen2.jpg" alt="Universidad Tecnológica Internacional" onerror="this.hidden=true">
+                        <h2>Biblioteca Digital UTI</h2>
+                        <p>Universidad Tecnológica Internacional<br>Apaxco · Tlaxcoapan · Atotonilco</p>
+                    </section>
+                </div>
+                <section id="uti-modulo-central" hidden aria-label="Área de trabajo">
+                    <div id="uti-modulo-cab">
+                        <span id="uti-modulo-titulo" aria-live="polite">Módulo</span>
+                        <a id="uti-modulo-enlace" href="index.html" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
+                    </div>
+                    <iframe id="uti-marco" title="Módulo de la Biblioteca Digital UTI" src="about:blank"></iframe>
+                </section>
+            </div>
+        </div>
+
 
 
         <!-- BIENVENIDA PERSONALIZADA -->
@@ -1713,6 +1789,112 @@
        04. INICIALIZAR BIBLIOTECA
        ================================================== */
 
+
+    /* La navegación lateral reutiliza el menú autorizado que ya genera el encabezado. */
+    let abrirEnEscritorio = null;
+    function configurarEscritorio() {
+        if (window.self !== window.top) return;
+        const original = document.querySelector('#uti-encabezado .uti-menu');
+        if (!original || !original.querySelector('a[href]')) return;
+        const escritorio = campo('uti-escritorio');
+        const inicio = campo('uti-inicio-central');
+        const modulo = campo('uti-modulo-central');
+        const marco = campo('uti-marco');
+        const lateral = original.cloneNode(true);
+        const base = new URL('./', window.location.href);
+        const rutas = new Map();
+        function ruta(url) {
+            try {
+                const u = new URL(url, base);
+                if (u.origin !== base.origin || !u.pathname.startsWith(base.pathname)) return null;
+                const archivo = u.pathname.slice(base.pathname.length) || 'index.html';
+                if (!/^[a-z0-9-]+\.html$/i.test(archivo)) return null;
+                return { archivo, url:u.href };
+            } catch (_) { return null; }
+        }
+        lateral.querySelectorAll('a[href]').forEach(a => {
+            const destino = ruta(a.getAttribute('href'));
+            if (!destino) return;
+            const etiqueta = a.textContent.trim() || destino.archivo;
+            a.title = etiqueta;
+            a.setAttribute('aria-label', etiqueta);
+            rutas.set(destino.archivo, { a, etiqueta });
+        });
+        if (!rutas.has('index.html') || !rutas.has('libros.html')) return;
+        campo('uti-lateral-menu').appendChild(lateral);
+        const bienvenida = document.querySelector('main > .inicio-portada');
+        if (bienvenida) inicio.prepend(bienvenida);
+        function activar(archivo) {
+            rutas.forEach(({a}, nombre) => {
+                a.classList.toggle('activo', nombre === archivo);
+                if (nombre === archivo) a.setAttribute('aria-current','page');
+                else a.removeAttribute('aria-current');
+            });
+        }
+        function mostrarInicio() {
+            modulo.hidden = true;
+            inicio.hidden = false;
+            if (marco.getAttribute('src') !== 'about:blank') marco.src = 'about:blank';
+            activar('index.html');
+        }
+        function mostrarModulo(destino) {
+            const r = ruta(destino);
+            if (!r || !rutas.has(r.archivo)) return false;
+            if (r.archivo === 'index.html') { mostrarInicio(); return true; }
+            inicio.hidden = true;
+            modulo.hidden = false;
+            activar(r.archivo);
+            const titulo = rutas.get(r.archivo).etiqueta;
+            campo('uti-modulo-titulo').textContent = titulo;
+            campo('uti-modulo-enlace').href = r.url;
+            marco.title = titulo + ' | Biblioteca Digital UTI';
+            marco.src = r.url;
+            return true;
+        }
+        lateral.addEventListener('click', evento => {
+            const a = evento.target.closest('a[href]');
+            if (!a || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey || evento.button !== 0) return;
+            if (mostrarModulo(a.href)) evento.preventDefault();
+        });
+        campo('uti-plegar').addEventListener('click', () => {
+            const plegado = escritorio.classList.toggle('uti-menu-plegado');
+            const boton = campo('uti-plegar');
+            boton.setAttribute('aria-expanded', String(!plegado));
+            boton.setAttribute('aria-label', plegado ? 'Expandir menú' : 'Contraer menú');
+            boton.title = plegado ? 'Expandir menú' : 'Contraer menú';
+        });
+        marco.addEventListener('load', () => {
+            if (modulo.hidden) return;
+            try {
+                const actual = marco.contentWindow.location.href;
+                if (actual === 'about:blank') return;
+                const r = ruta(actual);
+                if (!r) return;
+                // Si la sesión terminó, regresar al acceso principal, no iniciar sesión dentro del marco.
+                if (r.archivo === 'acceso.html') { window.location.replace(r.url); return; }
+                if (r.archivo === 'index.html') { mostrarInicio(); return; }
+                if (!rutas.has(r.archivo)) return;
+                activar(r.archivo);
+                campo('uti-modulo-titulo').textContent = rutas.get(r.archivo).etiqueta;
+                campo('uti-modulo-enlace').href = r.url;
+                const doc = marco.contentDocument;
+                if (doc && doc.head && !doc.getElementById('uti-vista-integrada')) {
+                    const estilo = doc.createElement('style');
+                    estilo.id = 'uti-vista-integrada';
+                    estilo.textContent = '#uti-encabezado,#uti-pie{display:none!important} main.uti-contenedor{width:100%!important;max-width:none!important;margin:0 auto!important;box-sizing:border-box;padding:12px!important}';
+                    doc.head.appendChild(estilo);
+                }
+            } catch (_) {
+                // Un recurso de otro origen no se modifica; conserva su navegación normal.
+            }
+        });
+        // Mantener la sesión y el encabezado original; sólo se cambia el área de presentación.
+        abrirEnEscritorio = mostrarModulo;
+        campo('aplicacion').classList.add('uti-escritorio-activo');
+        escritorio.hidden = false;
+        mostrarInicio();
+    }
+
     async function iniciarBiblioteca() {
 
         try {
@@ -1808,6 +1990,8 @@
 
             window.UTI_ICONOS.cargar();
 
+            configurarEscritorio();
+
 
             /* PIE INSTITUCIONAL */
 
@@ -1865,11 +2049,10 @@
 
             if (consulta) {
 
-                window.location.href =
-
-                    "libros.html?q=" +
-
-                    encodeURIComponent(consulta);
+                const destino = "libros.html?q=" + encodeURIComponent(consulta);
+                if (!abrirEnEscritorio || !abrirEnEscritorio(destino)) {
+                    window.location.href = destino;
+                }
 
             }
 
