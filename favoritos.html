@@ -1,1151 +1,231 @@
 <!DOCTYPE html>
-<html lang="es" translate="no">
+<html lang="es" translate="no"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="google" content="notranslate"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Mis favoritos | Biblioteca Digital UTI</title>
+<!-- UTI Favoritos v2.0: portadas privadas actualizadas e iconos de acciones. --><link rel="stylesheet" href="estilos.css?v=4.0"><style>
+[hidden]{display:none!important}.favoritos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:16px}.mod-card{display:flex;flex-direction:column;text-align:center;min-width:0;overflow-wrap:anywhere;padding:15px;border-top:3px solid #c6a15b}.mod-card h3{font-size:15px;line-height:1.35;color:#12365b;margin:10px 0 5px}.mod-card p{font-size:12px;color:#64748b;line-height:1.45;margin:4px 0}.mod-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:auto;padding-top:12px}.mod-actions button{display:inline-flex;align-items:center;justify-content:center;width:42px;min-width:42px;min-height:42px;padding:8px}.mod-actions svg{width:22px;height:22px}.uti-portada-recurso{height:190px;width:100%;overflow:hidden;border-radius:10px}.mod-cover{box-sizing:border-box;display:block;width:100%;height:100%;object-fit:contain;padding:8px;background:#f1f5f9;border:1px solid #dbe4ee;border-radius:10px}.uti-portada-defecto{box-sizing:border-box;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;background:#12365b;color:white;border:1px solid #c6a15b;border-radius:10px}.uti-portada-marca{font-size:32px;font-weight:800;color:#e8d3a5}.uti-portada-defecto small{font-size:10px;color:#e8d3a5}.tipo{align-self:center;background:#eaf0f7;color:#12365b;border-radius:5px;padding:4px 8px;font-size:11px;margin-top:6px}.favoritos-grid .uti-vacio{grid-column:1/-1;text-align:center;padding:20px}.uti-contenedor>.uti-portada{padding:12px 16px!important;min-height:0!important;text-align:center;margin-bottom:12px!important}.uti-portada h1{font-size:24px;margin:0!important}.busqueda-favoritos{padding:14px!important}.busqueda-fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.busqueda-fila input{flex:1;min-width:160px}.busqueda-favoritos label{display:block;margin-bottom:6px}.favoritos-resultados{display:flex;align-items:center;gap:12px;margin:16px 0 10px}.favoritos-resultados h2{font-size:20px;margin:0;color:#12365b}.favoritos-resultados p{margin:3px 0;font-size:12px}.favoritos-enlaces{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.ayuda{margin-top:20px;font-size:13px;color:#475569}.mod-actions button:focus-visible{outline:3px solid #c6a15b;outline-offset:2px}
 
-<head>
+/* Tarjetas de Mi colección: mismo lenguaje visual del catálogo UTI. */
+#resultados.favoritos-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));align-items:stretch;gap:18px}
+#resultados .mod-card{padding:16px;min-width:0;border:1px solid #dbe4ee;border-top:3px solid #c6a15b;border-radius:16px;background:#fff;text-align:center}
+#resultados .mod-card h3{font-size:16px;line-height:1.4;margin:12px 0 6px}
+#resultados .mod-card .mod-description{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5;margin:8px 0 12px}
+#resultados .uti-portada-recurso{position:relative;display:flex!important;align-items:center;justify-content:center;width:100%;height:212px;padding:8px;background:#f1f5f9;border:1px solid #dbe4ee;border-radius:12px;overflow:hidden}
+#resultados .uti-portada-recurso img.mod-cover[hidden],#resultados .uti-portada-recurso .uti-portada-defecto[hidden]{display:none!important}
+#resultados .uti-portada-recurso img.mod-cover:not([hidden]){display:block;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;padding:0;border:0;border-radius:4px;background:transparent}
+#resultados .uti-portada-recurso .uti-portada-defecto{width:100%;height:100%;min-height:0}
+#resultados .mod-actions{display:flex!important;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;padding-top:14px;margin-top:auto}
+#resultados .mod-actions .fav-action{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 44px;width:44px!important;min-width:44px!important;max-width:44px;height:44px!important;min-height:44px!important;padding:0!important;border:1px solid #c9d9e8!important;border-radius:9px!important;color:#12365b!important;background:#edf4fb!important;box-shadow:none!important;cursor:pointer}
+#resultados .mod-actions .fav-action.consultar{background:#12365b!important;color:#fff!important;border-color:#12365b!important}
+#resultados .mod-actions .fav-action.quitar{background:#fff1f2!important;color:#a11e2c!important;border-color:#fecdd3!important}
+#resultados .mod-actions .fav-action:hover:not(:disabled){filter:brightness(.95)}
+#resultados .mod-actions .fav-action:disabled{opacity:.5;cursor:wait}
+#resultados .mod-actions .fav-action svg{display:block!important;width:22px!important;height:22px!important;flex-shrink:0;pointer-events:none}
+#resultados .mod-actions .fav-action:focus-visible{outline:3px solid #c6a15b;outline-offset:2px}
+</style></head><body data-modulo="favoritos.html" data-roles="estudiante,docente,administrador,superadministrador"><div id="carga" class="uti-carga"><div class="logo-institucional"><img src="Imagen2.jpg" alt="UTI"></div><div class="uti-spinner"></div><h2>Biblioteca Digital UTI</h2><p id="carga-texto">Validando sesión y recuperando tus favoritos...</p><a href="acceso.html" class="uti-boton">Volver al acceso</a></div><div id="aplicacion" hidden><div id="uti-encabezado"></div><main class="uti-contenedor"><section class="uti-portada"><h1>Mi biblioteca personal</h1></section><div id="mensaje" class="uti-mensaje" role="status" aria-live="polite" hidden></div><section class="uti-panel busqueda-favoritos"><label for="buscar">Buscar material</label><div class="busqueda-fila"><input id="buscar" class="uti-input" type="search" placeholder="Escribe el título del recurso guardado..." autocomplete="off"><button id="limpiar" type="button" class="uti-boton uti-boton-secundario">Limpiar búsqueda</button><button id="actualizar" type="button" class="uti-boton uti-boton-dorado">Actualizar favoritos</button></div></section><section><div class="favoritos-resultados"><span data-uti-icono="marcador" data-tamanio="25"></span><div><h2>Mi colección</h2><p id="contador-favoritos" aria-live="polite">Cargando...</p></div></div><div id="resultados" class="favoritos-grid" aria-busy="true"></div></section><div class="favoritos-enlaces"><a href="libros.html" class="uti-boton">Explorar libros</a><a href="articulos.html" class="uti-boton uti-boton-secundario">Explorar investigaciones</a><a href="historial.html" class="uti-boton uti-boton-secundario">Mi historial</a></div><details class="ayuda"><summary>¿Cómo utilizar mis favoritos?</summary><p>Busca un recurso en el catálogo, guárdalo como favorito y consúltalo aquí. Puedes retirarlo de tu colección cuando quieras.</p><p>Los favoritos están asociados a tu cuenta institucional. La disponibilidad de los recursos depende de sus permisos y condiciones de acceso.</p></details></main><div id="uti-pie" data-publico="false"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="supabase.js"></script><script src="sesion.js"></script><script src="iconos.js?v=4.0"></script><script src="encabezado.js?v=6.0"></script><script src="pie.js?v=4.0"></script><script>
+(()=>{'use strict';const $=id=>document.getElementById(id);let perfil, favoritos=[], recursos=new Map(), ocupado=false;const firmas=new Map();const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const node = (tag, text = '', cls = '') => {
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google" content="notranslate">
-<meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer">
+    const n = document.createElement(tag);
 
-<title>Mis favoritos | Biblioteca Digital UTI</title>
+    n.textContent = text;
+    n.className = cls;
 
-<link rel="stylesheet" href="estilos.css?v=4.0">
+    return n;
 
-<style>
+};
 
-/* ==================================================
-   BIBLIOTECA DIGITAL UTI
-   RECURSOS FAVORITOS
-   VERSION 4.1
-   ================================================== */
 
-.favoritos-distintivo {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    background: rgba(198,161,91,.15);
-    border: 1px solid #c6a15b;
-    color: #e8d3a5;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 18px;
+const val = id => $(id)?.value || '';
+
+
+const match = (r, q) => norm(q)
+    .split(/\s+/)
+    .every(x => norm(r).includes(x));
+
+
+function msg(t, kind = 'info') {
+
+    const n = $('mensaje');
+
+    n.textContent = t;
+
+    n.className =
+        'uti-mensaje uti-mensaje-' + kind;
+
+    n.hidden = false;
+
 }
 
-/* ENCABEZADOS */
 
-.favoritos-seccion {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding-bottom: 20px;
-    margin-bottom: 25px;
-    border-bottom: 1px solid #dbe4ee;
+// SVG propio: evita depender del nombre o la versión de los iconos globales.
+const ACCIONES = {
+  'Consultar': {clase:'consultar', svg:'<path d="M2 5h7a3 3 0 0 1 3 3v13a4 4 0 0 0-4-3H2zM22 5h-7a3 3 0 0 0-3 3v13a4 4 0 0 1 4-3h6z"/>'},
+  'Descargar': {clase:'descargar', svg:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>'},
+  'Copiar referencia': {clase:'referencia', svg:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>'},
+  'Quitar favorito': {clase:'quitar', svg:'<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>'}
+};
+function btn(t, fn) {
+    const a=ACCIONES[t];
+    const b=node('button','','fav-action '+(a?.clase||''));
+    b.type='button'; b.title=t; b.setAttribute('aria-label',t);
+    if(a)b.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+a.svg+'</svg>';
+    else b.textContent=t;
+    b.onclick=async()=>{if(ocupado)return;b.disabled=true;try{await fn();}catch(e){msg(e.message||'Operación no disponible','error');}finally{b.disabled=false;}};
+    return b;
 }
 
-.favoritos-identidad {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
+function safe(v) {
 
-.favoritos-icono {
-    width: 52px;
-    height: 52px;
-    min-width: 52px;
-    background: #eaf0f7;
-    color: #12365b;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
+    try {
 
-.favoritos-seccion h2 {
-    color: #12365b;
-    font-size: 21px;
-    margin: 0;
-}
+        const u = new URL(v);
 
-.favoritos-seccion p {
-    color: #64748b;
-    font-size: 13px;
-    margin: 6px 0 0;
-}
+        return u.protocol === 'https:'
+            ? u.href
+            : null;
 
-/* ACCESOS RAPIDOS */
+    } catch {
 
-.favoritos-accesos {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 18px;
-    margin: 25px 0;
-}
+        return null;
 
-.favoritos-acceso {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    background: white;
-    border: 1px solid #dbe4ee;
-    border-radius: 12px;
-    padding: 20px;
-    color: #12365b;
-    text-decoration: none;
-    transition: .2s ease;
-}
-
-.favoritos-acceso:hover {
-    border-color: #c6a15b;
-    box-shadow: 0 5px 18px rgba(7,27,48,.08);
-    transform: translateY(-2px);
-}
-
-.favoritos-acceso strong {
-    display: block;
-    font-size: 14px;
-}
-
-.favoritos-acceso small {
-    display: block;
-    color: #64748b;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-/* BUSCADOR */
-
-.favoritos-buscador {
-    position: relative;
-    margin: 20px 0;
-}
-
-.favoritos-buscador input {
-    width: 100%;
-    min-height: 52px;
-    padding-left: 48px;
-    font-size: 14px;
-}
-
-.favoritos-buscador-icono {
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #64748b;
-    pointer-events: none;
-}
-
-.favoritos-herramientas {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.favoritos-herramientas small {
-    font-size: 12px;
-    color: #64748b;
-}
-
-/* COLECCION PERSONAL */
-
-.favoritos-resultados {
-    margin: 30px 0 20px;
-}
-
-.favoritos-resultados h2 {
-    color: #12365b;
-    font-size: 22px;
-    margin: 0;
-}
-
-.favoritos-grid {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fill,minmax(260px,1fr));
-    gap: 22px;
-}
-
-.mod-card {
-    display: flex;
-    flex-direction: column;
-    overflow-wrap: anywhere;
-    border-top: 3px solid #c6a15b;
-    transition: .2s ease;
-}
-
-.mod-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(7,27,48,.12);
-}
-
-.mod-card h3 {
-    color: #12365b;
-    font-size: 18px;
-    line-height: 1.5;
-    margin: 15px 0 10px;
-}
-
-.mod-card p {
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-.mod-cover {
-    width: 100%;
-    height: 230px;
-    object-fit: contain;
-    background: #f1f5f9;
-    padding: 15px;
-    border: 1px solid #dbe4ee;
-    border-radius: 10px;
-}
-
-.mod-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 18px;
-}
-
-.mod-actions button {
-    width: 100%;
-    min-height: 40px;
-    font-size: 12px;
-}
-
-.favoritos-grid .uti-tarjeta {
-    overflow-wrap: anywhere;
-}
-
-.favoritos-grid .uti-boton-rojo {
-    width: 100%;
-    margin-top: 15px;
-    min-height: 40px;
-}
-
-.favoritos-grid .uti-vacio {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 45px;
-    background: white;
-    border: 1px solid #dbe4ee;
-    border-radius: 12px;
-}
-
-/* OCULTAR BOTON DE GUARDAR EN RECURSOS
-   QUE YA PERTENECEN A FAVORITOS */
-
-.favoritos-grid .mod-actions
-button[data-favorito-guardado="true"] {
-    display: none;
-}
-
-/* INSTRUCCIONES */
-
-.favoritos-pasos {
-    display: grid;
-    grid-template-columns:
-        repeat(auto-fit,minmax(200px,1fr));
-    gap: 18px;
-    margin-top: 25px;
-}
-
-.favoritos-paso {
-    padding: 24px;
-    background: #f8fafc;
-    border: 1px solid #dbe4ee;
-    border-radius: 12px;
-}
-
-.favoritos-numero {
-    width: 35px;
-    height: 35px;
-    background: #12365b;
-    color: white;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 15px;
-}
-
-.favoritos-paso h3 {
-    color: #12365b;
-    font-size: 16px;
-    margin: 0 0 10px;
-}
-
-.favoritos-paso p {
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.8;
-    margin: 0;
-}
-
-/* PRIVACIDAD */
-
-.favoritos-privacidad {
-    display: flex;
-    align-items: flex-start;
-    gap: 18px;
-    background: #f8fafc;
-    border: 1px solid #dbe4ee;
-    border-left: 4px solid #c6a15b;
-    border-radius: 12px;
-    padding: 25px;
-    margin-top: 30px;
-}
-
-.favoritos-privacidad h3 {
-    color: #12365b;
-    font-size: 16px;
-    margin: 0 0 10px;
-}
-
-.favoritos-privacidad p {
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.8;
-    margin: 0;
-}
-
-.favoritos-acciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 25px;
-}
-
-/* DISEÑO RESPONSIVO */
-
-@media(max-width:800px) {
-
-    .favoritos-accesos {
-        grid-template-columns: 1fr;
-    }
-
-    .favoritos-seccion {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .favoritos-seccion h2 {
-        font-size: 18px;
-    }
-
-    .favoritos-grid {
-        grid-template-columns:
-            repeat(auto-fill,minmax(220px,1fr));
     }
 
 }
 
-@media(max-width:480px) {
+async function write(table, values) {
 
-    .favoritos-grid {
-        grid-template-columns: 1fr;
-    }
+    const { error } = await UTI_DB
+        .from(table)
+        .insert(values);
 
-    .favoritos-privacidad {
-        flex-direction: column;
-    }
+    if (error) {
 
-    .favoritos-acciones {
-        flex-direction: column;
-    }
+        throw Error(error.message);
 
-    .favoritos-herramientas {
-        align-items: stretch;
-        flex-direction: column;
     }
 
 }
 
-</style>
+function openResource(r, download = false) {
 
-</head>
+    const u = safe(
 
+        download
+            ? r.urlDescarga
+            : r.urlLectura
 
-<body
-    data-modulo="favoritos.html"
-    data-roles="estudiante,docente,administrador,superadministrador">
+    );
 
+    if (!u) return;
 
-<!-- ==============================================
-     VALIDACION DE SESION
-     ============================================== -->
 
-<div id="carga" class="uti-carga">
+    window.open(
 
-    <div class="logo-institucional">
+        u,
 
-        <img
-            src="Imagen2.jpg"
-            alt="Universidad Tecnológica Internacional">
+        '_blank',
 
-    </div>
-
-    <div class="uti-spinner"></div>
-
-    <h2>Biblioteca Digital UTI</h2>
-
-    <p id="carga-texto">
-
-        Validando sesión y recuperando tus favoritos...
-
-    </p>
-
-    <a
-        href="acceso.html"
-        class="uti-boton uti-boton-secundario">
-
-        Volver al acceso
-
-    </a>
-
-</div>
-
-
-<!-- ==============================================
-     APLICACION PROTEGIDA
-     ============================================== -->
-
-<div id="aplicacion" hidden>
-
-
-    <!-- ENCABEZADO INSTITUCIONAL -->
-
-    <div id="uti-encabezado"></div>
-
-
-    <main class="uti-contenedor">
-
-
-        <!-- PORTADA -->
-
-        <section class="uti-portada">
-
-            <div class="favoritos-distintivo">
-
-                <span
-                    data-uti-icono="favoritos"
-                    data-tamanio="17">
-
-                </span>
-
-                COLECCIÓN BIBLIOGRÁFICA PERSONAL
-
-            </div>
-
-            <div
-                data-uti-icono="favoritos"
-                data-tamanio="45">
-
-            </div>
-
-            <h1>Mi biblioteca personal</h1>
-
-            <div class="uti-linea-dorada"></div>
-
-            <p>
-
-                Organiza tus libros y artículos
-                científicos favoritos en un espacio
-                personal que facilite tus actividades
-                académicas y de investigación.
-
-            </p>
-
-        </section>
-
-
-        <!-- MENSAJES DEL SISTEMA -->
-
-        <div
-            id="mensaje"
-            class="uti-mensaje"
-            role="status"
-            aria-live="polite"
-            hidden>
-
-        </div>
-
-
-        <!-- ======================================
-             ACCESOS RAPIDOS
-             ====================================== -->
-
-        <div class="favoritos-accesos">
-
-
-            <a
-                href="libros.html"
-                class="favoritos-acceso">
-
-                <div
-                    class="favoritos-icono"
-                    data-uti-icono="libros"
-                    data-tamanio="27">
-
-                </div>
-
-                <div>
-
-                    <strong>Libros digitales</strong>
-
-                    <small>
-
-                        Encuentra nuevos libros
-
-                    </small>
-
-                </div>
-
-            </a>
-
-
-            <a
-                href="articulos.html"
-                class="favoritos-acceso">
-
-                <div
-                    class="favoritos-icono"
-                    data-uti-icono="articulos"
-                    data-tamanio="27">
-
-                </div>
-
-                <div>
-
-                    <strong>Artículos científicos</strong>
-
-                    <small>
-
-                        Explora publicaciones académicas
-
-                    </small>
-
-                </div>
-
-            </a>
-
-
-            <a
-                href="historial.html"
-                class="favoritos-acceso">
-
-                <div
-                    class="favoritos-icono"
-                    data-uti-icono="historial"
-                    data-tamanio="27">
-
-                </div>
-
-                <div>
-
-                    <strong>Mi historial</strong>
-
-                    <small>
-
-                        Recupera consultas anteriores
-
-                    </small>
-
-                </div>
-
-            </a>
-
-        </div>
-
-
-        <!-- ======================================
-             BUSCADOR PERSONAL
-             ====================================== -->
-
-        <section class="uti-panel">
-
-
-            <div class="favoritos-seccion">
-
-                <div class="favoritos-identidad">
-
-                    <div
-                        class="favoritos-icono"
-                        data-uti-icono="favoritos"
-                        data-tamanio="28">
-
-                    </div>
-
-                    <div>
-
-                        <h2>Mis recursos guardados</h2>
-
-                        <p>
-
-                            Consulta y administra tu
-                            colección bibliográfica personal.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <button
-                    type="button"
-                    id="actualizar"
-                    class="uti-boton uti-boton-dorado">
-
-                    <span
-                        data-uti-icono="actualizar"
-                        data-tamanio="18">
-
-                    </span>
-
-                    Actualizar favoritos
-
-                </button>
-
-            </div>
-
-
-            <label for="buscar">
-
-                Buscar en mi biblioteca personal
-
-            </label>
-
-
-            <div class="favoritos-buscador">
-
-                <span
-                    class="favoritos-buscador-icono"
-                    data-uti-icono="buscar"
-                    data-tamanio="22">
-
-                </span>
-
-                <input
-                    type="search"
-                    id="buscar"
-                    class="uti-input"
-                    autocomplete="off"
-                    placeholder="Escribe el título del recurso guardado...">
-
-            </div>
-
-
-            <div class="favoritos-herramientas">
-
-                <small>
-
-                    Los favoritos están asociados
-                    a tu cuenta institucional.
-
-                </small>
-
-                <button
-                    type="button"
-                    id="limpiar"
-                    class="uti-boton uti-boton-secundario">
-
-                    <span
-                        data-uti-icono="cerrar"
-                        data-tamanio="17">
-
-                    </span>
-
-                    Limpiar búsqueda
-
-                </button>
-
-            </div>
-
-        </section>
-
-
-        <!-- ======================================
-             RECURSOS FAVORITOS
-             ====================================== -->
-
-        <section>
-
-
-            <div class="favoritos-resultados">
-
-                <div class="favoritos-identidad">
-
-                    <div
-                        class="favoritos-icono"
-                        data-uti-icono="marcador"
-                        data-tamanio="27">
-
-                    </div>
-
-                    <div>
-
-                        <h2>Mi colección</h2>
-
-                        <p
-                            class="uti-subtitulo"
-                            id="contador-favoritos"
-                            aria-live="polite">
-
-                            Cargando recursos favoritos...
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- TARJETAS GENERADAS POR BIBLIOTECA.JS -->
-
-            <div
-                id="resultados"
-                class="favoritos-grid">
-
-                <div class="uti-vacio">
-
-                    Recuperando tus recursos guardados...
-
-                </div>
-
-            </div>
-
-
-        </section>
-
-
-        <!-- ======================================
-             COMO GUARDAR FAVORITOS
-             ====================================== -->
-
-        <section
-            class="uti-panel"
-            style="margin-top:35px">
-
-
-            <div class="favoritos-seccion">
-
-                <div class="favoritos-identidad">
-
-                    <div
-                        class="favoritos-icono"
-                        data-uti-icono="ayuda"
-                        data-tamanio="28">
-
-                    </div>
-
-                    <div>
-
-                        <h2>
-
-                            ¿Cómo utilizar mis favoritos?
-
-                        </h2>
-
-                        <p>
-
-                            Organiza fácilmente tus
-                            recursos de consulta frecuente.
-
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <div class="favoritos-pasos">
-
-
-                <article class="favoritos-paso">
-
-                    <div class="favoritos-numero">1</div>
-
-                    <h3>Busca un recurso</h3>
-
-                    <p>
-
-                        Localiza un libro o artículo
-                        científico dentro del catálogo
-                        de la biblioteca.
-
-                    </p>
-
-                </article>
-
-
-                <article class="favoritos-paso">
-
-                    <div class="favoritos-numero">2</div>
-
-                    <h3>Guarda como favorito</h3>
-
-                    <p>
-
-                        Selecciona el botón
-                        Guardar favorito disponible
-                        en la tarjeta del recurso.
-
-                    </p>
-
-                </article>
-
-
-                <article class="favoritos-paso">
-
-                    <div class="favoritos-numero">3</div>
-
-                    <h3>Consulta tu colección</h3>
-
-                    <p>
-
-                        Ingresa a esta sección
-                        para recuperar tus recursos
-                        guardados anteriormente.
-
-                    </p>
-
-                </article>
-
-
-                <article class="favoritos-paso">
-
-                    <div class="favoritos-numero">4</div>
-
-                    <h3>Organiza tus recursos</h3>
-
-                    <p>
-
-                        Puedes quitar de tu colección
-                        aquellos libros o artículos
-                        que ya no necesites.
-
-                    </p>
-
-                </article>
-
-
-            </div>
-
-
-            <div class="favoritos-acciones">
-
-                <a
-                    href="libros.html"
-                    class="uti-boton">
-
-                    <span
-                        data-uti-icono="libros"
-                        data-tamanio="18">
-
-                    </span>
-
-                    Explorar libros
-
-                </a>
-
-
-                <a
-                    href="articulos.html"
-                    class="uti-boton uti-boton-secundario">
-
-                    <span
-                        data-uti-icono="articulos"
-                        data-tamanio="18">
-
-                    </span>
-
-                    Explorar artículos
-
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- ======================================
-             PRIVACIDAD Y DISPONIBILIDAD
-             ====================================== -->
-
-        <section class="favoritos-privacidad">
-
-            <div
-                class="favoritos-icono"
-                data-uti-icono="seguridad"
-                data-tamanio="28">
-
-            </div>
-
-            <div>
-
-                <h3>
-
-                    Privacidad de tu biblioteca personal
-
-                </h3>
-
-                <p>
-
-                    Los recursos favoritos se encuentran
-                    asociados a tu cuenta personal.
-
-                    Al quitar un favorito únicamente
-                    se elimina su referencia de tu colección,
-                    sin afectar el catálogo institucional.
-
-                    Guardar un recurso como favorito
-                    no implica adquirir su propiedad
-                    ni obtener autorización para
-                    reproducirlo o distribuirlo.
-
-                    La disponibilidad de cada recurso
-                    dependerá de su publicación y
-                    condiciones de acceso.
-
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <div class="favoritos-acciones">
-
-            <a
-                href="perfil.html"
-                class="uti-boton">
-
-                <span
-                    data-uti-icono="perfil"
-                    data-tamanio="18">
-
-                </span>
-
-                Mi perfil institucional
-
-            </a>
-
-
-            <a
-                href="index.html"
-                class="uti-boton uti-boton-secundario">
-
-                <span
-                    data-uti-icono="inicio"
-                    data-tamanio="18">
-
-                </span>
-
-                Volver al inicio
-
-            </a>
-
-        </div>
-
-
-    </main>
-
-
-    <!-- PIE DE PAGINA INSTITUCIONAL -->
-
-    <div
-        id="uti-pie"
-        data-publico="false">
-
-    </div>
-
-</div>
-
-
-<!-- ==============================================
-     COMPONENTES DEL SISTEMA
-     ============================================== -->
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script src="config.js"></script>
-
-<script src="supabase.js"></script>
-
-<script src="sesion.js"></script>
-
-<script src="iconos.js?v=4.0"></script>
-
-<script src="encabezado.js?v=4.0"></script>
-
-<script src="pie.js?v=4.0"></script>
-
-<script src="biblioteca.js?v=4.1"></script>
-
-
-<!-- ==============================================
-     HERRAMIENTAS DE FAVORITOS
-     ============================================== -->
-
-<script>
-
-"use strict";
-
-(function () {
-
-    const buscar =
-        document.getElementById("buscar");
-
-    const resultados =
-        document.getElementById("resultados");
-
-    const contador =
-        document.getElementById("contador-favoritos");
-
-
-    /* ACTUALIZAR FAVORITOS */
-
-    document.getElementById("actualizar")
-
-        .addEventListener("click", function () {
-
-            this.disabled = true;
-
-            this.textContent =
-                "Actualizando favoritos...";
-
-            window.location.reload();
-
-        });
-
-
-    /* LIMPIAR BUSQUEDA */
-
-    document.getElementById("limpiar")
-
-        .addEventListener("click", function () {
-
-            buscar.value = "";
-
-            buscar.dispatchEvent(
-
-                new Event("input")
-
-            );
-
-            buscar.focus();
-
-        });
-
-
-    /* ACTUALIZAR CONTADOR DE RECURSOS */
-
-    function actualizarColeccion() {
-
-        const tarjetas =
-
-            resultados.querySelectorAll(
-                ".uti-tarjeta"
-            );
-
-        const vacio =
-
-            resultados.querySelector(
-                ".uti-vacio"
-            );
-
-
-        if (tarjetas.length > 0) {
-
-            contador.textContent =
-
-                tarjetas.length === 1
-
-                    ? "1 recurso encontrado"
-
-                    : tarjetas.length +
-                      " recursos encontrados";
-
-        } else if (
-
-            vacio &&
-            !vacio.textContent.includes("Recuperando")
-
-        ) {
-
-            contador.textContent =
-
-                "Sin recursos para mostrar";
-
-        }
-
-
-        /* EVITAR MOSTRAR GUARDAR FAVORITO
-           EN RECURSOS YA GUARDADOS */
-
-        resultados.querySelectorAll(
-            ".mod-actions button"
-        ).forEach(boton => {
-
-            if (
-
-                boton.textContent.trim() ===
-                "Guardar favorito"
-
-            ) {
-
-                boton.dataset.favoritoGuardado =
-                    "true";
-
-            }
-
-        });
-
-    }
-
-
-    /* OBSERVAR CAMBIOS EN LA COLECCION */
-
-    const observador = new MutationObserver(
-
-        actualizarColeccion
+        'noopener,noreferrer'
 
     );
 
 
-    observador.observe(resultados, {
+    const data = {
 
-        childList: true,
+        usuario_id: perfil.id,
 
-        subtree: true
+        libro_id: String(r.id),
 
-    });
+        titulo_libro: r.titulo || 'Sin título'
+
+    };
 
 
-    actualizarColeccion();
+    if (!download) {
 
-})();
+        data.autor = r.autor || null;
 
-</script>
+        data.categoria = r.tipo || null;
 
-</body>
+    }
 
-</html>
+
+    write(
+
+        download
+            ? 'descargas'
+            : 'consultas',
+
+        data
+
+    ).catch(() =>
+
+        msg(
+
+            'Se solicitó abrir el recurso, pero no se pudo registrar la actividad.',
+
+            'alerta'
+
+        )
+
+    );
+
+}
+
+
+/* ==================================================
+   TARJETAS BIBLIOGRÁFICAS
+   ================================================== */
+
+// Portadas privadas: la base guarda la ruta, nunca el enlace firmado.
+// URLs de corta duración, obtenidas con la sesión activa. No hacer público el bucket.
+async function firmarPortada(ruta, renovar=false) {
+    if(renovar)firmas.delete(ruta);
+    const ahora=Date.now(), anterior=firmas.get(ruta);
+    if(anterior&&anterior.vence>ahora)return anterior.promesa;
+    const entrada={vence:ahora+240000,promesa:null};
+    entrada.promesa=(async()=>{
+        const {data,error}=await UTI_DB.storage.from('portadas-biblioteca').createSignedUrl(ruta,300);
+        if(error||!data?.signedUrl||!safe(data.signedUrl))throw Error(error?.message||'Portada no disponible');
+        return data.signedUrl;
+    })();
+    firmas.set(ruta,entrada);
+    try{return await entrada.promesa;}catch(e){if(firmas.get(ruta)===entrada)firmas.delete(ruta);throw e;}
+}
+function crearPortada(r) {
+    const marco=node('div','','uti-portada-recurso');
+    const defecto=node('div','','uti-portada-defecto');
+    defecto.append(node('span','UTI','uti-portada-marca'),node('strong','Biblioteca Digital'),node('small',(r.tipo==='articulo'?'INVESTIGACIÓN':'LIBRO DIGITAL')+' · PORTADA NO DISPONIBLE'));
+    marco.append(defecto);
+    const ruta=String(r.portada||'').trim();
+    if(!ruta)return marco;
+    const externa=safe(ruta);
+    if(!externa&&!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\/[A-Za-z0-9_-]+\.(?:jpe?g|png|webp)$/i.test(ruta))return marco;
+    const img=node('img','','mod-cover');
+    img.alt='Portada de '+(r.titulo||'material bibliográfico');
+    img.decoding='async';img.loading='eager';img.referrerPolicy='no-referrer';img.hidden=true;
+    marco.append(img);
+    let reintento=false;
+    function mostrarError(e){img.hidden=true;defecto.hidden=false;console.warn('Portada no disponible:',r.id,e?.message||'Error de imagen');}
+    img.onload=()=>{defecto.hidden=true;img.hidden=false;};
+    img.onerror=async()=>{
+        if(!externa&&!reintento&&marco.isConnected){reintento=true;try{img.src=await firmarPortada(ruta,true);return;}catch(e){mostrarError(e);return;}}
+        mostrarError();
+    };
+    if(externa)img.src=externa;
+    else void firmarPortada(ruta).then(url=>{img.src=url;}).catch(mostrarError);
+    return marco;
+}
+
+function tarjeta(f){
+ const r=recursos.get(String(f.libro_id));const a=node('article','','uti-tarjeta mod-card');
+ if(r){a.append(crearPortada(r),node('span',r.tipo==='articulo'?'Trabajo de investigación':'Libro digital','tipo'),node('h3',r.titulo||f.titulo_libro||'Sin título'),node('p',[r.autor,r.anio,r.editorial||r.revista].filter(Boolean).join(' · ')),node('p',r.descripcion||'','mod-description'));}
+ else{a.append(node('h3',f.titulo_libro||'Material no disponible'),node('p','Este material ya no está disponible en el catálogo.'));}
+ const actions=node('div','','mod-actions');
+ if(r){if(safe(r.urlLectura))actions.append(btn('Consultar',()=>openResource(r)));if(r.descargaAutorizada===true&&safe(r.urlDescarga))actions.append(btn('Descargar',()=>openResource(r,true),'uti-boton-secundario'));actions.append(btn('Copiar referencia',async()=>{await navigator.clipboard.writeText(r.referenciaAPA||`${r.autor||''} (${r.anio||'s. f.'}). ${r.titulo||''}. ${r.editorial||r.revista||''}`);msg('Referencia copiada','correcto');},'uti-boton-secundario'));}
+ actions.append(btn('Quitar favorito',async()=>{if(ocupado)return;const {data,error}=await UTI_DB.from('favoritos').delete().eq('usuario_id',perfil.id).eq('libro_id',f.libro_id).select('id');if(error)throw error;if(!data?.length)throw Error('No se pudo confirmar la eliminación del favorito.');favoritos=favoritos.filter(x=>String(x.libro_id)!==String(f.libro_id));render();msg('Material retirado de favoritos','correcto');},'uti-boton-rojo'));a.append(actions);return a;
+}
+function render(){const q=norm($('buscar').value);const lista=favoritos.filter(f=>{const r=recursos.get(String(f.libro_id));return q.split(/\s+/).every(x=>norm([f.titulo_libro,r?.titulo,r?.autor].join(' ')).includes(x));});$('resultados').replaceChildren(...lista.map(tarjeta));if(!lista.length)$('resultados').append(node('p',q?'No encontramos materiales con esta búsqueda.':'Aún no tienes materiales guardados.','uti-vacio'));$('contador-favoritos').textContent=lista.length===1?'1 recurso encontrado':`${lista.length} recursos encontrados`;}
+async function cargar(){if(ocupado)return;ocupado=true;firmas.clear();$('actualizar').disabled=true;$('buscar').disabled=true;$('limpiar').disabled=true;$('resultados').setAttribute('aria-busy','true');$('resultados').replaceChildren(node('p','Recuperando tus materiales…','uti-vacio'));$('mensaje').hidden=true;try{const todos=[];for(let i=0;;i+=500){const {data,error}=await UTI_DB.from('favoritos').select('id,libro_id,titulo_libro').eq('usuario_id',perfil.id).order('id').range(i,i+499);if(error)throw error;todos.push(...data);if(data.length<500)break;}const mapa=new Map();const ids=[...new Set(todos.map(f=>String(f.libro_id)))];for(let i=0;i<ids.length;i+=100){const {data,error}=await UTI_DB.from('recursos_bibliograficos_uti').select('id,tipo,titulo,autor,anio,editorial,revista,descripcion,portada,urlLectura,urlDescarga,descargaAutorizada,referenciaAPA').eq('estatus','publicado').in('id',ids.slice(i,i+100));if(error)throw error;for(const r of data)mapa.set(String(r.id),r);}favoritos=todos;recursos=mapa;render();}catch(e){favoritos=[];recursos.clear();$('resultados').replaceChildren(node('p','No fue posible recuperar tu colección. Pulsa Actualizar favoritos.','uti-vacio'));$('contador-favoritos').textContent='No disponible';msg(e.message||'Error de consulta','error');}finally{ocupado=false;$('actualizar').disabled=false;$('buscar').disabled=false;$('limpiar').disabled=false;$('resultados').setAttribute('aria-busy','false');}}
+async function iniciar(){try{perfil=await UTI_ENCABEZADO.iniciar({contenedor:'uti-encabezado',roles:document.body.dataset.roles.split(',')});if(!perfil)return;if(perfil.activo!==true)throw Error('Cuenta no autorizada.');$('buscar').addEventListener('input',render);$('limpiar').onclick=()=>{$('buscar').value='';render();$('buscar').focus();};$('actualizar').onclick=cargar;window.addEventListener('pageshow',e=>{if(e.persisted&&perfil)void cargar();});$('carga').hidden=true;$('aplicacion').hidden=false;window.UTI_ICONOS?.cargar();await cargar();}catch(e){$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent='No fue posible acceder: '+e.message;const spinner=$('carga').querySelector('.uti-spinner');if(spinner)spinner.hidden=true;}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar,{once:true});else iniciar();})();</script></body></html>
