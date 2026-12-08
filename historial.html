@@ -1,953 +1,274 @@
 <!DOCTYPE html>
 <html lang="es" translate="no">
-
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google" content="notranslate">
-<meta name="robots" content="noindex,nofollow">
-<meta name="referrer" content="no-referrer">
-
-<title>Mi historial | Biblioteca Digital UTI</title>
-
-<link rel="stylesheet" href="estilos.css?v=4.0">
-
-<style>
-
-/* ==================================================
-   BIBLIOTECA DIGITAL UTI
-   HISTORIAL PERSONAL
-   VERSION 4.1
-   ================================================== */
-
-.historial-distintivo {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    background: rgba(198,161,91,.15);
-    border: 1px solid #c6a15b;
-    color: #e8d3a5;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    margin-bottom: 18px;
-}
-
-/* ENCABEZADOS */
-
-.historial-seccion {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding-bottom: 20px;
-    margin-bottom: 25px;
-    border-bottom: 1px solid #dbe4ee;
-}
-
-.historial-identidad {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.historial-icono {
-    width: 52px;
-    height: 52px;
-    min-width: 52px;
-    background: #eaf0f7;
-    color: #12365b;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.historial-seccion h2 {
-    color: #12365b;
-    font-size: 21px;
-    margin: 0;
-}
-
-.historial-seccion p {
-    color: #64748b;
-    font-size: 13px;
-    margin: 6px 0 0;
-}
-
-/* ACCESOS RAPIDOS */
-
-.historial-accesos {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 18px;
-    margin: 25px 0;
-}
-
-.historial-acceso {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    background: white;
-    border: 1px solid #dbe4ee;
-    border-radius: 12px;
-    padding: 20px;
-    color: #12365b;
-    text-decoration: none;
-    transition: .2s ease;
-}
-
-.historial-acceso:hover {
-    border-color: #c6a15b;
-    box-shadow: 0 5px 18px rgba(7,27,48,.08);
-    transform: translateY(-2px);
-}
-
-.historial-acceso strong {
-    display: block;
-    font-size: 14px;
-}
-
-.historial-acceso small {
-    display: block;
-    color: #64748b;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-/* TIPOS DE ACTIVIDAD */
-
-.historial-tipos {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 20px;
-    margin: 25px 0;
-}
-
-.historial-tipo {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    background: white;
-    border: 1px solid #dbe4ee;
-    border-top: 3px solid #c6a15b;
-    padding: 24px;
-    border-radius: 12px;
-}
-
-.historial-tipo h3 {
-    color: #12365b;
-    font-size: 17px;
-    margin: 0 0 8px;
-}
-
-.historial-tipo p {
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.7;
-    margin: 0;
-}
-
-/* FILTROS */
-
-.historial-filtros {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 20px;
-    margin: 25px 0;
-}
-
-.historial-buscador {
-    position: relative;
-}
-
-.historial-buscador input {
-    width: 100%;
-    min-height: 50px;
-    padding-left: 48px;
-}
-
-.historial-buscador-icono {
-    position: absolute;
-    left: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #64748b;
-    pointer-events: none;
-}
-
-.historial-filtros select {
-    min-height: 50px;
-}
-
-.historial-herramientas {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 20px;
-}
-
-.historial-herramientas small {
-    font-size: 12px;
-    color: #64748b;
-}
-
-/* TABLA DE ACTIVIDADES */
-
-.mod-table {
-    overflow-x: auto;
-    margin-top: 25px;
-}
-
-.mod-table table {
-    min-width: 750px;
-    width: 100%;
-}
-
-.mod-table th {
-    white-space: nowrap;
-}
-
-.mod-table td {
-    font-size: 13px;
-    line-height: 1.7;
-    vertical-align: middle;
-    overflow-wrap: anywhere;
-}
-
-.mod-table td:nth-child(2) {
-    color: #12365b;
-    font-weight: 650;
-}
-
-.mod-table tbody tr:hover {
-    background: #f8fafc;
-}
-
-.mod-table td:last-child {
-    min-width: 150px;
-}
-
-.mod-table .uti-boton {
-    font-size: 12px;
-}
-
-/* AVISO DE PRIVACIDAD */
-
-.historial-privacidad {
-    display: flex;
-    align-items: flex-start;
-    gap: 18px;
-    background: #f8fafc;
-    border: 1px solid #dbe4ee;
-    border-left: 4px solid #c6a15b;
-    border-radius: 12px;
-    padding: 25px;
-    margin-top: 30px;
-}
-
-.historial-privacidad h3 {
-    color: #12365b;
-    font-size: 16px;
-    margin: 0 0 10px;
-}
-
-.historial-privacidad p {
-    color: #64748b;
-    font-size: 13px;
-    line-height: 1.8;
-    margin: 0;
-}
-
-.historial-acciones {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 25px;
-}
-
-/* DISEÑO RESPONSIVO */
-
-@media(max-width:800px) {
-
-    .historial-accesos,
-    .historial-tipos,
-    .historial-filtros {
-        grid-template-columns: 1fr;
-    }
-
-    .historial-seccion {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .historial-seccion h2 {
-        font-size: 18px;
-    }
-
-    .historial-herramientas {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-}
-
-@media(max-width:480px) {
-
-    .historial-privacidad {
-        flex-direction: column;
-    }
-
-    .historial-acciones {
-        flex-direction: column;
-    }
-
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="google" content="notranslate">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Mi historial | Biblioteca Digital UTI</title>
+    <link rel="stylesheet" href="estilos.css?v=4.0">
+    <style>
+        /* BIBLIOTECA DIGITAL UTI | HISTORIAL PERSONAL | V4.2 */
+        .historial-distintivo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: rgba(198,161,91,.15);
+            border: 1px solid #c6a15b;
+            color: #e8d3a5;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+        .historial-seccion {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #dbe4ee;
+        }
+        .historial-identidad {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .historial-icono {
+            width: 52px;
+            height: 52px;
+            min-width: 52px;
+            background: #eaf0f7;
+            color: #12365b;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .historial-seccion h2 {
+            color: #12365b;
+            font-size: 21px;
+            margin: 0;
+        }
+        .historial-seccion p {
+            color: #64748b;
+            font-size: 13px;
+            margin: 6px 0 0;
+        }
+        /* FILTROS */
+        .historial-filtros {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        .historial-buscador { position: relative; }
+        .historial-buscador input {
+            width: 100%;
+            min-height: 50px;
+            padding-left: 48px;
+        }
+        .historial-buscador-icono {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #64748b;
+            pointer-events: none;
+        }
+        .historial-filtros select { min-height: 50px; }
+        .historial-herramientas {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .historial-herramientas small {
+            font-size: 12px;
+            color: #64748b;
+        }
+        /* TABLA DE ACTIVIDADES */
+        .mod-table { overflow-x: auto; margin-top: 25px; }
+        .mod-table table { min-width: 750px; width: 100%; }
+        .mod-table th { white-space: nowrap; }
+        .mod-table td {
+            font-size: 13px;
+            line-height: 1.7;
+            vertical-align: middle;
+            overflow-wrap: anywhere;
+        }
+        .mod-table td:nth-child(2) { color: #12365b; font-weight: 650; }
+        .mod-table tbody tr:hover { background: #f8fafc; }
+        .mod-table td:last-child { min-width: 150px; }
+        .mod-table .uti-boton { font-size: 12px; }
+        /* PRIVACIDAD */
+        .historial-privacidad {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            background: #f8fafc;
+            border: 1px solid #dbe4ee;
+            border-left: 4px solid #c6a15b;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        .historial-privacidad h3 { color: #12365b; font-size: 16px; margin: 0 0 10px; }
+        .historial-privacidad p { color: #64748b; font-size: 13px; line-height: 1.8; margin: 0; }
+        .historial-acciones { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 25px; }
+        @media(max-width:800px) {
+            .historial-filtros { grid-template-columns: 1fr; }
+            .historial-seccion { align-items: flex-start; flex-direction: column; }
+            .historial-seccion h2 { font-size: 18px; }
+            .historial-herramientas { align-items: stretch; flex-direction: column; }
+        }
+        @media(max-width:480px) {
+            .historial-privacidad, .historial-acciones { flex-direction: column; }
+        }
+    </style>
 </head>
-
-
-<body
-    data-modulo="historial.html"
-    data-roles="estudiante,docente,administrador,superadministrador">
-
-
-<!-- ==============================================
-     VALIDACION DE SESION
-     ============================================== -->
-
-<div id="carga" class="uti-carga">
-
-    <div class="logo-institucional">
-
-        <img
-            src="Imagen2.jpg"
-            alt="Universidad Tecnológica Internacional">
-
+<body data-modulo="historial.html" data-roles="estudiante,docente,administrador,superadministrador">
+    <!-- VALIDACION DE SESION -->
+    <div id="carga" class="uti-carga">
+        <div class="logo-institucional">
+            <img src="Imagen2.jpg" alt="Universidad Tecnológica Internacional">
+        </div>
+        <div class="uti-spinner"></div>
+        <h2>Biblioteca Digital UTI</h2>
+        <p id="carga-texto">Validando sesión y consultando tu historial...</p>
+        <a href="acceso.html" class="uti-boton uti-boton-secundario">Volver al acceso</a>
     </div>
-
-    <div class="uti-spinner"></div>
-
-    <h2>Biblioteca Digital UTI</h2>
-
-    <p id="carga-texto">
-
-        Validando sesión y consultando tu historial...
-
-    </p>
-
-    <a
-        href="acceso.html"
-        class="uti-boton uti-boton-secundario">
-
-        Volver al acceso
-
-    </a>
-
-</div>
-
-
-<!-- ==============================================
-     APLICACION PROTEGIDA
-     ============================================== -->
-
-<div id="aplicacion" hidden>
-
-
-    <!-- ENCABEZADO INSTITUCIONAL -->
-
-    <div id="uti-encabezado"></div>
-
-
-    <main class="uti-contenedor">
-
-
-        <!-- PORTADA -->
-
-        <section class="uti-portada">
-
-            <div class="historial-distintivo">
-
-                <span
-                    data-uti-icono="historial"
-                    data-tamanio="17">
-
-                </span>
-
-                SEGUIMIENTO PERSONAL DE ACTIVIDADES
-
-            </div>
-
-            <div
-                data-uti-icono="historial"
-                data-tamanio="45">
-
-            </div>
-
-            <h1>Mi historial bibliográfico</h1>
-
-            <div class="uti-linea-dorada"></div>
-
-            <p>
-
-                Consulta los registros de tu actividad
-                bibliográfica, recupera recursos previamente
-                consultados y revisa tus solicitudes
-                de descarga.
-
-            </p>
-
-        </section>
-
-
-        <!-- MENSAJES DEL SISTEMA -->
-
-        <div
-            id="mensaje"
-            class="uti-mensaje"
-            role="status"
-            aria-live="polite"
-            hidden>
-
-        </div>
-
-
-        <!-- ======================================
-             ACCESOS RAPIDOS
-             ====================================== -->
-
-        <div class="historial-accesos">
-
-
-            <a
-                href="libros.html"
-                class="historial-acceso">
-
-                <div
-                    class="historial-icono"
-                    data-uti-icono="libros"
-                    data-tamanio="27">
-
+    <!-- APLICACION PROTEGIDA -->
+    <div id="aplicacion" hidden>
+        <div id="uti-encabezado"></div>
+        <main class="uti-contenedor">
+            <section class="uti-portada">
+                <div class="historial-distintivo">
+                    <span data-uti-icono="historial" data-tamanio="17"></span>
+                    SEGUIMIENTO PERSONAL DE ACTIVIDADES
                 </div>
-
-                <div>
-
-                    <strong>Libros digitales</strong>
-
-                    <small>
-
-                        Explora nuevos recursos
-
-                    </small>
-
-                </div>
-
-            </a>
-
-
-            <a
-                href="articulos.html"
-                class="historial-acceso">
-
-                <div
-                    class="historial-icono"
-                    data-uti-icono="articulos"
-                    data-tamanio="27">
-
-                </div>
-
-                <div>
-
-                    <strong>Artículos científicos</strong>
-
-                    <small>
-
-                        Consulta publicaciones académicas
-
-                    </small>
-
-                </div>
-
-            </a>
-
-
-            <a
-                href="favoritos.html"
-                class="historial-acceso">
-
-                <div
-                    class="historial-icono"
-                    data-uti-icono="favoritos"
-                    data-tamanio="27">
-
-                </div>
-
-                <div>
-
-                    <strong>Mis favoritos</strong>
-
-                    <small>
-
-                        Accede a tus recursos guardados
-
-                    </small>
-
-                </div>
-
-            </a>
-
-        </div>
-
-
-        <!-- ======================================
-             TIPOS DE ACTIVIDADES
-             ====================================== -->
-
-        <div class="historial-tipos">
-
-
-            <article class="historial-tipo">
-
-                <div
-                    class="historial-icono"
-                    data-uti-icono="libroAbierto"
-                    data-tamanio="28">
-
-                </div>
-
-                <div>
-
-                    <h3>Consultas bibliográficas</h3>
-
-                    <p>
-
-                        Registro de libros y artículos
-                        abiertos desde el catálogo
-                        institucional.
-
-                    </p>
-
-                </div>
-
-            </article>
-
-
-            <article class="historial-tipo">
-
-                <div
-                    class="historial-icono"
-                    data-uti-icono="descarga"
-                    data-tamanio="28">
-
-                </div>
-
-                <div>
-
-                    <h3>Solicitudes de descarga</h3>
-
-                    <p>
-
-                        Registro de las solicitudes de
-                        descarga iniciadas desde la biblioteca.
-
-                    </p>
-
-                </div>
-
-            </article>
-
-        </div>
-
-
-        <!-- ======================================
-             REGISTRO PERSONAL
-             ====================================== -->
-
-        <section class="uti-panel">
-
-
-            <div class="historial-seccion">
-
-                <div class="historial-identidad">
-
-                    <div
-                        class="historial-icono"
-                        data-uti-icono="calendario"
-                        data-tamanio="28">
-
+                <div data-uti-icono="historial" data-tamanio="45"></div>
+                <h1>Mi historial bibliográfico</h1>
+                <div class="uti-linea-dorada"></div>
+                <p>Consulta los registros de tu actividad bibliográfica, recupera recursos previamente consultados y revisa tus solicitudes de descarga.</p>
+            </section>
+            <div id="mensaje" class="uti-mensaje" role="status" aria-live="polite" hidden></div>
+            <!-- REGISTRO PERSONAL: SIN TARJETAS DE ACCESOS NI DE TIPOS DE ACTIVIDAD -->
+            <section class="uti-panel">
+                <div class="historial-seccion">
+                    <div class="historial-identidad">
+                        <div class="historial-icono" data-uti-icono="calendario" data-tamanio="28"></div>
+                        <div>
+                            <h2>Registro de actividades</h2>
+                            <p>Consulta cronológica de tus actividades bibliográficas.</p>
+                        </div>
                     </div>
-
-                    <div>
-
-                        <h2>Registro de actividades</h2>
-
-                        <p>
-
-                            Consulta cronológica de
-                            tus actividades bibliográficas.
-
-                        </p>
-
+                    <button type="button" id="actualizar" class="uti-boton uti-boton-dorado">
+                        <span data-uti-icono="actualizar" data-tamanio="18"></span>
+                        Actualizar historial
+                    </button>
+                </div>
+                <div class="historial-filtros">
+                    <div class="uti-campo">
+                        <label for="buscar">Buscar en mi historial</label>
+                        <div class="historial-buscador">
+                            <span class="historial-buscador-icono" data-uti-icono="buscar" data-tamanio="22"></span>
+                            <input type="search" id="buscar" class="uti-input" autocomplete="off" placeholder="Buscar por título o autor...">
+                        </div>
                     </div>
-
-                </div>
-
-
-                <button
-                    type="button"
-                    id="actualizar"
-                    class="uti-boton uti-boton-dorado">
-
-                    <span
-                        data-uti-icono="actualizar"
-                        data-tamanio="18">
-
-                    </span>
-
-                    Actualizar historial
-
-                </button>
-
-            </div>
-
-
-            <!-- FILTROS -->
-
-            <div class="historial-filtros">
-
-
-                <div class="uti-campo">
-
-                    <label for="buscar">
-
-                        Buscar en mi historial
-
-                    </label>
-
-                    <div class="historial-buscador">
-
-                        <span
-                            class="historial-buscador-icono"
-                            data-uti-icono="buscar"
-                            data-tamanio="22">
-
-                        </span>
-
-                        <input
-                            type="search"
-                            id="buscar"
-                            class="uti-input"
-                            autocomplete="off"
-                            placeholder="Buscar por título o autor...">
-
+                    <div class="uti-campo">
+                        <label for="tipo">Tipo de actividad</label>
+                        <select id="tipo" class="uti-select">
+                            <option value="consultas">Consultas bibliográficas</option>
+                            <option value="descargas">Solicitudes de descarga</option>
+                        </select>
                     </div>
-
                 </div>
-
-
-                <div class="uti-campo">
-
-                    <label for="tipo">
-
-                        Tipo de actividad
-
-                    </label>
-
-                    <select
-                        id="tipo"
-                        class="uti-select">
-
-                        <option value="consultas">
-
-                            Consultas bibliográficas
-
-                        </option>
-
-                        <option value="descargas">
-
-                            Solicitudes de descarga
-
-                        </option>
-
-                    </select>
-
+                <div class="historial-herramientas">
+                    <small>Los registros se presentan del más reciente al más antiguo.</small>
+                    <button type="button" id="limpiar" class="uti-boton uti-boton-secundario">
+                        <span data-uti-icono="cerrar" data-tamanio="17"></span>
+                        Limpiar búsqueda
+                    </button>
                 </div>
-
+                <!-- TABLA GENERADA POR BIBLIOTECA.JS -->
+                <div class="uti-tabla-contenedor mod-table">
+                    <table class="uti-tabla">
+                        <thead>
+                            <tr>
+                                <th>Fecha y hora</th>
+                                <th>Recurso bibliográfico</th>
+                                <th>Autor</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="filas">
+                            <tr><td colspan="4">Cargando historial personal...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="uti-mensaje uti-mensaje-info" style="margin-top:25px">
+                    Los registros corresponden a las actividades efectuadas desde el catálogo institucional.
+                    Una solicitud de descarga registrada no necesariamente significa que el archivo se haya descargado completamente.
+                </div>
+            </section>
+            <!-- PRIVACIDAD DEL HISTORIAL -->
+            <section class="historial-privacidad">
+                <div class="historial-icono" data-uti-icono="seguridad" data-tamanio="28"></div>
+                <div>
+                    <h3>Privacidad y protección de tu historial</h3>
+                    <p>Este módulo está diseñado para mostrar únicamente las actividades asociadas a tu cuenta personal.
+                        El personal administrativo autorizado podrá consultar los registros necesarios para el seguimiento institucional,
+                        conforme a sus permisos y al aviso de privacidad aplicable.
+                        Las consultas realizadas directamente en plataformas externas no se incorporan automáticamente a este historial.</p>
+                </div>
+            </section>
+            <div class="historial-acciones">
+                <a href="perfil.html" class="uti-boton">
+                    <span data-uti-icono="perfil" data-tamanio="18"></span>
+                    Mi perfil institucional
+                </a>
+                <a href="privacidad.html" class="uti-boton uti-boton-secundario">
+                    <span data-uti-icono="documento" data-tamanio="18"></span>
+                    Aviso de privacidad
+                </a>
+                <a href="index.html" class="uti-boton uti-boton-secundario">
+                    <span data-uti-icono="inicio" data-tamanio="18"></span>
+                    Volver al inicio
+                </a>
             </div>
-
-
-            <div class="historial-herramientas">
-
-                <small>
-
-                    Los registros se presentan del
-                    más reciente al más antiguo.
-
-                </small>
-
-
-                <button
-                    type="button"
-                    id="limpiar"
-                    class="uti-boton uti-boton-secundario">
-
-                    <span
-                        data-uti-icono="cerrar"
-                        data-tamanio="17">
-
-                    </span>
-
-                    Limpiar búsqueda
-
-                </button>
-
-            </div>
-
-
-            <!-- ==================================
-                 TABLA GENERADA POR BIBLIOTECA.JS
-                 ================================== -->
-
-            <div class="uti-tabla-contenedor mod-table">
-
-                <table class="uti-tabla">
-
-                    <thead>
-
-                        <tr>
-
-                            <th>Fecha y hora</th>
-
-                            <th>Recurso bibliográfico</th>
-
-                            <th>Autor</th>
-
-                            <th>Acciones</th>
-
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody id="filas">
-
-                        <tr>
-
-                            <td colspan="4">
-
-                                Cargando historial personal...
-
-                            </td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
-            </div>
-
-
-            <div
-                class="uti-mensaje uti-mensaje-info"
-                style="margin-top:25px">
-
-                Los registros corresponden a las
-                actividades efectuadas desde el catálogo
-                institucional.
-
-                Una solicitud de descarga registrada
-                no necesariamente significa que el
-                archivo se haya descargado completamente.
-
-            </div>
-
-        </section>
-
-
-        <!-- ======================================
-             PRIVACIDAD DEL HISTORIAL
-             ====================================== -->
-
-        <section class="historial-privacidad">
-
-            <div
-                class="historial-icono"
-                data-uti-icono="seguridad"
-                data-tamanio="28">
-
-            </div>
-
-            <div>
-
-                <h3>
-
-                    Privacidad y protección de tu historial
-
-                </h3>
-
-                <p>
-
-                    Este módulo está diseñado para mostrar
-                    únicamente las actividades asociadas
-                    a tu cuenta personal.
-
-                    El personal administrativo autorizado
-                    podrá consultar los registros necesarios
-                    para el seguimiento institucional,
-                    conforme a sus permisos y al aviso
-                    de privacidad aplicable.
-
-                    Las consultas realizadas directamente
-                    en plataformas externas no se incorporan
-                    automáticamente a este historial.
-
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <div class="historial-acciones">
-
-            <a
-                href="perfil.html"
-                class="uti-boton">
-
-                <span
-                    data-uti-icono="perfil"
-                    data-tamanio="18">
-
-                </span>
-
-                Mi perfil institucional
-
-            </a>
-
-
-            <a
-                href="privacidad.html"
-                class="uti-boton uti-boton-secundario">
-
-                <span
-                    data-uti-icono="documento"
-                    data-tamanio="18">
-
-                </span>
-
-                Aviso de privacidad
-
-            </a>
-
-
-            <a
-                href="index.html"
-                class="uti-boton uti-boton-secundario">
-
-                <span
-                    data-uti-icono="inicio"
-                    data-tamanio="18">
-
-                </span>
-
-                Volver al inicio
-
-            </a>
-
-        </div>
-
-
-    </main>
-
-
-    <!-- PIE DE PAGINA INSTITUCIONAL -->
-
-    <div
-        id="uti-pie"
-        data-publico="false">
-
+        </main>
+        <div id="uti-pie" data-publico="false"></div>
     </div>
-
-</div>
-
-
-<!-- ==============================================
-     COMPONENTES DEL SISTEMA
-     ============================================== -->
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script src="config.js"></script>
-
-<script src="supabase.js"></script>
-
-<script src="sesion.js"></script>
-
-<script src="iconos.js?v=4.0"></script>
-
-<script src="encabezado.js?v=4.0"></script>
-
-<script src="pie.js?v=4.0"></script>
-
-<script src="biblioteca.js?v=4.1"></script>
-
-
-<!-- ==============================================
-     HERRAMIENTAS DEL HISTORIAL
-     ============================================== -->
-
-<script>
-
-"use strict";
-
-
-/* ACTUALIZAR HISTORIAL */
-
-document.getElementById("actualizar")
-
-    .addEventListener("click", function () {
-
-        this.disabled = true;
-
-        this.textContent = "Actualizando historial...";
-
-        window.location.reload();
-
-    });
-
-
-/* LIMPIAR BUSQUEDA */
-
-document.getElementById("limpiar")
-
-    .addEventListener("click", function () {
-
-        const buscar =
-            document.getElementById("buscar");
-
-        buscar.value = "";
-
-        buscar.dispatchEvent(
-
-            new Event("input")
-
-        );
-
-        buscar.focus();
-
-    });
-
-</script>
-
+    <!-- COMPONENTES ORIGINALES DEL SISTEMA -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="supabase.js"></script>
+    <script src="sesion.js"></script>
+    <script src="iconos.js?v=4.0"></script>
+    <script src="encabezado.js?v=4.0"></script>
+    <script src="pie.js?v=4.0"></script>
+    <script src="biblioteca.js?v=4.1"></script>
+    <script>
+        "use strict";
+        document.getElementById("actualizar").addEventListener("click", function () {
+            this.disabled = true;
+            this.textContent = "Actualizando historial...";
+            window.location.reload();
+        });
+        document.getElementById("limpiar").addEventListener("click", function () {
+            const buscar = document.getElementById("buscar");
+            buscar.value = "";
+            buscar.dispatchEvent(new Event("input"));
+            buscar.focus();
+        });
+    </script>
 </body>
-
 </html>
