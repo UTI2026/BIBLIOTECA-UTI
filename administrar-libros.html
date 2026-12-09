@@ -76,7 +76,7 @@
 <div class="ac-grid">
 <div class="ac-full"><label for="titulo">Título *</label><input id="titulo" required maxlength="500"></div>
 <div class="ac-full"><label for="autor">Autor(es) *</label><input id="autor" required maxlength="500"></div>
-<div><label for="codigo_institucional">Código institucional (opcional)</label><input id="codigo_institucional" maxlength="100" placeholder="LIB-UTI-000001"></div>
+<div><label for="codigo_institucional">Código institucional (opcional)</label><input id="codigo_institucional" maxlength="100" placeholder="Dejar vacío si no tiene código"><small class="ac-muted">Si lo capturas, debe ser único en todo el catálogo.</small></div>
 <div><label for="editorial">Editorial</label><input id="editorial" maxlength="250"></div>
 <div><label for="anio">Año de publicación</label><input id="anio" type="number" step="1" min="1" max="9999"></div>
 <div><label for="edicion">Edición</label><input id="edicion" maxlength="100"></div>
@@ -119,6 +119,11 @@
 </div>
 </section>
 <h2>Documento digital</h2>
+<div id="recuperacion-panel" class="ac-note" hidden>
+<label for="referencia-recuperacion"><strong>Recuperar un PDF ya transferido (opcional)</strong></label>
+<input id="referencia-recuperacion" type="text" maxlength="36" autocomplete="off" placeholder="Referencia UUID del intento anterior">
+<p class="ac-muted">Solo para una carga previa cuya evidencia documental fue confirmada. Usa la misma cuenta que envió el archivo. Si capturas una referencia, Guardar libro finalizará esa ficha sin reenviar el PDF. Puedes seleccionar el PDF localmente para extraer sus datos; comprueba que sea el mismo documento.</p>
+</div>
 <p class="ac-muted">Selecciona el libro digital en formato PDF desde tu equipo. No se aplica compresión automática; la transferencia está sujeta a los límites técnicos de los servicios.</p>
 <div id="zona-pdf" class="ac-drop">
 <p><strong>Adjuntar libro digital (PDF)</strong></p>
@@ -148,6 +153,9 @@ const textos=['titulo','autor','codigo_institucional','editorial','edicion','isb
 const ROLES=['superadministrador','administrador','bibliotecario','docente'];
 let carreras=[],materias=[],asignadas=new Set(),editando=null,pagina=0,total=0,ocupado=false,listando=false,listadoOK=false,catalogosOK=false,autorizado=false;
 let perfil=null, permisos=null, originalDocumento=null, archivoPDF=null, cargaIncierta=false;
+let referenciaBloqueada=false;
+const uuidRecuperacion=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const referenciaRecuperacion=()=>$('referencia-recuperacion').value.trim().toLowerCase();
 const esDocente=()=>perfil?.rol==='docente';
 const puedeEditar=()=>!esDocente() && permisos?.puede_editar===true;
 const puedeRetirar=()=>puedeEditar() && permisos?.puede_desactivar===true;
@@ -244,15 +252,18 @@ function pintarAsignadas(){
 }
 function mostrarDocumento(){
     const seleccionado=archivoPDF!==null;
+    const recuperando=!editando&&Boolean(referenciaRecuperacion());
+    $('recuperacion-panel').hidden=Boolean(editando);
+    $('referencia-recuperacion').readOnly=referenciaBloqueada;
     const existente=Boolean(originalDocumento?.urlLectura);
     const publicado=esDocente()||$('estatus').value==='publicado';
     const info=$('archivo-info');
     info.hidden=!seleccionado;
-    info.textContent=seleccionado?`${archivoPDF.name} · ${new Intl.NumberFormat('es-MX',{maximumFractionDigits:2}).format(archivoPDF.size/1048576)} MB · ${ocupado?'Procesando':'Listo para transferir'}`:'';
+    info.textContent=seleccionado?`${archivoPDF.name} · ${new Intl.NumberFormat('es-MX',{maximumFractionDigits:2}).format(archivoPDF.size/1048576)} MB · ${ocupado?'Procesando':recuperando?'Solo análisis local; no se transferirá':'Listo para transferir'}`:'';
     $('quitar-pdf').hidden=!seleccionado;
     $('zona-pdf').hidden=Boolean(editando);
-    $('estado-documento').textContent=cargaIncierta?'Resultado no confirmado. Revisa el catálogo y el repositorio antes de repetir.':ocupado?'Procesando el registro. No cierres ni recargues la página.':editando?(existente?'Se conserva el documento asociado. La sustitución del PDF no está habilitada en esta versión.':'Esta ficha no tiene PDF asociado. No puede publicarse como libro nuevo desde esta edición.'):seleccionado?'PDF listo. Al guardar, se transferirá a SharePoint y se registrará la ficha.':'Adjunta un PDF para guardar el libro.';
-    $('guardar').disabled=ocupado||analizandoPDF||portadaProcesando||cargaIncierta||(!editando&&!seleccionado)||(Boolean(editando)&&publicado&&!existente);
+    $('estado-documento').textContent=cargaIncierta?'Resultado no confirmado. Revisa el catálogo y el repositorio antes de repetir.':ocupado?'Procesando el registro. No cierres ni recargues la página.':editando?(existente?'Se conserva el documento asociado. La sustitución del PDF no está habilitada en esta versión.':'Esta ficha no tiene PDF asociado. No puede publicarse como libro nuevo desde esta edición.'):recuperando?'Recuperación: se registrará únicamente la ficha del PDF previamente verificado. No se reenviará el documento.':seleccionado?'PDF listo. Al guardar, se transferirá a SharePoint y se registrará la ficha.':'Adjunta un PDF para guardar el libro.';
+    $('guardar').disabled=ocupado||analizandoPDF||portadaProcesando||cargaIncierta||(!editando&&!seleccionado&&!recuperando)||(recuperando&&!uuidRecuperacion.test(referenciaRecuperacion()))||(Boolean(editando)&&publicado&&!existente);
     $('archivo-pdf').disabled=ocupado||analizandoPDF||cargaIncierta||Boolean(editando);$('auto-pdf').disabled=ocupado||analizandoPDF||cargaIncierta||Boolean(editando);$('auto-reintentar').hidden=!archivoPDF;$('auto-reintentar').disabled=ocupado||analizandoPDF||portadaProcesando||cargaIncierta;
     $('quitar-pdf').disabled=ocupado||analizandoPDF||cargaIncierta;
     $('archivo-portada').disabled=$('quitar-portada').disabled=ocupado||portadaProcesando||cargaIncierta;$('cancelar').disabled=ocupado||analizandoPDF||portadaProcesando;
@@ -265,6 +276,7 @@ function seleccionarPDF(f){
 $('archivo-pdf').addEventListener('change',e=>{if(e.target.files?.length)seleccionarPDF(e.target.files[0]);});
 $('quitar-pdf').onclick=()=>{if(!ocupado&&!analizandoPDF&&!cargaIncierta){autoLimpiarSugerencias();archivoPDF=null;$('archivo-pdf').value='';msg('form-msg','');mostrarDocumento();}};
 $('estatus').addEventListener('change',mostrarDocumento);
+$('referencia-recuperacion').addEventListener('input',mostrarDocumento);
 for(const evento of ['dragenter','dragover'])$('zona-pdf').addEventListener(evento,e=>{e.preventDefault();if(!ocupado)$('zona-pdf').classList.add('activo');});
 for(const evento of ['dragleave','drop'])$('zona-pdf').addEventListener(evento,e=>{e.preventDefault();$('zona-pdf').classList.remove('activo');});
 $('zona-pdf').addEventListener('drop',e=>{if(ocupado)return;const fs=e.dataTransfer?.files;if(fs?.length!==1){msg('form-msg','Selecciona un solo PDF por libro.','error');return;}$('archivo-pdf').value='';seleccionarPDF(fs[0]);});
@@ -350,7 +362,7 @@ function datosLegado(d){
    d.donacion_nombre_visible=nombre;d.donacion_nombre_autorizado=true;
  }
 }
-function abrir(r=null){if(!autorizado||!catalogosOK||!listadoOK||ocupado||portadaProcesando||cargaIncierta||(r&&!puedeEditar()))return;editando=r?.id||null;originalDocumento=r?{urlLectura:r.urlLectura??null,licencia:r.licencia??null,origen:r.origen_recurso??null}:null;$('form').reset();reiniciarPortada(r);autoReiniciar();cargarLegado(r);$('opciones-descarga').hidden=!(puedeEditar()&&(!r||r.origen_recurso==='sharepoint_uti'));$('permiso-descarga').value=r?.descargaAutorizada===true?'descarga':'solo_consulta';archivoPDF=null;cargaIncierta=false;if(!esDocente()){$('estatus').replaceChildren(new Option('Borrador','borrador'),new Option('Publicado','publicado'));if(r)$('estatus').add(new Option('Inactivo','inactivo'));}for(const k of textos)if(r)$(k).value=r[k]??'';if(r){$('anio').value=r.anio??'';$('paginas').value=r.paginas??'';$('estatus').value=r.estatus;}else{$('idioma').value='Español';$('estatus').value='publicado';}$('carrera').value='';actualizarCuatrimestres();asignadas=new Set(r?.asignaturas||[]);pintarAsignadas();msg('form-msg','');$('editor-titulo').textContent=r?'Editar libro':'Nuevo libro';$('editor').hidden=false;mostrarDocumento();$('editor').scrollIntoView({block:'start',behavior:'smooth'});$('titulo').focus({preventScroll:true});}
+function abrir(r=null){if(!autorizado||!catalogosOK||!listadoOK||ocupado||portadaProcesando||cargaIncierta||(r&&!puedeEditar()))return;editando=r?.id||null;originalDocumento=r?{urlLectura:r.urlLectura??null,licencia:r.licencia??null,origen:r.origen_recurso??null}:null;$('form').reset();referenciaBloqueada=false;$('referencia-recuperacion').value='';reiniciarPortada(r);autoReiniciar();cargarLegado(r);$('opciones-descarga').hidden=!(puedeEditar()&&(!r||r.origen_recurso==='sharepoint_uti'));$('permiso-descarga').value=r?.descargaAutorizada===true?'descarga':'solo_consulta';archivoPDF=null;cargaIncierta=false;if(!esDocente()){$('estatus').replaceChildren(new Option('Borrador','borrador'),new Option('Publicado','publicado'));if(r)$('estatus').add(new Option('Inactivo','inactivo'));}for(const k of textos)if(r)$(k).value=r[k]??'';if(r){$('anio').value=r.anio??'';$('paginas').value=r.paginas??'';$('estatus').value=r.estatus;}else{$('idioma').value='Español';$('estatus').value='publicado';}$('carrera').value='';actualizarCuatrimestres();asignadas=new Set(r?.asignaturas||[]);pintarAsignadas();msg('form-msg','');$('editor-titulo').textContent=r?'Editar libro':'Nuevo libro';$('editor').hidden=false;mostrarDocumento();$('editor').scrollIntoView({block:'start',behavior:'smooth'});$('titulo').focus({preventScroll:true});}
 function ponerIcono(b, icono, texto){
     b.replaceChildren();
     b.classList.add('ac-icono');
@@ -399,7 +411,8 @@ function datos(){
     for(const k of ['anio','paginas'])d[k]=$(k).value===''?null:Number($(k).value);
     d.asignaturas=[...asignadas];d.estatus=esDocente()?'publicado':$('estatus').value;
     if(!d.titulo||!d.autor)throw Error('Completa el título y el autor.');
-    if(!editando&&!archivoPDF)throw Error('Adjunta el documento PDF.');
+    if(!editando&&referenciaRecuperacion()&&!uuidRecuperacion.test(referenciaRecuperacion()))throw Error('La referencia de recuperación debe ser un UUID válido.');
+    if(!editando&&!archivoPDF&&!referenciaRecuperacion())throw Error('Adjunta el documento PDF.');
     if(d.estatus==='publicado'&&!d.asignaturas.length)throw Error('Selecciona y agrega al menos una asignatura.');
     if(editando&&d.estatus==='publicado'&&(!originalDocumento?.urlLectura||(originalDocumento.origen!=='sharepoint_uti'&&!originalDocumento.licencia)))throw Error('La ficha anterior no cumple los requisitos de publicación.');
     if(d.asignaturas.some(id=>!materias.some(m=>m.id===id)))throw Error('Hay asignaturas que ya no están en el catálogo. Corrige la clasificación.');
@@ -412,6 +425,24 @@ function datos(){
     }
     return d;
 }
+async function verificarCodigo(d){
+    if(!d.codigo_institucional)return;
+    // Comprobación previa de los registros visibles por RLS. UNIQUE en PostgreSQL sigue siendo la autoridad final.
+    let q=window.UTI_DB.from(tabla).select('id').eq('codigo_institucional',d.codigo_institucional);
+    if(editando)q=q.neq('id',editando);
+    const {data,error}=await q.limit(1);
+    if(error)throw Error('No se pudo comprobar el código institucional. Revisa la conexión o deja el campo vacío si es opcional.');
+    if(data?.length)throw Error('El código institucional ya existe. Captura uno diferente o deja el campo vacío. No se ha reenviado el PDF.');
+}
+async function recuperarFicha(d,ref){
+    const {data,error}=await window.UTI_DB.rpc('registrar_libro_documental_uti',{p_recurso_id:ref,p_datos:d});
+    if(error){
+        if(error.code==='23505')throw Error('El código institucional está duplicado. Cámbialo o déjalo vacío. El PDF previo no se ha reenviado.');
+        throw Error('No se confirmó la recuperación: '+(error.message||'error de registro')+'. Conserva la referencia.');
+    }
+    if(data?.correcto!==true||String(data.id).toLowerCase()!==ref||(!data.ya_registrado&&data.estatus!==d.estatus))throw Error('Respuesta de recuperación no confirmada. Verifica el catálogo antes de continuar.');
+    return data;
+}
 async function registrar(d,archivo){
     const meta=JSON.stringify({bytes:archivo.size,datos:d})+'\n';
     const paquete=new Blob([meta,archivo],{type:'application/octet-stream'});
@@ -423,6 +454,11 @@ async function registrar(d,archivo){
         let r=data;
         if(error?.context instanceof Response){try{r=await error.context.json();}catch{}}
         cargaIncierta=r?.carga_iniciada!==false;
+        if(r?.preparado===true&&r?.etapa==='registro_catalogo'&&typeof r.id==='string'&&uuidRecuperacion.test(r.id)){
+            $('referencia-recuperacion').value=r.id.toLowerCase();referenciaBloqueada=true;cargaIncierta=false;
+            const causa=r.codigo==='23505'?'El código institucional puede estar duplicado. Cámbialo o déjalo vacío. ':'';
+            throw Error(causa+'PDF previamente confirmado. Se habilitó la recuperación de la ficha con la misma referencia; no vuelvas a transferir el documento.');
+        }
         const mensaje=typeof r?.mensaje==='string'?r.mensaje:'El servidor no confirmó el registro.';
         const etapa=typeof r?.etapa==='string'?' Etapa: '+r.etapa+'.':'';
         const id=typeof r?.id==='string'?' Referencia: '+r.id+'.':'';
@@ -435,28 +471,31 @@ $('form').addEventListener('submit',async ev=>{
     let d;try{d=datos();}catch(e){msg('form-msg',e.message,'error');return;}
     if(esDocente()&&!confirm('¿Publicar este libro? Después de guardar no podrás editarlo.'))return;
     const archivo=archivoPDF;
+    const ref=editando?'':referenciaRecuperacion();
+    if(ref&&!confirm('¿Finalizar la ficha del PDF previamente transferido con referencia '+ref+'? No se volverá a enviar el PDF.'))return;
     ocupado=true;
     const controles=[...$('form').querySelectorAll('input,textarea,select,button'),...$('filas').querySelectorAll('button'),$('nuevo'),$('prev'),$('next'),$('actualizar')];
     const estados=controles.map(c=>c.disabled);controles.forEach(c=>c.disabled=true);
     mostrarDocumento();msg('form-msg',editando?'Guardando cambios…':'Transfiriendo PDF y registrando ficha. No cierres esta página.');
-    let ok=false;
+    let ok=false, yaRegistrado=false;
     const salir=e=>{e.preventDefault();e.returnValue='';};
     window.addEventListener('beforeunload',salir);
     try{
         await validar();
         if(editando&&!puedeEditar())throw Error('Edición no autorizada.');
         if(d.descargaAutorizada===true&&!puedeEditar())throw Error('No tienes permiso para autorizar descargas.');
+        await verificarCodigo(d);
         await incluirPortada(d);
         if(editando){
             if(!puedeEditar())throw Error('Edición no autorizada.');
             if(d.estatus==='inactivo'&&!puedeRetirar())throw Error('Desactivación no autorizada.');
             const {data,error}=await window.UTI_DB.from(tabla).update(d).eq('id',editando).eq('tipo','libro').select('id,estatus').single();
             if(error||!data?.id||data.estatus!==d.estatus)throw Error(error?.message||'No se confirmó la edición.');
-        }else{msg('form-msg','Transfiriendo PDF y registrando ficha. No cierres esta página.');await registrar(d,archivo);}
+        }else if(ref){msg('form-msg','Recuperando ficha sin reenviar el PDF…');const recuperada=await recuperarFicha(d,ref);yaRegistrado=recuperada.ya_registrado===true;}else{msg('form-msg','Transfiriendo PDF y registrando ficha. No cierres esta página.');await registrar(d,archivo);}
         ok=true;
-    }catch(e){msg('form-msg',(e.message||'No se confirmó la operación.')+(cargaIncierta?' No reenvíes el PDF. Verifica primero el catálogo y el repositorio.':' Corrige la causa antes de reintentar.'),'error');}
+    }catch(e){msg('form-msg',(e.message||'No se confirmó la operación.')+(cargaIncierta?' No reenvíes el PDF. Verifica primero el catálogo y el repositorio.':referenciaRecuperacion()?' Conserva la referencia; no reenvíes el PDF.':' Corrige la causa antes de reintentar.'),'error');}
     finally{window.removeEventListener('beforeunload',salir);ocupado=false;controles.forEach((c,i)=>c.disabled=estados[i]);mostrarDocumento();}
-    if(ok){reiniciarPortada(null);$('editor').hidden=true;editando=null;archivoPDF=null;pagina=0;await listar();if(listadoOK)msg('mensaje',d.estatus==='publicado'?'Libro guardado y publicado en el catálogo.':'Cambios guardados correctamente.','ok');window.scrollTo({top:0,behavior:'smooth'});}
+    if(ok){reiniciarPortada(null);$('editor').hidden=true;editando=null;archivoPDF=null;pagina=0;await listar();if(listadoOK)msg('mensaje',yaRegistrado?'La ficha ya existía. No se modificó ni se volvió a enviar el PDF.':d.estatus==='publicado'?'Libro guardado y publicado en el catálogo.':'Cambios guardados correctamente.','ok');window.scrollTo({top:0,behavior:'smooth'});}
 });
 $('carrera').onchange=actualizarCuatrimestres;$('cuatrimestre').onchange=actualizarMaterias;$('nuevo').onclick=()=>{if(!$('editor').hidden){msg('form-msg','Guarda o cancela la edición abierta antes de registrar otro libro.','error');return;}abrir();};$('cancelar').onclick=()=>{if(!ocupado&&!analizandoPDF&&!portadaProcesando){if(cargaIncierta){msg('form-msg','Verifica el catálogo y SharePoint antes de cerrar o repetir esta operación.','error');return;}reiniciarPortada(null);$('editor').hidden=true;}};$('prev').onclick=()=>{if(!listando&&pagina>0){pagina--;listar();}};$('next').onclick=()=>{if(!listando&&(pagina+1)*tam<total){pagina++;listar();}};$('actualizar').onclick=async()=>{try{await validar();await listar();}catch(e){autorizado=false;$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent=e.message;}};
 async function iniciar(){try{perfil=await window.UTI_ENCABEZADO.iniciar({contenedor:'uti-encabezado',roles:ROLES});if(!perfil)return;await validar();if(typeof window.UTI_CLASIFICACION?.pintar!=='function')throw Error('No se cargó el componente de clasificación académica. Verifica clasificacion-academica-uti.js.');configurarPerfil();iconosFormulario();autorizado=true;$('carga').hidden=true;$('aplicacion').hidden=false;[carreras,materias]=await Promise.all([json('carreras.json'),json('asignaturas.json')]);if(!carreras.length||!materias.length||materias.some(m=>!m.id||!m.carrera||m.cuatrimestre==null||!m.nombre))throw Error('Catálogo académico incompleto.');opciones($('carrera'),carreras.map(c=>[c.id,c.nombre]),'Seleccionar carrera');$('legado-carreras').replaceChildren(...carreras.map(c=>{const o=document.createElement('option');o.value=c.nombre;return o;}));actualizarCuatrimestres();catalogosOK=true;await listar();}catch(e){if(!autorizado){$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent=e.message||'Acceso no autorizado.';}else{msg('mensaje','No se pudo iniciar el módulo: '+e.message,'error');$('lista-msg').textContent='Actualiza la página para volver a cargar los catálogos.';}}}
