@@ -39,6 +39,9 @@
 
 .ac-portada-form{margin:18px 0;padding:16px;background:#f8fafc}.ac-portada-img{width:100%;height:240px;object-fit:contain;background:#fff;border:1px solid #dbe4ee;border-radius:10px;margin-bottom:10px}.ac-portada-form .ac-drop{padding:16px}
 .ac-legado [hidden]{display:none!important}.ac-legado label{display:block}.ac-legado .ac-check label{display:inline}.ac-legado select{margin-bottom:12px}.ac-legado-preview strong{display:block;margin:4px 0}
+
+.ac-modos{margin:0 0 22px;padding:17px;border:1px solid #cbdbe9;border-radius:14px;background:#f5f9fd}.ac-modos h3{margin:0 0 6px;color:#12365b}.ac-modos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0}.ac-modo{background:white;border:1px solid #cbd5e1;border-radius:10px;text-align:left;padding:14px;color:#12365b;font:inherit;cursor:pointer}.ac-modo strong,.ac-modo small{display:block}.ac-modo small{color:#52677c;margin-top:5px}.ac-modo[aria-pressed=true]{border:2px solid #15628e;background:#e8f4fb}.ac-modo:disabled{opacity:.62;cursor:not-allowed}.ac-auto-zone{background:white;border:1px dashed #6b9db8;border-radius:10px;padding:15px}.ac-auto-zone input{max-width:100%;margin:8px 0}.ac-auto-zone ul{margin:8px 0;padding-left:20px;font-size:13px;color:#24364b}.ac-auto-zone label{font-weight:700;color:#12365b}.ac-auto-progress{width:100%;height:8px;accent-color:#12658e}@media(max-width:720px){.ac-modos-grid{grid-template-columns:1fr}}
+.ac-modos-docente .ac-modos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:720px){.ac-modos-docente .ac-modos-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body data-modulo="administrar-libros.html" data-roles="superadministrador,administrador,bibliotecario,docente">
@@ -58,6 +61,18 @@
 <section id="editor" class="ac-panel" hidden>
 <h2 id="editor-titulo">Nuevo libro</h2><p id="nota-editor" class="ac-muted">Los campos con * son obligatorios. Puedes guardar un borrador antes de publicar.</p>
 <form id="form">
+<section id="modos-alta" class="ac-modos" hidden aria-labelledby="modos-titulo">
+<h3 id="modos-titulo">¿Cómo deseas registrar el libro?</h3><p class="ac-muted">Selecciona el método de registro. Los datos extraídos son sugerencias editables; nada se publica sin guardar.</p>
+<div class="ac-modos-grid">
+<button id="modo-manual" type="button" class="ac-modo" aria-pressed="true"><strong>01 · Captura manual</strong><small>Completa la ficha y adjunta el PDF.</small></button>
+<button id="modo-auto" type="button" class="ac-modo" aria-pressed="false"><strong>02 · Cargar desde PDF</strong><small>Extrae datos y portada automáticamente.</small></button>
+<button id="modo-excel" type="button" class="ac-modo" disabled><strong>03 · Importar Excel</strong><small>Próximamente · carga masiva</small></button>
+</div>
+<div id="auto-panel" class="ac-auto-zone" hidden>
+<label for="auto-pdf">Seleccionar libro PDF</label><br><input id="auto-pdf" type="file" accept="application/pdf,.pdf"><button id="auto-reintentar" type="button" class="uti-boton uti-boton-secundario" hidden>Analizar PDF seleccionado</button>
+<p id="auto-estado" role="status" aria-live="polite" class="ac-muted">Selecciona un PDF para iniciar el análisis local.</p><progress id="auto-progreso" class="ac-auto-progress" hidden></progress><ul id="auto-resultados" hidden></ul>
+<p class="ac-muted">Se revisan los metadatos y las primeras 12 páginas de texto. La portada propuesta es la primera página. Revisa los datos, la clasificación y los derechos de uso antes de guardar.</p>
+</div></section>
 <div class="ac-grid">
 <div class="ac-full"><label for="titulo">Título *</label><input id="titulo" required maxlength="500"></div>
 <div class="ac-full"><label for="autor">Autor(es) *</label><input id="autor" required maxlength="500"></div>
@@ -123,7 +138,7 @@
 </main><div id="uti-pie" data-publico="false"></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script><script src="supabase.js"></script><script src="sesion.js"></script><script src="iconos.js?v=4.0"></script><script src="encabezado.js?v=5.9"></script><script src="pie.js?v=4.0"></script>
+<script src="config.js"></script><script src="supabase.js"></script><script src="sesion.js"></script><script src="iconos.js?v=4.0"></script><script src="encabezado.js?v=6.2"></script><script src="pie.js?v=4.0"></script>
 <script src="clasificacion-academica-uti.js?v=1.0"></script>
 <script>
 (function(){
@@ -136,6 +151,63 @@ let perfil=null, permisos=null, originalDocumento=null, archivoPDF=null, cargaIn
 const esDocente=()=>perfil?.rol==='docente';
 const puedeEditar=()=>!esDocente() && permisos?.puede_editar===true;
 const puedeRetirar=()=>puedeEditar() && permisos?.puede_desactivar===true;
+const puedeAuto=()=>autorizado && ROLES.includes(perfil?.rol) && permisos?.puede_registrar===true;
+const puedeLegado=()=>autorizado && ['superadministrador','administrador','bibliotecario'].includes(perfil?.rol) && permisos?.puede_editar===true;
+let modoAlta='manual', analizandoPDF=false, autoValores=new Map(), autoPortada=null, autoModulo=null;
+function autoEstado(t){$('auto-estado').textContent=t;}
+function autoLimpiarSugerencias(){
+ for(const [k,v] of autoValores)if($(k).value===v)$(k).value=k==='idioma'?'Español':'';
+ autoValores.clear();
+ if(autoPortada && portadaBlob===autoPortada){reiniciarPortada(null);}autoPortada=null;
+ $('auto-resultados').replaceChildren();$('auto-resultados').hidden=true;
+}
+function autoReiniciar(){modoAlta='manual';autoValores.clear();autoPortada=null;$('auto-pdf').value='';$('auto-resultados').replaceChildren();$('auto-resultados').hidden=true;$('auto-panel').hidden=true;$('modo-manual').setAttribute('aria-pressed','true');$('modo-auto').setAttribute('aria-pressed','false');$('modos-alta').hidden=!(puedeAuto()&&!editando);$('modo-excel').hidden=esDocente();$('modos-alta').classList.toggle('ac-modos-docente',esDocente());autoEstado('Selecciona un PDF para iniciar el análisis local.');}
+function cambiarModo(m){if(!puedeAuto()||editando||ocupado||analizandoPDF||cargaIncierta)return;modoAlta=m;$('modo-manual').setAttribute('aria-pressed',String(m==='manual'));$('modo-auto').setAttribute('aria-pressed',String(m==='auto'));$('auto-panel').hidden=m!=='auto';$('auto-reintentar').hidden=!archivoPDF;}
+$('modo-manual').onclick=()=>cambiarModo('manual');$('modo-auto').onclick=()=>cambiarModo('auto');
+$('auto-pdf').onchange=e=>{const f=e.target.files?.[0];if(f&&puedeAuto()&&modoAlta==='auto')seleccionarPDF(f);e.target.value='';};
+$('auto-reintentar').onclick=()=>{if(archivoPDF)void analizarPDF(archivoPDF);};
+const normalPDF=v=>String(v??'').replace(/\s+/g,' ').trim();
+const clavePDF=v=>normalPDF(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+function isbnValido(v){const t=String(v).replace(/[^0-9Xx]/g,'').toUpperCase();if(/^97[89]\d{10}$/.test(t))return [...t].reduce((a,c,i)=>a+Number(c)*(i%2?3:1),0)%10===0?t:'';if(/^\d{9}[0-9X]$/.test(t))return [...t].reduce((a,c,i)=>a+(c==='X'?10:Number(c))*(10-i),0)%11===0?t:'';return '';}
+function buscarISBN(t){for(const m of t.matchAll(/ISBN(?:[- ]?1[03])?\s*[:：]?\s*([0-9Xx][0-9Xx \u2010-\u2015-]{9,30})/gi)){const c=m[1].replace(/[^0-9Xx]/g,'');for(const k of [13,10]){const v=isbnValido(c.slice(0,k));if(v)return v;}}return '';}
+function sugerirPDF(k,v,fuente){v=normalPDF(v);const campo=$(k);if(!v||!campo||campo.value.trim()&&!(k==='idioma'&&campo.value==='Español'))return false;if(campo.maxLength>0)v=v.slice(0,campo.maxLength);campo.value=v;if(!campo.value)return false;autoValores.set(k,campo.value);const li=document.createElement('li');li.textContent=campo.labels?.[0]?.textContent+' · '+fuente;$('auto-resultados').append(li);$('auto-resultados').hidden=false;return true;}
+async function analizarPDF(f){
+ if(!puedeAuto()||modoAlta!=='auto'||editando||ocupado||analizandoPDF||cargaIncierta||portadaProcesando||f!==archivoPDF)return;
+ if(f.size>60*1024*1024){autoEstado('El análisis local está limitado a 60 MB. El PDF sigue seleccionado para captura manual.');return;}
+ analizandoPDF=true;mostrarDocumento();$('auto-progreso').hidden=false;autoEstado('Leyendo metadatos y páginas iniciales…');let tarea=null,doc=null;
+ const controles=[...$('form').querySelectorAll('input,textarea,select,button')];const prev=controles.map(c=>c.disabled);controles.forEach(c=>c.disabled=true);
+ try{
+  if(await f.slice(0,5).text()!=='%PDF-')throw Error('El archivo no contiene una cabecera PDF válida.');
+  const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/6.5.438/';
+  if(!autoModulo){autoModulo=import(base+'pdf.min.mjs').catch(e=>{autoModulo=null;throw e;});}
+  const pdfjs=await autoModulo;pdfjs.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.mjs';
+  tarea=pdfjs.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false,enableXfa:false});doc=await tarea.promise;
+  let meta={};try{meta=await doc.getMetadata();}catch{}const info=meta.info||{},x=meta.metadata;const md=k=>{try{const v=x?.get(k);return Array.isArray(v)?v.join('; '):v;}catch{return '';}};
+  const nombre=f.name.replace(/\.pdf$/i,'').replace(/_/g,' ');const valido=v=>{v=normalPDF(v);return v.length>2&&!/^(untitled|sin t[ií]tulo|documento|unknown|desconocido|microsoft word|adobe acrobat|admin|usuario|scanner|pdf)$/i.test(v)&&!/^Microsoft Word\s*[-–]/i.test(v)?v:'';};
+  const titulo=valido(md('dc:title'))||valido(info.Title)||nombre;const fuenteTitulo=valido(md('dc:title'))||valido(info.Title)?'metadatos PDF':'nombre de archivo (revisar)';
+  sugerirPDF('titulo',titulo,fuenteTitulo);sugerirPDF('paginas',doc.numPages,'páginas del PDF');
+  let lineas=[],paginas=[];for(let i=1;i<=Math.min(12,doc.numPages);i++){
+   try{const pg=await doc.getPage(i),tc=await pg.getTextContent();let l='';const ls=[];for(const item of tc.items){if(typeof item.str!=='string')continue;l+=(l?' ':'')+item.str;if(item.hasEOL){if(l.trim())ls.push(normalPDF(l));l='';}}if(l.trim())ls.push(normalPDF(l));paginas.push(ls);lineas.push(...ls);pg.cleanup();}catch{}
+  }
+  const texto=lineas.join('\n');const buscarLinea=re=>{for(const l of lineas){const m=l.match(re);if(m)return normalPDF(m[1]);}return '';};
+  let autor=valido(md('dc:creator'))||valido(info.Author),fuenteAutor='metadatos PDF';
+  if(!autor){autor=buscarLinea(/^\s*(?:autor(?:a|es|as)?|escrito por)\s*[:：]\s*(.{3,180})$/i);fuenteAutor='páginas iniciales';}
+  if(!autor){for(const ls of paginas.slice(0,6)){const idx=ls.findIndex(l=>clavePDF(l)===clavePDF(titulo)||clavePDF(l)===clavePDF(nombre));if(idx<0)continue;const cand=ls.slice(idx+1,idx+4).find(l=>/^[\p{L}][\p{L} .’'–-]{5,100}$/u.test(l)&&l.split(/\s+/).length>=2&&l.split(/\s+/).length<=9&&!/editorial|edici[oó]n|universidad|cap[ií]tulo|derechos|colecci[oó]n|introducci[oó]n|contenido|publicaci[oó]n/i.test(l));if(cand){autor=cand;fuenteAutor='línea posterior al título (revisar)';break;}}}
+  sugerirPDF('autor',autor,fuenteAutor);
+  const editorial=valido(md('dc:publisher'))||buscarLinea(/^(?:©\s*)?(Editorial\s+[^\d]{2,120})$/i)||buscarLinea(/^editorial\s*[:：]\s*(.{2,120})$/i);
+  sugerirPDF('editorial',editorial,'metadatos o página legal (revisar)');
+  const isbn=buscarISBN(texto)||buscarISBN('ISBN '+normalPDF(md('dc:identifier')));sugerirPDF('isbn',isbn,'ISBN con dígito verificador válido');
+  const anio=buscarLinea(/(?:©|copyright|publicado en|año de publicaci[oó]n|primera edici[oó]n)[^\d]{0,90}((?:19|20)\d{2})(?!\d)/i);if(anio&&Number(anio)<=new Date().getFullYear()+1)sugerirPDF('anio',anio,'página legal (revisar edición)');
+  sugerirPDF('edicion',buscarLinea(/((?:primera|segunda|tercera|cuarta|quinta|sexta|s[eé]ptima|octava|novena|d[eé]cima|\d{1,2}[.ªºa]?)\s+edici[oó]n(?:\s+(?:revisada|ampliada|actualizada))?)/i),'páginas iniciales');
+  const idioma=normalPDF(md('dc:language')||info.Language).toLowerCase();const idiomas={es:'Español',en:'Inglés',fr:'Francés',pt:'Portugués',de:'Alemán',it:'Italiano'};if(idiomas[idioma.split(/[-_]/)[0]])sugerirPDF('idioma',idiomas[idioma.split(/[-_]/)[0]],'metadatos PDF');
+  sugerirPDF('tema',valido(md('dc:subject'))||valido(info.Keywords),'palabras clave del PDF');sugerirPDF('descripcion',valido(md('dc:description'))||valido(info.Subject),'descripción o asunto del PDF (revisar)');
+  if(!portadaBlob&&!portadaOriginal){try{autoEstado('Generando portada desde la primera página…');const pg=await doc.getPage(1);const vp0=pg.getViewport({scale:1});const vp=pg.getViewport({scale:Math.min(3,1400/Math.max(vp0.width,vp0.height))});const c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);const ctx=c.getContext('2d',{alpha:false});await pg.render({canvas:c,canvasContext:ctx,viewport:vp,background:'#ffffff'}).promise;const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.86));if(b&&b.size<5*1024*1024){await seleccionarPortada(new File([b],'portada-pdf.jpg',{type:'image/jpeg'}));autoPortada=portadaBlob;}c.width=c.height=0;pg.cleanup();}catch{}}
+  const faltan=['titulo','autor','editorial','anio','edicion','isbn','tema','descripcion'].filter(k=>!$(k).value.trim()).length;
+  autoEstado('Análisis terminado: '+autoValores.size+' campos sugeridos. '+(autoPortada?'Portada generada. ':'Portada no generada o ya seleccionada. ')+(faltan?faltan+' campos bibliográficos sin datos detectables. ':'')+'Revisa los datos antes de guardar.'+(texto.length<100?' PDF posiblemente escaneado: esta versión no incluye OCR.':''));
+ }catch(e){autoEstado('No se completó el análisis: '+(e?.message||'error de lectura')+'. Puedes completar la ficha manualmente; el archivo permanece seleccionado.');}
+ finally{try{await tarea?.destroy();}catch{}analizandoPDF=false;controles.forEach((c,i)=>c.disabled=prev[i]);$('auto-progreso').hidden=true;mostrarDocumento();}
+}
+
 function msg(id,text,tipo=''){const el=$(id);el.textContent=text;el.className='ac-msg'+(tipo?' '+tipo:'');el.hidden=!text;}
 function detalle(e){return e?.code ? ` (código ${e.code})`:'';}
 async function validar(){
@@ -180,18 +252,18 @@ function mostrarDocumento(){
     $('quitar-pdf').hidden=!seleccionado;
     $('zona-pdf').hidden=Boolean(editando);
     $('estado-documento').textContent=cargaIncierta?'Resultado no confirmado. Revisa el catálogo y el repositorio antes de repetir.':ocupado?'Procesando el registro. No cierres ni recargues la página.':editando?(existente?'Se conserva el documento asociado. La sustitución del PDF no está habilitada en esta versión.':'Esta ficha no tiene PDF asociado. No puede publicarse como libro nuevo desde esta edición.'):seleccionado?'PDF listo. Al guardar, se transferirá a SharePoint y se registrará la ficha.':'Adjunta un PDF para guardar el libro.';
-    $('guardar').disabled=ocupado||portadaProcesando||cargaIncierta||(!editando&&!seleccionado)||(Boolean(editando)&&publicado&&!existente);
-    $('archivo-pdf').disabled=ocupado||cargaIncierta||Boolean(editando);
-    $('quitar-pdf').disabled=ocupado||cargaIncierta;
-    $('archivo-portada').disabled=$('quitar-portada').disabled=ocupado||portadaProcesando||cargaIncierta;$('cancelar').disabled=ocupado||portadaProcesando;
+    $('guardar').disabled=ocupado||analizandoPDF||portadaProcesando||cargaIncierta||(!editando&&!seleccionado)||(Boolean(editando)&&publicado&&!existente);
+    $('archivo-pdf').disabled=ocupado||analizandoPDF||cargaIncierta||Boolean(editando);$('auto-pdf').disabled=ocupado||analizandoPDF||cargaIncierta||Boolean(editando);$('auto-reintentar').hidden=!archivoPDF;$('auto-reintentar').disabled=ocupado||analizandoPDF||portadaProcesando||cargaIncierta;
+    $('quitar-pdf').disabled=ocupado||analizandoPDF||cargaIncierta;
+    $('archivo-portada').disabled=$('quitar-portada').disabled=ocupado||portadaProcesando||cargaIncierta;$('cancelar').disabled=ocupado||analizandoPDF||portadaProcesando;
 }
 function seleccionarPDF(f){
-    if(ocupado||cargaIncierta||editando||!f)return;
-    if(!/\.pdf$/i.test(f.name)||f.size===0){$('archivo-pdf').value='';archivoPDF=null;mostrarDocumento();msg('form-msg','Selecciona un archivo PDF no vacío.','error');return;}
-    archivoPDF=f;msg('form-msg','');mostrarDocumento();
+    if(ocupado||analizandoPDF||portadaProcesando||cargaIncierta||editando||!f)return;
+    if(!/\.pdf$/i.test(f.name)||f.size===0){$('archivo-pdf').value='';autoLimpiarSugerencias();archivoPDF=null;mostrarDocumento();msg('form-msg','Selecciona un archivo PDF no vacío.','error');return;}
+    if(archivoPDF!==f)autoLimpiarSugerencias();archivoPDF=f;msg('form-msg','');mostrarDocumento();if(puedeAuto()&&modoAlta==='auto')void analizarPDF(f);
 }
 $('archivo-pdf').addEventListener('change',e=>{if(e.target.files?.length)seleccionarPDF(e.target.files[0]);});
-$('quitar-pdf').onclick=()=>{if(!ocupado&&!cargaIncierta){archivoPDF=null;$('archivo-pdf').value='';msg('form-msg','');mostrarDocumento();}};
+$('quitar-pdf').onclick=()=>{if(!ocupado&&!analizandoPDF&&!cargaIncierta){autoLimpiarSugerencias();archivoPDF=null;$('archivo-pdf').value='';msg('form-msg','');mostrarDocumento();}};
 $('estatus').addEventListener('change',mostrarDocumento);
 for(const evento of ['dragenter','dragover'])$('zona-pdf').addEventListener(evento,e=>{e.preventDefault();if(!ocupado)$('zona-pdf').classList.add('activo');});
 for(const evento of ['dragleave','drop'])$('zona-pdf').addEventListener(evento,e=>{e.preventDefault();$('zona-pdf').classList.remove('activo');});
@@ -240,7 +312,9 @@ function actualizarLegado(){
  $('legado-previa-identidad').textContent=['colectivo','personal'].includes(modo)?[carrera,generacion?'Generación '+generacion:''].filter(Boolean).join(' · '):'';
 }
 function cargarLegado(r){
- $('legado-editor').hidden=Boolean(r&&!puedeEditar());
+ $('legado-editor').hidden=!puedeLegado();
+ $('legado-editor').inert=!puedeLegado();
+ if(!puedeLegado())r=null;
  $('material_donado').checked=r?.material_donado===true;
  $('donacion_carrera').value=r?.donacion_carrera??'';
  $('donacion_generacion').value=r?.donacion_generacion??'';
@@ -256,6 +330,11 @@ for(const k of ['material_donado','legado-modo'])$(k).addEventListener('change',
 for(const k of ['donante-nombres','donante-apellido1','donante-apellido2','donacion_carrera','donacion_generacion'])$(k).addEventListener('input',()=>{$('donacion_nombre_autorizado').checked=false;actualizarLegado();});
 $('donacion_nombre_autorizado').addEventListener('change',actualizarLegado);
 function datosLegado(d){
+ if(!puedeLegado()){
+   d.material_donado=false;d.mostrar_reconocimiento=false;
+   d.donacion_carrera=null;d.donacion_generacion=null;
+   d.donacion_nombre_visible=null;d.donacion_nombre_autorizado=false;return;
+ }
  d.material_donado=$('material_donado').checked;
  const modo=d.material_donado?$('legado-modo').value:'ninguno';
  d.mostrar_reconocimiento=modo!=='ninguno';
@@ -271,7 +350,7 @@ function datosLegado(d){
    d.donacion_nombre_visible=nombre;d.donacion_nombre_autorizado=true;
  }
 }
-function abrir(r=null){if(!autorizado||!catalogosOK||!listadoOK||ocupado||portadaProcesando||cargaIncierta||(r&&!puedeEditar()))return;editando=r?.id||null;originalDocumento=r?{urlLectura:r.urlLectura??null,licencia:r.licencia??null,origen:r.origen_recurso??null}:null;$('form').reset();reiniciarPortada(r);cargarLegado(r);$('opciones-descarga').hidden=!(puedeEditar()&&(!r||r.origen_recurso==='sharepoint_uti'));$('permiso-descarga').value=r?.descargaAutorizada===true?'descarga':'solo_consulta';archivoPDF=null;cargaIncierta=false;if(!esDocente()){$('estatus').replaceChildren(new Option('Borrador','borrador'),new Option('Publicado','publicado'));if(r)$('estatus').add(new Option('Inactivo','inactivo'));}for(const k of textos)if(r)$(k).value=r[k]??'';if(r){$('anio').value=r.anio??'';$('paginas').value=r.paginas??'';$('estatus').value=r.estatus;}else{$('idioma').value='Español';$('estatus').value='publicado';}$('carrera').value='';actualizarCuatrimestres();asignadas=new Set(r?.asignaturas||[]);pintarAsignadas();msg('form-msg','');$('editor-titulo').textContent=r?'Editar libro':'Nuevo libro';$('editor').hidden=false;mostrarDocumento();$('editor').scrollIntoView({block:'start',behavior:'smooth'});$('titulo').focus({preventScroll:true});}
+function abrir(r=null){if(!autorizado||!catalogosOK||!listadoOK||ocupado||portadaProcesando||cargaIncierta||(r&&!puedeEditar()))return;editando=r?.id||null;originalDocumento=r?{urlLectura:r.urlLectura??null,licencia:r.licencia??null,origen:r.origen_recurso??null}:null;$('form').reset();reiniciarPortada(r);autoReiniciar();cargarLegado(r);$('opciones-descarga').hidden=!(puedeEditar()&&(!r||r.origen_recurso==='sharepoint_uti'));$('permiso-descarga').value=r?.descargaAutorizada===true?'descarga':'solo_consulta';archivoPDF=null;cargaIncierta=false;if(!esDocente()){$('estatus').replaceChildren(new Option('Borrador','borrador'),new Option('Publicado','publicado'));if(r)$('estatus').add(new Option('Inactivo','inactivo'));}for(const k of textos)if(r)$(k).value=r[k]??'';if(r){$('anio').value=r.anio??'';$('paginas').value=r.paginas??'';$('estatus').value=r.estatus;}else{$('idioma').value='Español';$('estatus').value='publicado';}$('carrera').value='';actualizarCuatrimestres();asignadas=new Set(r?.asignaturas||[]);pintarAsignadas();msg('form-msg','');$('editor-titulo').textContent=r?'Editar libro':'Nuevo libro';$('editor').hidden=false;mostrarDocumento();$('editor').scrollIntoView({block:'start',behavior:'smooth'});$('titulo').focus({preventScroll:true});}
 function ponerIcono(b, icono, texto){
     b.replaceChildren();
     b.classList.add('ac-icono');
@@ -328,7 +407,7 @@ function datos(){
         d.descargaAutorizada=$('permiso-descarga').value==='descarga';
         if(editando)d.urlDescarga=d.descargaAutorizada?'https://uti2026.github.io/BIBLIOTECA-UTI/leer-libro.html?id='+encodeURIComponent(editando)+'&accion=descargar':null;
     }
-    if(!editando||puedeEditar()){
+    if(!editando||puedeLegado()){
         datosLegado(d);
     }
     return d;
@@ -352,7 +431,7 @@ async function registrar(d,archivo){
     return data;
 }
 $('form').addEventListener('submit',async ev=>{
-    ev.preventDefault();if(ocupado||portadaProcesando||cargaIncierta||!autorizado||(editando&&!puedeEditar()))return;
+    ev.preventDefault();if(ocupado||analizandoPDF||portadaProcesando||cargaIncierta||!autorizado||(editando&&!puedeEditar()))return;
     let d;try{d=datos();}catch(e){msg('form-msg',e.message,'error');return;}
     if(esDocente()&&!confirm('¿Publicar este libro? Después de guardar no podrás editarlo.'))return;
     const archivo=archivoPDF;
@@ -379,7 +458,7 @@ $('form').addEventListener('submit',async ev=>{
     finally{window.removeEventListener('beforeunload',salir);ocupado=false;controles.forEach((c,i)=>c.disabled=estados[i]);mostrarDocumento();}
     if(ok){reiniciarPortada(null);$('editor').hidden=true;editando=null;archivoPDF=null;pagina=0;await listar();if(listadoOK)msg('mensaje',d.estatus==='publicado'?'Libro guardado y publicado en el catálogo.':'Cambios guardados correctamente.','ok');window.scrollTo({top:0,behavior:'smooth'});}
 });
-$('carrera').onchange=actualizarCuatrimestres;$('cuatrimestre').onchange=actualizarMaterias;$('nuevo').onclick=()=>{if(!$('editor').hidden){msg('form-msg','Guarda o cancela la edición abierta antes de registrar otro libro.','error');return;}abrir();};$('cancelar').onclick=()=>{if(!ocupado&&!portadaProcesando){if(cargaIncierta){msg('form-msg','Verifica el catálogo y SharePoint antes de cerrar o repetir esta operación.','error');return;}reiniciarPortada(null);$('editor').hidden=true;}};$('prev').onclick=()=>{if(!listando&&pagina>0){pagina--;listar();}};$('next').onclick=()=>{if(!listando&&(pagina+1)*tam<total){pagina++;listar();}};$('actualizar').onclick=async()=>{try{await validar();await listar();}catch(e){autorizado=false;$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent=e.message;}};
+$('carrera').onchange=actualizarCuatrimestres;$('cuatrimestre').onchange=actualizarMaterias;$('nuevo').onclick=()=>{if(!$('editor').hidden){msg('form-msg','Guarda o cancela la edición abierta antes de registrar otro libro.','error');return;}abrir();};$('cancelar').onclick=()=>{if(!ocupado&&!analizandoPDF&&!portadaProcesando){if(cargaIncierta){msg('form-msg','Verifica el catálogo y SharePoint antes de cerrar o repetir esta operación.','error');return;}reiniciarPortada(null);$('editor').hidden=true;}};$('prev').onclick=()=>{if(!listando&&pagina>0){pagina--;listar();}};$('next').onclick=()=>{if(!listando&&(pagina+1)*tam<total){pagina++;listar();}};$('actualizar').onclick=async()=>{try{await validar();await listar();}catch(e){autorizado=false;$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent=e.message;}};
 async function iniciar(){try{perfil=await window.UTI_ENCABEZADO.iniciar({contenedor:'uti-encabezado',roles:ROLES});if(!perfil)return;await validar();if(typeof window.UTI_CLASIFICACION?.pintar!=='function')throw Error('No se cargó el componente de clasificación académica. Verifica clasificacion-academica-uti.js.');configurarPerfil();iconosFormulario();autorizado=true;$('carga').hidden=true;$('aplicacion').hidden=false;[carreras,materias]=await Promise.all([json('carreras.json'),json('asignaturas.json')]);if(!carreras.length||!materias.length||materias.some(m=>!m.id||!m.carrera||m.cuatrimestre==null||!m.nombre))throw Error('Catálogo académico incompleto.');opciones($('carrera'),carreras.map(c=>[c.id,c.nombre]),'Seleccionar carrera');$('legado-carreras').replaceChildren(...carreras.map(c=>{const o=document.createElement('option');o.value=c.nombre;return o;}));actualizarCuatrimestres();catalogosOK=true;await listar();}catch(e){if(!autorizado){$('aplicacion').hidden=true;$('carga').hidden=false;$('carga-texto').textContent=e.message||'Acceso no autorizado.';}else{msg('mensaje','No se pudo iniciar el módulo: '+e.message,'error');$('lista-msg').textContent='Actualiza la página para volver a cargar los catálogos.';}}}
 iniciar();
 })();
