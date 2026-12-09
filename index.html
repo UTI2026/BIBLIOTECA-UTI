@@ -13,7 +13,7 @@
 /* ==================================================
    BIBLIOTECA DIGITAL UTI
    PAGINA PRINCIPAL
-   VERSION 6.3 - ESCRITORIO LUMINOSO, INSPIRACION Y TOP 10 INSTITUCIONAL
+   VERSION 6.4 - INICIO COMPACTO, ICONOGRAFIA Y TOP 10 PRIORITARIO
    ================================================== */
 
 [hidden] {
@@ -901,6 +901,33 @@ body {background:#f5f8fc!important;color:#12365b;}
 @media(max-width:520px){#uti-top10{padding:13px;}.uti-top10-item{flex-basis:148px;}.uti-top10-cover{height:160px;}.uti-top10-track{gap:10px;}}
 @media(prefers-reduced-motion:reduce){.uti-top10-card{transition:none;}.uti-top10-track{scroll-behavior:auto;}}
 
+
+/* 6.4: ranking prioritario y tarjetas visuales compactas */
+.uti-insp {gap:12px;}
+.uti-insp-hero {min-height:210px;}
+.uti-insp-foto {min-height:210px;}
+.uti-insp-hero-body {padding:20px 25px;}
+#uti-top10 {margin:0;padding:15px 18px;border-top:2px solid #c6a15b;}
+.uti-top10-head {margin-bottom:10px;}
+.uti-top10-kicker {letter-spacing:.08em;}
+.uti-top10-track {gap:12px;padding-bottom:7px;}
+.uti-top10-cover {height:166px;}
+.uti-top10-info {padding:10px;gap:5px;}
+.uti-top10-note {margin-top:5px;}
+.uti-insp-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;}
+.uti-insp-card {padding:13px 14px;gap:7px;border-radius:12px;min-height:0;}
+.uti-insp-card .uti-insp-label {display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.2;text-transform:none;letter-spacing:0;color:#12365b;}
+.uti-insp-ilustracion {display:block;width:46px;height:46px;flex:0 0 46px;}
+.uti-insp-card h3 {font-size:16px;line-height:1.35;}
+.uti-insp-card p {font-size:13px;line-height:1.45;}
+.uti-insp-card a {padding-top:4px;line-height:1.35;}
+.uti-insp-book {padding:8px 10px;background:#edf5f2;border-color:#dbeae5;border-left-color:#39736c;}
+.uti-insp-book small {font-size:11px;}
+.uti-insp-card--lectura {background:linear-gradient(135deg,#fff,#f1f8f5);}
+.uti-insp-card--investiga {background:linear-gradient(135deg,#fff,#f4f3fa);}
+.uti-insp-toolbar h2 {font-size:17px;}
+.uti-insp-toolbar button {min-height:34px;padding:7px 11px;}
+@media(max-width:760px){.uti-insp-hero {min-height:0;} .uti-insp-foto{min-height:145px;} .uti-insp-hero-body{padding:17px;} #uti-top10{padding:12px;} .uti-top10-cover{height:155px;} .uti-insp-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));}}
 </style>
 </head>
 <body>
@@ -952,25 +979,26 @@ body {background:#f5f8fc!important;color:#12365b;}
 <div class="uti-insp-hero" data-simbolo="✦" id="uti-insp-hero">
 <div class="uti-insp-hero-body"><span class="uti-insp-kicker" id="uti-insp-carrera">Comunidad académica UTI</span><h2 id="uti-insp-titulo">Bienvenido a la Biblioteca Digital UTI</h2><p>Explora libros, trabajos de investigación y fuentes confiables que fortalecen tu formación profesional.</p><p id="uti-insp-lema" style="margin-top:9px;font-weight:650;color:#805e18"></p></div>
 <div aria-label="Ilustración de una biblioteca universitaria con libros y espacios de estudio" class="uti-insp-foto" role="img"></div></div>
-<div class="uti-insp-toolbar"><h2>Tu dosis de conocimiento</h2><button id="uti-insp-otro" type="button">↻ Descubrir algo nuevo</button></div>
-<div aria-live="polite" class="uti-insp-grid" id="uti-insp-contenido"><article class="uti-insp-card uti-insp-card--dato"><span class="uti-insp-label"><span aria-hidden="true" class="uti-insp-medalla">✧</span> ¿Sabías que…?</span><p id="uti-insp-dato"></p><a href="libros.html" id="uti-insp-explorar">Explorar el catálogo UTI →</a></article>
-<article class="uti-insp-card uti-insp-card--persona"><span class="uti-insp-label"><span aria-hidden="true" class="uti-insp-medalla">✦</span> Personaje destacado</span><div class="uti-insp-person"><span aria-hidden="true" class="uti-insp-avatar" id="uti-insp-avatar"></span><h3 id="uti-insp-persona"></h3></div><p id="uti-insp-aporte"></p><a id="uti-insp-fuente" rel="noopener noreferrer" target="_blank">Conocer su campo y consultar fuente ↗</a></article>
-
-<article class="uti-insp-card"><span class="uti-insp-label">Lectura sugerida</span><div class="uti-insp-book"><h3 id="uti-insp-libro"></h3><small id="uti-insp-autor"></small></div><p>Busca este título en el catálogo institucional; su disponibilidad depende del acervo publicado.</p><a href="libros.html" id="uti-insp-buscar">Buscar en la biblioteca →</a></article>
-<article class="uti-insp-card"><span class="uti-insp-label">Investiga mejor</span><h3>Fuentes confiables</h3><p id="uti-insp-consejo"></p><a href="https://www.bristol.ac.uk/library/subject-support/evaluating-sources/" rel="noopener noreferrer" target="_blank">Guía universitaria para evaluar fuentes ↗</a></article>
-</div>
-<section class="uti-insp-accesos" hidden="" id="uti-insp-accesos"><h3>En tu biblioteca puedes:</h3><div id="uti-insp-accesos-lista"></div></section><div class="uti-insp-quote"><span id="uti-insp-frase"></span><small>Reflexión original · Biblioteca Digital UTI</small></div><p class="uti-insp-foot">Contenido de divulgación académica. Las sugerencias de lectura no implican existencia en el acervo. Las reflexiones son originales, no citas atribuidas a las personalidades.</p>
-</section>
-
 <section id="uti-top10" aria-labelledby="uti-top10-title" hidden>
  <header class="uti-top10-head">
-  <div><div class="uti-top10-kicker">Ranking institucional · Tres campus</div><h2 id="uti-top10-title">TOP 10 · Libros más vistos</h2><p class="uti-top10-sub">Los favoritos de lectura de nuestra comunidad en los últimos 30 días.</p></div>
+  <div><div class="uti-top10-kicker">Ranking institucional</div><h2 id="uti-top10-title">TOP 10 · Libros más vistos</h2><p class="uti-top10-sub">Los libros más consultados durante los últimos 30 días.</p></div>
   <div class="uti-top10-nav"><button id="uti-top10-prev" type="button" aria-label="Libros anteriores" aria-controls="uti-top10-track" disabled>‹</button><button id="uti-top10-next" type="button" aria-label="Libros siguientes" aria-controls="uti-top10-track" disabled>›</button></div>
  </header>
  <p id="uti-top10-status" role="status">Consultando ranking institucional…</p>
  <ol id="uti-top10-track" class="uti-top10-track" aria-label="Libros ordenados por visualizaciones" tabindex="0" hidden></ol>
  <p class="uti-top10-note">Una visualización válida por usuario, libro y día. Solo libros publicados con actividad. <button id="uti-top10-refresh" type="button">Actualizar ranking</button></p>
 </section>
+<div class="uti-insp-toolbar"><h2>Tu dosis de conocimiento</h2><button id="uti-insp-otro" type="button">↻ Descubrir algo nuevo</button></div>
+<div aria-live="polite" class="uti-insp-grid" id="uti-insp-contenido"><article class="uti-insp-card uti-insp-card--dato"><span class="uti-insp-label"><svg class="uti-insp-ilustracion" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#fff0c9"/><path d="M22 28a10 10 0 1 1 20 0c0 5-4 8-6 12h-8c-2-4-6-7-6-12Z" fill="#e9b94b" stroke="#8b641b" stroke-width="1.8"/><path d="M28 43h8m-7 4h6M32 13v4M17 20l4 3m26-3-4 3M15 31h4m26 0h4" stroke="#8b641b" stroke-width="2" stroke-linecap="round"/><path d="M29 27c0-2 1-4 3-4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg> ¿Sabías que…?</span><p id="uti-insp-dato"></p><a href="libros.html" id="uti-insp-explorar">Explorar el catálogo UTI →</a></article>
+<article class="uti-insp-card uti-insp-card--persona"><span class="uti-insp-label"><svg class="uti-insp-ilustracion" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#e5edf8"/><rect x="15" y="11" width="34" height="43" rx="4" fill="#fff" stroke="#6485a7" stroke-width="1.5"/><circle cx="32" cy="26" r="7" fill="#d6ac69"/><path d="M21 43c0-7 5-11 11-11s11 4 11 11v3H21Z" fill="#37658a"/><path d="M32 46v4" stroke="#8ba4be" stroke-width="2" stroke-linecap="round"/><circle cx="48" cy="15" r="7" fill="#e9bb55"/><path d="m45 15 2 2 4-4" stroke="#795719" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Personaje destacado</span><div class="uti-insp-person"><h3 id="uti-insp-persona"></h3></div><p id="uti-insp-aporte"></p><a id="uti-insp-fuente" rel="noopener noreferrer" target="_blank">Conocer su campo y consultar fuente ↗</a></article>
+
+<article class="uti-insp-card uti-insp-card--lectura"><span class="uti-insp-label"><svg class="uti-insp-ilustracion" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#e5f1ee"/><path d="M12 19c7-3 14-1 20 4 6-5 13-7 20-4v26c-8-2-14 0-20 4-6-4-12-6-20-4Z" fill="#fff" stroke="#36736c" stroke-width="1.8" stroke-linejoin="round"/><path d="M32 23v26M17 26c4 0 7 1 11 3m-11 4c4 0 7 1 11 3m8-7c4-2 7-3 11-3m-11 10c4-2 7-3 11-3" fill="none" stroke="#7ca8a1" stroke-width="1.7" stroke-linecap="round"/><path d="M39 18v13l4-3 4 3V17" fill="#d3a84d"/></svg> Lectura sugerida</span><div class="uti-insp-book"><h3 id="uti-insp-libro"></h3><small id="uti-insp-autor"></small></div><p>Disponibilidad sujeta al catálogo institucional.</p><a href="libros.html" id="uti-insp-buscar">Buscar en la biblioteca →</a></article>
+<article class="uti-insp-card uti-insp-card--investiga"><span class="uti-insp-label"><svg class="uti-insp-ilustracion" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="29" fill="#e9e7f5"/><rect x="14" y="12" width="31" height="40" rx="4" fill="#fff" stroke="#6b6a9a" stroke-width="1.7"/><path d="M20 20h18m-18 6h13m-13 6h9" stroke="#9998bd" stroke-width="2" stroke-linecap="round"/><circle cx="39" cy="36" r="10" fill="#c8d9eb" stroke="#365d85" stroke-width="2.5"/><path d="m46 43 8 8" stroke="#365d85" stroke-width="5" stroke-linecap="round"/><path d="m35 36 3 3 5-6" stroke="#36736c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Investiga mejor</span><h3>Fuentes confiables</h3><p id="uti-insp-consejo"></p><a href="https://www.bristol.ac.uk/library/subject-support/evaluating-sources/" rel="noopener noreferrer" target="_blank">Guía universitaria para evaluar fuentes ↗</a></article>
+</div>
+<section class="uti-insp-accesos" hidden="" id="uti-insp-accesos"><h3>En tu biblioteca puedes:</h3><div id="uti-insp-accesos-lista"></div></section>
+</section>
+
+
 </div>
 <section aria-label="Área de trabajo" hidden="" id="uti-modulo-central">
 <div id="uti-modulo-cab">
@@ -1754,10 +1782,9 @@ body {background:#f5f8fc!important;color:#12365b;}
             const [nombre,aporte,fuente]=elegir('persona',personas);
             const [libro,autor]=elegir('libro',libros);
             texto('uti-insp-persona',nombre);texto('uti-insp-aporte',aporte);
-            texto('uti-insp-avatar',nombre.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase());
             campo('uti-insp-fuente').href=UTI_INSP_FUENTES[fuente];
             texto('uti-insp-dato',elegir('dato',datos));texto('uti-insp-libro',libro);texto('uti-insp-autor',autor);
-            texto('uti-insp-frase',elegir('frase',frases));texto('uti-insp-consejo',elegir('consejo',UTI_INSP_CONSEJOS));
+            texto('uti-insp-consejo',elegir('consejo',UTI_INSP_CONSEJOS));
             campo('uti-insp-buscar').href='libros.html?q='+encodeURIComponent(libro);
         }
         function navegar(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;if(abrirEnEscritorio&&abrirEnEscritorio(e.currentTarget.href))e.preventDefault();}
