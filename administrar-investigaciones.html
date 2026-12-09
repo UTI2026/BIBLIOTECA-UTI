@@ -38,6 +38,7 @@
 .ac-legado-preview{color:#89631f;font:italic 16px/1.45 Georgia,serif;text-align:center;border-top:1px solid #e3d4b4;padding-top:10px;margin:12px 0 0}
 
 .ac-portada-form{margin:18px 0;padding:16px;background:#f8fafc}.ac-portada-img{width:100%;height:240px;object-fit:contain;background:#fff;border:1px solid #dbe4ee;border-radius:10px;margin-bottom:10px}.ac-portada-form .ac-drop{padding:16px}
+.ac-legado [hidden]{display:none!important}.ac-legado label{display:block}.ac-legado .ac-check label{display:inline}.ac-legado select{margin-bottom:12px}.ac-legado-preview strong{display:block;margin:4px 0}
 </style>
 </head>
 <body data-modulo="administrar-investigaciones.html" data-roles="superadministrador,administrador,bibliotecario,docente">
@@ -89,16 +90,20 @@
 <div id="asignadas" class="ac-chips"></div><p id="asig-info" class="ac-muted"></p>
 <section id="legado-editor" class="ac-legado" aria-labelledby="legado-editor-titulo" hidden>
 <h2 id="legado-editor-titulo">Legado bibliográfico UTI</h2>
-<p class="ac-muted">Registra una donación real y autoriza su reconocimiento colectivo. No incluyas nombres de personas. Carrera y generación solo se mostrarán cuando su publicación esté autorizada y no identifique al donante.</p>
+<p class="ac-muted">Reconoce una donación real. La publicación es opcional y se limita a usuarios autorizados de la biblioteca. No registres matrículas ni correos.</p>
 <div class="ac-check"><input type="checkbox" id="material_donado"><label for="material_donado">Material recibido en donación</label></div>
 <div id="legado-datos" hidden>
-<div class="ac-grid">
-<div><label for="donacion_carrera">Carrera de la donación</label><input id="donacion_carrera" type="text" maxlength="200" list="legado-carreras" placeholder="Ej. Licenciatura en Administración"><datalist id="legado-carreras"></datalist></div>
-<div><label for="donacion_generacion">Generación de la donación</label><input id="donacion_generacion" type="text" maxlength="60" placeholder="Ej. 2023–2026"></div>
+<label for="legado-modo">Tipo de reconocimiento</label><select id="legado-modo"><option value="ninguno">Sin reconocimiento</option><option value="anonimo">Anónimo</option><option value="colectivo">Colectivo (carrera y generación)</option><option value="personal">Personalizado (apellidos abreviados)</option></select>
+<div id="legado-nombres" hidden>
+<div class="ac-grid"><div class="ac-full"><label for="donante-nombres">Nombre(s)</label><input id="donante-nombres" maxlength="130" autocomplete="off" placeholder="Ej. Juan Pablo de Dios"></div><div><label for="donante-apellido1">Primer apellido</label><input id="donante-apellido1" maxlength="80" autocomplete="off" placeholder="Ej. Bautista"></div><div><label for="donante-apellido2">Segundo apellido (opcional)</label><input id="donante-apellido2" maxlength="80" autocomplete="off" placeholder="Ej. Mendoza"></div></div>
+<p id="legado-nombre-existente" class="ac-muted" hidden></p>
+<p class="ac-muted">Solo se envía y guarda el nombre abreviado; los apellidos completos no se almacenan. Ejemplo: Juan Pablo de Dios B. M.</p>
+<div class="ac-check"><input type="checkbox" id="donacion_nombre_autorizado"><label for="donacion_nombre_autorizado">Confirmo que el donante autorizó expresamente mostrar este nombre abreviado y los datos opcionales seleccionados dentro de la biblioteca. Conservo constancia de su autorización.</label></div>
 </div>
-<div class="ac-check"><input type="checkbox" id="mostrar_reconocimiento"><label for="mostrar_reconocimiento">Mostrar reconocimiento anónimo en el visor</label></div>
-<p class="ac-muted">Los campos de carrera y generación son opcionales. Si se omiten, se mostrará únicamente el agradecimiento general.</p>
-<div id="legado-previa" class="ac-legado-preview" hidden><strong>En agradecimiento a quienes comparten el conocimiento</strong><br>La Universidad Tecnológica Internacional agradece la generosa donación de este material bibliográfico, como legado académico para las presentes y futuras generaciones.<br><strong id="legado-previa-identidad"></strong><br>Donación anónima</div>
+<div id="legado-colectivo" hidden><div class="ac-grid">
+<div><label for="donacion_carrera">Carrera de la donación (opcional)</label><input id="donacion_carrera" type="text" maxlength="200" list="legado-carreras" placeholder="Ej. Licenciatura en Administración"><datalist id="legado-carreras"></datalist></div>
+<div><label for="donacion_generacion">Generación de la donación (opcional)</label><input id="donacion_generacion" type="text" maxlength="60" placeholder="Ej. 2023–2026"></div></div><p class="ac-muted">Incluye estos datos solo si está autorizada su difusión.</p></div>
+<div id="legado-previa" class="ac-legado-preview" hidden><strong>Legado bibliográfico UTI</strong><br>La Universidad Tecnológica Internacional agradece esta generosa aportación.<br><strong id="legado-previa-nombre"></strong><div id="legado-previa-identidad"></div></div>
 </div>
 </section>
 <h2>Documento digital</h2>
@@ -221,24 +226,56 @@ async function incluirPortada(d){
     // Si se edita sin cambiar la portada, no enviar el campo: conserva la portada actual.
 }
 
+let nombreLegadoGuardado='';
+const textoNombreValido=s=>/^[\p{L}][\p{L}\p{M} '\u2019-]*$/u.test(s);
+function nombreLegado(){
+ const n=$('donante-nombres').value.trim().replace(/\s+/g,' '), a=$('donante-apellido1').value.trim(), b=$('donante-apellido2').value.trim();
+ if(!n&&!a&&!b)return nombreLegadoGuardado;
+ if(!n||!a||![n,a,...(b?[b]:[])].every(textoNombreValido))return '';
+ return [n,Array.from(a)[0].toLocaleUpperCase('es')+'.',b?Array.from(b)[0].toLocaleUpperCase('es')+'.':''].filter(Boolean).join(' ');
+}
 function actualizarLegado(){
-    const donado=$('material_donado').checked;
-    $('legado-datos').hidden=!donado;
-    if(!donado)$('mostrar_reconocimiento').checked=false;
-    $('legado-previa').hidden=!(donado&&$('mostrar_reconocimiento').checked);
-    const carrera=$('donacion_carrera').value.trim(), generacion=$('donacion_generacion').value.trim();
-    $('legado-previa-identidad').textContent=[carrera,generacion?'Generación '+generacion:''].filter(Boolean).join(' · ');
+ const donado=$('material_donado').checked, modo=$('legado-modo').value;
+ $('legado-datos').hidden=!donado;
+ $('legado-nombres').hidden=!(donado&&modo==='personal');
+ $('legado-colectivo').hidden=!(donado&&['colectivo','personal'].includes(modo));
+ $('legado-previa').hidden=!(donado&&modo!=='ninguno');
+ const carrera=$('donacion_carrera').value.trim(), generacion=$('donacion_generacion').value.trim();
+ $('legado-previa-nombre').textContent=modo==='personal'?(nombreLegado()||'Completa los datos del donante'):modo==='anonimo'?'Donación anónima':'';
+ $('legado-previa-identidad').textContent=['colectivo','personal'].includes(modo)?[carrera,generacion?'Generación '+generacion:''].filter(Boolean).join(' · '):'';
 }
 function cargarLegado(r){
-    $('legado-editor').hidden=Boolean(r&&!puedeEditar());
-    $('material_donado').checked=r?.material_donado===true;
-    $('donacion_carrera').value=r?.donacion_carrera??'';
-    $('donacion_generacion').value=r?.donacion_generacion??'';
-    $('mostrar_reconocimiento').checked=r?.mostrar_reconocimiento===true;
-    actualizarLegado();
+ $('legado-editor').hidden=Boolean(r&&!puedeEditar());
+ $('material_donado').checked=r?.material_donado===true;
+ $('donacion_carrera').value=r?.donacion_carrera??'';
+ $('donacion_generacion').value=r?.donacion_generacion??'';
+ nombreLegadoGuardado=r?.donacion_nombre_autorizado===true?String(r.donacion_nombre_visible??''):'';
+ $('legado-modo').value=r?.mostrar_reconocimiento!==true?'ninguno':nombreLegadoGuardado?'personal':(r.donacion_carrera||r.donacion_generacion)?'colectivo':'anonimo';
+ for(const k of ['donante-nombres','donante-apellido1','donante-apellido2'])$(k).value='';
+ $('legado-nombre-existente').hidden=!nombreLegadoGuardado;
+ $('legado-nombre-existente').textContent=nombreLegadoGuardado?'Reconocimiento guardado: '+nombreLegadoGuardado+'. Deja los tres campos vacíos para conservarlo.':'';
+ $('donacion_nombre_autorizado').checked=Boolean(nombreLegadoGuardado);
+ actualizarLegado();
 }
-for(const k of ['material_donado','mostrar_reconocimiento'])$(k).addEventListener('change',actualizarLegado);
-for(const k of ['donacion_carrera','donacion_generacion'])$(k).addEventListener('input',actualizarLegado);
+for(const k of ['material_donado','legado-modo'])$(k).addEventListener('change',()=>{$('donacion_nombre_autorizado').checked=false;actualizarLegado();});
+for(const k of ['donante-nombres','donante-apellido1','donante-apellido2','donacion_carrera','donacion_generacion'])$(k).addEventListener('input',()=>{$('donacion_nombre_autorizado').checked=false;actualizarLegado();});
+$('donacion_nombre_autorizado').addEventListener('change',actualizarLegado);
+function datosLegado(d){
+ d.material_donado=$('material_donado').checked;
+ const modo=d.material_donado?$('legado-modo').value:'ninguno';
+ d.mostrar_reconocimiento=modo!=='ninguno';
+ const colectivo=['colectivo','personal'].includes(modo);
+ d.donacion_carrera=colectivo?($('donacion_carrera').value.trim()||null):null;
+ d.donacion_generacion=colectivo?($('donacion_generacion').value.trim()||null):null;
+ d.donacion_nombre_visible=null; d.donacion_nombre_autorizado=false;
+ if(modo==='colectivo'&&!d.donacion_carrera&&!d.donacion_generacion)throw Error('Completa carrera o generación, o selecciona reconocimiento anónimo.');
+ if(modo==='personal'){
+   const nombre=nombreLegado();
+   if(!nombre||nombre.length>160)throw Error('Completa un nombre válido y el primer apellido.');
+   if(!$('donacion_nombre_autorizado').checked)throw Error('Confirma la autorización expresa del donante antes de guardar.');
+   d.donacion_nombre_visible=nombre;d.donacion_nombre_autorizado=true;
+ }
+}
 function abrir(r=null){if(!autorizado||!catalogosOK||!listadoOK||ocupado||portadaProcesando||cargaIncierta||(r&&!puedeEditar()))return;editando=r?.id||null;originalDocumento=r?{urlLectura:r.urlLectura??null,licencia:r.licencia??null,origen:r.origen_recurso??null}:null;$('form').reset();reiniciarPortada(r);cargarLegado(r);$('opciones-descarga').hidden=!(puedeEditar()&&(!r||r.origen_recurso==='sharepoint_investigacion_uti'));$('permiso-descarga').value=r?.descargaAutorizada===true?'descarga':'solo_consulta';archivoPDF=null;cargaIncierta=false;if(!esDocente()){$('estatus').replaceChildren(new Option('Borrador','borrador'),new Option('Publicado','publicado'));if(r)$('estatus').add(new Option('Inactivo','inactivo'));}for(const k of textos)if(r)$(k).value=r[k]??'';actualizarOtroTipo();if(r){$('anio').value=r.anio??'';$('paginas').value=r.paginas??'';$('estatus').value=r.estatus;}else{$('idioma').value='Español';$('estatus').value=esDocente()?'publicado':'borrador';}$('carrera').value='';actualizarCuatrimestres();asignadas=new Set(r?.asignaturas||[]);pintarAsignadas();msg('form-msg','');$('editor-titulo').textContent=r?'Editar trabajo':'Nuevo trabajo';$('editor').hidden=false;mostrarDocumento();$('editor').scrollIntoView({block:'start',behavior:'smooth'});$('titulo').focus({preventScroll:true});}
 function ponerIcono(b, icono, texto){
     b.replaceChildren();
@@ -300,10 +337,7 @@ function datos(){
         if(editando)d.urlDescarga=d.descargaAutorizada?'https://uti2026.github.io/BIBLIOTECA-UTI/leer-investigacion.html?id='+encodeURIComponent(editando)+'&accion=descargar':null;
     }
     if(!editando||puedeEditar()){
-        d.material_donado=$('material_donado').checked;
-        d.mostrar_reconocimiento=d.material_donado&&$('mostrar_reconocimiento').checked;
-        d.donacion_carrera=d.mostrar_reconocimiento?($('donacion_carrera').value.trim()||null):null;
-        d.donacion_generacion=d.mostrar_reconocimiento?($('donacion_generacion').value.trim()||null):null;
+        datosLegado(d);
     }
     return d;
 }
