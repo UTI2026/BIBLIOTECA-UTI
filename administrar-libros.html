@@ -55,7 +55,7 @@
 <div class="ac-flex" style="justify-content:space-between"><div><h2 id="titulo-lista">Acervo bibliográfico</h2><p class="ac-muted">Registra un libro una sola vez y vincúlalo con las asignaturas correspondientes. Las acciones dependen de tu perfil; eliminar retira el libro del catálogo sin borrar su historial.</p></div><button id="nuevo" class="uti-boton uti-boton-dorado" type="button" disabled>+ Nuevo libro</button></div>
 <p class="ac-note">Publica únicamente recursos autorizados para uso institucional. Los libros nuevos se almacenan en el repositorio privado de SharePoint mediante una conexión segura. La ficha se registra después de confirmar el archivo.</p>
 <div id="lista-msg" class="ac-count" role="status">Cargando catálogo…</div>
-<div class="ac-scroll"><table class="uti-tabla"><thead><tr><th>Título</th><th>Autor</th><th>Año</th><th>Asignaturas</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="filas"></tbody></table></div>
+<div class="ac-scroll"><table class="uti-tabla"><thead><tr><th>Código institucional</th><th>Título</th><th>Autor</th><th>Año</th><th>Asignaturas</th><th>Estado</th><th>Acciones</th></tr></thead><tbody id="filas"></tbody></table></div>
 <div class="ac-flex" style="margin-top:16px"><button type="button" id="prev" class="uti-boton uti-boton-secundario" disabled>Anterior</button><button type="button" id="next" class="uti-boton uti-boton-secundario" disabled>Siguiente</button><button type="button" id="actualizar" class="uti-boton uti-boton-secundario">Actualizar</button></div>
 </section>
 <section id="editor" class="ac-panel" hidden>
@@ -76,7 +76,7 @@
 <div class="ac-grid">
 <div class="ac-full"><label for="titulo">Título *</label><input id="titulo" required maxlength="500"></div>
 <div class="ac-full"><label for="autor">Autor(es) *</label><input id="autor" required maxlength="500"></div>
-<div><label for="codigo_institucional">Código institucional (opcional)</label><input id="codigo_institucional" maxlength="100" placeholder="Dejar vacío si no tiene código"><small class="ac-muted">Si lo capturas, debe ser único en todo el catálogo.</small></div>
+<div><label for="codigo_institucional">Código institucional automático</label><input id="codigo_institucional" maxlength="100" readonly placeholder="Se asigna al guardar" aria-describedby="nota-codigo"><small id="nota-codigo" class="ac-muted">Supabase genera el consecutivo al registrar. No se captura ni se modifica manualmente.</small></div>
 <div><label for="editorial">Editorial</label><input id="editorial" maxlength="250"></div>
 <div><label for="anio">Año de publicación</label><input id="anio" type="number" step="1" min="1" max="9999"></div>
 <div><label for="edicion">Edición</label><input id="edicion" maxlength="100"></div>
@@ -362,7 +362,7 @@ function datosLegado(d){
    d.donacion_nombre_visible=nombre;d.donacion_nombre_autorizado=true;
  }
 }
-function abrir(r=null){if(!autorizado||!catalogosOK||!listadoOK||ocupado||portadaProcesando||cargaIncierta||(r&&!puedeEditar()))return;editando=r?.id||null;originalDocumento=r?{urlLectura:r.urlLectura??null,licencia:r.licencia??null,origen:r.origen_recurso??null}:null;$('form').reset();referenciaBloqueada=false;$('referencia-recuperacion').value='';reiniciarPortada(r);autoReiniciar();cargarLegado(r);$('opciones-descarga').hidden=!(puedeEditar()&&(!r||r.origen_recurso==='sharepoint_uti'));$('permiso-descarga').value=r?.descargaAutorizada===true?'descarga':'solo_consulta';archivoPDF=null;cargaIncierta=false;if(!esDocente()){$('estatus').replaceChildren(new Option('Borrador','borrador'),new Option('Publicado','publicado'));if(r)$('estatus').add(new Option('Inactivo','inactivo'));}for(const k of textos)if(r)$(k).value=r[k]??'';if(r){$('anio').value=r.anio??'';$('paginas').value=r.paginas??'';$('estatus').value=r.estatus;}else{$('idioma').value='Español';$('estatus').value='publicado';}$('carrera').value='';actualizarCuatrimestres();asignadas=new Set(r?.asignaturas||[]);pintarAsignadas();msg('form-msg','');$('editor-titulo').textContent=r?'Editar libro':'Nuevo libro';$('editor').hidden=false;mostrarDocumento();$('editor').scrollIntoView({block:'start',behavior:'smooth'});$('titulo').focus({preventScroll:true});}
+function abrir(r=null){if(!autorizado||!catalogosOK||!listadoOK||ocupado||portadaProcesando||cargaIncierta||(r&&!puedeEditar()))return;editando=r?.id||null;originalDocumento=r?{urlLectura:r.urlLectura??null,licencia:r.licencia??null,origen:r.origen_recurso??null}:null;$('form').reset();referenciaBloqueada=false;$('referencia-recuperacion').value='';reiniciarPortada(r);autoReiniciar();cargarLegado(r);$('opciones-descarga').hidden=!(puedeEditar()&&(!r||r.origen_recurso==='sharepoint_uti'));$('permiso-descarga').value=r?.descargaAutorizada===true?'descarga':'solo_consulta';archivoPDF=null;cargaIncierta=false;if(!esDocente()){$('estatus').replaceChildren(new Option('Borrador','borrador'),new Option('Publicado','publicado'));if(r)$('estatus').add(new Option('Inactivo','inactivo'));}for(const k of textos)if(r)$(k).value=r[k]??'';$('codigo_institucional').placeholder=r?'Sin código histórico':'Se asigna al guardar';if(r){$('anio').value=r.anio??'';$('paginas').value=r.paginas??'';$('estatus').value=r.estatus;}else{$('idioma').value='Español';$('estatus').value=esDocente()?'publicado':'borrador';}$('carrera').value='';actualizarCuatrimestres();asignadas=new Set(r?.asignaturas||[]);pintarAsignadas();msg('form-msg','');$('editor-titulo').textContent=r?'Editar libro':'Nuevo libro';$('editor').hidden=false;mostrarDocumento();$('editor').scrollIntoView({block:'start',behavior:'smooth'});$('titulo').focus({preventScroll:true});}
 function ponerIcono(b, icono, texto){
     b.replaceChildren();
     b.classList.add('ac-icono');
@@ -402,12 +402,13 @@ function iconosFormulario(){
     for(const [id,icono,texto] of [['nuevo','agregar','Nuevo libro'],['prev','regresar','Anterior'],['next','avanzar','Siguiente'],['actualizar','actualizar','Actualizar'],['agregar','agregar','Agregar asignatura'],['quitar-pdf','cerrar','Quitar archivo seleccionado'],['guardar','guardar',esDocente()?'Publicar libro':'Guardar libro'],['cancelar','cerrar','Cancelar']])ponerIcono($(id),icono,texto);
 }
 function celda(tr,t){const td=document.createElement('td');td.textContent=t??'—';tr.append(td);return td;}
-async function listar(){if(listando)return;listando=true;listadoOK=false;$('nuevo').disabled=true;$('prev').disabled=true;$('next').disabled=true;$('actualizar').disabled=true;$('lista-msg').textContent='Cargando catálogo…';try{let consulta=UTI_DB.from(tabla).select('*',{count:'exact'}).eq('tipo','libro');if(esDocente())consulta=consulta.eq('creado_por',perfil.id).eq('estatus','publicado');const {data,error,count}=await consulta.order('fecha_registro',{ascending:false}).order('id').range(pagina*tam,pagina*tam+tam-1);if(error)throw error;total=count??0;const filas=$('filas');filas.replaceChildren();for(const r of data||[]){const tr=document.createElement('tr');celda(tr,r.titulo);celda(tr,r.autor);celda(tr,r.anio);celda(tr,r.asignaturas?.length??0);const estado=celda(tr,'');const span=document.createElement('span');span.className='ac-state '+r.estatus;span.textContent=({publicado:'Publicado',borrador:'Borrador',inactivo:'Retirado'})[r.estatus]||r.estatus;estado.append(span);const td=celda(tr,'');if(puedeEditar()){const acciones=document.createElement('div');acciones.className='ac-acciones';acciones.append(botonAccion('editar','Editar libro','',()=>{if(!$('editor').hidden){msg('mensaje','Guarda o cancela la edición abierta antes de abrir otra ficha.','error');return;}abrir(r);}));if(puedeRetirar()){acciones.append(r.estatus==='inactivo'?botonAccion('actualizar','Restaurar libro','restaurar',()=>cambiarEstadoLibro(r,true)):botonAccion('eliminar','Eliminar libro','peligro',()=>cambiarEstadoLibro(r,false)));}td.append(acciones);}else{td.textContent='Solo consulta';}filas.append(tr);} $('lista-msg').textContent=total?`${pagina*tam+1}–${pagina*tam+(data?.length||0)} de ${total} libros`:'No hay libros registrados. Selecciona + Nuevo libro.';listadoOK=true;msg('mensaje','');}catch(e){$('filas').replaceChildren();$('lista-msg').textContent='No fue posible consultar el acervo.';msg('mensaje','Error al consultar el catálogo'+detalle(e)+'. Comprueba la conexión y los permisos.','error');}finally{listando=false;$('nuevo').disabled=!(listadoOK&&catalogosOK);$('prev').disabled=!listadoOK||pagina===0;$('next').disabled=!listadoOK||(pagina+1)*tam>=total;$('actualizar').disabled=false;}}
+async function listar(){if(listando)return;listando=true;listadoOK=false;$('nuevo').disabled=true;$('prev').disabled=true;$('next').disabled=true;$('actualizar').disabled=true;$('lista-msg').textContent='Cargando catálogo…';try{let consulta=UTI_DB.from(tabla).select('*',{count:'exact'}).eq('tipo','libro');if(esDocente())consulta=consulta.eq('creado_por',perfil.id).eq('estatus','publicado');const {data,error,count}=await consulta.order('fecha_registro',{ascending:false}).order('id').range(pagina*tam,pagina*tam+tam-1);if(error)throw error;total=count??0;const filas=$('filas');filas.replaceChildren();for(const r of data||[]){const tr=document.createElement('tr');celda(tr,r.codigo_institucional||'Sin código');celda(tr,r.titulo);celda(tr,r.autor);celda(tr,r.anio);celda(tr,r.asignaturas?.length??0);const estado=celda(tr,'');const span=document.createElement('span');span.className='ac-state '+r.estatus;span.textContent=({publicado:'Publicado',borrador:'Borrador',inactivo:'Retirado'})[r.estatus]||r.estatus;estado.append(span);const td=celda(tr,'');if(puedeEditar()){const acciones=document.createElement('div');acciones.className='ac-acciones';acciones.append(botonAccion('editar','Editar libro','',()=>{if(!$('editor').hidden){msg('mensaje','Guarda o cancela la edición abierta antes de abrir otra ficha.','error');return;}abrir(r);}));if(puedeRetirar()){acciones.append(r.estatus==='inactivo'?botonAccion('actualizar','Restaurar libro','restaurar',()=>cambiarEstadoLibro(r,true)):botonAccion('eliminar','Eliminar libro','peligro',()=>cambiarEstadoLibro(r,false)));}td.append(acciones);}else{td.textContent='Solo consulta';}filas.append(tr);} $('lista-msg').textContent=total?`${pagina*tam+1}–${pagina*tam+(data?.length||0)} de ${total} libros`:'No hay libros registrados. Selecciona + Nuevo libro.';listadoOK=true;msg('mensaje','');}catch(e){$('filas').replaceChildren();$('lista-msg').textContent='No fue posible consultar el acervo.';msg('mensaje','Error al consultar el catálogo'+detalle(e)+'. Comprueba la conexión y los permisos.','error');}finally{listando=false;$('nuevo').disabled=!(listadoOK&&catalogosOK);$('prev').disabled=!listadoOK||pagina===0;$('next').disabled=!listadoOK||(pagina+1)*tam>=total;$('actualizar').disabled=false;}}
 function datos(){
     if($('asignadas').querySelector('[data-uti-editando]'))throw Error('Aplica o cancela el cambio de asignatura antes de guardar.');
     if($('materia').value&&!asignadas.has($('materia').value))throw Error('Presiona Agregar asignatura para incluir la selección pendiente antes de guardar.');
     const d={};
     for(const k of textos)d[k]=$(k).value.trim()||null;
+    delete d.codigo_institucional; // Generado y protegido por Supabase.
     for(const k of ['anio','paginas'])d[k]=$(k).value===''?null:Number($(k).value);
     d.asignaturas=[...asignadas];d.estatus=esDocente()?'publicado':$('estatus').value;
     if(!d.titulo||!d.autor)throw Error('Completa el título y el autor.');
@@ -425,19 +426,10 @@ function datos(){
     }
     return d;
 }
-async function verificarCodigo(d){
-    if(!d.codigo_institucional)return;
-    // Comprobación previa de los registros visibles por RLS. UNIQUE en PostgreSQL sigue siendo la autoridad final.
-    let q=window.UTI_DB.from(tabla).select('id').eq('codigo_institucional',d.codigo_institucional);
-    if(editando)q=q.neq('id',editando);
-    const {data,error}=await q.limit(1);
-    if(error)throw Error('No se pudo comprobar el código institucional. Revisa la conexión o deja el campo vacío si es opcional.');
-    if(data?.length)throw Error('El código institucional ya existe. Captura uno diferente o deja el campo vacío. No se ha reenviado el PDF.');
-}
 async function recuperarFicha(d,ref){
     const {data,error}=await window.UTI_DB.rpc('registrar_libro_documental_uti',{p_recurso_id:ref,p_datos:d});
     if(error){
-        if(error.code==='23505')throw Error('El código institucional está duplicado. Cámbialo o déjalo vacío. El PDF previo no se ha reenviado.');
+        if(error.code==='23505')throw Error('Se detectó un conflicto de unicidad. Verifica el generador institucional en Supabase. El PDF previo no se ha reenviado.');
         throw Error('No se confirmó la recuperación: '+(error.message||'error de registro')+'. Conserva la referencia.');
     }
     if(data?.correcto!==true||String(data.id).toLowerCase()!==ref||(!data.ya_registrado&&data.estatus!==d.estatus))throw Error('Respuesta de recuperación no confirmada. Verifica el catálogo antes de continuar.');
@@ -456,7 +448,7 @@ async function registrar(d,archivo){
         cargaIncierta=r?.carga_iniciada!==false;
         if(r?.preparado===true&&r?.etapa==='registro_catalogo'&&typeof r.id==='string'&&uuidRecuperacion.test(r.id)){
             $('referencia-recuperacion').value=r.id.toLowerCase();referenciaBloqueada=true;cargaIncierta=false;
-            const causa=r.codigo==='23505'?'El código institucional puede estar duplicado. Cámbialo o déjalo vacío. ':'';
+            const causa=r.codigo==='23505'?'Se detectó un posible conflicto de unicidad. Verifica el generador institucional en Supabase. ':'';
             throw Error(causa+'PDF previamente confirmado. Se habilitó la recuperación de la ficha con la misma referencia; no vuelvas a transferir el documento.');
         }
         const mensaje=typeof r?.mensaje==='string'?r.mensaje:'El servidor no confirmó el registro.';
@@ -484,7 +476,6 @@ $('form').addEventListener('submit',async ev=>{
         await validar();
         if(editando&&!puedeEditar())throw Error('Edición no autorizada.');
         if(d.descargaAutorizada===true&&!puedeEditar())throw Error('No tienes permiso para autorizar descargas.');
-        await verificarCodigo(d);
         await incluirPortada(d);
         if(editando){
             if(!puedeEditar())throw Error('Edición no autorizada.');
