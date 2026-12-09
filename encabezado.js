@@ -56,7 +56,7 @@
             agregar('Padrón institucional','padron.html','padron');
             agregar('Administrar libros','administrar-libros.html','libros');
             agregar('Administrar investigaciones','administrar-investigaciones.html','articulos');
-            agregar('Cumplimiento CEP','cumplimiento-cep.html','verificar');
+            agregar('Cumplimiento SEP','cumplimiento-cep.html','verificar');
         }
         if(activo&&rol==='docente') {
             agregar('Mis aportaciones','administrar-libros.html','libros');
