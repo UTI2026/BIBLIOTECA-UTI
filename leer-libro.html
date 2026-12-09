@@ -28,6 +28,7 @@
 .legado-identidad::before,.legado-identidad::after{content:"";height:1px;max-width:48px;flex:1;background:#c6a15b}
 .legado-anonimo{font-size:13px;margin:3px 0 0;color:#8a621e}
 @media(max-width:760px){.lectura-superior{gap:12px}.legado{flex-basis:100%;border-left:0;border-top:1px solid #d9b976;padding:9px 0 0}.legado-emblema{width:48px;height:48px;flex-basis:48px}}
+.legado [hidden],.legado[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -63,10 +64,11 @@
           </g>
         </svg>
         <div class="legado-texto">
-          <h2 id="legado-titulo" class="legado-titulo">En agradecimiento a quienes comparten el conocimiento</h2>
+          <h2 id="legado-titulo" class="legado-titulo">Legado bibliográfico UTI</h2>
           <p class="legado-agradecimiento">La Universidad Tecnológica Internacional agradece la generosa donación de este material bibliográfico, como legado académico para las presentes y futuras generaciones.</p>
+          <p id="legado-nombre" class="legado-identidad" hidden></p>
           <p id="legado-identidad" class="legado-identidad" hidden></p>
-          <p class="legado-anonimo">Donación anónima</p>
+          <p id="legado-modalidad" class="legado-anonimo" hidden>Donación anónima</p>
         </div>
       </aside>
       </div>
@@ -95,13 +97,15 @@
  let inicioDescarga=solicitudDescarga;
 
  function mostrarLegado(r){
-  const panel=$('legado'), identidad=$('legado-identidad');
-  panel.hidden=true; identidad.textContent=''; identidad.hidden=true;
+  const panel=$('legado'), identidad=$('legado-identidad'), nombre=$('legado-nombre'), modo=$('legado-modalidad');
+  panel.hidden=true; for(const e of [identidad,nombre,modo]){e.textContent='';e.hidden=true;}
   if(r?.material_donado!==true || r?.mostrar_reconocimiento!==true)return;
-  const carrera=String(r.donacion_carrera??'').trim();
-  const cohorte=String(r.donacion_generacion??'').trim();
+  const carrera=String(r.donacion_carrera??'').trim(), cohorte=String(r.donacion_generacion??'').trim();
   const datos=[carrera,cohorte ? 'Generación '+cohorte : ''].filter(Boolean);
+  const alias=r.donacion_nombre_autorizado===true?String(r.donacion_nombre_visible??'').trim():'';
+  nombre.textContent=alias; nombre.hidden=!alias;
   identidad.textContent=datos.join(' · '); identidad.hidden=!datos.length;
+  if(!alias&&!datos.length){modo.textContent='Donación anónima';modo.hidden=false;}
   panel.hidden=false;
  }
  function limpiar(){generacion++;ficha=null;mostrarLegado(null);$('descargar').hidden=true;$('visor').hidden=true;$('visor').removeAttribute('src');$('abrir').hidden=true;$('abrir').removeAttribute('href');if(url)URL.revokeObjectURL(url);url=null;}
@@ -110,7 +114,7 @@
   $('reintentar').hidden=true;$('estado').textContent='Recuperando documento privado...';
   try{
    if(!guid.test(id))throw Error('Identificador bibliográfico inválido.');
-   const {data:r,error:e}=await window.UTI_DB.from('recursos_bibliograficos_uti').select('id,titulo,autor,anio,descargaAutorizada,material_donado,donacion_carrera,donacion_generacion,mostrar_reconocimiento').eq('id',id.toLowerCase()).eq('tipo','libro').eq('estatus','publicado').eq('origen_recurso','sharepoint_uti').maybeSingle();
+   const {data:r,error:e}=await window.UTI_DB.from('recursos_bibliograficos_uti').select('id,titulo,autor,anio,descargaAutorizada,material_donado,donacion_carrera,donacion_generacion,mostrar_reconocimiento,donacion_nombre_visible,donacion_nombre_autorizado').eq('id',id.toLowerCase()).eq('tipo','libro').eq('estatus','publicado').eq('origen_recurso','sharepoint_uti').maybeSingle();
    if(e||!r)throw Error('Libro no disponible para tu cuenta.');
    ficha=r;
    $('titulo').textContent=r.titulo||'Lectura digital';$('autor').textContent=[r.autor,r.anio].filter(Boolean).join(' · ');
