@@ -29,6 +29,20 @@
 .legado-anonimo{font-size:13px;margin:3px 0 0;color:#8a621e}
 @media(max-width:760px){.lectura-superior{gap:12px}.legado{flex-basis:100%;border-left:0;border-top:1px solid #d9b976;padding:9px 0 0}.legado-emblema{width:48px;height:48px;flex-basis:48px}}
 .legado [hidden],.legado[hidden]{display:none!important}
+
+/* Visor interno: sin barra nativa del PDF ni enlace de apertura externa. */
+.lectura-visor{width:100%;height:72vh;min-height:320px;overflow:auto;box-sizing:border-box;background:#edf3f8;padding:16px;overscroll-behavior:contain}
+.pdf-herramientas{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px;border:1px solid #dbe4ee;border-radius:10px;margin:10px 0;background:#f8fafc;color:#12365b}
+.pdf-herramientas button{border:1px solid #c5d5e4;background:#fff;color:#12365b;border-radius:7px;padding:8px 12px;font-weight:600;cursor:pointer}
+.pdf-herramientas button:disabled{opacity:.45;cursor:default}
+.pdf-herramientas input{width:68px;padding:7px;border:1px solid #c5d5e4;border-radius:6px;text-align:center;color:#12365b}
+.pdf-papel{width:max-content;min-width:100%;display:flex;justify-content:center;align-items:flex-start;position:relative}
+.pdf-papel canvas{display:block;background:#fff;box-shadow:0 3px 14px #12365b22;max-width:none!important}
+.pdf-modo{display:inline-block;border:1px solid #d6e1eb;background:#eff6fc;color:#12365b;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700}
+.pdf-nota{font-size:13px;color:#52677c;margin:7px 0}
+@media(max-width:600px){.lectura-visor{padding:8px}.pdf-herramientas{gap:5px}.pdf-herramientas button{padding:7px 9px}}
+@media print{body[data-lectura-solo="true"] .lectura-visor{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -48,7 +62,6 @@
         <a href="libros.html" class="uti-boton uti-boton-secundario">Volver al catálogo</a>
         <button id="reintentar" type="button" class="uti-boton" hidden>Reintentar</button>
         <button id="descargar" class="uti-boton" type="button" hidden>Descargar PDF</button>
-        <a id="abrir" class="uti-boton" target="_blank" rel="noopener noreferrer" hidden>Abrir PDF en otra pestaña</a>
       </div>
 
       <aside id="legado" class="legado" aria-labelledby="legado-titulo" hidden>
@@ -73,7 +86,23 @@
       </aside>
       </div>
       <p id="estado" class="lectura-estado" role="status" aria-live="polite">Recuperando documento privado...</p>
-      <iframe id="visor" class="lectura-visor" title="Visor del libro PDF" hidden></iframe>
+      <div id="pdf-controles" hidden>
+        <span id="pdf-modo" class="pdf-modo"></span>
+        <div class="pdf-herramientas" role="group" aria-label="Controles de lectura">
+          <button id="pdf-anterior" type="button" aria-label="Página anterior">‹ Anterior</button>
+          <label for="pdf-pagina">Página</label><input id="pdf-pagina" type="number" min="1" step="1" value="1" inputmode="numeric">
+          <span id="pdf-total">/ 1</span>
+          <button id="pdf-siguiente" type="button" aria-label="Página siguiente">Siguiente ›</button>
+          <button id="pdf-menos" type="button" aria-label="Reducir zoom">−</button>
+          <button id="pdf-ajustar" type="button" aria-label="Ajustar al ancho">Ajustar</button>
+          <button id="pdf-mas" type="button" aria-label="Aumentar zoom">+</button>
+          <span id="pdf-zoom" aria-live="polite">100 %</span>
+        </div>
+        <p class="pdf-nota">Utiliza los controles para avanzar, retroceder o ampliar la página.</p>
+      </div>
+      <div id="visor" class="lectura-visor" role="region" aria-label="Visor interno del documento" tabindex="0" hidden>
+        <div class="pdf-papel"><canvas id="pdf-canvas" role="img" aria-label="Página del documento"></canvas></div>
+      </div>
       <p class="lectura-estado">Recurso para uso académico autorizado. Respeta los derechos de autor y las condiciones de acceso institucional.</p>
     </section>
   </main>
@@ -92,9 +121,78 @@
  const $=id=>document.getElementById(id);
  const id=new URLSearchParams(location.search).get('id')||'';
  const guid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
- let url=null, ocupado=false, generacion=0, ficha=null, descargando=false;
+ let ocupado=false, generacion=0, ficha=null, descargando=false;
  const solicitudDescarga=new URLSearchParams(location.search).get('accion')==='descargar';
  let inicioDescarga=solicitudDescarga;
+ const PDF_BASE='https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.624/';
+ let motor=null, tareaPDF=null, pdf=null, render=null, pagina=1, zoom=1, pintando=false;
+ function controles(){
+   const listo=!!pdf&&!pintando;
+   $('pdf-anterior').disabled=!listo||pagina<=1;
+   $('pdf-siguiente').disabled=!listo||pagina>=pdf.numPages;
+   for(const k of ['pdf-pagina','pdf-menos','pdf-ajustar','pdf-mas'])$(k).disabled=!listo;
+   $('pdf-pagina').value=pagina;
+   $('pdf-pagina').max=pdf?.numPages||1;
+   $('pdf-total').textContent='/ '+(pdf?.numPages||1);
+   $('pdf-zoom').textContent=Math.round(zoom*100)+' %';
+ }
+ function cerrarPDF(){
+   if(render){try{render.cancel();}catch{}render=null;}
+   if(tareaPDF){const t=tareaPDF;tareaPDF=null;Promise.resolve(t.destroy()).catch(()=>{});}
+   pdf=null;pagina=1;zoom=1;pintando=false;
+   const c=$('pdf-canvas');c.width=1;c.height=1;c.style.width='';c.style.height='';
+   $('pdf-controles').hidden=true;$('visor').hidden=true;$('pdf-modo').textContent='';
+   delete document.body.dataset.lecturaSolo;controles();
+ }
+ async function pintar(n, factor=zoom){
+   if(!pdf||pintando)return false;
+   const intento=generacion, documento=pdf;
+   pintando=true;controles();
+   try{
+     n=Math.max(1,Math.min(documento.numPages,Math.trunc(n)||1));
+     factor=Math.max(.6,Math.min(2.5,factor));
+     const p=await documento.getPage(n);
+     if(intento!==generacion)return false;
+     const base=p.getViewport({scale:1});
+     const ancho=Math.max(160,$('visor').clientWidth-36);
+     const escala=Math.min(1.6,ancho/base.width)*factor;
+     const v=p.getViewport({scale:escala});
+     const dpr=Math.min(window.devicePixelRatio||1,2,Math.sqrt(12000000/Math.max(1,v.width*v.height)),8192/Math.max(v.width,v.height));
+     // Render en canvas temporal para que una cancelación no contamine otra página.
+     const temp=document.createElement('canvas');temp.width=Math.max(1,Math.floor(v.width*dpr));temp.height=Math.max(1,Math.floor(v.height*dpr));
+     const t=p.render({canvasContext:temp.getContext('2d'),viewport:v,transform:[temp.width/v.width,0,0,temp.height/v.height,0,0]});render=t;
+     await t.promise;
+     if(intento!==generacion)return false;
+     const c=$('pdf-canvas');c.width=temp.width;c.height=temp.height;c.style.width=v.width+'px';c.style.height=v.height+'px';c.getContext('2d').drawImage(temp,0,0);
+     temp.width=1;temp.height=1;pagina=n;zoom=factor;
+     c.setAttribute('aria-label','Página '+n+' de '+documento.numPages);
+     $('visor').scrollTop=0;$('visor').scrollLeft=0;
+     return true;
+   }catch(e){if(intento===generacion)$('estado').textContent='No fue posible mostrar la página. Intenta de nuevo.';return false;}
+   finally{if(intento===generacion){render=null;pintando=false;controles();}}
+ }
+ async function abrirInterno(blob,intento){
+   if(!motor){
+     motor=await import(PDF_BASE+'build/pdf.min.mjs');
+     motor.GlobalWorkerOptions.workerSrc=PDF_BASE+'build/pdf.worker.min.mjs';
+   }
+   if(intento!==generacion)return false;
+   const bytes=new Uint8Array(await blob.arrayBuffer());
+   if(intento!==generacion)return false;
+   tareaPDF=motor.getDocument({data:bytes,isEvalSupported:false,enableXfa:false,cMapUrl:PDF_BASE+'cmaps/',cMapPacked:true,standardFontDataUrl:PDF_BASE+'standard_fonts/',wasmUrl:PDF_BASE+'wasm/'});
+   const doc=await tareaPDF.promise;
+   if(intento!==generacion)return false;
+   pdf=doc;$('visor').hidden=false;$('pdf-controles').hidden=false;
+   if(!await pintar(1,1)){if(intento!==generacion)return false;throw Error('No fue posible mostrar la primera página.');}
+   return intento===generacion;
+ }
+ $('pdf-anterior').addEventListener('click',()=>pintar(pagina-1));
+ $('pdf-siguiente').addEventListener('click',()=>pintar(pagina+1));
+ $('pdf-pagina').addEventListener('change',()=>pintar(Number($('pdf-pagina').value)));
+ $('pdf-menos').addEventListener('click',()=>pintar(pagina,zoom-.2));
+ $('pdf-mas').addEventListener('click',()=>pintar(pagina,zoom+.2));
+ $('pdf-ajustar').addEventListener('click',()=>pintar(pagina,1));
+
 
  function mostrarLegado(r){
   const panel=$('legado'), identidad=$('legado-identidad'), nombre=$('legado-nombre'), modo=$('legado-modalidad');
@@ -108,7 +206,7 @@
   if(!alias&&!datos.length){modo.textContent='Donación anónima';modo.hidden=false;}
   panel.hidden=false;
  }
- function limpiar(){generacion++;ficha=null;mostrarLegado(null);$('descargar').hidden=true;$('visor').hidden=true;$('visor').removeAttribute('src');$('abrir').hidden=true;$('abrir').removeAttribute('href');if(url)URL.revokeObjectURL(url);url=null;}
+ function limpiar(){generacion++;ficha=null;mostrarLegado(null);$('descargar').hidden=true;cerrarPDF();}
  async function cargar(){
   if(ocupado)return; ocupado=true;limpiar();const intento=generacion;
   $('reintentar').hidden=true;$('estado').textContent='Recuperando documento privado...';
@@ -116,19 +214,21 @@
    if(!guid.test(id))throw Error('Identificador bibliográfico inválido.');
    const {data:r,error:e}=await window.UTI_DB.from('recursos_bibliograficos_uti').select('id,titulo,autor,anio,descargaAutorizada,material_donado,donacion_carrera,donacion_generacion,mostrar_reconocimiento,donacion_nombre_visible,donacion_nombre_autorizado').eq('id',id.toLowerCase()).eq('tipo','libro').eq('estatus','publicado').eq('origen_recurso','sharepoint_uti').maybeSingle();
    if(e||!r)throw Error('Libro no disponible para tu cuenta.');
+   if(intento!==generacion)return;
    ficha=r;
    $('titulo').textContent=r.titulo||'Lectura digital';$('autor').textContent=[r.autor,r.anio].filter(Boolean).join(' · ');
    const {data,error}=await window.UTI_DB.functions.invoke('leer-libro-uti',{body:{id:r.id,accion:'consultar'}});
    if(error){let mensaje='No fue posible recuperar el PDF.';try{if(error.context instanceof Response){const d=await error.context.json();if(typeof d.mensaje==='string')mensaje=d.mensaje;}}catch{}throw Error(mensaje);}
    if(!(data instanceof Blob)||data.size<5||await data.slice(0,5).text()!=='%PDF-')throw Error('El servidor no devolvió un PDF válido.');
    if(intento!==generacion)return;
-   url=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));
-   $('visor').src=url;$('visor').hidden=false;$('abrir').href=url;$('abrir').hidden=false;
+   document.body.dataset.lecturaSolo=String(r.descargaAutorizada!==true);
+   $('pdf-modo').textContent=r.descargaAutorizada===true?'Consulta y descarga autorizadas':'Solo consulta en línea';
+   if(!await abrirInterno(data,intento))return;
    $('descargar').hidden=r.descargaAutorizada!==true;
    mostrarLegado(r);
-   $('estado').textContent='Documento disponible. Si tu navegador no muestra el visor, utiliza Abrir PDF en otra pestaña.';
+   $('estado').textContent=r.descargaAutorizada===true?'Documento disponible. Puedes leerlo aquí o descargarlo con el botón autorizado.':'Documento disponible para lectura en línea. La descarga no está autorizada.';
    if(inicioDescarga){inicioDescarga=false; if(r.descargaAutorizada===true) await descargar(); else $('estado').textContent='La descarga no está autorizada para este libro.';}
-  }catch(e){if(intento===generacion){$('estado').textContent=e.message||'No fue posible abrir el libro.';$('reintentar').hidden=false;}}
+  }catch(e){if(intento===generacion){cerrarPDF();ficha=null;$('descargar').hidden=true;$('estado').textContent=e.message||'No fue posible abrir el libro.';$('reintentar').hidden=false;}}
   finally{ocupado=false;}
  }
  async function descargar(){
@@ -136,6 +236,9 @@
   descargando=true; const intento=generacion, r=ficha;
   $('descargar').disabled=true;$('estado').textContent='Preparando descarga autorizada...';
   try{
+   const permiso=await window.UTI_DB.from('recursos_bibliograficos_uti').select('descargaAutorizada').eq('id',r.id).eq('estatus','publicado').maybeSingle();
+   if(intento!==generacion)return;
+   if(permiso.error||permiso.data?.descargaAutorizada!==true){$('descargar').hidden=true;throw Error('La descarga no está autorizada para este recurso.');}
    const {data,error}=await window.UTI_DB.functions.invoke('leer-libro-uti',{body:{id:r.id,accion:'descargar'}});
    if(error){let mensaje='No fue posible descargar el PDF.';try{if(error.context instanceof Response){const d=await error.context.json();if(typeof d.mensaje==='string')mensaje=d.mensaje;}}catch{}throw Error(mensaje);}
    if(!(data instanceof Blob)||data.size<5||await data.slice(0,5).text()!=='%PDF-')throw Error('El servidor no devolvió un PDF válido.');
