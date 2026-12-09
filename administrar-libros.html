@@ -68,15 +68,27 @@
 <button id="modo-auto" type="button" class="ac-modo" aria-pressed="false"><strong>02 · Cargar desde PDF</strong><small>Extrae datos y portada automáticamente.</small></button>
 <button id="modo-excel" type="button" class="ac-modo" disabled><strong>03 · Importar Excel</strong><small>Próximamente · carga masiva</small></button>
 </div>
+</section>
+<section class="ac-panel" aria-label="Clasificación y folio"><h2>1 · Clasificación académica</h2><p class="ac-muted">Agrega cada asignatura pertinente al mismo libro. Puedes combinar carreras y cuatrimestres, cambiar o quitar cada vinculación y guardar todas juntas.</p>
+<div class="ac-grid">
+<div><label for="carrera">Carrera</label><select id="carrera"></select></div>
+<div><label for="cuatrimestre">Cuatrimestre / nivel</label><select id="cuatrimestre"></select></div>
+<div class="ac-full"><label for="materia">Asignatura</label><select id="materia"></select></div>
+</div>
+<button id="agregar" type="button" class="uti-boton uti-boton-secundario">+ Agregar asignatura</button>
+<div id="asignadas" class="ac-chips"></div><p id="asig-info" class="ac-muted"></p>
+<div class="ac-grid"><div id="folio-carrera-contenedor"><label for="folio-carrera">Carrera principal del folio *</label><select id="folio-carrera"><option value="">Agrega una asignatura</option></select><small class="ac-muted">Si agregas varias carreras, elige la que identificará el folio. Las demás vinculaciones se conservan.</small></div><div><label for="codigo_institucional">Folio institucional automático</label><input id="codigo_institucional" maxlength="100" readonly placeholder="Se asigna al guardar" aria-describedby="nota-codigo"><small id="nota-codigo" class="ac-muted">El prefijo se muestra antes de guardar. Supabase asigna el consecutivo definitivo al registrar; no se puede modificar.</small></div></div></section>
 <div id="auto-panel" class="ac-auto-zone" hidden>
 <label for="auto-pdf">Seleccionar libro PDF</label><br><input id="auto-pdf" type="file" accept="application/pdf,.pdf"><button id="auto-reintentar" type="button" class="uti-boton uti-boton-secundario" hidden>Analizar PDF seleccionado</button>
 <p id="auto-estado" role="status" aria-live="polite" class="ac-muted">Selecciona un PDF para iniciar el análisis local.</p><progress id="auto-progreso" class="ac-auto-progress" hidden></progress><ul id="auto-resultados" hidden></ul>
 <p class="ac-muted">Se revisan los metadatos y las primeras 12 páginas de texto. La portada propuesta es la primera página. Revisa los datos, la clasificación y los derechos de uso antes de guardar.</p>
-</div></section>
+</div>
+<h2>2 · Datos bibliográficos</h2>
+
 <div class="ac-grid">
 <div class="ac-full"><label for="titulo">Título *</label><input id="titulo" required maxlength="500"></div>
 <div class="ac-full"><label for="autor">Autor(es) *</label><input id="autor" required maxlength="500"></div>
-<div><label for="codigo_institucional">Código institucional automático</label><input id="codigo_institucional" maxlength="100" readonly placeholder="Se asigna al guardar" aria-describedby="nota-codigo"><small id="nota-codigo" class="ac-muted">Supabase genera el consecutivo al registrar. No se captura ni se modifica manualmente.</small></div>
+
 <div><label for="editorial">Editorial</label><input id="editorial" maxlength="250"></div>
 <div><label for="anio">Año de publicación</label><input id="anio" type="number" step="1" min="1" max="9999"></div>
 <div><label for="edicion">Edición</label><input id="edicion" maxlength="100"></div>
@@ -92,14 +104,6 @@
 <p class="ac-muted">Opcional. Selecciona JPG, PNG o WebP de hasta 10 MB. La imagen se optimiza automáticamente sin modificar el PDF.</p>
 <div class="ac-grid"><div class="ac-drop" id="zona-portada"><label for="archivo-portada">Seleccionar portada</label><input id="archivo-portada" type="file" accept="image/jpeg,image/png,image/webp"><p>También puedes arrastrar una imagen aquí.</p><p id="portada-info" role="status" class="ac-muted">Sin portada seleccionada.</p></div><div><img id="previa-portada" class="ac-portada-img" alt="Vista previa de portada" hidden><button id="quitar-portada" type="button" class="uti-boton uti-boton-secundario" hidden>Quitar portada</button></div></div>
 </section>
-<h2>Clasificación académica</h2><p class="ac-muted">Agrega cada asignatura pertinente al mismo libro. Puedes combinar carreras y cuatrimestres, cambiar o quitar cada vinculación y guardar todas juntas.</p>
-<div class="ac-grid">
-<div><label for="carrera">Carrera</label><select id="carrera"></select></div>
-<div><label for="cuatrimestre">Cuatrimestre</label><select id="cuatrimestre"></select></div>
-<div class="ac-full"><label for="materia">Asignatura</label><select id="materia"></select></div>
-</div>
-<button id="agregar" type="button" class="uti-boton uti-boton-secundario">+ Agregar asignatura</button>
-<div id="asignadas" class="ac-chips"></div><p id="asig-info" class="ac-muted"></p>
 <section id="legado-editor" class="ac-legado" aria-labelledby="legado-editor-titulo" hidden>
 <h2 id="legado-editor-titulo">Legado bibliográfico UTI</h2>
 <p class="ac-muted">Reconoce una donación real. La publicación es opcional y se limita a usuarios autorizados de la biblioteca. No registres matrículas ni correos.</p>
@@ -243,12 +247,29 @@ async function json(ruta){const r=await fetch(ruta,{signal:AbortSignal.timeout(1
 function opciones(el,items,placeholder){el.replaceChildren(new Option(placeholder,''));for(const [valor,nombre] of items)el.add(new Option(nombre,valor));}
 function actualizarCuatrimestres(){const c=$('carrera').value;const nums=[...new Set(materias.filter(m=>m.carrera===c).map(m=>String(m.cuatrimestre)))].sort((a,b)=>Number(a)-Number(b));opciones($('cuatrimestre'),nums.map(n=>[n,n]),'Seleccionar cuatrimestre');actualizarMaterias();}
 function actualizarMaterias(){const c=$('carrera').value,q=$('cuatrimestre').value;opciones($('materia'),materias.filter(m=>m.carrera===c&&String(m.cuatrimestre)===q).map(m=>[m.id,`${m.nombre} (${m.id})`]),'Seleccionar asignatura');}
+const siglasFolio=Object.freeze({ADM:'ADM',DER:'DER',CC:'CYC',SIS:'SIS',PED:'PED',MER:'MKT',FYCP:'FYC',IND:'IND',PSI:'PSI',BACH:'BAC',MED:'MED'});
+function carrerasVinculadasFolio(){return [...new Set([...asignadas].map(id=>materias.find(m=>m.id===id)?.carrera).filter(Boolean))];}
+function sincronizarFolio(){
+ const sel=$('folio-carrera'), campo=$('codigo_institucional');
+ $('folio-carrera-contenedor').hidden=Boolean(editando);
+ if(editando)return;
+ const anterior=sel.value, claves=carrerasVinculadasFolio();
+ sel.replaceChildren(new Option(claves.length?'Selecciona carrera principal':'Agrega una asignatura',''));
+ for(const clave of claves)if(siglasFolio[clave])sel.add(new Option(carreras.find(c=>c.id===clave)?.nombre||clave,clave));
+ if(claves.includes(anterior)&&siglasFolio[anterior])sel.value=anterior;
+ else if(claves.length===1&&siglasFolio[claves[0]])sel.value=claves[0];
+ campo.value='';campo.placeholder=sel.value?'UTI-LIB-'+siglasFolio[sel.value]+'-••••••':'Selecciona la carrera principal';
+}
+function actualizarVistaFolio(){if(!editando)$('codigo_institucional').placeholder=$('folio-carrera').value?'UTI-LIB-'+siglasFolio[$('folio-carrera').value]+'-••••••':'Selecciona la carrera principal';}
+$('folio-carrera').addEventListener('change',actualizarVistaFolio);
+new MutationObserver(sincronizarFolio).observe($('asignadas'),{childList:true,subtree:true});
 function pintarAsignadas(){
     window.UTI_CLASIFICACION.pintar({
         asignadas, materias, carreras,
         ocupado:()=>ocupado,
         reiniciar:actualizarCuatrimestres
     });
+    sincronizarFolio();
 }
 function mostrarDocumento(){
     const seleccionado=archivoPDF!==null;
@@ -362,7 +383,7 @@ function datosLegado(d){
    d.donacion_nombre_visible=nombre;d.donacion_nombre_autorizado=true;
  }
 }
-function abrir(r=null){if(!autorizado||!catalogosOK||!listadoOK||ocupado||portadaProcesando||cargaIncierta||(r&&!puedeEditar()))return;editando=r?.id||null;originalDocumento=r?{urlLectura:r.urlLectura??null,licencia:r.licencia??null,origen:r.origen_recurso??null}:null;$('form').reset();referenciaBloqueada=false;$('referencia-recuperacion').value='';reiniciarPortada(r);autoReiniciar();cargarLegado(r);$('opciones-descarga').hidden=!(puedeEditar()&&(!r||r.origen_recurso==='sharepoint_uti'));$('permiso-descarga').value=r?.descargaAutorizada===true?'descarga':'solo_consulta';archivoPDF=null;cargaIncierta=false;if(!esDocente()){$('estatus').replaceChildren(new Option('Borrador','borrador'),new Option('Publicado','publicado'));if(r)$('estatus').add(new Option('Inactivo','inactivo'));}for(const k of textos)if(r)$(k).value=r[k]??'';$('codigo_institucional').placeholder=r?'Sin código histórico':'Se asigna al guardar';if(r){$('anio').value=r.anio??'';$('paginas').value=r.paginas??'';$('estatus').value=r.estatus;}else{$('idioma').value='Español';$('estatus').value=esDocente()?'publicado':'borrador';}$('carrera').value='';actualizarCuatrimestres();asignadas=new Set(r?.asignaturas||[]);pintarAsignadas();msg('form-msg','');$('editor-titulo').textContent=r?'Editar libro':'Nuevo libro';$('editor').hidden=false;mostrarDocumento();$('editor').scrollIntoView({block:'start',behavior:'smooth'});$('titulo').focus({preventScroll:true});}
+function abrir(r=null){if(!autorizado||!catalogosOK||!listadoOK||ocupado||portadaProcesando||cargaIncierta||(r&&!puedeEditar()))return;editando=r?.id||null;originalDocumento=r?{urlLectura:r.urlLectura??null,licencia:r.licencia??null,origen:r.origen_recurso??null}:null;$('form').reset();$('folio-carrera').value='';referenciaBloqueada=false;$('referencia-recuperacion').value='';reiniciarPortada(r);autoReiniciar();cargarLegado(r);$('opciones-descarga').hidden=!(puedeEditar()&&(!r||r.origen_recurso==='sharepoint_uti'));$('permiso-descarga').value=r?.descargaAutorizada===true?'descarga':'solo_consulta';archivoPDF=null;cargaIncierta=false;if(!esDocente()){$('estatus').replaceChildren(new Option('Borrador','borrador'),new Option('Publicado','publicado'));if(r)$('estatus').add(new Option('Inactivo','inactivo'));}for(const k of textos)if(r)$(k).value=r[k]??'';$('codigo_institucional').placeholder=r?'Sin código histórico':'Se asigna al guardar';if(r){$('anio').value=r.anio??'';$('paginas').value=r.paginas??'';$('estatus').value=r.estatus;}else{$('idioma').value='Español';$('estatus').value=esDocente()?'publicado':'borrador';}$('carrera').value='';actualizarCuatrimestres();asignadas=new Set(r?.asignaturas||[]);pintarAsignadas();msg('form-msg','');$('editor-titulo').textContent=r?'Editar libro':'Nuevo libro';$('editor').hidden=false;mostrarDocumento();$('editor').scrollIntoView({block:'start',behavior:'smooth'});$('titulo').focus({preventScroll:true});}
 function ponerIcono(b, icono, texto){
     b.replaceChildren();
     b.classList.add('ac-icono');
@@ -411,6 +432,12 @@ function datos(){
     delete d.codigo_institucional; // Generado y protegido por Supabase.
     for(const k of ['anio','paginas'])d[k]=$(k).value===''?null:Number($(k).value);
     d.asignaturas=[...asignadas];d.estatus=esDocente()?'publicado':$('estatus').value;
+    if(!editando){
+        sincronizarFolio();const principal=$('folio-carrera').value;
+        if(!principal||!siglasFolio[principal]||!carrerasVinculadasFolio().includes(principal))throw Error('Agrega una asignatura y selecciona la carrera principal del folio antes de guardar.');
+        // Pista de clasificación validada por Supabase; nunca se almacena como folio.
+        d.codigo_institucional='CARRERA:'+principal;
+    }
     if(!d.titulo||!d.autor)throw Error('Completa el título y el autor.');
     if(!editando&&referenciaRecuperacion()&&!uuidRecuperacion.test(referenciaRecuperacion()))throw Error('La referencia de recuperación debe ser un UUID válido.');
     if(!editando&&!archivoPDF&&!referenciaRecuperacion())throw Error('Adjunta el documento PDF.');
