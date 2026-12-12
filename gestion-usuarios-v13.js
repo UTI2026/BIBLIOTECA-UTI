@@ -3,7 +3,7 @@
 (() => {
 'use strict';
 if (document.body.dataset.modulo !== 'usuarios.html') return;
-window.UTI_GESTION_USUARIOS_VERSION = '1.3';
+window.UTI_GESTION_USUARIOS_VERSION = '1.3.1';
 console.info('UTI Gestión de usuarios 1.3 | Restablecimiento administrativo integrado');
 const $ = id => document.getElementById(id);
 const db = window.UTI_DB;
@@ -128,6 +128,54 @@ async function restablecer(u,c){
     }catch(x){err.textContent=x.message||'No se pudo verificar la autorización.';nota.textContent='Restablecimiento no disponible.';}
     finally{ocupado=false;cerrar.disabled=false;}
 }
+function reemitirClave(u) {
+    const err=dialogo('Generar nueva clave temporal',u);
+    const pie=crear('div','','gu-botones');
+    const cerrar=botonTexto('Cerrar',()=>dlg.close(),'uti-boton-secundario');
+    const generar=botonTexto('Generar nueva clave',async()=>{
+        if(ocupado)return;
+        ocupado=true;
+        generar.disabled=cerrar.disabled=true;
+        err.textContent='Generando clave…';
+        try {
+            const {data,error}=await db.functions.invoke('reemitir-clave-temporal-uti',{body:{usuario_id:u.id}});
+            if(error) {
+                const detalle=await error.context?.json?.().catch(()=>null);
+                throw Error(detalle?.mensaje || 'No se pudo confirmar la emisión.');
+            }
+            if(data?.correcto!==true||typeof data.contrasena_temporal!=='string')throw Error('No se confirmó la emisión.');
+            const clave=campo(dlg,'Clave temporal','clave-temporal',data.contrasena_temporal,{readonly:true});
+            clave.type='password';
+            clave.autocomplete='off';
+            const mostrar=botonTexto('Mostrar clave',()=>{
+                clave.type=clave.type==='password'?'text':'password';
+                mostrar.textContent=clave.type==='password'?'Mostrar clave':'Ocultar clave';
+            });
+            const copiar=botonTexto('Copiar clave',async()=>{
+                try{await navigator.clipboard.writeText(clave.value);err.textContent='Clave copiada.';}
+                catch{err.textContent='Usa Mostrar clave y copia la clave manualmente.';}
+            });
+            const enlace=crear('a','Abrir activación para personal');
+            enlace.href='primer-acceso.html';
+            enlace.target='_blank';
+            enlace.rel='noopener noreferrer';
+            dlg.append(enlace);
+            pie.replaceChildren(mostrar,copiar,cerrar);
+            dlg.append(pie);
+            dlg.addEventListener('close',()=>{clave.value='';dlg.replaceChildren();},{once:true});
+            err.textContent='Entrega la clave en privado. Al cerrar, dejará de mostrarse.'+
+                (data.auditoria_registrada===false?' El registro de auditoría no se confirmó.':'');
+        } catch(error) {
+            err.textContent=error.message;
+        } finally{
+            ocupado=false;
+            generar.disabled=cerrar.disabled=false;
+        }
+    });
+    pie.append(generar,cerrar);
+    dlg.append(crear('p','La clave anterior dejará de funcionar. La cuenta y sus permisos se conservan.'),pie);
+    dlg.showModal();
+}
 function acciones(u,v){const a=crear('div','','mod-actions');const c=v?.campus||u.campus;const superadmin=perfil.rol==='superadministrador';if(u.id===perfil.id||u.rol==='superadministrador'||!sedes.includes(c))return a;const activoV=v?.activo===true;const bajaPadron=u.rol==='estudiante'&&registro(u)?.activo===false;const globalOff=u.activo!==true&&u.estado_solicitud==='desactivado';if(activoV&&permitido(u.rol,c,'editar')&&!bajaPadron){const globalEditable=superadmin||(permitido(u.rol,u.campus,'editar')&&vinculos(u).filter(x=>x.activo).every(x=>permitido(u.rol,x.campus,'editar')));if(globalEditable)a.append(boton('Editar usuario','editar','',()=>editar(u,c)));}
 if(activoV&&u.rol==='estudiante'&&u.estado_solicitud==='pendiente'&&!u.fecha_autorizacion&&u.activo!==true&&!v.suspendido&&!bajaPadron&&permitido(u.rol,c,'editar'))a.append(boton('Autorizar estudiante','verificar','verde',()=>simple(u,'Autorizar estudiante','Confirma que verificaste su identidad, correo y datos institucionales.',()=>rpc('autorizar_usuario',{p_usuario_id:u.id}))));
 if(activoV&&!bajaPadron&&u.activo===true&&u.rol!=='administrador'&&permitido(u.rol,c,v.suspendido?'reactivar':'suspender'))a.append(boton(v.suspendido?'Reactivar en '+c:'Suspender en '+c,v.suspendido?'reactivar':'seguridad',v.suspendido?'verde':'ambar',()=>movimiento(u,c,v.suspendido?'reactivar':'suspender')));
@@ -136,6 +184,11 @@ if(activoV&&!bajaPadron&&!(globalOff&&u.rol!=='estudiante')&&permitido(u.rol,c,'
 if(superadmin&&globalOff&&!bajaPadron&&activoV&&!v.suspendido&&(u.rol!=='estudiante'||registro(u)?.activo===true))a.append(boton('Reactivar cuenta global (verificar baja previa)','reactivar','verde',()=>simple(u,'Reactivar cuenta global','Confirma que existe autorización institucional para recuperar esta cuenta. No restaura adscripciones retiradas ni padrón inactivo.',()=>rpc('cambiar_estado_usuario',{p_usuario_id:u.id,p_activo:true}))));
 if(superadmin&&u.activo===true&&u.estado_solicitud==='autorizado'&&u.rol!=='estudiante'&&activoV&&c===u.campus)a.append(boton('Asignar perfil institucional','usuarios','',()=>cambiarRol(u)));
 if(puedeMostrarLlave(u,v,c))a.append(boton('Restablecer contraseña','llave','ambar',()=>{void restablecer(u,c);}));
+if(activoV&&!v.suspendido&&c===u.campus&&u.activo===false&&u.estado_solicitud==='pendiente'&&!u.fecha_autorizacion&&
+   ['administrador','bibliotecario','docente'].includes(u.rol)&&
+   (superadmin||(u.rol!=='administrador'&&permitido(u.rol,c,'editar')&&vinculos(u).filter(x=>x.activo).every(x=>permitido(u.rol,x.campus,'editar'))))){
+    a.append(boton('Generar nueva clave temporal','llave','ambar',()=>reemitirClave(u)));
+}
 return a;}
 const nav=crear('div');nav.id='gu-paginacion';$('gestion-cuentas').append(nav);
 function render(){const t=$('filas');t.replaceChildren();const q=norm($('buscar').value);const data=usuarios.filter(u=>q.split(/\s+/).every(s=>norm([u.nombre_completo,u.correo,u.matricula,u.numero_colaborador,u.numero_empleado,u.rol,u.campus,...sedesVisibles(u).map(v=>v.campus)].join(' ')).includes(s)));const pages=Math.max(1,Math.ceil(data.length/limite));pagina=Math.min(pagina,pages-1);for(const u of data.slice(pagina*limite,(pagina+1)*limite)){const tr=crear('tr'),vs=sedesVisibles(u);const campus=crear('div',vs.length?vs.map(v=>v.campus).join(' · '):u.campus||'—');const est=crear('div'),act=crear('div');for(const v of vs.length?vs:[null]){const [label,color]=estado(u,v);const tag=crear('span',label,'gu-estado '+color);const wrap=crear('div','','gu-campus');if(vs.length>1)wrap.append(crear('small',v.campus));wrap.append(tag);est.append(wrap);const aw=crear('div','','gu-campus');if(vs.length>1)aw.append(crear('small',v.campus));aw.append(acciones(u,v));act.append(aw);}for(const v of [u.nombre_completo,u.correo,campus,u.matricula||u.numero_colaborador||u.numero_empleado||'—',roles[u.rol]||u.rol,est,act]){const td=crear('td');if(v instanceof Node)td.append(v);else td.textContent=v??'—';tr.append(td);}t.append(tr);}if(!data.length){const tr=crear('tr'),td=crear('td','Sin registros disponibles');td.colSpan=7;tr.append(td);t.append(tr);}const prev=botonTexto('Anterior',()=>{pagina--;render();},'uti-boton-secundario'),next=botonTexto('Siguiente',()=>{pagina++;render();},'uti-boton-secundario');prev.disabled=pagina===0;next.disabled=pagina>=pages-1;nav.replaceChildren(prev,crear('span',`${data.length} usuarios · Página ${pagina+1} de ${pages}`),next);}
