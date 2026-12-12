@@ -111,6 +111,7 @@
         estilo.textContent = "#sabia-portada{display:grid;justify-items:center;align-content:center;gap:10px;text-align:center;background:#12365b;color:white;padding:22px;border-left:4px solid #edc774}#sabia-portada p{color:white;margin:0;max-width:46ch}#sabia-portada .sabia-marca{display:grid;justify-items:center;gap:3px;background:none;color:white;font-size:22px}\n.sabia-logo{width:76px;height:76px;display:block;overflow:visible}.sabia-orbita{transform-origin:center;animation:sabia-giro 14s linear infinite}.sabia-ojos{animation:sabia-ojos 6s infinite}.sabia-libro{opacity:0;animation:sabia-libro 6s infinite}@keyframes sabia-giro{to{transform:rotate(360deg)}}@keyframes sabia-ojos{0%,46%,63%,100%{opacity:1}49%,60%{opacity:0}}@keyframes sabia-libro{0%,46%,63%,100%{opacity:0}49%,60%{opacity:1}}\n#sabia-portada button,#sabia-flotante,#sabia-dialogo button{cursor:pointer;border:0;border-radius:9px;padding:9px 13px;background:#edc774;color:#18334e;font:700 14px system-ui}#sabia-flotante{position:fixed;z-index:9999;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:#12365b;color:white;box-shadow:0 4px 18px #0b254658}#sabia-flotante svg,#sabia-dialogo header svg{width:40px;height:40px}\n#sabia-dialogo{box-sizing:border-box;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);border:1px solid #b3c7d9;border-radius:16px;background:white;color:#12365b;padding:22px;font:15px/1.5 system-ui}#sabia-dialogo::backdrop{background:#081b3599}#sabia-dialogo header{display:flex;align-items:center;gap:10px}#sabia-dialogo header button{margin-left:auto}#sabia-dialogo h2{margin:0}#sabia-dialogo textarea{box-sizing:border-box;width:100%;min-height:86px;border:1px solid #829cb5;border-radius:8px;padding:9px;font:inherit;margin:6px 0}#sabia-dialogo .sabia-ejemplo{display:block;text-align:left;background:#edf3fa;margin:0 0 10px}#sabia-dialogo a{display:inline-block;margin:12px 12px 0 0}#sabia-dialogo a[hidden]{display:none}#sabia-dialogo :focus-visible,#sabia-portada :focus-visible,#sabia-flotante:focus-visible{outline:3px solid #ab771e;outline-offset:3px}@media(max-width:760px){#sabia-portada{border-left:0;border-top:4px solid #edc774}}@media(prefers-reduced-motion:reduce){.sabia-logo *{animation:none!important}}";
         estilo.textContent += '.sabia-subtitulo{display:block;margin-top:3px;font:500 12px/1.3 system-ui,sans-serif;}#sabia-portada .sabia-subtitulo,#sabia-flotante .sabia-subtitulo{color:#f5dfac;}#sabia-dialogo .sabia-subtitulo{color:#466785;}';
         estilo.textContent += '#uti-insp-hero{min-height:0!important;}#uti-insp-hero .uti-insp-hero-body{padding:14px 22px;}#uti-insp-hero .uti-insp-hero-body h2{font-size:clamp(22px,2.4vw,33px);margin:0 0 7px;}#uti-insp-hero .uti-insp-hero-body h2::after{margin-top:8px;}#uti-insp-hero .uti-insp-kicker{margin-bottom:6px;}#uti-insp-hero #sabia-portada{gap:7px;padding:12px 16px;}#uti-insp-hero #sabia-portada .sabia-marca{display:flex;align-items:center;gap:10px;padding:0;font-size:19px;text-align:left;}#uti-insp-hero #sabia-portada .sabia-marca svg{width:44px;height:44px;}#uti-insp-hero #sabia-portada p[data-saludo]{font-size:13px;line-height:1.35;max-width:53ch;}#uti-insp-hero #sabia-portada button:not(.sabia-marca){padding:8px 12px;}@media(max-width:760px){#uti-insp-hero .uti-insp-hero-body{padding:12px 15px;}}';
+        estilo.textContent += '#uti-insp-hero .uti-insp-hero-body{text-align:center;}#uti-insp-hero .uti-insp-hero-body h2{margin-inline:auto;}#uti-insp-hero .uti-insp-hero-body h2::after{margin-inline:auto;}#uti-insp-hero .uti-insp-hero-body p{margin-inline:auto;}#sabia-flotante span{text-align:center;}';
         document.head.append(estilo);
         const boton = document.createElement('button');
         boton.id = 'sabia-flotante';
@@ -151,6 +152,15 @@
         };
         const portada = document.getElementById('sabia-portada');
         if (portada) {
+            const tituloAcervo = document.getElementById('uti-insp-titulo');
+            if (tituloAcervo) {
+                tituloAcervo.textContent = 'Explora el acervo digital';
+                const descripcionAcervo = tituloAcervo.nextElementSibling;
+                if (descripcionAcervo?.tagName === 'P') {
+                    descripcionAcervo.textContent = 'Encuentra libros y trabajos de investigación para tus clases, proyectos y consultas.';
+                }
+            }
+
             portada.querySelector('[data-saludo]').textContent = saludo;
             const ejemploPortada = portada.querySelector('p:has(> small)');
             if (ejemploPortada) ejemploPortada.hidden = true;
