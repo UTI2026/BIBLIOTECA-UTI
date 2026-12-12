@@ -4,7 +4,7 @@ const db=window.UTI_DB, gestion=document.getElementById('gestion-cuentas');
 if(!db||!gestion)return;
 const destino=gestion.querySelector('.usuarios-seccion');if(!destino)return;
 const sedes=['APAXCO','TLAXCOAPAN','ATOTONILCO'];
-const roles={administrador:'Director de campus',bibliotecario:'Bibliotecario',docente:'Docente',estudiante:'Estudiante'};
+const roles={estudiante:'Estudiante',docente:'Docente',bibliotecario:'Bibliotecario',administrador:'Director de campus'};
 const permisos={};let ocupado=false,solicitud=null,terminado=false,esEstudiante=false;
 const estilo=document.createElement('style');estilo.textContent=`#uti-registro{background:#fff;border:1px solid #dbe4ee;border-top:4px solid #c6a15b;padding:24px;border-radius:12px;margin:24px 0;color:#12365b}#uti-registro [hidden]{display:none!important}#uti-registro .rg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#uti-registro .rg-full{grid-column:1/-1}#uti-registro label{font-weight:600;display:block;margin-bottom:6px}#uti-registro input:not([type=checkbox]),#uti-registro select,#uti-registro textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b8c9da;border-radius:7px;background:white;font:inherit}#uti-registro .rg-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}#rg-msg,#rg-cred{padding:14px;border-radius:8px;background:#eff6ff;overflow-wrap:anywhere}#rg-msg.error{background:#fef2f2;color:#991b1b}#rg-msg.ok{background:#ecfdf3;color:#166534}#rg-campus-list{display:flex;gap:16px;flex-wrap:wrap}#rg-cred{border:1px solid #c6a15b}#rg-estudiante{display:contents}#rg-estudiante[hidden]{display:none!important}@media(max-width:700px){#uti-registro .rg-grid{grid-template-columns:1fr}}`;
 document.head.append(estilo);
@@ -12,9 +12,10 @@ const boton=document.createElement('button');boton.type='button';boton.className
 const panel=document.createElement('section');panel.id='uti-registro';panel.hidden=true;
 panel.innerHTML=`<h2>Registro de usuario institucional</h2><p id="rg-ayuda">Selecciona un perfil autorizado.</p><div id="rg-msg" role="status" aria-live="polite" hidden></div>
 <form id="rg-form"><fieldset id="rg-campos" style="border:0;padding:0;min-width:0"><div class="rg-grid">
+<div class="rg-full"><label for="rg-rol">Perfil del nuevo usuario *</label><select id="rg-rol" required aria-describedby="rg-ayuda"><option value="">Elige un perfil</option></select></div>
 <div class="rg-full"><label for="rg-nombre">Nombre completo *</label><input id="rg-nombre" minlength="5" maxlength="250" required></div>
 <div class="rg-full"><label for="rg-correo">Correo electrónico *</label><input id="rg-correo" type="email" maxlength="254" autocomplete="off" required></div>
-<div><label for="rg-rol">Perfil *</label><select id="rg-rol" required><option value="">Seleccionar perfil</option></select></div>
+
 <div><label for="rg-campus">Campus principal *</label><select id="rg-campus" required><option value="">Seleccionar campus</option></select></div>
 <div class="rg-full"><label>Campus asignados</label><div id="rg-campus-list"></div></div>
 <div id="rg-colaborador-box"><label for="rg-colaborador">Número de colaborador</label><input id="rg-colaborador" maxlength="100"></div>
@@ -32,7 +33,7 @@ function campos(){const rol=valor('rg-rol');esEstudiante=rol==='estudiante';$('r
 function reiniciar(){borrarClave();solicitud=null;terminado=false;esEstudiante=false;$('rg-form').reset();$('rg-msg').hidden=true;$('rg-reenviar').hidden=true;$('rg-nuevo').hidden=true;campos();}
 async function invocar(accion){const {data,error}=await db.functions.invoke('registro-usuarios-uti',{body:{solicitud_id:solicitud,accion}});if(error||data?.correcto!==true)throw Error('No se confirmó la operación. Revisa la solicitud antes de repetirla.');return data;}
 $('rg-rol').addEventListener('change',campos);$('rg-campus').addEventListener('change',()=>campus(true));
-boton.addEventListener('click',()=>{if(!ocupado){panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});}});
+boton.addEventListener('click',()=>{if(!ocupado){panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'start'});$('rg-rol').focus({preventScroll:true});}});
 $('rg-cerrar').addEventListener('click',()=>{if(ocupado)return;if(!$('rg-cred').hidden&&!confirm('Al cerrar dejarás de ver la contraseña temporal. ¿Ya la entregaste de forma privada?'))return;borrarClave();panel.hidden=true;});
 $('rg-nuevo').addEventListener('click',()=>{if(ocupado)return;if(!$('rg-cred').hidden&&!confirm('La contraseña temporal dejará de mostrarse. ¿Continuar?'))return;reiniciar();});
 $('rg-ver').addEventListener('click',()=>{const c=$('rg-clave');c.type=c.type==='password'?'text':'password';$('rg-ver').textContent=c.type==='password'?'Mostrar contraseña':'Ocultar contraseña';});
