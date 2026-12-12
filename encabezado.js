@@ -112,6 +112,7 @@
         estilo.textContent += '.sabia-subtitulo{display:block;margin-top:3px;font:500 12px/1.3 system-ui,sans-serif;}#sabia-portada .sabia-subtitulo,#sabia-flotante .sabia-subtitulo{color:#f5dfac;}#sabia-dialogo .sabia-subtitulo{color:#466785;}';
         estilo.textContent += '#uti-insp-hero{min-height:0!important;}#uti-insp-hero .uti-insp-hero-body{padding:14px 22px;}#uti-insp-hero .uti-insp-hero-body h2{font-size:clamp(22px,2.4vw,33px);margin:0 0 7px;}#uti-insp-hero .uti-insp-hero-body h2::after{margin-top:8px;}#uti-insp-hero .uti-insp-kicker{margin-bottom:6px;}#uti-insp-hero #sabia-portada{gap:7px;padding:12px 16px;}#uti-insp-hero #sabia-portada .sabia-marca{display:flex;align-items:center;gap:10px;padding:0;font-size:19px;text-align:left;}#uti-insp-hero #sabia-portada .sabia-marca svg{width:44px;height:44px;}#uti-insp-hero #sabia-portada p[data-saludo]{font-size:13px;line-height:1.35;max-width:53ch;}#uti-insp-hero #sabia-portada button:not(.sabia-marca){padding:8px 12px;}@media(max-width:760px){#uti-insp-hero .uti-insp-hero-body{padding:12px 15px;}}';
         estilo.textContent += '#uti-insp-hero .uti-insp-hero-body{text-align:center;}#uti-insp-hero .uti-insp-hero-body h2{margin-inline:auto;}#uti-insp-hero .uti-insp-hero-body h2::after{margin-inline:auto;}#uti-insp-hero .uti-insp-hero-body p{margin-inline:auto;}#sabia-flotante span{text-align:center;}';
+        estilo.textContent += "#sabia-flotante{border:2px solid #d6aa50;animation:sabia-destello 5s ease-in-out infinite;white-space:nowrap;}\n#sabia-flotante:focus-visible{outline-offset:5px;}\n.sabia-sitio-encabezado{display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-inline:12px;min-height:62px;}\n.sabia-sitio-encabezado #sabia-flotante:not(.sabia-en-scroll){position:relative;inset:auto;z-index:auto;}\n@keyframes sabia-destello{0%,100%{box-shadow:0 0 0 1px #d6aa5055,0 3px 9px #0c284438;}50%{box-shadow:0 0 0 2px #eac674a0,0 0 13px #eac674b5,0 3px 9px #0c284438;}}\n@media(max-width:850px){.uti-encabezado:has(>.sabia-sitio-encabezado){flex-wrap:wrap;}.sabia-sitio-encabezado{order:2;min-height:52px;margin-inline:6px;}}\n@media(prefers-reduced-motion:reduce){#sabia-flotante{animation:none;}}";
         document.head.append(estilo);
         const boton = document.createElement('button');
         boton.id = 'sabia-flotante';
@@ -124,6 +125,19 @@
         dialogo.setAttribute('aria-labelledby', 'sabia-dialogo-titulo');
         dialogo.innerHTML = "<header><svg class=\"sabia-logo\" viewBox=\"0 0 80 80\" aria-hidden=\"true\"><circle cx=\"40\" cy=\"40\" r=\"35\" fill=\"#183d62\"/><g class=\"sabia-orbita\" fill=\"none\" stroke=\"#edc774\"><ellipse cx=\"40\" cy=\"40\" rx=\"38\" ry=\"22\" transform=\"rotate(-33 40 40)\"/><ellipse cx=\"40\" cy=\"40\" rx=\"38\" ry=\"22\" transform=\"rotate(33 40 40)\"/><circle cx=\"73\" cy=\"25\" r=\"3\" fill=\"#edc774\"/></g><g class=\"sabia-ojos\" fill=\"white\"><rect x=\"25\" y=\"33\" width=\"10\" height=\"13\" rx=\"5\"/><rect x=\"45\" y=\"33\" width=\"10\" height=\"13\" rx=\"5\"/><path fill=\"#edc774\" d=\"m40 16 2 6 6 2-6 2-2 6-2-6-6-2 6-2z\"/></g><path class=\"sabia-libro\" fill=\"white\" fill-rule=\"evenodd\" d=\"M40 36c-5-5-12-5-19-4v18c7-1 14 0 19 5 5-5 12-6 19-5V32c-7-1-14-1-19 4Zm-1 2h2v13h-2Z\"/></svg><h2 id=\"sabia-dialogo-titulo\">SABIA UTI</h2><button type=\"button\" data-cerrar>Cerrar</button></header><p data-saludo></p><form><label for=\"sabia-tema\">¿Qué tema estás investigando?</label><textarea id=\"sabia-tema\" maxlength=\"500\" required></textarea><button type=\"button\" class=\"sabia-ejemplo\">Usar ejemplo: Factores del clima organizacional que influyen en la rotación de personal en pequeñas empresas de Hidalgo</button><button type=\"submit\">Buscar libros</button></form><a href=\"cumplimiento-cep.html\" data-reporte>Consultar cobertura</a>";
         document.body.append(boton, dialogo);
+        const usuario = document.querySelector('#uti-encabezado .uti-encabezado > .uti-usuario');
+        if (usuario) {
+            const sitio = document.createElement('div');
+            sitio.className = 'sabia-sitio-encabezado';
+            usuario.before(sitio);
+            sitio.append(boton);
+            if ('IntersectionObserver' in window) {
+                const observador = new IntersectionObserver(([entrada]) => {
+                    boton.classList.toggle('sabia-en-scroll', !entrada.isIntersecting);
+                });
+                observador.observe(sitio);
+            }
+        }
 
         const nombre = String(perfil.nombre_completo || '').trim().split(/\s+/)[0];
         const nombreVisible = nombre && nombre[0].toLocaleUpperCase('es-MX') + nombre.slice(1).toLocaleLowerCase('es-MX');
