@@ -100,7 +100,72 @@
         const campos={'[data-uti-nombre]':nombre,'[data-uti-bienvenida]':'Bienvenido, '+nombre.toUpperCase(),'[data-uti-identificacion]':nombre.toUpperCase(),'[data-uti-rol]':nombreRol(perfil.rol)};
         for(const [selector,valor] of Object.entries(campos)) document.querySelectorAll(selector).forEach(el=>{el.textContent=valor;});
     }
+
+    function iniciarSabia(perfil) {
+        if (perfil.activo !== true || document.getElementById('sabia-flotante')) return;
+        try {
+            if (parent !== window && parent.document.getElementById('sabia-flotante')) return;
+        } catch (_) { /* Un módulo de otro origen usa su propio botón. */ }
+
+        const estilo = document.createElement('style');
+        estilo.textContent = "#sabia-portada{display:grid;justify-items:center;align-content:center;gap:10px;text-align:center;background:#12365b;color:white;padding:22px;border-left:4px solid #edc774}#sabia-portada p{color:white;margin:0;max-width:46ch}#sabia-portada .sabia-marca{display:grid;justify-items:center;gap:3px;background:none;color:white;font-size:22px}\n.sabia-logo{width:76px;height:76px;display:block;overflow:visible}.sabia-orbita{transform-origin:center;animation:sabia-giro 14s linear infinite}.sabia-ojos{animation:sabia-ojos 6s infinite}.sabia-libro{opacity:0;animation:sabia-libro 6s infinite}@keyframes sabia-giro{to{transform:rotate(360deg)}}@keyframes sabia-ojos{0%,46%,63%,100%{opacity:1}49%,60%{opacity:0}}@keyframes sabia-libro{0%,46%,63%,100%{opacity:0}49%,60%{opacity:1}}\n#sabia-portada button,#sabia-flotante,#sabia-dialogo button{cursor:pointer;border:0;border-radius:9px;padding:9px 13px;background:#edc774;color:#18334e;font:700 14px system-ui}#sabia-flotante{position:fixed;z-index:9999;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;background:#12365b;color:white;box-shadow:0 4px 18px #0b254658}#sabia-flotante svg,#sabia-dialogo header svg{width:40px;height:40px}\n#sabia-dialogo{box-sizing:border-box;width:min(520px,calc(100% - 24px));max-height:calc(100% - 24px);border:1px solid #b3c7d9;border-radius:16px;background:white;color:#12365b;padding:22px;font:15px/1.5 system-ui}#sabia-dialogo::backdrop{background:#081b3599}#sabia-dialogo header{display:flex;align-items:center;gap:10px}#sabia-dialogo header button{margin-left:auto}#sabia-dialogo h2{margin:0}#sabia-dialogo textarea{box-sizing:border-box;width:100%;min-height:86px;border:1px solid #829cb5;border-radius:8px;padding:9px;font:inherit;margin:6px 0}#sabia-dialogo .sabia-ejemplo{display:block;text-align:left;background:#edf3fa;margin:0 0 10px}#sabia-dialogo a{display:inline-block;margin:12px 12px 0 0}#sabia-dialogo a[hidden]{display:none}#sabia-dialogo :focus-visible,#sabia-portada :focus-visible,#sabia-flotante:focus-visible{outline:3px solid #ab771e;outline-offset:3px}@media(max-width:760px){#sabia-portada{border-left:0;border-top:4px solid #edc774}}@media(prefers-reduced-motion:reduce){.sabia-logo *{animation:none!important}}";
+        document.head.append(estilo);
+        const boton = document.createElement('button');
+        boton.id = 'sabia-flotante';
+        boton.type = 'button';
+        boton.setAttribute('aria-haspopup', 'dialog');
+        boton.setAttribute('aria-controls', 'sabia-dialogo');
+        boton.innerHTML = "<svg class=\"sabia-logo\" viewBox=\"0 0 80 80\" aria-hidden=\"true\"><circle cx=\"40\" cy=\"40\" r=\"35\" fill=\"#183d62\"/><g class=\"sabia-orbita\" fill=\"none\" stroke=\"#edc774\"><ellipse cx=\"40\" cy=\"40\" rx=\"38\" ry=\"22\" transform=\"rotate(-33 40 40)\"/><ellipse cx=\"40\" cy=\"40\" rx=\"38\" ry=\"22\" transform=\"rotate(33 40 40)\"/><circle cx=\"73\" cy=\"25\" r=\"3\" fill=\"#edc774\"/></g><g class=\"sabia-ojos\" fill=\"white\"><rect x=\"25\" y=\"33\" width=\"10\" height=\"13\" rx=\"5\"/><rect x=\"45\" y=\"33\" width=\"10\" height=\"13\" rx=\"5\"/><path fill=\"#edc774\" d=\"m40 16 2 6 6 2-6 2-2 6-2-6-6-2 6-2z\"/></g><path class=\"sabia-libro\" fill=\"white\" fill-rule=\"evenodd\" d=\"M40 36c-5-5-12-5-19-4v18c7-1 14 0 19 5 5-5 12-6 19-5V32c-7-1-14-1-19 4Zm-1 2h2v13h-2Z\"/></svg>" + '<span>SABIA UTI</span>';
+        const dialogo = document.createElement('dialog');
+        dialogo.id = 'sabia-dialogo';
+        dialogo.setAttribute('aria-labelledby', 'sabia-dialogo-titulo');
+        dialogo.innerHTML = "<header><svg class=\"sabia-logo\" viewBox=\"0 0 80 80\" aria-hidden=\"true\"><circle cx=\"40\" cy=\"40\" r=\"35\" fill=\"#183d62\"/><g class=\"sabia-orbita\" fill=\"none\" stroke=\"#edc774\"><ellipse cx=\"40\" cy=\"40\" rx=\"38\" ry=\"22\" transform=\"rotate(-33 40 40)\"/><ellipse cx=\"40\" cy=\"40\" rx=\"38\" ry=\"22\" transform=\"rotate(33 40 40)\"/><circle cx=\"73\" cy=\"25\" r=\"3\" fill=\"#edc774\"/></g><g class=\"sabia-ojos\" fill=\"white\"><rect x=\"25\" y=\"33\" width=\"10\" height=\"13\" rx=\"5\"/><rect x=\"45\" y=\"33\" width=\"10\" height=\"13\" rx=\"5\"/><path fill=\"#edc774\" d=\"m40 16 2 6 6 2-6 2-2 6-2-6-6-2 6-2z\"/></g><path class=\"sabia-libro\" fill=\"white\" fill-rule=\"evenodd\" d=\"M40 36c-5-5-12-5-19-4v18c7-1 14 0 19 5 5-5 12-6 19-5V32c-7-1-14-1-19 4Zm-1 2h2v13h-2Z\"/></svg><h2 id=\"sabia-dialogo-titulo\">SABIA UTI</h2><button type=\"button\" data-cerrar>Cerrar</button></header><p data-saludo></p><form><label for=\"sabia-tema\">¿Qué tema estás investigando?</label><textarea id=\"sabia-tema\" maxlength=\"500\" required></textarea><button type=\"button\" class=\"sabia-ejemplo\">Usar ejemplo: Factores del clima organizacional que influyen en la rotación de personal en pequeñas empresas de Hidalgo</button><button type=\"submit\">Buscar libros</button></form><a href=\"articulos.html\" data-investigaciones>Buscar investigaciones</a><a href=\"cumplimiento-cep.html\" data-reporte>Consultar cobertura</a>";
+        document.body.append(boton, dialogo);
+
+        const nombre = String(perfil.nombre_completo || '').trim().split(/\s+/)[0];
+        const nombreVisible = nombre && nombre[0].toLocaleUpperCase('es-MX') + nombre.slice(1).toLocaleLowerCase('es-MX');
+        const saludo = (nombreVisible ? '¡Hola, ' + nombreVisible + '! ' : '') +
+            'Te doy la bienvenida a un mundo de saber sin fronteras. ¿En qué puedo ayudarte hoy?';
+        dialogo.querySelector('[data-saludo]').textContent = saludo;
+        dialogo.querySelector('[data-reporte]').hidden = !['bibliotecario','administrador','superadministrador'].includes(perfil.rol);
+        const tema = dialogo.querySelector('textarea');
+        const abrir = () => {
+            if (!dialogo.open) {
+                dialogo.showModal();
+                tema.focus();
+            }
+        };
+        const portada = document.getElementById('sabia-portada');
+        if (portada) {
+            portada.querySelector('[data-saludo]').textContent = saludo;
+            portada.querySelectorAll('button').forEach(control => control.addEventListener('click', abrir));
+        }
+        boton.addEventListener('click', abrir);
+        dialogo.querySelector('[data-cerrar]').addEventListener('click', () => dialogo.close());
+        dialogo.querySelector('.sabia-ejemplo').addEventListener('click', () => {
+            tema.value = "Factores del clima organizacional que influyen en la rotación de personal en pequeñas empresas de Hidalgo";
+            tema.focus();
+        });
+        const comunes = new Set('a al con como de del el en es la las lo los me mi o para por que se sobre su un una y tema libro libros busca buscar recomiendame quiero acerca factores influyen influencia'.split(' '));
+        function consulta() {
+            const palabras = tema.value.match(/[\p{L}\p{N}]+/gu) || [];
+            const normalizar = palabra => palabra.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+            const claves = [...new Map(palabras.filter(p => !comunes.has(normalizar(p))).map(p => [normalizar(p), p])).values()];
+            return (claves.length ? claves : palabras).slice(0, 8).join(' ');
+        }
+        dialogo.querySelector('form').addEventListener('submit', evento => {
+            evento.preventDefault();
+            const q = consulta();
+            if (q) window.location.href = 'libros.html?q=' + encodeURIComponent(q);
+            else tema.focus();
+        });
+        dialogo.querySelector('[data-investigaciones]').addEventListener('click', evento => {
+            const q = consulta();
+            evento.currentTarget.href = q ? 'articulos.html?q=' + encodeURIComponent(q) : 'articulos.html';
+        });
+    }
     function controlarPermisos(perfil) {
+        iniciarSabia(perfil);
         const activo=perfil.activo===true;
         const reglas={'[data-admin]':esAdmin(perfil),'[data-superadmin]':esSuperior(perfil),'[data-estudiante]':activo&&perfil.rol==='estudiante','[data-docente]':activo&&perfil.rol==='docente','[data-bibliotecario]':activo&&perfil.rol==='bibliotecario'};
         for(const [selector,visible] of Object.entries(reglas)) document.querySelectorAll(selector).forEach(el=>{el.hidden=!visible;});
