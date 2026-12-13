@@ -758,8 +758,8 @@
 .uti-menu-plegado .uti-lateral-cab { justify-content:center; padding:12px 6px; }
 .uti-menu-plegado #uti-lateral .uti-menu { padding:8px!important; }
 #uti-area { min-width:0; }
-#uti-area .inicio-portada { margin:0 0 16px; }
-#uti-area #bienvenida-cuatrimestre { display:none!important; }
+#uti-escritorio .inicio-portada { margin:0 0 16px; }
+#uti-escritorio #bienvenida-cuatrimestre { display:none!important; }
 .uti-imagen-inicio { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:clamp(320px, 48vh, 520px); box-sizing:border-box; padding:30px 18px; background:linear-gradient(140deg,#fff,#edf3f9); border:1px solid #dbe4ee; border-top:3px solid #c6a15b; border-radius:14px; color:#12365b; }
 .uti-imagen-inicio img { width:min(380px,80%); max-height:240px; object-fit:contain; margin:0 auto 24px; display:block; }
 .uti-imagen-inicio h2 { margin:0 0 10px; font-size:clamp(22px,3vw,34px); line-height:1.2; }
@@ -769,6 +769,7 @@
 #uti-modulo-enlace { color:#12365b; font-size:12px; text-decoration:underline; }
 #uti-marco { display:block; width:100%; height:max(72vh, 480px, var(--uti-alto-hasta-menu, 0px)); border:1px solid #dbe4ee; border-top:0; border-radius:0 0 10px 10px; box-sizing:border-box; background:#f0f4f8; }
 @media(max-width:800px) {
+  #uti-escritorio > .inicio-portada {margin:0;min-width:0;}
  #uti-escritorio {grid-template-columns:1fr!important; gap:12px;}
  #uti-lateral {position:static;}
  #uti-lateral .uti-menu { display:grid!important; grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -830,13 +831,13 @@ body {background:#f5f8fc!important;color:#12365b;}
 .uti-menu-grupo {font-size:10px;font-weight:800;letter-spacing:.08em;color:#526b81;padding:14px 9px 5px;border-top:1px solid #e5ebf2;margin-top:8px;}
 .uti-menu-plegado .uti-menu-grupo {display:none!important;}
 #uti-encabezado .logo-institucional img,.uti-carga .logo-institucional img {object-fit:contain;background:white;border-radius:6px;}
-#uti-area .inicio-portada {background:white;color:#12365b;border:1px solid #dce5ef;box-shadow:none;padding:15px 20px;margin-bottom:14px;}
+#uti-escritorio .inicio-portada {background:white;color:#12365b;border:1px solid #dce5ef;box-shadow:none;padding:15px 20px;margin-bottom:14px;}
 .inicio-portada::before,.inicio-portada::after {display:none;}
-#uti-area .inicio-portada h1,#uti-area .inicio-nombre-bienvenida {color:#12365b;font-size:clamp(18px,2vw,24px);}
-#uti-area .inicio-etiqueta,#uti-area .inicio-identificacion-dato strong {color:#775818;}
-#uti-area .inicio-fecha,#uti-area .inicio-identificacion-dato,#uti-area .inicio-perfil-personalizado {color:#526b81;}
-#uti-area .inicio-identificacion,#uti-area .inicio-perfil-personalizado {margin:5px 0 8px;}
-#uti-area .inicio-buscador {margin-top:8px;}
+#uti-escritorio .inicio-portada h1,#uti-escritorio .inicio-nombre-bienvenida {color:#12365b;font-size:clamp(18px,2vw,24px);}
+#uti-escritorio .inicio-etiqueta,#uti-escritorio .inicio-identificacion-dato strong {color:#775818;}
+#uti-escritorio .inicio-fecha,#uti-escritorio .inicio-identificacion-dato,#uti-escritorio .inicio-perfil-personalizado {color:#526b81;}
+#uti-escritorio .inicio-identificacion,#uti-escritorio .inicio-perfil-personalizado {margin:5px 0 8px;}
+#uti-escritorio .inicio-buscador {margin-top:8px;}
 .uti-insp {gap:14px;}
 .uti-insp-hero {background:#edf5fc!important;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:240px;padding:0;isolation:auto;border-radius:14px;}
 .uti-insp-hero:before,.uti-insp-hero:after {display:none!important;}
@@ -1683,7 +1684,13 @@ body {background:#f5f8fc!important;color:#12365b;}
         Object.entries(nombres).forEach(([archivo,etiqueta])=>{const item=rutas.get(archivo); if(!item)return; const a=item.a.cloneNode(true);a.removeAttribute('aria-current');a.classList.remove('activo');a.setAttribute('aria-label',etiqueta);a.title=etiqueta;const span=a.querySelector('span'); if(span)span.textContent=etiqueta;else a.textContent=etiqueta;a.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0&&mostrarModulo(a.href))e.preventDefault();});accesos.appendChild(a);});
         campo('uti-insp-accesos').hidden=!accesos.children.length;
         const bienvenida = document.querySelector('main > .inicio-portada');
-        if (bienvenida) inicio.prepend(bienvenida);
+        const vistaMovil = window.matchMedia('(max-width: 800px)');
+        function ubicarBienvenida() {
+            if (!bienvenida) return;
+            const destino = vistaMovil.matches && !inicio.hidden ? escritorio : inicio;
+            if (bienvenida.parentElement !== destino) destino.prepend(bienvenida);
+        }
+        vistaMovil.addEventListener('change', ubicarBienvenida);
         function activar(archivo) {
             rutas.forEach(({a}, nombre) => {
                 a.classList.toggle('activo', nombre === archivo);
@@ -1694,6 +1701,7 @@ body {background:#f5f8fc!important;color:#12365b;}
         function mostrarInicio() {
             modulo.hidden = true;
             inicio.hidden = false;
+            ubicarBienvenida();
             if (marco.getAttribute('src') !== 'about:blank') marco.src = 'about:blank';
             activar('index.html');
         }
@@ -1703,6 +1711,7 @@ body {background:#f5f8fc!important;color:#12365b;}
             if (r.archivo === 'index.html') { mostrarInicio(); return true; }
             inicio.hidden = true;
             modulo.hidden = false;
+            ubicarBienvenida();
             activar(r.archivo);
             const titulo = rutas.get(r.archivo).etiqueta;
             campo('uti-modulo-titulo').textContent = titulo;
