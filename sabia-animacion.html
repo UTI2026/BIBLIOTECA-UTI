@@ -172,6 +172,31 @@ function esperarVozMexicana() {
   });
 }
 
+function esCelularOTableta() {
+  return navigator.userAgentData?.mobile === true ||
+    /Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent) ||
+    (/^Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+}
+
+function elegirVozEnEspanol() {
+  const idioma = voz => voz.lang.toLowerCase().replace(/_/g, '-');
+  const reconocida = voz => vocesFemeninasMX.test(
+    voz.name.normalize('NFD').replace(/\p{M}/gu, '')
+  );
+  const disponibles = speechSynthesis.getVoices().filter(v => /^es(?:-|$)/.test(idioma(v)));
+  const mexicanas = disponibles.filter(v => idioma(v) === 'es-mx');
+  const preferidas = mexicanas.filter(reconocida);
+  const latinoamericanas = disponibles.filter(v => !['es', 'es-es'].includes(idioma(v)));
+
+  return preferidas.find(v => /natural|neural|premium/i.test(v.name)) ||
+    preferidas[0] || mexicanas.find(v => v.default) || mexicanas[0] ||
+    latinoamericanas.find(reconocida) || latinoamericanas[0] ||
+    disponibles.find(reconocida) || disponibles[0] || null;
+}
+
+// Consultar las voces al cargar y reproducir directamente al tocar el botón.
+window.speechSynthesis?.getVoices();
+
 voz.addEventListener('click', async () => {
   if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
     detalle.textContent = 'Este navegador no admite la lectura en voz alta.';
@@ -184,17 +209,24 @@ voz.addEventListener('click', async () => {
     voz.textContent = etiquetaVoz;
     return;
   }
-  voz.disabled = true;
-  const elegida = await esperarVozMexicana();
-  voz.disabled = false;
-  if (!elegida) {
-    detalle.textContent = 'No encontré una voz femenina de español de México. Puedes instalar o habilitar una voz como Dalia o Sabina y volver a intentarlo.';
-    return;
+  const movil = esCelularOTableta();
+  let elegida;
+  if (movil) {
+    elegida = elegirVozEnEspanol();
+    detalle.textContent = 'SABIA te da la bienvenida.';
+  } else {
+    voz.disabled = true;
+    const elegida = await esperarVozMexicana();
+    voz.disabled = false;
+    if (!elegida) {
+      detalle.textContent = 'No encontré una voz femenina de español de México. Puedes instalar o habilitar una voz como Dalia o Sabina y volver a intentarlo.';
+      return;
+    }
   }
   const inicio = nombreSaludo ? 'Hola, ' + nombreSaludo + '.' : 'Hola.';
   const saludo = new SpeechSynthesisUtterance(inicio + ' ¡Qué gusto tenerte aquí! Soy Sabia. Si tienes un tema en mente, cuéntame un poquito sobre él y buscamos juntos qué puedes leer. También puedo ayudarte a encontrar una revista, un artículo o una tesis. Bienvenido a un mundo de saber sin fronteras. ¿Por dónde te gustaría empezar?');
-  saludo.lang = 'es-MX';
-  saludo.voice = elegida;
+  saludo.lang = movil && elegida ? elegida.lang.replace(/_/g, '-') : 'es-MX';
+  if (elegida) saludo.voice = elegida;
   saludo.rate = 0.97;
   saludo.pitch = 1.00;
   vozActual = saludo;
