@@ -114,7 +114,7 @@
         estilo.textContent += '#uti-insp-hero .uti-insp-hero-body{text-align:center;}#uti-insp-hero .uti-insp-hero-body h2{margin-inline:auto;}#uti-insp-hero .uti-insp-hero-body h2::after{margin-inline:auto;}#uti-insp-hero .uti-insp-hero-body p{margin-inline:auto;}#sabia-flotante span{text-align:center;}';
         estilo.textContent += "#sabia-flotante{border:2px solid #d6aa50;animation:sabia-destello 5s ease-in-out infinite;white-space:nowrap;}\n#sabia-flotante:focus-visible{outline-offset:5px;}\n.sabia-sitio-encabezado{display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-inline:12px;min-height:62px;}\n.sabia-sitio-encabezado #sabia-flotante:not(.sabia-en-scroll){position:relative;inset:auto;z-index:auto;}\n@keyframes sabia-destello{0%,100%{box-shadow:0 0 0 1px #d6aa5055,0 3px 9px #0c284438;}50%{box-shadow:0 0 0 2px #eac674a0,0 0 13px #eac674b5,0 3px 9px #0c284438;}}\n@media(max-width:850px){.uti-encabezado:has(>.sabia-sitio-encabezado){flex-wrap:wrap;}.sabia-sitio-encabezado{order:2;min-height:52px;margin-inline:6px;}}\n@media(prefers-reduced-motion:reduce){#sabia-flotante{animation:none;}}";
         estilo.textContent += '#sabia-flotante[hidden],.sabia-sitio-encabezado[hidden]{display:none!important;}#sabia-flotante.sabia-en-scroll{top:12px;bottom:auto;}';
-        estilo.textContent += '#sabia-dialogo .sabia-panel-animacion{display:block;width:100%;height:365px;border:0;border-radius:13px;margin:12px 0;background:#0c2139;}';
+        estilo.textContent += "#sabia-dialogo .sabia-panel-animacion{display:block;width:100%;height:294px;border:0;border-radius:13px;margin:8px 0;background:#0c2139;}#sabia-dialogo .sabia-personaje-mini,#sabia-flotante .sabia-personaje-mini,#sabia-portada .sabia-personaje-mini{position:relative;display:inline-block;flex:none;width:46px;height:46px;vertical-align:middle;} .sabia-personaje-mini img,.sabia-personaje-mini svg{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;}";
         document.head.append(estilo);
         const boton = document.createElement('button');
         boton.id = 'sabia-flotante';
@@ -194,6 +194,40 @@
         }
         const tema = dialogo.querySelector('textarea');
         let animacion = null;
+        const rutaAnimacion = new URL('sabia-animacion.html?modo=portal', location.href);
+
+        async function actualizarRetratos() {
+            try {
+                const respuesta = await fetch(rutaAnimacion);
+                if (!respuesta.ok) return;
+                const contenido = new DOMParser().parseFromString(await respuesta.text(), 'text/html');
+                const imagen = contenido.querySelector('.cara img');
+                const origen = imagen?.getAttribute('src');
+                if (!origen?.startsWith('data:image/png;base64,')) return;
+                const cara = contenido.querySelector('.cara svg.gestos');
+                const destinos = [boton, dialogo.querySelector('header'), portada?.querySelector('.sabia-marca')];
+                for (const destino of destinos) {
+                    const logo = destino?.querySelector('svg.sabia-logo');
+                    if (!logo) continue;
+                    const retrato = document.createElement('span');
+                    retrato.className = 'sabia-personaje-mini';
+                    retrato.setAttribute('aria-hidden', 'true');
+                    const foto = document.createElement('img');
+                    foto.alt = '';
+                    foto.src = origen;
+                    retrato.append(foto);
+                    if (cara) {
+                        const gestos = cara.cloneNode(true);
+                        gestos.querySelectorAll('[id]').forEach(nodo => nodo.removeAttribute('id'));
+                        const cerrados = gestos.querySelector('.ojo-cerrado');
+                        if (cerrados) cerrados.remove();
+                        retrato.append(gestos);
+                    }
+                    logo.replaceWith(retrato);
+                }
+            } catch (_) { /* Conserva el icono anterior si no carga el retrato. */ }
+        }
+        void actualizarRetratos();
 
         function enviarAAnimacion(tipo, datos = {}) {
             animacion?.contentWindow?.postMessage({ tipo, ...datos }, location.origin);
@@ -204,13 +238,16 @@
             animacion = document.createElement('iframe');
             animacion.className = 'sabia-panel-animacion';
             animacion.title = 'SABIA UTI animada e interactiva';
-            animacion.src = new URL('sabia-animacion.html?modo=portal', location.href).href;
+            animacion.src = rutaAnimacion.href;
             dialogo.querySelector('header').after(animacion);
         }
 
         window.addEventListener('message', evento => {
             if (evento.origin !== location.origin || evento.source !== animacion?.contentWindow) return;
             if (evento.data?.tipo === 'sabia-lista') enviarAAnimacion('sabia-perfil', { nombre: nombreVisible });
+            if (evento.data?.tipo === 'sabia-altura' && Number.isFinite(evento.data.altura)) {
+                animacion.style.height = Math.min(650, Math.max(120, Math.ceil(evento.data.altura))) + 'px';
+            }
         });
         dialogo.addEventListener('close', () => enviarAAnimacion('sabia-detener-voz'));
 
