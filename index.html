@@ -767,7 +767,7 @@
 #uti-modulo-cab { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 14px; border:1px solid #dbe4ee; background:#fff; border-radius:10px 10px 0 0; color:#12365b; }
 #uti-modulo-titulo { font-weight:700; font-size:15px; }
 #uti-modulo-enlace { color:#12365b; font-size:12px; text-decoration:underline; }
-#uti-marco { display:block; width:100%; height:max(72vh, 480px); border:1px solid #dbe4ee; border-top:0; border-radius:0 0 10px 10px; box-sizing:border-box; background:#f0f4f8; }
+#uti-marco { display:block; width:100%; height:max(72vh, 480px, var(--uti-alto-hasta-menu, 0px)); border:1px solid #dbe4ee; border-top:0; border-radius:0 0 10px 10px; box-sizing:border-box; background:#f0f4f8; }
 @media(max-width:800px) {
  #uti-escritorio {grid-template-columns:1fr!important; gap:12px;}
  #uti-lateral {position:static;}
@@ -1656,6 +1656,24 @@ body {background:#f5f8fc!important;color:#12365b;}
         });
         if (!rutas.has('index.html') || !rutas.has('libros.html')) return;
         campo('uti-lateral-menu').appendChild(lateral);
+        const menuLateral = campo('uti-lateral');
+        const cabeceraModulo = campo('uti-modulo-cab');
+
+        function ajustarAlturaDelModulo() {
+            if (modulo.hidden) return;
+            const alto = Math.max(0, Math.ceil(
+                menuLateral.getBoundingClientRect().height - cabeceraModulo.getBoundingClientRect().height
+            ));
+            marco.style.setProperty('--uti-alto-hasta-menu', alto + 'px');
+        }
+
+        if ('ResizeObserver' in window) {
+            const observarAltura = new ResizeObserver(ajustarAlturaDelModulo);
+            observarAltura.observe(menuLateral);
+            observarAltura.observe(cabeceraModulo);
+        }
+        window.addEventListener('resize', ajustarAlturaDelModulo);
+
         // Usar únicamente los enlaces autorizados del menú institucional.
         const grupo = ['administrador.html','usuarios.html','padron.html','administrar-libros.html','administrar-investigaciones.html','cumplimiento-cep.html','estadisticas.html','auditoria.html'].find(n=>rutas.has(n));
         const primero = [...lateral.querySelectorAll('a[href]')].find(a=>{const r=ruta(a.href);return r&&['administrador.html','usuarios.html','padron.html','administrar-libros.html','administrar-investigaciones.html','cumplimiento-cep.html','estadisticas.html','auditoria.html'].includes(r.archivo);});
@@ -1691,6 +1709,7 @@ body {background:#f5f8fc!important;color:#12365b;}
             campo('uti-modulo-enlace').href = r.url;
             marco.title = titulo + ' | Biblioteca Digital UTI';
             marco.src = r.url;
+            ajustarAlturaDelModulo();
             return true;
         }
         lateral.addEventListener('click', evento => {
