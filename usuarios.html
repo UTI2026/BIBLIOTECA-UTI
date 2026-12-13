@@ -455,6 +455,25 @@
 
 </style>
 
+<style>
+.usuarios-portada-compacta.uti-portada{min-height:0;margin:0 0 12px;padding:14px 20px;border-radius:14px;}
+.usuarios-titulo-compacto{display:flex;align-items:center;gap:10px;}
+.usuarios-titulo-compacto>span{display:inline-flex;flex:none;color:#efd39a;}
+.usuarios-portada-compacta .usuarios-titulo-compacto h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.2;}
+.usuarios-portada-compacta p{margin:5px 0 0 36px;font-size:14px;line-height:1.45;}
+#gestion-cuentas{margin-top:0;padding:12px 14px;}
+#gestion-cuentas .usuarios-barra-compacta{display:flex;flex-flow:row wrap;align-items:center;justify-content:flex-start;gap:8px;margin:0 0 9px;padding:0 0 10px;border-bottom:1px solid #dbe4ee;}
+#gestion-cuentas .usuarios-busqueda{display:flex;align-items:center;flex:1 1 330px;min-width:0;gap:8px;margin:0;order:0;}
+#gestion-cuentas #buscar{flex:1;min-width:0;margin:0;min-height:40px;padding:8px 12px;}
+#gestion-cuentas .usuarios-barra-compacta>button.uti-boton{order:1;}
+#gestion-cuentas .usuarios-barra-compacta>#actualizar-usuarios{order:2;}
+#gestion-cuentas .usuarios-barra-compacta button{margin:0;min-height:40px;padding:8px 13px;white-space:nowrap;}
+#gestion-cuentas .usuarios-tabla{margin-top:0;}
+.usuarios-busqueda label.usuarios-solo-lectores{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.usuarios-enlaces-compactos{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 2px 18px;font-size:13px;}
+.usuarios-enlaces-compactos a{color:#12365b;text-underline-offset:3px;}
+@media(max-width:550px){.usuarios-portada-compacta.uti-portada{padding:12px 14px;}#gestion-cuentas .usuarios-busqueda{flex-basis:100%;}#gestion-cuentas .usuarios-barra-compacta>button{flex:1;}}
+</style>
 </head>
 
 
@@ -514,40 +533,12 @@
 
         <!-- PORTADA -->
 
-        <section class="uti-portada">
-
-            <div class="usuarios-distintivo">
-
-                <span
-                    data-uti-icono="seguridad"
-                    data-tamanio="17">
-
-                </span>
-
-                CONTROL ADMINISTRATIVO INSTITUCIONAL
-
+        <section class="uti-portada usuarios-portada-compacta">
+            <div class="usuarios-titulo-compacto">
+                <span data-uti-icono="usuarios" data-tamanio="26" aria-hidden="true"></span>
+                <h1>Gestión de usuarios</h1>
             </div>
-
-
-            <div
-                data-uti-icono="usuarios"
-                data-tamanio="45">
-
-            </div>
-
-
-            <h1>Gestión de usuarios</h1>
-
-            <div class="uti-linea-dorada"></div>
-
-            <p>
-
-                Administración de cuentas, solicitudes,
-                perfiles y permisos de acceso a la
-                Biblioteca Digital UTI.
-
-            </p>
-
+            <p>Administra cuentas, perfiles y permisos de acceso a la biblioteca.</p>
         </section>
 
 
@@ -567,165 +558,7 @@
              MODULOS ADMINISTRATIVOS
              ================================================== -->
 
-        <section class="usuarios-modulos">
 
-
-            <!-- GESTION DE CUENTAS -->
-
-            <article class="usuarios-modulo">
-
-                <div
-                    class="usuarios-modulo-icono"
-                    data-uti-icono="usuarios"
-                    data-tamanio="28">
-
-                </div>
-
-                <h3>Administración de cuentas</h3>
-
-                <p>
-
-                    Consulta las solicitudes de registro,
-                    verifica los datos institucionales y
-                    administra el acceso de estudiantes
-                    y docentes.
-
-                </p>
-
-                <a
-                    href="#gestion-cuentas"
-                    class="uti-boton">
-
-                    Consultar usuarios
-
-                </a>
-
-            </article>
-
-
-            <!-- PADRON INSTITUCIONAL -->
-
-            <article
-                class="usuarios-modulo superior"
-                id="modulo-padron"
-                data-superadmin
-                hidden>
-
-                <div
-                    class="usuarios-modulo-icono"
-                    data-uti-icono="credencial"
-                    data-tamanio="28">
-
-                </div>
-
-                <span class="usuarios-etiqueta">
-
-                    EXCLUSIVO DEL SUPERADMINISTRADOR
-
-                </span>
-
-                <h3>Padrón institucional</h3>
-
-                <p>
-
-                    Importa estudiantes mediante Excel,
-                    consulta el padrón de los tres campus
-                    y administra los registros institucionales
-                    para el acceso inteligente.
-
-                </p>
-
-                <a
-                    href="padron.html"
-                    class="uti-boton uti-boton-dorado">
-
-                    <span
-                        data-uti-icono="usuarios"
-                        data-tamanio="18">
-
-                    </span>
-
-                    Administrar padrón institucional
-
-                </a>
-
-            </article>
-
-
-            <!-- ESTADISTICAS -->
-
-            <article class="usuarios-modulo">
-
-                <div
-                    class="usuarios-modulo-icono"
-                    data-uti-icono="estadisticas"
-                    data-tamanio="28">
-
-                </div>
-
-                <h3>Estadísticas institucionales</h3>
-
-                <p>
-
-                    Consulta los indicadores disponibles
-                    sobre el uso de la biblioteca y la
-                    actividad de los usuarios autorizados.
-
-                </p>
-
-                <a
-                    href="estadisticas.html"
-                    class="uti-boton">
-
-                    Consultar estadísticas
-
-                </a>
-
-            </article>
-
-
-            <!-- AUDITORIA -->
-
-            <article
-                class="usuarios-modulo superior"
-                data-superadmin
-                hidden>
-
-                <div
-                    class="usuarios-modulo-icono"
-                    data-uti-icono="seguridad"
-                    data-tamanio="28">
-
-                </div>
-
-                <span class="usuarios-etiqueta">
-
-                    EXCLUSIVO DEL SUPERADMINISTRADOR
-
-                </span>
-
-                <h3>Auditoría institucional</h3>
-
-                <p>
-
-                    Consulta la bitácora de autorizaciones,
-                    modificaciones de perfiles y operaciones
-                    administrativas registradas en el sistema.
-
-                </p>
-
-                <a
-                    href="auditoria.html"
-                    class="uti-boton uti-boton-dorado">
-
-                    Consultar auditoría
-
-                </a>
-
-            </article>
-
-
-        </section>
 
 
         <!-- ==================================================
@@ -736,88 +569,19 @@
             id="gestion-cuentas"
             class="uti-panel">
 
-            <div class="usuarios-seccion">
-
-                <div class="usuarios-seccion-icono">
-
-                    <div
-                        class="usuarios-modulo-icono"
-                        data-uti-icono="usuarios"
-                        data-tamanio="28">
-
-                    </div>
-
-                    <div>
-
-                        <h2>Usuarios registrados</h2>
-
-                        <p>
-
-                            Consulta y autorización de
-                            cuentas según los permisos
-                            institucionales.
-
-                        </p>
-
-                    </div>
-
+            <div class="usuarios-seccion usuarios-barra-compacta">
+                <div class="usuarios-busqueda">
+                    <label class="usuarios-solo-lectores" for="buscar">Buscar usuario</label>
+                    <input id="buscar" class="uti-input" type="search" autocomplete="off"
+                        placeholder="Buscar por nombre, correo, matrícula o campus">
+                    <button type="button" id="limpiar-busqueda" class="uti-boton uti-boton-secundario">
+                        Limpiar
+                    </button>
                 </div>
-
-
-                <button
-                    type="button"
-                    id="actualizar-usuarios"
-                    class="uti-boton uti-boton-secundario">
-
+                <button type="button" id="actualizar-usuarios" class="uti-boton uti-boton-secundario">
                     Actualizar registros
-
                 </button>
-
             </div>
-
-
-            <!-- BUSCADOR DE USUARIOS -->
-
-            <div class="usuarios-busqueda">
-
-                <div>
-
-                    <label for="buscar">
-
-                        Buscar usuario
-
-                    </label>
-
-                    <input
-                        id="buscar"
-                        class="uti-input"
-                        type="search"
-                        autocomplete="off"
-                        placeholder="Nombre, correo, matrícula o campus">
-
-                </div>
-
-
-                <button
-                    type="button"
-                    id="limpiar-busqueda"
-                    class="uti-boton uti-boton-secundario">
-
-                    Limpiar búsqueda
-
-                </button>
-
-            </div>
-
-
-            <p class="mod-meta">
-
-                Verifica la identidad y pertenencia
-                institucional antes de autorizar
-                cualquier cuenta.
-
-            </p>
-
 
             <!-- TABLA DE USUARIOS -->
 
@@ -856,6 +620,12 @@
             </div>
 
         </section>
+
+        <nav class="usuarios-enlaces-compactos" aria-label="Otras herramientas de gestión">
+            <a href="padron.html" data-superadmin hidden>Padrón institucional</a>
+            <a href="estadisticas.html">Estadísticas institucionales</a>
+            <a href="auditoria.html" data-superadmin hidden>Auditoría institucional</a>
+        </nav>
 
 
         <!-- ==================================================
