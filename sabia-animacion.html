@@ -49,6 +49,17 @@ button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .embebida .escena{width:min(100%,315px);margin:0 auto 8px}
 .embebida .detalle{min-height:0;margin:0 auto 9px}
 </style>
+<style>
+html.embebida{overflow:hidden}
+.embebida main{max-width:none;padding:10px 10px 12px;display:grid;gap:5px}
+.embebida .controles{order:-1;margin:0}
+.embebida #voz{padding:7px 12px;min-height:37px}
+.embebida .escena{width:min(100%,240px);margin:0 auto 4px}
+.embebida .detalle{margin:0 auto;font-size:12px;line-height:1.4;padding:0 5px}
+.embebida .orbita button{width:clamp(30px,15cqw,36px)}
+.embebida .orbita button span{font-size:8px;margin-top:1px}
+@media(max-width:380px){.embebida .escena{width:min(100%,206px)}}
+</style>
 </head>
 <body>
 <main>
@@ -206,7 +217,20 @@ voz.addEventListener('click', async () => {
   speechSynthesis.speak(saludo);
 });
 
-if (embebida) window.parent.postMessage({tipo:'sabia-lista'}, location.origin);
+if (embebida) {
+  const panel = document.querySelector('main');
+  let alturaAnterior = 0;
+  const informarAltura = () => {
+    const altura = Math.ceil(panel.getBoundingClientRect().height) + 2;
+    if (altura === alturaAnterior) return;
+    alturaAnterior = altura;
+    window.parent.postMessage({tipo:'sabia-altura', altura}, location.origin);
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(informarAltura).observe(panel);
+  window.addEventListener('resize', informarAltura);
+  window.parent.postMessage({tipo:'sabia-lista'}, location.origin);
+  informarAltura();
+}
 let pruebaTimer; const prueba=document.getElementById('prueba');
 prueba.addEventListener('click',()=>{clearTimeout(pruebaTimer);if('speechSynthesis' in window) speechSynthesis.cancel();cara.classList.add('hablando');prueba.textContent='SABIA está hablando…';pruebaTimer=setTimeout(()=>{cara.classList.remove('hablando');prueba.textContent='Probar movimiento de boca';},10000);});
 </script>
