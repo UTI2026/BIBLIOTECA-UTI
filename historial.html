@@ -132,6 +132,26 @@
         @media(max-width:480px) {
             .historial-privacidad, .historial-acciones { flex-direction: column; }
         }
+        .historial-portada-compacta.uti-portada {min-height:0;margin:0 0 12px;padding:14px 20px;border-radius:14px}
+        .historial-titulo-compacto {display:flex;align-items:center;gap:10px}
+        .historial-titulo-compacto>span {display:inline-flex;flex:none;color:#efd39a}
+        .historial-portada-compacta .historial-titulo-compacto h1 {margin:0;font-size:clamp(22px,3vw,30px);line-height:1.2}
+        .historial-portada-compacta p {margin:5px 0 0 36px;font-size:14px;line-height:1.45}
+        .historial-panel-compacto.uti-panel {margin-top:0;padding:12px 14px}
+        .historial-panel-compacto .historial-barra-compacta {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid #dbe4ee}
+        .historial-barra-compacta .historial-buscador {flex:1 1 240px;min-width:0}
+        .historial-barra-compacta .historial-tipo {flex:0 1 220px;min-width:0}
+        .historial-barra-compacta #buscar {min-height:40px;padding:8px 10px 8px 38px;margin:0}
+        .historial-barra-compacta .historial-buscador-icono {left:12px}
+        .historial-barra-compacta #tipo {width:100%;min-height:40px;margin:0}
+        .historial-barra-compacta button {margin:0;min-height:40px;padding:8px 13px;white-space:nowrap}
+        .historial-panel-compacto .mod-table {margin-top:0}
+        .historial-lector {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+        @media(max-width:540px) {
+            .historial-portada-compacta.uti-portada {padding:12px 14px}
+            .historial-barra-compacta .historial-buscador,.historial-barra-compacta .historial-tipo {flex-basis:100%}
+            .historial-barra-compacta button {flex:1}
+        }
     </style>
 </head>
 <body data-modulo="historial.html" data-roles="estudiante,docente,administrador,superadministrador">
@@ -149,53 +169,33 @@
     <div id="aplicacion" hidden>
         <div id="uti-encabezado"></div>
         <main class="uti-contenedor">
-            <section class="uti-portada">
-                <div class="historial-distintivo">
-                    <span data-uti-icono="historial" data-tamanio="17"></span>
-                    SEGUIMIENTO PERSONAL DE ACTIVIDADES
+            <section class="uti-portada historial-portada-compacta">
+                <div class="historial-titulo-compacto">
+                    <span data-uti-icono="historial" data-tamanio="26" aria-hidden="true"></span>
+                    <h1>Mi historial bibliográfico</h1>
                 </div>
-                <div data-uti-icono="historial" data-tamanio="45"></div>
-                <h1>Mi historial bibliográfico</h1>
-                <div class="uti-linea-dorada"></div>
-                <p>Consulta los registros de tu actividad bibliográfica, recupera recursos previamente consultados y revisa tus solicitudes de descarga.</p>
+                <p>Consulta tus lecturas y solicitudes de descarga.</p>
             </section>
             <div id="mensaje" class="uti-mensaje" role="status" aria-live="polite" hidden></div>
             <!-- REGISTRO PERSONAL: SIN TARJETAS DE ACCESOS NI DE TIPOS DE ACTIVIDAD -->
-            <section class="uti-panel">
-                <div class="historial-seccion">
-                    <div class="historial-identidad">
-                        <div class="historial-icono" data-uti-icono="calendario" data-tamanio="28"></div>
-                        <div>
-                            <h2>Registro de actividades</h2>
-                            <p>Consulta cronológica de tus actividades bibliográficas.</p>
-                        </div>
+            <section class="uti-panel historial-panel-compacto" aria-label="Registro de actividades">
+                <div class="historial-filtros historial-barra-compacta">
+                    <div class="historial-buscador">
+                        <label class="historial-lector" for="buscar">Buscar en mi historial</label>
+                        <span class="historial-buscador-icono" data-uti-icono="buscar" data-tamanio="18" aria-hidden="true"></span>
+                        <input type="search" id="buscar" class="uti-input" autocomplete="off" placeholder="Buscar por título o autor">
                     </div>
-                    <button type="button" id="actualizar" class="uti-boton uti-boton-dorado">
-                        <span data-uti-icono="actualizar" data-tamanio="18"></span>
-                        Actualizar historial
-                    </button>
-                </div>
-                <div class="historial-filtros">
-                    <div class="uti-campo">
-                        <label for="buscar">Buscar en mi historial</label>
-                        <div class="historial-buscador">
-                            <span class="historial-buscador-icono" data-uti-icono="buscar" data-tamanio="22"></span>
-                            <input type="search" id="buscar" class="uti-input" autocomplete="off" placeholder="Buscar por título o autor...">
-                        </div>
-                    </div>
-                    <div class="uti-campo">
-                        <label for="tipo">Tipo de actividad</label>
+                    <div class="historial-tipo">
+                        <label class="historial-lector" for="tipo">Tipo de actividad</label>
                         <select id="tipo" class="uti-select">
                             <option value="consultas">Consultas bibliográficas</option>
                             <option value="descargas">Solicitudes de descarga</option>
                         </select>
                     </div>
-                </div>
-                <div class="historial-herramientas">
-                    <small>Los registros se presentan del más reciente al más antiguo.</small>
-                    <button type="button" id="limpiar" class="uti-boton uti-boton-secundario">
-                        <span data-uti-icono="cerrar" data-tamanio="17"></span>
-                        Limpiar búsqueda
+                    <button type="button" id="limpiar" class="uti-boton uti-boton-secundario">Limpiar</button>
+                    <button type="button" id="actualizar" class="uti-boton uti-boton-dorado">
+                        <span data-uti-icono="actualizar" data-tamanio="18" aria-hidden="true"></span>
+                        Actualizar historial
                     </button>
                 </div>
                 <!-- TABLA GENERADA POR BIBLIOTECA.JS -->
