@@ -20,6 +20,28 @@
 #resultados .mod-actions .fav-action:disabled{opacity:.5;cursor:wait}
 #resultados .mod-actions .fav-action svg{display:block!important;width:22px!important;height:22px!important;flex-shrink:0;pointer-events:none}
 #resultados .mod-actions .fav-action:focus-visible{outline:3px solid #c6a15b;outline-offset:2px}
+
+@media (max-width: 600px) {
+    #resultados.favoritos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+    #resultados .mod-card { padding: 0; border-radius: 12px; }
+    #resultados .mod-card h3 { font-size: 13px; line-height: 1.35; margin: 4px 7px 2px; }
+    #resultados .mod-card > p { font-size: 12px; line-height: 1.35; margin: 2px 7px; }
+    #resultados .mod-card .tipo { align-self: center; margin: 5px 4px 0; font-size: 11px; }
+    #resultados .mod-card .mod-description { display: none; }
+    #resultados .uti-portada-recurso {
+        box-sizing: border-box;
+        height: clamp(85px, 27vw, 128px);
+        padding: 4px;
+        border-radius: 9px 9px 0 0;
+    }
+    #resultados .uti-portada-defecto { padding: 5px; gap: 4px; }
+    #resultados .uti-portada-marca { font-size: 23px; }
+    #resultados .mod-actions { gap: 4px; padding: 5px 3px 6px; }
+    #resultados > .uti-vacio { grid-column: 1 / -1; }
+}
 </style></head><body data-modulo="favoritos.html" data-roles="estudiante,docente,administrador,superadministrador"><div id="carga" class="uti-carga"><div class="logo-institucional"><img src="Imagen2.jpg" alt="UTI"></div><div class="uti-spinner"></div><h2>Biblioteca Digital UTI</h2><p id="carga-texto">Validando sesión y recuperando tus favoritos...</p><a href="acceso.html" class="uti-boton">Volver al acceso</a></div><div id="aplicacion" hidden><div id="uti-encabezado"></div><main class="uti-contenedor"><section class="uti-portada"><h1>Mi biblioteca personal</h1></section><div id="mensaje" class="uti-mensaje" role="status" aria-live="polite" hidden></div><section class="uti-panel busqueda-favoritos"><label for="buscar">Buscar material</label><div class="busqueda-fila"><input id="buscar" class="uti-input" type="search" placeholder="Escribe el título del recurso guardado..." autocomplete="off"><button id="limpiar" type="button" class="uti-boton uti-boton-secundario">Limpiar búsqueda</button><button id="actualizar" type="button" class="uti-boton uti-boton-dorado">Actualizar favoritos</button></div></section><section><div class="favoritos-resultados"><span data-uti-icono="marcador" data-tamanio="25"></span><div><h2>Mi colección</h2><p id="contador-favoritos" aria-live="polite">Cargando...</p></div></div><div id="resultados" class="favoritos-grid" aria-busy="true"></div></section><div class="favoritos-enlaces"><a href="libros.html" class="uti-boton">Explorar libros</a><a href="articulos.html" class="uti-boton uti-boton-secundario">Explorar investigaciones</a><a href="historial.html" class="uti-boton uti-boton-secundario">Mi historial</a></div><details class="ayuda"><summary>¿Cómo utilizar mis favoritos?</summary><p>Busca un recurso en el catálogo, guárdalo como favorito y consúltalo aquí. Puedes retirarlo de tu colección cuando quieras.</p><p>Los favoritos están asociados a tu cuenta institucional. La disponibilidad de los recursos depende de sus permisos y condiciones de acceso.</p></details></main><div id="uti-pie" data-publico="false"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="supabase.js"></script><script src="sesion.js"></script><script src="iconos.js?v=4.0"></script><script src="encabezado.js?v=6.0"></script><script src="pie.js?v=4.0"></script><script>
 (()=>{'use strict';const $=id=>document.getElementById(id);let perfil, favoritos=[], recursos=new Map(), ocupado=false;const firmas=new Map();const norm=v=>String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
