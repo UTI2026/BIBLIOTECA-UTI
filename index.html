@@ -931,6 +931,14 @@ body {background:#f5f8fc!important;color:#12365b;}
 @media(max-width:760px){.uti-insp-hero {min-height:0;} .uti-insp-foto{min-height:145px;} .uti-insp-hero-body{padding:17px;} #uti-top10{padding:12px;} .uti-top10-cover{height:155px;} .uti-insp-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));}}
 </style>
 
+<style>
+@media (max-width: 600px) {
+    .uti-top10-track { gap: 8px; }
+    .uti-top10-item { flex-basis: calc((100% - 8px) / 2); }
+    .uti-top10-cover { height: clamp(85px, 27vw, 128px); }
+    .uti-top10-info { padding: 7px; }
+}
+</style>
 </head>
 <body>
 <!-- ==================================================
