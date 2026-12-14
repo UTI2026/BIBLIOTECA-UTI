@@ -939,6 +939,36 @@ body {background:#f5f8fc!important;color:#12365b;}
     .uti-top10-info { padding: 7px; }
 }
 </style>
+<style id="uti-navidad-estilos">
+#uti-lateral { background:#e8f7f7; border-color:#9ecfd3; color:#15494e; }
+#uti-lateral .uti-lateral-cab { background:#c8ebed; color:#15494e; border-color:#a8d9dc; }
+#uti-lateral #uti-plegar { background:#e7f7f7; color:#15494e; border-color:#9ecfd3; }
+#uti-lateral .uti-menu a { color:#15494e!important; }
+#uti-lateral .uti-menu a:hover, #uti-lateral .uti-menu a:focus-visible { background:#c8ebed!important; color:#15494e!important; }
+#uti-lateral .uti-menu a.activo { background:#21717a!important; color:#fff!important; }
+#uti-lateral .uti-menu-grupo { color:#345e63; border-color:#a8d9dc; }
+#uti-navidad-control { margin:4px 8px 8px; min-height:36px; padding:4px 8px; color:#15494e; background:#fff; border:1px solid #81b8be; border-radius:7px; cursor:pointer; font:inherit; font-size:12px; }
+.uti-menu-plegado #uti-navidad-control { display:none; }
+#uti-navidad { position:fixed; inset:0; z-index:6; overflow:hidden; pointer-events:none; }
+.uti-esfera {
+    position:absolute; top:-50px; left:var(--x); width:var(--tam); aspect-ratio:1;
+    display:grid; place-items:center; border-radius:50%; pointer-events:none;
+    color:#fff; font:800 10px system-ui,sans-serif; letter-spacing:.04em;
+    border:1px solid #fff8; box-shadow:0 2px 7px #102d4d40;
+    background:radial-gradient(circle at 28% 25%, var(--brillo), var(--color) 70%);
+    animation:uti-caida var(--duracion) linear var(--espera) infinite;
+}
+.uti-esfera::before { content:""; position:absolute; bottom:96%; width:29%; height:15%; border-radius:2px; background:#b78a3c; }
+.uti-esfera--oro { color:#362408; }
+@keyframes uti-caida {
+    from { transform:translate3d(0,0,0) rotate(-12deg); opacity:0; }
+    8% { opacity:.82; }
+    90% { opacity:.82; }
+    to { transform:translate3d(var(--lado),calc(100vh + 95px),0) rotate(25deg); opacity:0; }
+}
+@media (max-width:600px) { .uti-esfera:nth-child(even) { display:none; } }
+@media (prefers-reduced-motion:reduce) { #uti-navidad, #uti-navidad-control { display:none; } }
+</style>
 </head>
 <body>
 <!-- ==================================================
@@ -973,6 +1003,17 @@ body {background:#f5f8fc!important;color:#12365b;}
      APLICACION AUTORIZADA
      ================================================== -->
 <div hidden="" id="aplicacion">
+<div id="uti-navidad" aria-hidden="true">
+<span class="uti-esfera" style="--x:5%;--tam:30px;--duracion:13s;--espera:0s;--lado:-12px;--color:#175b64;--brillo:#53aeb5">UTI</span>
+<span class="uti-esfera" style="--x:17%;--tam:28px;--duracion:15s;--espera:5s;--lado:12px;--color:#962d46;--brillo:#d9687c">UTI</span>
+<span class="uti-esfera uti-esfera--oro" style="--x:30%;--tam:25px;--duracion:14s;--espera:7s;--lado:-12px;--color:#cc983e;--brillo:#f7db92">UTI</span>
+<span class="uti-esfera" style="--x:42%;--tam:31px;--duracion:16s;--espera:2s;--lado:12px;--color:#175b64;--brillo:#53aeb5">UTI</span>
+<span class="uti-esfera" style="--x:54%;--tam:29px;--duracion:14s;--espera:3s;--lado:-12px;--color:#962d46;--brillo:#d9687c">UTI</span>
+<span class="uti-esfera uti-esfera--oro" style="--x:66%;--tam:26px;--duracion:15s;--espera:8s;--lado:12px;--color:#cc983e;--brillo:#f7db92">UTI</span>
+<span class="uti-esfera" style="--x:77%;--tam:31px;--duracion:15s;--espera:6s;--lado:-12px;--color:#175b64;--brillo:#53aeb5">UTI</span>
+<span class="uti-esfera" style="--x:87%;--tam:27px;--duracion:13s;--espera:4s;--lado:12px;--color:#962d46;--brillo:#d9687c">UTI</span>
+<span class="uti-esfera uti-esfera--oro" style="--x:92%;--tam:26px;--duracion:17s;--espera:1s;--lado:-12px;--color:#cc983e;--brillo:#f7db92">UTI</span>
+</div>
 <div id="uti-encabezado"></div>
 <main class="uti-contenedor">
 <div hidden="" id="uti-escritorio">
@@ -982,6 +1023,7 @@ body {background:#f5f8fc!important;color:#12365b;}
 <button aria-controls="uti-lateral-menu" aria-expanded="true" aria-label="Contraer menú" id="uti-plegar" title="Contraer menú" type="button">☰</button>
 </div>
 <div id="uti-lateral-menu"></div>
+<button id="uti-navidad-control" type="button" aria-pressed="true">Esferas navideñas</button>
 </aside>
 <div id="uti-area">
 <div id="uti-inicio-central">
@@ -2109,6 +2151,14 @@ body {background:#f5f8fc!important;color:#12365b;}
 
 })();
 
+</script>
+<script>
+const controlEsferas = document.getElementById('uti-navidad-control');
+const esferasNavidenas = document.getElementById('uti-navidad');
+controlEsferas.addEventListener('click', () => {
+    esferasNavidenas.hidden = !esferasNavidenas.hidden;
+    controlEsferas.setAttribute('aria-pressed', String(!esferasNavidenas.hidden));
+});
 </script>
 </body>
 </html>
