@@ -174,8 +174,12 @@
             observador.observe(encabezado);
         }
 
-        const nombre = String(perfil.nombre_completo || '').trim().split(/\s+/)[0];
-        const nombreVisible = nombre && nombre[0].toLocaleUpperCase('es-MX') + nombre.slice(1).toLocaleLowerCase('es-MX');
+        const nombreVisible = String(perfil.nombre_completo || '')
+            .trim()
+            .replace(/^(?:(?:licenciada|licenciado|licda|licdo|lic|mtra|mtro|maestra|maestro|dra|dr|doctora|doctor|ing|ingeniera|ingeniero|profra|profr|profa|prof|srta|sra|sr)\.?(?:\s+|$))+/iu, '')
+            .split(/\s+/, 2)
+            .map(palabra => palabra.charAt(0).toLocaleUpperCase('es-MX') + palabra.slice(1).toLocaleLowerCase('es-MX'))
+            .join(' ');
         const saludo = (nombreVisible ? '¡Hola, ' + nombreVisible + '! ' : '') +
             'Te doy la bienvenida a un mundo de saber sin fronteras. ¿En qué puedo ayudarte hoy?';
         dialogo.querySelector('[data-saludo]').textContent = saludo;
@@ -442,3 +446,4 @@
     window.UTI_ENCABEZADO={iniciar,obtenerPerfilActual:()=>perfilActual,esAdministrador:()=>esAdmin(perfilActual),esSuperadministrador:()=>esSuperior(perfilActual),controlarPermisos,cerrarSesion,icono};
     console.info('Biblioteca Digital UTI | Encabezado 6.1 · SABIA UTI v3');
 })();
+
