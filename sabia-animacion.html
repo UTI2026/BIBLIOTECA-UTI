@@ -157,8 +157,9 @@ let vozActual = null;
 
 function elegirVozMexicana() {
   const disponibles = speechSynthesis.getVoices().filter(v =>
-    /^es[-_]mx$/i.test(v.lang) && vocesFemeninasMX.test(
-      v.name.normalize('NFD').replace(/\p{M}/gu, '')
+    /^es[-_]mx$/i.test(v.lang) && (
+      /\bpaulina\b/i.test(v.name) ||
+      vocesFemeninasMX.test(v.name.normalize('NFD').replace(/\p{M}/gu, ''))
     )
   );
   const natural = disponibles.filter(v => /natural|neural|premium/i.test(v.name));
@@ -226,10 +227,10 @@ voz.addEventListener('click', async () => {
     detalle.textContent = 'SABIA te da la bienvenida.';
   } else {
     voz.disabled = true;
-    const elegida = await esperarVozMexicana();
+    elegida = await esperarVozMexicana();
     voz.disabled = false;
     if (!elegida) {
-      detalle.textContent = 'No encontré una voz femenina de español de México. Puedes instalar o habilitar una voz como Dalia o Sabina y volver a intentarlo.';
+      detalle.textContent = 'No encontré una voz femenina de español de México. Puedes instalar o habilitar una voz como Dalia, Sabina o Paulina y volver a intentarlo.';
       return;
     }
   }
@@ -237,7 +238,7 @@ voz.addEventListener('click', async () => {
   const saludo = new SpeechSynthesisUtterance(inicio + ' ¡Qué gusto tenerte aquí! Soy Sabia. Si tienes un tema en mente, cuéntame un poquito sobre él y buscamos juntos qué puedes leer. También puedo ayudarte a encontrar una revista, un artículo o una tesis. Bienvenido a un mundo de saber sin fronteras. ¿Por dónde te gustaría empezar?');
   saludo.lang = movil && elegida ? elegida.lang.replace(/_/g, '-') : 'es-MX';
   if (elegida) saludo.voice = elegida;
-  saludo.rate = 0.97;
+  saludo.rate = movil ? 0.97 : 0.94;
   saludo.pitch = 1.00;
   vozActual = saludo;
   voz.textContent = 'Detener voz';
