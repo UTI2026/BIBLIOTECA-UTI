@@ -382,41 +382,88 @@
             @media (max-width: 650px) {
 
                 .uti-footer-contenedor {
-
-                    grid-template-columns: 1fr;
-
-                    gap: 25px;
-
-                    padding: 25px;
-
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                    gap: 10px 8px;
+                    padding: 12px 10px;
                 }
 
                 .uti-footer-identidad {
-
-                    flex-direction: column;
-
+                    grid-column: 1 / -1;
+                    align-items: center;
+                    gap: 8px;
                 }
 
                 .uti-footer-logo {
+                    width: 42px;
+                    height: 42px;
+                    min-width: 42px;
+                    box-sizing: border-box;
+                    padding: 3px;
+                    border-radius: 7px;
+                }
 
-                    width: 110px;
+                .uti-footer-titulo {
+                    font-size: 13px;
+                    margin: 0 0 2px;
+                }
 
-                    height: 110px;
+                .uti-footer-universidad {
+                    font-size: 11px;
+                    line-height: 1.3;
+                }
 
-                    min-width: 110px;
+                .uti-footer-linea,
+                .uti-footer-descripcion {
+                    display: none;
+                }
 
+                .uti-footer-columna {
+                    min-width: 0;
+                    overflow-wrap: anywhere;
+                }
+
+                .uti-footer-columna h3 {
+                    font-size: 10px;
+                    line-height: 1.3;
+                    letter-spacing: 0;
+                    margin: 0 0 5px;
+                }
+
+                .uti-footer-columna li {
+                    font-size: 11px;
+                    line-height: 1.3;
+                    margin: 0 0 3px;
+                }
+
+                .uti-footer-columna a {
+                    min-height: 26px;
+                    gap: 3px;
+                }
+
+                .uti-footer-campus,
+                .uti-footer-seguridad {
+                    gap: 3px;
+                }
+
+                .uti-footer-columna svg {
+                    width: 11px;
+                    height: 11px;
+                }
+
+                .uti-footer-seguridad {
+                    box-sizing: border-box;
+                    max-width: 100%;
+                    font-size: 10px;
+                    padding: 3px;
+                    margin-top: 3px;
                 }
 
                 .uti-footer-inferior-contenedor {
-
-                    flex-direction: column;
-
+                    justify-content: center;
                     text-align: center;
-
-                    padding: 20px;
-
+                    gap: 5px 10px;
+                    padding: 8px 10px;
                 }
-
             }
 
 
